@@ -25,362 +25,347 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8 */;
 
 
-CREATE TABLE `%PREFIX%aks` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(50) DEFAULT NULL,
-  `target` int(11) unsigned NOT NULL,
-  `ankunft` int(11) DEFAULT NULL,
+CREATE TABLE `%PREFIX%acs` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(50) DEFAULT NULL,
+  `target` INT UNSIGNED NOT NULL,
+  `arrive_time` INT UNSIGNED DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%alliance` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `ally_name` varchar(50) DEFAULT '',
-  `ally_tag` varchar(20) DEFAULT '',
-  `ally_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `ally_register_time` int(11) NOT NULL DEFAULT '0',
-  `ally_description` text,
-  `ally_web` varchar(255) DEFAULT '',
-  `ally_text` text,
-  `ally_image` varchar(255) DEFAULT '',
-  `ally_request` varchar(1000) DEFAULT NULL,
-  `ally_request_notallow` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `ally_request_min_points` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `ally_owner_range` varchar(32) DEFAULT '',
-  `ally_members` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ally_stats` tinyint(1) unsigned NOT NULL DEFAULT '1',
-  `ally_diplo` tinyint(1) unsigned NOT NULL DEFAULT '1',
-  `ally_universe` tinyint(3) unsigned NOT NULL,
-  `ally_max_members` int(5) unsigned NOT NULL DEFAULT 20,
-  `ally_events` varchar(55) NOT NULL DEFAULT '',
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ally_name` VARCHAR(50) DEFAULT '',
+  `ally_tag` VARCHAR(20) DEFAULT '',
+  `ally_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_register_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_description` TEXT,
+  `ally_web` VARCHAR(255) DEFAULT '',
+  `ally_text` TEXT,
+  `ally_image` VARCHAR(255) DEFAULT '',
+  `ally_request` VARCHAR(1000) DEFAULT NULL,
+  `ally_request_notallow` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_request_min_points` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_owner_range` VARCHAR(32) DEFAULT '',
+  `ally_members` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_stats` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `ally_diplo` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `ally_universe` TINYINT UNSIGNED NOT NULL,
+  `ally_max_members` INT UNSIGNED NOT NULL DEFAULT 20,
+  `ally_events` VARCHAR(55) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`),
   KEY `ally_tag` (`ally_tag`),
   KEY `ally_name` (`ally_name`),
   KEY `ally_universe` (`ally_universe`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%alliance_ranks` (
-  `rankID` int(11) NOT NULL AUTO_INCREMENT,
-  `rankName` varchar(32) NOT NULL,
-  `allianceID` int(10) unsigned NOT NULL,
-  `MEMBERLIST` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ONLINESTATE` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `TRANSFER` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `SEEAPPLY` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `MANAGEAPPLY` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ROUNDMAIL` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ADMIN` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `KICK` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `DIPLOMATIC` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `RANKS` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `MANAGEUSERS` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `EVENTS` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  PRIMARY KEY (`rankID`),
-  KEY `allianceID` (`allianceID`,`rankID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `rank_id` INT NOT NULL AUTO_INCREMENT,
+  `rank_name` VARCHAR(32) NOT NULL,
+  `alliance_id` INT UNSIGNED NOT NULL,
+  `member_list` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `online_state` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `transfer` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `see_apply` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `manage_apply` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `round_mail` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `admin` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `kick` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `diplomatic` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ranks` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `manage_users` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `events` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`rank_id`),
+  KEY `alliance_id` (`alliance_id`,`rank_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 CREATE TABLE `%PREFIX%alliance_request` (
-  `applyID` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `text` text NOT NULL,
-  `userID` int(10) unsigned NOT NULL,
-  `allianceID` int(10) unsigned NOT NULL,
-  `time` int(11) NOT NULL,
-  PRIMARY KEY (`applyID`),
-  KEY `allianceID` (`allianceID`,`userID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `apply_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `text` TEXT NOT NULL,
+  `user_id` INT UNSIGNED NOT NULL,
+  `alliance_id` INT UNSIGNED NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`apply_id`),
+  KEY `alliance_id` (`alliance_id`,`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%banned` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `who` varchar(64) NOT NULL DEFAULT '',
-  `theme` varchar(500) NOT NULL,
-  `time` int(11) NOT NULL DEFAULT '0',
-  `longer` int(11) NOT NULL DEFAULT '0',
-  `author` varchar(64) NOT NULL DEFAULT '',
-  `email` varchar(64) NOT NULL DEFAULT '',
-  `universe` tinyint(3) unsigned NOT NULL,
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `who` VARCHAR(64) NOT NULL DEFAULT '',
+  `theme` VARCHAR(500) NOT NULL,
+  `time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `longer` INT UNSIGNED NOT NULL DEFAULT 0,
+  `author` VARCHAR(64) NOT NULL DEFAULT '',
+  `email` VARCHAR(64) NOT NULL DEFAULT '',
+  `universe` TINYINT UNSIGNED NOT NULL,
   PRIMARY KEY `ID` (`id`),
   KEY `universe` (`universe`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%buddy` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `sender` int(11) unsigned NOT NULL DEFAULT '0',
-  `owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `universe` tinyint(3) unsigned NOT NULL,
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `sender` INT UNSIGNED NOT NULL DEFAULT 0,
+  `owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `universe` TINYINT UNSIGNED NOT NULL,
   PRIMARY KEY (`id`),
   KEY `universe` (`universe`),
   KEY `sender` (`sender`,`owner`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%buddy_request` (
-  `id` int(11) unsigned NOT NULL,
-  `text` text NOT NULL,
+  `id` INT UNSIGNED NOT NULL,
+  `text` TEXT NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%chat_bans` (
-  `userID` int(11) NOT NULL,
-  `userName` varchar(64) NOT NULL,
-  `dateTime` datetime NOT NULL,
-  `ip` varbinary(16) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `userID` INT NOT NULL,
+  `userName` VARCHAR(64) NOT NULL,
+  `dateTime` DATETIME NOT NULL,
+  `ip` VARBINARY(16) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%chat_invitations` (
-  `userID` int(11) NOT NULL,
-  `channel` int(11) NOT NULL,
-  `dateTime` datetime NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `userID` INT NOT NULL,
+  `channel` INT NOT NULL,
+  `dateTime` DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%chat_messages` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `userID` int(11) NOT NULL,
-  `userName` varchar(64) NOT NULL,
-  `userRole` int(1) NOT NULL,
-  `channel` int(11) NOT NULL,
-  `dateTime` datetime NOT NULL,
-  `ip` varbinary(16) NOT NULL,
-  `text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_bin,
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `userID` INT NOT NULL,
+  `userName` VARCHAR(64) NOT NULL,
+  `userRole` INT NOT NULL,
+  `channel` INT NOT NULL,
+  `dateTime` DATETIME NOT NULL,
+  `ip` VARBINARY(16) NOT NULL,
+  `text` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%chat_online` (
-  `userID` int(11) NOT NULL,
-  `userName` varchar(64) NOT NULL,
-  `userRole` int(1) NOT NULL,
-  `channel` int(11) NOT NULL,
-  `dateTime` datetime NOT NULL,
-  `ip` varbinary(16) NOT NULL,
+  `userID` INT NOT NULL,
+  `userName` VARCHAR(64) NOT NULL,
+  `userRole` INT NOT NULL,
+  `channel` INT NOT NULL,
+  `dateTime` DATETIME NOT NULL,
+  `ip` VARBINARY(16) NOT NULL,
   KEY `dateTime` (`dateTime`,`channel`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%colony_settings` (
-  `metal_start` int(11) unsigned NOT NULL DEFAULT 500,
-  `crystal_start` int(11) unsigned NOT NULL DEFAULT 500,
-  `deuterium_start` int(11) unsigned NOT NULL DEFAULT 0,
-  `metal_mine_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `crystal_mine_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `deuterium_mine_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `solar_plant_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `fusion_plant_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `robot_factory_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `nano_factory_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `hangar_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `metal_store_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `crystal_store_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `deuterium_store_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `laboratory_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `terraformer_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `university_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `ally_deposit_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `silo_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `small_ship_cargo_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `big_ship_cargo_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `light_hunter_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `heavy_hunter_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `crusher_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `battle_ship_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `colonizer_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `recycler_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `spy_sonde_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `bomber_ship_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `solar_satelit_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `destructor_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `dearth_star_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `battleship_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `ev_transporter_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `star_crasher_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `giga_recykler_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `dm_ship_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `orbital_station_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `misil_launcher_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `small_laser_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `big_laser_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `gauss_canyon_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `ionic_canyon_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `buster_canyon_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `small_protection_shield_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `planet_protector_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `big_protection_shield_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `graviton_canyon_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `interceptor_misil_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0,
-  `interplanetary_misil_start` SMALLINT(11) unsigned NOT NULL DEFAULT 0
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+  `metal_start` INT UNSIGNED NOT NULL DEFAULT 500,
+  `crystal_start` INT UNSIGNED NOT NULL DEFAULT 500,
+  `deuterium_start` INT UNSIGNED NOT NULL DEFAULT 0,
+  `metal_mine_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `crystal_mine_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `deuterium_synthesizer_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `solar_plant_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fusion_plant_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `robot_factory_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `nanite_factory_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `shipyard_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `metal_storage_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `crystal_storage_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `deuterium_tank_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `research_lab_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `terraformer_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `university_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_deposit_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `missile_silo_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `small_cargo_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `big_cargo_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `light_hunter_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `heavy_hunter_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `cruiser_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `battle_ship_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `colony_ship_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `recycler_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `espionage_probe_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `bomber_ship_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `solar_satellite_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `destroyer_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `death_star_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `battle_cruiser_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `ev_transporter_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `star_crasher_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `giga_recycler_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `dm_ship_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `orbital_station_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `rocket_launcher_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `light_laser_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `heavy_laser_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `gauss_cannon_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `ion_cannon_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `plasma_turret_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `small_protection_shield_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `planet_protector_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `big_protection_shield_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `graviton_cannon_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `interceptor_misil_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `interplanetary_misil_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%config` (
-  `uni` int(11) NOT NULL AUTO_INCREMENT,
-  `VERSION` varchar(8) NOT NULL,
-  `sql_revision` INT NOT NULL DEFAULT  '0',
-  `users_amount` int(11) unsigned NOT NULL DEFAULT '1',
-  `game_speed` bigint(20) unsigned NOT NULL DEFAULT '2500',
-  `fleet_speed` bigint(20) unsigned NOT NULL DEFAULT '2500',
-  `resource_multiplier` smallint(5) unsigned NOT NULL DEFAULT '1',
-  `storage_multiplier` smallint(5) unsigned NOT NULL DEFAULT '1',
-  `message_delete_behavior` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `message_delete_days` tinyint(3) unsigned NOT NULL DEFAULT '7',
-  `halt_speed` smallint(5) unsigned NOT NULL DEFAULT '1',
-  `Fleet_Cdr` tinyint(3) unsigned NOT NULL DEFAULT '30',
-  `Defs_Cdr` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `initial_fields` smallint(5) unsigned NOT NULL DEFAULT '163',
-  `uni_name` varchar(30) NOT NULL,
-  `game_name` varchar(30) NOT NULL,
-  `game_disable` tinyint(1) unsigned NOT NULL DEFAULT '1',
-  `close_reason` text NOT NULL,
-  `metal_basic_income` int(11) NOT NULL DEFAULT '20',
-  `crystal_basic_income` int(11) NOT NULL DEFAULT '10',
-  `deuterium_basic_income` int(11) NOT NULL DEFAULT '0',
-  `energy_basic_income` int(11) NOT NULL DEFAULT '0',
-  `LastSettedGalaxyPos` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `LastSettedSystemPos` smallint(5) unsigned NOT NULL DEFAULT '1',
-  `LastSettedPlanetPos` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `noobprotection` int(11) NOT NULL DEFAULT '1',
-  `noobprotectiontime` int(11) NOT NULL DEFAULT '5000',
-  `noobprotectionmulti` int(11) NOT NULL DEFAULT '5',
-  `forum_url` varchar(128) NOT NULL DEFAULT 'https://2moons.de',
-  `adm_attack` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `debug` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `lang` varchar(2) NOT NULL DEFAULT '',
-  `stat` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `stat_level` tinyint(3) unsigned NOT NULL DEFAULT '2',
-  `stat_last_update` int(11) NOT NULL DEFAULT '0',
-  `stat_settings` int(11) unsigned NOT NULL DEFAULT '1000',
-  `stat_update_time` tinyint(3) unsigned NOT NULL DEFAULT '25',
-  `stat_last_db_update` int(11) NOT NULL DEFAULT '0',
-  `stats_fly_lock` int(11) NOT NULL DEFAULT '0',
-  `cron_lock` int(11) NOT NULL DEFAULT '0',
-  `ts_modon` tinyint(1) NOT NULL DEFAULT '0',
-  `ts_server` varchar(64) NOT NULL DEFAULT '',
-  `ts_tcpport` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `ts_udpport` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `ts_timeout` tinyint(1) NOT NULL DEFAULT '1',
-  `ts_version` tinyint(1) NOT NULL DEFAULT '2',
-  `ts_cron_last` int(11) NOT NULL DEFAULT '0',
-  `ts_cron_interval` smallint(5) NOT NULL DEFAULT '5',
-  `ts_login` varchar(32) NOT NULL DEFAULT '',
-  `ts_password` varchar(32) NOT NULL DEFAULT '',
-  `reg_closed` tinyint(1) NOT NULL DEFAULT '0',
-  `OverviewNewsFrame` tinyint(1) NOT NULL DEFAULT '1',
-  `OverviewNewsText` text NOT NULL,
-  `capaktiv` tinyint(1) NOT NULL DEFAULT '0',
-  `cappublic` varchar(42) NOT NULL DEFAULT '',
-  `capprivate` varchar(42) NOT NULL DEFAULT '',
-  `use_recaptcha_on_login` BOOLEAN NOT NULL DEFAULT 0,
-  `use_recaptcha_on_register` BOOLEAN NOT NULL DEFAULT 0,
-  `use_recaptcha_on_admin_login` BOOLEAN NOT NULL DEFAULT 0,
-  `min_build_time` tinyint(2) NOT NULL DEFAULT '1',
-  `mail_active` tinyint(1) NOT NULL DEFAULT '0',
-  `mail_use` tinyint(1) NOT NULL DEFAULT '0',
-  `smtp_host` varchar(64) NOT NULL DEFAULT '',
-  `smtp_port` smallint(5) NOT NULL DEFAULT '0',
-  `smtp_user` varchar(64) NOT NULL DEFAULT '',
-  `smtp_pass` varchar(32) NOT NULL DEFAULT '',
-  `smtp_ssl` enum('','ssl','tls') NOT NULL DEFAULT '',
-  `smtp_sendmail` varchar(64) NOT NULL DEFAULT '',
-  `smail_path` varchar(30) NOT NULL DEFAULT '/usr/sbin/sendmail',
-  `user_valid` tinyint(1) NOT NULL DEFAULT '0',
-  `fb_on` tinyint(1) NOT NULL DEFAULT '0',
-  `fb_apikey` varchar(42) NOT NULL DEFAULT '',
-  `fb_skey` varchar(42) NOT NULL DEFAULT '',
-  `ga_active` varchar(42) NOT NULL DEFAULT '0',
-  `ga_key` varchar(42) NOT NULL DEFAULT '',
-  `moduls` varchar(100) NOT NULL DEFAULT '',
-  `trade_allowed_ships` varchar(255) NOT NULL DEFAULT '202,203,204,205,206,207,208,209,210,211,212,213,214,215',
-  `trade_charge` varchar(5) NOT NULL DEFAULT '30',
-  `chat_closed` tinyint(1) NOT NULL DEFAULT '0',
-  `chat_allowchan` tinyint(1) NOT NULL DEFAULT '1',
-  `chat_allowmes` tinyint(1) NOT NULL DEFAULT '1',
-  `chat_allowdelmes` tinyint(1) NOT NULL DEFAULT '1',
-  `chat_logmessage` tinyint(1) NOT NULL DEFAULT '1',
-  `chat_nickchange` tinyint(1) NOT NULL DEFAULT '1',
-  `chat_botname` varchar(15) NOT NULL DEFAULT '2Moons',
-  `chat_channelname` varchar(15) NOT NULL DEFAULT '2Moons',
-  `chat_socket_active` tinyint(1) NOT NULL DEFAULT '0',
-  `chat_socket_host` varchar(64) NOT NULL DEFAULT '',
-  `chat_socket_ip` varchar(40) NOT NULL DEFAULT '',
-  `chat_socket_port` smallint(5) NOT NULL DEFAULT '0',
-  `chat_socket_chatid` tinyint(1) NOT NULL DEFAULT '1',
-  `max_galaxy` tinyint(3) unsigned NOT NULL DEFAULT '9',
-  `max_system` smallint(5) unsigned NOT NULL DEFAULT '400',
-  `max_planets` tinyint(3) unsigned NOT NULL DEFAULT '15',
-  `planet_factor` float(2,1) NOT NULL DEFAULT '1.0',
-  `max_elements_build` tinyint(3) unsigned NOT NULL DEFAULT '5',
-  `max_elements_tech` tinyint(3) unsigned NOT NULL DEFAULT '2',
-  `max_elements_ships` tinyint(3) unsigned NOT NULL DEFAULT '10',
-  `min_player_planets` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `planets_tech` TINYINT NOT NULL DEFAULT  '11',
-  `planets_officier` TINYINT NOT NULL DEFAULT  '5',
-  `planets_per_tech` FLOAT( 2, 1 ) NOT NULL DEFAULT  '0.5',
-  `max_fleet_per_build` bigint(20) unsigned NOT NULL DEFAULT '1000000',
-  `deuterium_cost_galaxy` int(11) unsigned NOT NULL DEFAULT '10',
-  `max_dm_missions` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `max_overflow` float(2,1) NOT NULL DEFAULT '1.0',
-  `moon_factor` float(2,1) NOT NULL DEFAULT '1.0',
-  `moon_chance` tinyint(3) unsigned NOT NULL DEFAULT '20',
-  `darkmatter_cost_trader` int(11) unsigned NOT NULL DEFAULT '750',
-  `factor_university` tinyint(3) unsigned NOT NULL DEFAULT '8',
-  `max_fleets_per_acs` tinyint(3) unsigned NOT NULL DEFAULT '16',
-  `debris_moon` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `vmode_min_time` int(11) NOT NULL DEFAULT '259200',
-  `gate_wait_time` int(11) NOT NULL DEFAULT '3600',
-  `ttf_file` varchar(128) NOT NULL DEFAULT 'styles/resource/fonts/DroidSansMono.ttf',
-  `ref_active` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `ref_bonus` int(11) unsigned NOT NULL DEFAULT '1000',
-  `ref_minpoints` bigint(20) unsigned NOT NULL DEFAULT '2000',
-  `ref_max_referals` tinyint(1) unsigned NOT NULL DEFAULT '5',
-  `del_oldstuff` tinyint(3) unsigned NOT NULL DEFAULT '30',
-  `del_user_manually` tinyint(3) unsigned NOT NULL DEFAULT '7',
-  `del_user_automatic` tinyint(3) unsigned NOT NULL DEFAULT '90',
-  `del_user_sendmail` tinyint(3) unsigned NOT NULL DEFAULT '21',
-  `sendmail_inactive` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `silo_factor` tinyint(1) unsigned NOT NULL DEFAULT '1',
-  `timezone` varchar(32) NOT NULL DEFAULT 'Europe/London',
-  `dst` enum('0','1','2') NOT NULL DEFAULT '2',
-  `energySpeed` smallint(6) NOT NULL DEFAULT '1',
-  `disclamerAddress` text NOT NULL,
-  `disclamerPhone` text NOT NULL,
-  `disclamerMail` text NOT NULL,
-  `disclamerNotice` text NOT NULL,
+  `uni` INT NOT NULL AUTO_INCREMENT,                                --  0
+  `version` VARCHAR(8) NOT NULL DEFAULT '1.8.git',                  --  1
+  `sql_revision` INT NOT NULL DEFAULT 0,                            --  2
+  `users_amount` INT UNSIGNED NOT NULL DEFAULT 1,                   --  3
+  `game_speed` BIGINT UNSIGNED NOT NULL DEFAULT 2500,               --  4
+  `fleet_speed` BIGINT UNSIGNED NOT NULL DEFAULT 2500,              --  5
+  `resource_multiplier` SMALLINT UNSIGNED NOT NULL DEFAULT 1,       --  6
+  `storage_multiplier` SMALLINT UNSIGNED NOT NULL DEFAULT 1,        --  7
+  `message_delete_behavior` TINYINT UNSIGNED NOT NULL DEFAULT 0,    --  8
+  `message_delete_days` TINYINT UNSIGNED NOT NULL DEFAULT 7,        --  9
+  `expedition_speed` SMALLINT UNSIGNED NOT NULL DEFAULT 1,          --  10
+  `debris_percentage_fleet` TINYINT UNSIGNED NOT NULL DEFAULT 30,   --  11
+  `debris_percentage_defense` TINYINT UNSIGNED NOT NULL DEFAULT 0,  --  12
+  `initial_fields` SMALLINT UNSIGNED NOT NULL DEFAULT 163,          --  13
+  `uni_name` VARCHAR(30) NOT NULL DEFAULT 'uni_unnamed',            --  14
+  `game_name` VARCHAR(30) NOT NULL DEFAULT 'game_unnamed',          --  15
+  `game_disable` TINYINT UNSIGNED NOT NULL DEFAULT 0,               --  16
+  `close_reason` VARCHAR(255) NOT NULL DEFAULT '',                  --  17
+  `metal_basic_income` INT NOT NULL DEFAULT 20,                     --  18
+  `crystal_basic_income` INT NOT NULL DEFAULT 10,                   --  19
+  `deuterium_basic_income` INT NOT NULL DEFAULT 0,                  --  20
+  `energy_basic_income` INT NOT NULL DEFAULT 0,                     --  21
+  `last_settled_galaxy_pos` TINYINT UNSIGNED NOT NULL DEFAULT 1,    --  22
+  `last_settled_system_pos` SMALLINT UNSIGNED NOT NULL DEFAULT 1,   --  23
+  `last_settled_planet_pos` TINYINT UNSIGNED NOT NULL DEFAULT 1,    --  24
+  `noob_protection` INT NOT NULL DEFAULT 1,                         --  25
+  `noob_protection_max_points` INT NOT NULL DEFAULT 5000,           --  26
+  `noob_protection_multiplier` INT NOT NULL DEFAULT 5,              --  27
+  `forum_url` VARCHAR(128) NOT NULL DEFAULT 'https://2moons.de',    --  28
+  `adm_attack` TINYINT UNSIGNED NOT NULL DEFAULT 0,                 --  29
+  `debug` TINYINT UNSIGNED NOT NULL DEFAULT 0,                      --  30
+  `lang` VARCHAR(2) NOT NULL DEFAULT '',                            --  31
+  `stat` TINYINT UNSIGNED NOT NULL DEFAULT 0,                       --  32
+  `stat_level` TINYINT UNSIGNED NOT NULL DEFAULT 2,                 --  33
+  `stat_last_update` INT NOT NULL DEFAULT 0,                        --  34
+  `stat_settings` INT UNSIGNED NOT NULL DEFAULT 1000,               --  35
+  `stat_update_time` TINYINT UNSIGNED NOT NULL DEFAULT 25,          --  36
+  `stat_last_db_update` INT NOT NULL DEFAULT 0,                     --  37
+  `stats_fly_lock` INT NOT NULL DEFAULT 0,                          --  38
+  `cron_lock` INT NOT NULL DEFAULT 0,                               --  39
+  `reg_closed` TINYINT NOT NULL DEFAULT 0,                          --  40
+  `display_announcement_frame` TINYINT NOT NULL DEFAULT 1,          --  41
+  `announcement_text` VARCHAR(255) NOT NULL DEFAULT '',             --  42
+  `google_recaptcha_active` TINYINT NOT NULL DEFAULT 0,             --  43
+  `google_recaptcha_public_key` VARCHAR(42) NOT NULL DEFAULT '',    --  44
+  `google_recaptcha_private_key` VARCHAR(42) NOT NULL DEFAULT '',   --  45
+  `use_recaptcha_on_login` BOOLEAN NOT NULL DEFAULT 0,              --  46
+  `use_recaptcha_on_register` BOOLEAN NOT NULL DEFAULT 0,           --  47
+  `use_recaptcha_on_admin_login` BOOLEAN NOT NULL DEFAULT 0,        --  48
+  `min_build_time` TINYINT NOT NULL DEFAULT 1,                      --  49
+  `mail_active` TINYINT NOT NULL DEFAULT 0,                         --  50
+  `mail_use` TINYINT NOT NULL DEFAULT 0,                            --  51
+  `smtp_host` VARCHAR(64) NOT NULL DEFAULT '',                      --  52
+  `smtp_port` SMALLINT NOT NULL DEFAULT 0,                          --  53
+  `smtp_user` VARCHAR(64) NOT NULL DEFAULT '',                      --  54
+  `smtp_pass` VARCHAR(32) NOT NULL DEFAULT '',                      --  55
+  `smtp_ssl` ENUM('','ssl','tls') NOT NULL DEFAULT '',              --  56
+  `smtp_sendmail` VARCHAR(64) NOT NULL DEFAULT '',                  --  57
+  `smail_path` VARCHAR(30) NOT NULL DEFAULT '/usr/sbin/sendmail',   --  58
+  `user_valid` TINYINT NOT NULL DEFAULT 0,                          --  59
+  `ga_active` VARCHAR(42) NOT NULL DEFAULT 0,                       --  60
+  `ga_key` VARCHAR(42) NOT NULL DEFAULT '',
+  `moduls` VARCHAR(1000) NOT NULL DEFAULT '',
+  `trade_allowed_ships` VARCHAR(255) NOT NULL DEFAULT '202,203,204,205,206,207,208,209,210,211,212,213,214,215',
+  `trade_charge` VARCHAR(5) NOT NULL DEFAULT 30,
+  `chat_closed` TINYINT NOT NULL DEFAULT 0,
+  `chat_allowchan` TINYINT NOT NULL DEFAULT 1,
+  `chat_allowmes` TINYINT NOT NULL DEFAULT 1,
+  `chat_allowdelmes` TINYINT NOT NULL DEFAULT 1,
+  `chat_logmessage` TINYINT NOT NULL DEFAULT 1,
+  `chat_nickchange` TINYINT NOT NULL DEFAULT 1,
+  `chat_botname` VARCHAR(15) NOT NULL DEFAULT '2Moons',
+  `chat_channelname` VARCHAR(15) NOT NULL DEFAULT '2Moons',
+  `chat_socket_active` TINYINT NOT NULL DEFAULT 0,
+  `chat_socket_host` VARCHAR(64) NOT NULL DEFAULT '',
+  `chat_socket_ip` VARCHAR(40) NOT NULL DEFAULT '',
+  `chat_socket_port` SMALLINT NOT NULL DEFAULT 0,
+  `chat_socket_chatid` TINYINT NOT NULL DEFAULT 1,
+  `max_galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 9,
+  `max_system` SMALLINT UNSIGNED NOT NULL DEFAULT 400,
+  `max_planets` TINYINT UNSIGNED NOT NULL DEFAULT 15,
+  `planet_factor` FLOAT NOT NULL DEFAULT 1.0,
+  `max_elements_build` TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  `max_elements_tech` TINYINT UNSIGNED NOT NULL DEFAULT 2,
+  `max_elements_ships` TINYINT UNSIGNED NOT NULL DEFAULT 10,
+  `min_player_planets` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `planets_tech` TINYINT NOT NULL DEFAULT 11,
+  `planets_officers` TINYINT NOT NULL DEFAULT 5,
+  `planets_per_tech` FLOAT NOT NULL DEFAULT 0.5,
+  `max_fleet_per_build` BIGINT UNSIGNED NOT NULL DEFAULT 1000000,
+  `deuterium_cost_galaxy` INT UNSIGNED NOT NULL DEFAULT 10,
+  `max_dm_missions` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `max_overflow` FLOAT NOT NULL DEFAULT 1.0,
+  `moon_factor` FLOAT NOT NULL DEFAULT 1.0,
+  `moon_chance` TINYINT UNSIGNED NOT NULL DEFAULT 20,
+  `darkmatter_cost_trader` INT UNSIGNED NOT NULL DEFAULT 750,
+  `factor_university` TINYINT UNSIGNED NOT NULL DEFAULT 8,
+  `max_fleets_per_acs` TINYINT UNSIGNED NOT NULL DEFAULT 16,
+  `debris_moon` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `vmode_min_time` INT NOT NULL DEFAULT 259200,
+  `gate_wait_time` INT NOT NULL DEFAULT 3600,
+  `ttf_file` VARCHAR(128) NOT NULL DEFAULT 'styles/resource/fonts/DroidSansMono.ttf',
+  `ref_active` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ref_bonus` INT UNSIGNED NOT NULL DEFAULT 1000,
+  `ref_minpoints` BIGINT UNSIGNED NOT NULL DEFAULT 2000,
+  `ref_max_referals` TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  `del_oldstuff` TINYINT UNSIGNED NOT NULL DEFAULT 30,
+  `del_user_manually` TINYINT UNSIGNED NOT NULL DEFAULT 7,
+  `del_user_automatic` TINYINT UNSIGNED NOT NULL DEFAULT 90,
+  `del_user_sendmail` TINYINT UNSIGNED NOT NULL DEFAULT 21,
+  `sendmail_inactive` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `silo_factor` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `timezone` VARCHAR(32) NOT NULL DEFAULT 'Europe/London',
+  `dst` ENUM('0','1','2') NOT NULL DEFAULT '2',
+  `energySpeed` SMALLINT NOT NULL DEFAULT 1,
+  `disclaimer_address` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_phone` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_mail` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_notice` VARCHAR(255) NOT NULL DEFAULT '',
   `alliance_create_min_points` BIGINT UNSIGNED NOT NULL DEFAULT 0,
-  `server_default_theme` varchar(20) NOT NULL DEFAULT 'nextgen',
-  `let_users_change_theme` BOOLEAN NOT NULL DEFAULT 0,
   `show_unlearned_ships` BOOLEAN NOT NULL DEFAULT 1,
   `show_unlearned_buildings` BOOLEAN NOT NULL DEFAULT 1,
   `show_unlearned_technology` BOOLEAN NOT NULL DEFAULT 1,
-  `user_max_notes` SMALLINT(5) unsigned NOT NULL DEFAULT 40,
+  `user_max_notes` SMALLINT UNSIGNED NOT NULL DEFAULT 40,
   `recover_password_with_secret_question` BOOLEAN NOT NULL DEFAULT 1,
   `password_recover_type` ENUM('1','2') NOT NULL DEFAULT '2',
   `show_ships_no_shipyard` BOOLEAN NOT NULL DEFAULT 0,
   `show_tech_no_research` BOOLEAN NOT NULL DEFAULT 0,
-  `planet_1_field_min` SMALLINT unsigned NOT NULL DEFAULT 95,
-  `planet_1_field_max` SMALLINT unsigned NOT NULL DEFAULT 108,
-  `planet_2_field_min` SMALLINT unsigned NOT NULL DEFAULT 97,
-  `planet_2_field_max` SMALLINT unsigned NOT NULL DEFAULT 110,
-  `planet_3_field_min` SMALLINT unsigned NOT NULL DEFAULT 98,
-  `planet_3_field_max` SMALLINT unsigned NOT NULL DEFAULT 137,
-  `planet_4_field_min` SMALLINT unsigned NOT NULL DEFAULT 123,
-  `planet_4_field_max` SMALLINT unsigned NOT NULL DEFAULT 203,
-  `planet_5_field_min` SMALLINT unsigned NOT NULL DEFAULT 148,
-  `planet_5_field_max` SMALLINT unsigned NOT NULL DEFAULT 210,
-  `planet_6_field_min` SMALLINT unsigned NOT NULL DEFAULT 148,
-  `planet_6_field_max` SMALLINT unsigned NOT NULL DEFAULT 226,
-  `planet_7_field_min` SMALLINT unsigned NOT NULL DEFAULT 141,
-  `planet_7_field_max` SMALLINT unsigned NOT NULL DEFAULT 273,
-  `planet_8_field_min` SMALLINT unsigned NOT NULL DEFAULT 169,
-  `planet_8_field_max` SMALLINT unsigned NOT NULL DEFAULT 246,
-  `planet_9_field_min` SMALLINT unsigned NOT NULL DEFAULT 161,
-  `planet_9_field_max` SMALLINT unsigned NOT NULL DEFAULT 238,
-  `planet_10_field_min` SMALLINT unsigned NOT NULL DEFAULT 154,
-  `planet_10_field_max` SMALLINT unsigned NOT NULL DEFAULT 224,
-  `planet_11_field_min` SMALLINT unsigned NOT NULL DEFAULT 148,
-  `planet_11_field_max` SMALLINT unsigned NOT NULL DEFAULT 204,
-  `planet_12_field_min` SMALLINT unsigned NOT NULL DEFAULT 136,
-  `planet_12_field_max` SMALLINT unsigned NOT NULL DEFAULT 171,
-  `planet_13_field_min` SMALLINT unsigned NOT NULL DEFAULT 109,
-  `planet_13_field_max` SMALLINT unsigned NOT NULL DEFAULT 121,
-  `planet_14_field_min` SMALLINT unsigned NOT NULL DEFAULT 81,
-  `planet_14_field_max` SMALLINT unsigned NOT NULL DEFAULT 93,
-  `planet_15_field_min` SMALLINT unsigned NOT NULL DEFAULT 65,
-  `planet_15_field_max` SMALLINT unsigned NOT NULL DEFAULT 74,
+  `planet_1_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 95,
+  `planet_1_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 108,
+  `planet_2_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 97,
+  `planet_2_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 110,
+  `planet_3_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 98,
+  `planet_3_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 137,
+  `planet_4_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 123,
+  `planet_4_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 203,
+  `planet_5_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 148,
+  `planet_5_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 210,
+  `planet_6_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 148,
+  `planet_6_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 226,
+  `planet_7_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 141,
+  `planet_7_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 273,
+  `planet_8_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 169,
+  `planet_8_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 246,
+  `planet_9_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 161,
+  `planet_9_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 238,
+  `planet_10_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 154,
+  `planet_10_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 224,
+  `planet_11_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 148,
+  `planet_11_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 204,
+  `planet_12_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 136,
+  `planet_12_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 171,
+  `planet_13_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 109,
+  `planet_13_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 121,
+  `planet_14_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 81,
+  `planet_14_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 93,
+  `planet_15_field_min` SMALLINT UNSIGNED NOT NULL DEFAULT 65,
+  `planet_15_field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 74,
   `expedition_allow_fleet_loss` BOOLEAN NOT NULL DEFAULT 1,
   `expedition_allow_fleet_delay` BOOLEAN NOT NULL DEFAULT 1,
   `expedition_allow_fleet_speedup` BOOLEAN NOT NULL DEFAULT 1,
@@ -388,774 +373,884 @@ CREATE TABLE `%PREFIX%config` (
   `expedition_allow_ships_find` BOOLEAN NOT NULL DEFAULT 1,
   `expedition_allow_darkmatter_find` BOOLEAN NOT NULL DEFAULT 1,
   `expedition_allow_resources_find` BOOLEAN NOT NULL DEFAULT 1,
-  `expedition_factor_resources` DECIMAL(4,1) unsigned NOT NULL DEFAULT 1,
-  `expedition_factor_ships` DECIMAL(4,1) unsigned NOT NULL DEFAULT 1,
-  `expedition_chances_percent_resources` DECIMAL(4,1) unsigned NOT NULL DEFAULT 32.5,
-  `expedition_chances_percent_darkmatter` DECIMAL(4,1) unsigned NOT NULL DEFAULT 9,
-  `expedition_chances_percent_ships` DECIMAL(4,1) unsigned NOT NULL DEFAULT 22,
-  `expedition_chances_percent_pirates` DECIMAL(4,1) unsigned NOT NULL DEFAULT 8.4,
-  `expedition_min_darkmatter_small_min` INT unsigned NOT NULL DEFAULT 100,
-  `expedition_min_darkmatter_small_max` INT unsigned NOT NULL DEFAULT 300,
-  `expedition_min_darkmatter_large_min` INT unsigned NOT NULL DEFAULT 301,
-  `expedition_min_darkmatter_large_max` INT unsigned NOT NULL DEFAULT 600,
-  `expedition_min_darkmatter_vlarge_min` INT unsigned NOT NULL DEFAULT 601,
-  `expedition_min_darkmatter_vlarge_max` INT unsigned NOT NULL DEFAULT 3000,
+  `expedition_factor_resources` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 1,
+  `expedition_factor_ships` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 1,
+  `expedition_chances_percent_resources` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 32.5,
+  `expedition_chances_percent_darkmatter` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 9,
+  `expedition_chances_percent_ships` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 22,
+  `expedition_chances_percent_pirates` DECIMAL(4,1) UNSIGNED NOT NULL DEFAULT 8.4,
+  `expedition_min_darkmatter_small_min` INT UNSIGNED NOT NULL DEFAULT 100,
+  `expedition_min_darkmatter_small_max` INT UNSIGNED NOT NULL DEFAULT 300,
+  `expedition_min_darkmatter_large_min` INT UNSIGNED NOT NULL DEFAULT 301,
+  `expedition_min_darkmatter_large_max` INT UNSIGNED NOT NULL DEFAULT 600,
+  `expedition_min_darkmatter_vlarge_min` INT UNSIGNED NOT NULL DEFAULT 601,
+  `expedition_min_darkmatter_vlarge_max` INT UNSIGNED NOT NULL DEFAULT 3000,
   `expedition_consider_holdtime` BOOLEAN NOT NULL DEFAULT 1,
   `expedition_consider_same_coordinate` BOOLEAN NOT NULL DEFAULT 1,
-  `darkmatter_start` int(11) unsigned NOT NULL DEFAULT 0,
-  `relocate_price` INT unsigned NOT NULL DEFAULT 50000,
-  `relocate_next_time` smallint(5) unsigned NOT NULL DEFAULT 24,
+  `darkmatter_start` INT UNSIGNED NOT NULL DEFAULT 0,
+  `metal_start` INT UNSIGNED NOT NULL DEFAULT 500,
+  `crystal_start` INT UNSIGNED NOT NULL DEFAULT 500,
+  `deuterium_start` INT UNSIGNED NOT NULL DEFAULT 0,
+  `relocate_price` INT UNSIGNED NOT NULL DEFAULT 50000,
+  `relocate_next_time` SMALLINT UNSIGNED NOT NULL DEFAULT 24,
   `relocate_move_fleet_directly` BOOLEAN NOT NULL DEFAULT 0,
-  `relocate_jump_gate_active` smallint(5) unsigned NOT NULL DEFAULT 24,
-
+  `relocate_jump_gate_active` SMALLINT UNSIGNED NOT NULL DEFAULT 24,
+  `collect_mines_under_attack` BOOLEAN NOT NULL DEFAULT 0,
+  `collect_mine_time_minutes` INT UNSIGNED NOT NULL DEFAULT 30,
+  `user_max_shortcuts` TINYINT UNSIGNED NOT NULL DEFAULT 20,
   PRIMARY KEY (`uni`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%google_auth` (
+  `id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `client_id` VARCHAR(255) NOT NULL DEFAULT '',
+  `client_secret` VARCHAR(255) NOT NULL DEFAULT '',
+  `callback_url` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)
+)ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%discord_auth` (
+  `id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `client_id` VARCHAR(255) NOT NULL DEFAULT '',
+  `client_secret` VARCHAR(255) NOT NULL DEFAULT '',
+  `redirect_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `callback_url` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%cronjobs` (
-  `cronjobID` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(32) NOT NULL,
-  `isActive` tinyint(1) NOT NULL DEFAULT '1',
-  `min` varchar(32) NOT NULL,
-  `hours` varchar(32) NOT NULL,
-  `dom` varchar(32) NOT NULL,
-  `month` varchar(32) NOT NULL,
-  `dow` varchar(32) NOT NULL,
-  `class` varchar(32) NOT NULL,
-  `nextTime` int(11) DEFAULT NULL,
-  `lock` varchar(32) DEFAULT NULL,
+  `cronjobID` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(32) NOT NULL,
+  `isActive` TINYINT NOT NULL DEFAULT 1,
+  `min` VARCHAR(32) NOT NULL,
+  `hours` VARCHAR(32) NOT NULL,
+  `dom` VARCHAR(32) NOT NULL,
+  `month` VARCHAR(32) NOT NULL,
+  `dow` VARCHAR(32) NOT NULL,
+  `class` VARCHAR(32) NOT NULL,
+  `nextTime` INT UNSIGNED DEFAULT NULL,
+  `lock` VARCHAR(32) DEFAULT NULL,
   UNIQUE KEY `cronjobID` (`cronjobID`),
   KEY `isActive` (`isActive`,`nextTime`,`lock`,`cronjobID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%cronjobs_log` (
- `cronjobId` int(11) unsigned NOT NULL,
- `executionTime` datetime NOT NULL,
- `lockToken` varchar(32) NOT NULL,
+ `cronjobId` INT UNSIGNED NOT NULL,
+ `executionTime` DATETIME NOT NULL,
+ `lockToken` VARCHAR(32) NOT NULL,
  KEY `cronjobId` (`cronjobId`,`executionTime`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 CREATE TABLE `%PREFIX%diplo` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `owner_1` int(11) unsigned NOT NULL,
-  `owner_2` int(11) unsigned NOT NULL,
-  `level` tinyint(1) unsigned NOT NULL,
-  `accept` tinyint(1) unsigned NOT NULL,
-  `accept_text` varchar(255) NOT NULL,
-  `universe` tinyint(3) unsigned NOT NULL,
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `owner_1` INT UNSIGNED NOT NULL,
+  `owner_2` INT UNSIGNED NOT NULL,
+  `level` TINYINT UNSIGNED NOT NULL,
+  `accept` TINYINT UNSIGNED NOT NULL,
+  `accept_text` VARCHAR(255) NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL,
   PRIMARY KEY (`id`),
   KEY `universe` (`universe`),
   KEY `owner_1` (`owner_1`,`owner_2`,`accept`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%fleets` (
-  `fleet_id` bigint(11) unsigned NOT NULL AUTO_INCREMENT,
-  `fleet_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_mission` tinyint(3) unsigned NOT NULL DEFAULT '3',
-  `fleet_amount` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `fleet_array` text,
-  `fleet_universe` tinyint(3) unsigned NOT NULL,
-  `fleet_start_time` int(11) NOT NULL DEFAULT '0',
-  `fleet_start_id` int(11) unsigned NOT NULL,
-  `fleet_start_galaxy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_system` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_type` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `fleet_end_time` int(11) NOT NULL DEFAULT '0',
-  `fleet_end_stay` int(11) NOT NULL DEFAULT '0',
-  `fleet_end_id` int(11) unsigned NOT NULL,
-  `fleet_end_galaxy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_system` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_type` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `fleet_target_obj` smallint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_metal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_crystal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_deuterium` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_darkmatter` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_wanted_resource` tinyint(3) unsigned NOT NULL DEFAULT '0',
-	`fleet_wanted_resource_amount` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_no_m_return` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `fleet_target_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_group` int(10) unsigned NOT NULL DEFAULT '0',
-  `fleet_mess` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `start_time` int(11) DEFAULT NULL,
-  `fleet_busy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `hasCanceled` tinyint(1) unsigned NOT NULL DEFAULT '0',
+  `fleet_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `fleet_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_mission` TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  `fleet_amount` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_array` TEXT,
+  `fleet_universe` TINYINT UNSIGNED NOT NULL,
+  `fleet_start_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_id` INT UNSIGNED NOT NULL,
+  `fleet_start_galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_system` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_planet` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_type` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `fleet_end_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_stay` INT NOT NULL DEFAULT 0,
+  `fleet_end_id` INT UNSIGNED NOT NULL,
+  `fleet_end_galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_system` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_planet` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_type` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `fleet_target_obj` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_metal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_crystal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_deuterium` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_darkmatter` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_wanted_resource` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+	`fleet_wanted_resource_amount` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_no_m_return` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_target_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_group` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_mess` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `start_time` INT UNSIGNED DEFAULT NULL,
+  `fleet_busy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `hasCanceled` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (`fleet_id`),
   KEY `fleet_target_owner` (`fleet_target_owner`,`fleet_mission`),
   KEY `fleet_owner` (`fleet_owner`,`fleet_mission`),
   KEY `fleet_group` (`fleet_group`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%trades` (
-  `seller_fleet_id`  bigint(11) unsigned NOT NULL DEFAULT 0,
-  `buyer_fleet_id`  bigint(11) unsigned DEFAULT NULL,
-	`buy_time` datetime,
-	`transaction_type` tinyint(1) unsigned NOT NULL DEFAULT 0,
-	`filter_visibility` tinyint(1) unsigned NOT NULL DEFAULT 0,
-	`filter_flighttime` mediumint unsigned NOT NULL DEFAULT 0,
-	`ex_resource_type` tinyint(1) unsigned NOT NULL DEFAULT 0,
-	`ex_resource_amount` double(50,0) unsigned NOT NULL DEFAULT '0',
+  `seller_fleet_id`  BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `buyer_fleet_id`  BIGINT UNSIGNED DEFAULT NULL,
+	`buy_time` DATETIME,
+	`transaction_type` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+	`filter_visibility` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+	`filter_flighttime` MEDIUMINT UNSIGNED NOT NULL DEFAULT 0,
+	`ex_resource_type` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+	`ex_resource_amount` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
 	PRIMARY KEY (`seller_fleet_id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%fleet_event` (
-  `fleetID` int(11) NOT NULL,
-  `time` int(11) NOT NULL,
-  `lock` varchar(32) DEFAULT NULL,
+  `fleetID` INT NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  `lock` VARCHAR(32) DEFAULT NULL,
   PRIMARY KEY (`fleetID`),
   KEY `lock` (`lock`,`time`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%log` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `mode` tinyint(3) unsigned NOT NULL,
-  `admin` int(11) unsigned NOT NULL,
-  `target` int(11) NOT NULL,
-  `time` int(11) unsigned NOT NULL,
-  `data` text NOT NULL,
-  `universe` tinyint(3) NOT NULL,
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `mode` TINYINT UNSIGNED NOT NULL,
+  `admin` INT UNSIGNED NOT NULL,
+  `target` INT NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  `data` TEXT NOT NULL,
+  `universe` TINYINT NOT NULL,
   PRIMARY KEY (`id`),
   KEY `mode` (`mode`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%log_fleets` (
-  `fleet_id` bigint(11) unsigned NOT NULL,
-  `fleet_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_mission` tinyint(3) unsigned NOT NULL DEFAULT '3',
-  `fleet_amount` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `fleet_array` text,
-  `fleet_universe` tinyint(3) unsigned NOT NULL,
-  `fleet_start_time` int(11) NOT NULL DEFAULT '0',
-  `fleet_start_id` int(11) unsigned NOT NULL,
-  `fleet_start_galaxy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_system` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_start_type` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `fleet_end_time` int(11) NOT NULL DEFAULT '0',
-  `fleet_end_stay` int(11) NOT NULL DEFAULT '0',
-  `fleet_end_id` int(11) unsigned NOT NULL,
-  `fleet_end_galaxy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_system` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_end_type` tinyint(3) unsigned NOT NULL DEFAULT '1',
-  `fleet_target_obj` smallint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_metal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_crystal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_deuterium` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_resource_darkmatter` double(50,0) unsigned NOT NULL DEFAULT '0',
-	`fleet_wanted_resource` tinyint(3) unsigned NOT NULL DEFAULT '0',
-	`fleet_wanted_resource_amount` double(50,0) unsigned NOT NULL DEFAULT '0',
-	`fleet_no_m_return` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `fleet_target_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_group` varchar(15) NOT NULL DEFAULT '0',
-  `fleet_mess` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `start_time` int(11) DEFAULT NULL,
-  `fleet_busy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fleet_state` tinyint(3) unsigned NOT NULL DEFAULT '0',
+  `fleet_id` BIGINT UNSIGNED NOT NULL,
+  `fleet_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_mission` TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  `fleet_amount` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_array` TEXT,
+  `fleet_universe` TINYINT UNSIGNED NOT NULL,
+  `fleet_start_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_id` INT UNSIGNED NOT NULL,
+  `fleet_start_galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_system` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_planet` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_start_type` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `fleet_end_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_stay` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_id` INT UNSIGNED NOT NULL,
+  `fleet_end_galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_system` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_planet` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_end_type` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `fleet_target_obj` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_metal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_crystal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_deuterium` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_resource_darkmatter` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+	`fleet_wanted_resource` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+	`fleet_wanted_resource_amount` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+	`fleet_no_m_return` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_target_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_group` VARCHAR(15) NOT NULL DEFAULT '0',
+  `fleet_mess` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `start_time` INT UNSIGNED DEFAULT NULL,
+  `fleet_busy` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_state` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (`fleet_id`),
   KEY `BashRule` (`fleet_owner`,`fleet_end_id`,`fleet_start_time`,`fleet_mission`,`fleet_state`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%lostpassword` (
-  `userID` int(10) unsigned NOT NULL,
-  `key` varchar(32) NOT NULL,
-  `time` int(10) unsigned NOT NULL,
-  `hasChanged` tinyint(1) NOT NULL DEFAULT '0',
-  `fromIP` varchar(40) NOT NULL,
+  `user_id` INT UNSIGNED NOT NULL,
+  `key` VARCHAR(32) NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  `has_changed` TINYINT NOT NULL DEFAULT 0,
+  `from_ip` VARCHAR(40) NOT NULL,
   PRIMARY KEY (`key`),
-  UNIQUE KEY `userID` (`userID`,`key`,`time`,`hasChanged`),
+  UNIQUE KEY `user_id` (`user_id`,`key`,`time`,`has_changed`),
   KEY `time` (`time`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%messages` (
-  `message_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `message_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `message_sender` int(11) unsigned NOT NULL DEFAULT '0',
-  `message_time` int(11) NOT NULL DEFAULT '0',
-  `message_type` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `message_from` varchar(128) DEFAULT NULL,
-  `message_subject` varchar(255) DEFAULT NULL,
-  `message_text` text CHARACTER SET utf8mb4,
-  `message_unread` tinyint(4) NOT NULL DEFAULT '1',
-  `message_universe` tinyint(3) unsigned NOT NULL,
-  `message_deleted` int(11) unsigned NULL DEFAULT NULL,
+  `message_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `message_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `message_sender` INT UNSIGNED NOT NULL DEFAULT 0,
+  `message_time` INT UNSIGNED NOT NULL DEFAULT 0,
+  `message_type` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `message_from` VARCHAR(128) DEFAULT NULL,
+  `message_subject` VARCHAR(255) DEFAULT NULL,
+  `message_text` TEXT CHARACTER SET utf8mb4,
+  `message_unread` TINYINT(4) NOT NULL DEFAULT 1,
+  `message_universe` TINYINT UNSIGNED NOT NULL,
+  `message_deleted` INT UNSIGNED NULL DEFAULT NULL,
   PRIMARY KEY (`message_id`),
   KEY `message_sender` (`message_sender`),
   KEY `message_deleted` (`message_deleted`),
   KEY `message_owner` (`message_owner`,`message_type`,`message_unread`,`message_deleted`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%multi` (
-  `multiID` int(11) NOT NULL AUTO_INCREMENT,
-  `userID` int(11) NOT NULL,
-  PRIMARY KEY (`multiID`),
-  KEY `userID` (`userID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `multi_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  PRIMARY KEY (`multi_id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%news` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `user` varchar(64) NOT NULL,
-  `date` int(11) NOT NULL,
-  `title` varchar(64) NOT NULL,
-  `text` text NOT NULL,
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user` VARCHAR(64) NOT NULL,
+  `date` INT UNSIGNED NOT NULL,
+  `title` VARCHAR(64) NOT NULL,
+  `text` TEXT NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `owner` int(11) unsigned DEFAULT NULL,
-  `time` int(11) DEFAULT NULL,
-  `priority` tinyint(1) unsigned DEFAULT '1',
-  `title` varchar(32) DEFAULT NULL,
-  `text` text,
-  `universe` tinyint(3) unsigned NOT NULL,
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `owner` INT UNSIGNED DEFAULT NULL,
+  `time` INT UNSIGNED DEFAULT NULL,
+  `priority` TINYINT UNSIGNED DEFAULT 1,
+  `title` VARCHAR(32) DEFAULT NULL,
+  `text` TEXT,
+  `universe` TINYINT UNSIGNED NOT NULL,
   PRIMARY KEY (`id`),
   KEY `universe` (`universe`),
   KEY `owner` (`owner`,`time`,`priority`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%planets` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(20) DEFAULT 'Hauptplanet',
-  `id_owner` int(11) unsigned DEFAULT NULL,
-  `universe` tinyint(3) unsigned NOT NULL,
-  `galaxy` tinyint(3) NOT NULL DEFAULT '0',
-  `system` smallint(5) NOT NULL DEFAULT '0',
-  `planet` tinyint(3) NOT NULL DEFAULT '0',
-  `last_update` int(11) DEFAULT NULL,
-  `planet_type` enum('1','3') NOT NULL DEFAULT '1',
-  `destruyed` int(11) NOT NULL DEFAULT '0',
-  `b_building` int(11) NOT NULL DEFAULT '0',
-  `b_building_id` text,
-  `b_hangar` int(11) NOT NULL DEFAULT '0',
-  `b_hangar_id` text,
-  `b_hangar_plus` int(11) NOT NULL DEFAULT '0',
-  `image` varchar(32) NOT NULL DEFAULT 'normaltempplanet01',
-  `diameter` int(11) unsigned NOT NULL DEFAULT '12800',
-  `field_current` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `field_max` smallint(5) unsigned NOT NULL DEFAULT '163',
-  `temp_min` int(3) NOT NULL DEFAULT '-17',
-  `temp_max` int(3) NOT NULL DEFAULT '23',
-  `eco_hash` varchar(32) NOT NULL DEFAULT '',
-  `metal` double(50,6) unsigned NOT NULL DEFAULT '0.000000',
-  `metal_perhour` double(50,6) NOT NULL DEFAULT '0.000000',
-  `metal_max` double(50,0) unsigned DEFAULT '100000',
-  `crystal` double(50,6) unsigned NOT NULL DEFAULT '0.000000',
-  `crystal_perhour` double(50,6) NOT NULL DEFAULT '0.000000',
-  `crystal_max` double(50,0) unsigned DEFAULT '100000',
-  `deuterium` double(50,6) unsigned NOT NULL DEFAULT '0.000000',
-  `deuterium_perhour` double(50,6) NOT NULL DEFAULT '0.000000',
-  `deuterium_max` double(50,0) unsigned DEFAULT '100000',
-  `energy_used` double(50,0) NOT NULL DEFAULT '0',
-  `energy` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `metal_mine` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `crystal_mine` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `deuterium_sintetizer` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `solar_plant` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `fusion_plant` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `robot_factory` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `nano_factory` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `hangar` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `metal_store` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `crystal_store` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `deuterium_store` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `laboratory` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `terraformer` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `university` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ally_deposit` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `silo` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `mondbasis` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `phalanx` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `sprungtor` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `small_ship_cargo` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `big_ship_cargo` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `light_hunter` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `heavy_hunter` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `crusher` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `battle_ship` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `colonizer` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `recycler` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `spy_sonde` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `bomber_ship` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `solar_satelit` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `destructor` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `dearth_star` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `battleship` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `lune_noir` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `ev_transporter` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `star_crasher` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `giga_recykler` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `dm_ship` bigint(20) NOT NULL DEFAULT '0',
-  `orbital_station` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `misil_launcher` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `small_laser` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `big_laser` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `gauss_canyon` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `ionic_canyon` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `buster_canyon` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `small_protection_shield` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `planet_protector` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `big_protection_shield` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `graviton_canyon` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `interceptor_misil` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `interplanetary_misil` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `metal_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `crystal_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `deuterium_sintetizer_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `solar_plant_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `fusion_plant_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `solar_satelit_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
-  `last_jump_time` int(11) NOT NULL DEFAULT '0',
-  `der_metal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `der_crystal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `id_luna` int(11) NOT NULL DEFAULT '0',
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(20) DEFAULT 'Hauptplanet',
+  `id_owner` INT UNSIGNED DEFAULT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL,
+  `galaxy` TINYINT NOT NULL DEFAULT 0,
+  `system` SMALLINT NOT NULL DEFAULT 0,
+  `planet` TINYINT NOT NULL DEFAULT 0,
+  `last_update` INT DEFAULT NULL,
+  `planet_type` ENUM('1','3') NOT NULL DEFAULT '1',
+  `destroyed` INT NOT NULL DEFAULT 0,
+  `b_building` INT NOT NULL DEFAULT 0,
+  `b_building_id` TEXT,
+  `b_shipyard` INT NOT NULL DEFAULT 0,
+  `b_shipyard_id` TEXT,
+  `b_shipyard_plus` INT NOT NULL DEFAULT 0,
+  `image` VARCHAR(32) NOT NULL DEFAULT 'normaltempplanet01',
+  `diameter` INT UNSIGNED NOT NULL DEFAULT 12800,
+  `field_current` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `field_max` SMALLINT UNSIGNED NOT NULL DEFAULT 163,
+  `temp_min` INT NOT NULL DEFAULT -17,
+  `temp_max` INT NOT NULL DEFAULT 23,
+  `eco_hash` VARCHAR(32) NOT NULL DEFAULT '',
+  `metal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `metal_perhour` DOUBLE NOT NULL DEFAULT 0,
+  `metal_max` DOUBLE UNSIGNED DEFAULT 100000,
+  `crystal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `crystal_perhour` DOUBLE NOT NULL DEFAULT 0,
+  `crystal_max` DOUBLE UNSIGNED DEFAULT 100000,
+  `deuterium` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `deuterium_perhour` DOUBLE NOT NULL DEFAULT 0,
+  `deuterium_max` DOUBLE UNSIGNED DEFAULT 100000,
+  `energy_used` DOUBLE NOT NULL DEFAULT 0,
+  `energy` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `metal_mine` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `crystal_mine` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `deuterium_synthesizer` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `solar_plant` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `fusion_plant` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `robot_factory` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `nanite_factory` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `shipyard` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `metal_storage` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `crystal_storage` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `deuterium_tank` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `research_lab` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `terraformer` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `university` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_deposit` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `missile_silo` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `lunar_base` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `phalanx` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `jump_gate` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `small_cargo` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `big_cargo` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `light_hunter` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `heavy_hunter` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `cruiser` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `battle_ship` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `colony_ship` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `recycler` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `espionage_probe` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `bomber_ship` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `solar_satellite` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `destroyer` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `death_star` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `battle_cruiser` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `black_moon` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `ev_transporter` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `star_crasher` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `giga_recycler` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `dm_ship` BIGINT NOT NULL DEFAULT 0,
+  `orbital_station` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `rocket_launcher` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `light_laser` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `heavy_laser` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `gauss_cannon` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `ion_cannon` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `plasma_turret` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `small_protection_shield` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `planet_protector` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `big_protection_shield` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `graviton_cannon` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `interceptor_misil` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `interplanetary_misil` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `metal_mine_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `crystal_mine_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `deuterium_synthesizer_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `solar_plant_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `fusion_plant_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `solar_satellite_percent` ENUM('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
+  `last_jump_time` INT NOT NULL DEFAULT 0,
+  `debris_metal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `debris_crystal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `id_moon` INT NOT NULL DEFAULT 0,
   `is_bot` BOOLEAN NOT NULL DEFAULT 0,
-  `last_relocate` int(11) NOT NULL DEFAULT 0,
+  `last_relocate` INT NOT NULL DEFAULT 0,
+  `version` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
-  KEY `id_luna` (`id_luna`),
+  KEY `id_moon` (`id_moon`),
   KEY `id_owner` (`id_owner`),
-  KEY `destruyed` (`destruyed`),
+  KEY `destroyed` (`destroyed`),
   KEY `universe` (`universe`,`galaxy`,`system`,`planet`,`planet_type`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%raports` (
-  `rid` varchar(32) NOT NULL,
+  `rid` VARCHAR(32) NOT NULL,
   `raport` longtext NOT NULL,
-  `time` int(11) NOT NULL,
-  `attacker` varchar(255) NOT NULL DEFAULT '',
-  `defender` varchar(255) NOT NULL DEFAULT '',
+  `time` INT UNSIGNED NOT NULL,
+  `attacker` VARCHAR(255) NOT NULL DEFAULT '',
+  `defender` VARCHAR(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`rid`),
   KEY `time` (`time`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%records` (
-  `userID` int(10) unsigned NOT NULL,
-  `elementID` smallint(5) unsigned NOT NULL,
-  `level` bigint(20) unsigned NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `user_id` INT UNSIGNED NOT NULL,
+  `element_id` SMALLINT UNSIGNED NOT NULL,
+  `level` BIGINT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%session` (
-  `sessionID` varchar(32) NOT NULL,
-  `userID` int(10) unsigned NOT NULL,
-  `userIP` varchar(40) NOT NULL,
-  `lastonline` int(11) NOT NULL,
-  `created` int(11) NOT NULL DEFAULT 0,
+  `sessionID` VARCHAR(32) NOT NULL,
+  `userID` INT UNSIGNED NOT NULL,
+  `userIP` VARCHAR(40) NOT NULL,
+  `lastonline` INT UNSIGNED NOT NULL,
+  `created` INT NOT NULL DEFAULT 0,
   PRIMARY KEY (`sessionID`)
 ) ENGINE=MEMORY DEFAULT CHARSET=utf8;
 
 CREATE TABLE `%PREFIX%shortcuts` (
-  `shortcutID` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `ownerID` int(10) unsigned NOT NULL,
-  `name` varchar(32) NOT NULL,
-  `galaxy` tinyint(3) unsigned NOT NULL,
-  `system` smallint(5) unsigned NOT NULL,
-  `planet` tinyint(3) unsigned NOT NULL,
-  `type` tinyint(1) unsigned NOT NULL,
-  PRIMARY KEY (`shortcutID`),
-  KEY `ownerID` (`ownerID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `shortcut_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `owner_id` INT UNSIGNED NOT NULL,
+  `name` VARCHAR(32) NOT NULL,
+  `galaxy` TINYINT UNSIGNED NOT NULL,
+  `system` SMALLINT UNSIGNED NOT NULL,
+  `planet` TINYINT UNSIGNED NOT NULL,
+  `type` TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (`shortcut_id`),
+  KEY `owner_id` (`owner_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%user_points` (
-  `id_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `id_ally` int(11) unsigned NOT NULL DEFAULT '0',
-  `universe` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `tech_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `tech_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `tech_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `tech_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `build_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `build_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `build_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `build_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `defs_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `defs_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `defs_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `defs_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `fleet_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `total_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `total_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `total_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `total_count` bigint(20) unsigned NOT NULL DEFAULT '0',
+  `id_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `id_ally` INT UNSIGNED NOT NULL DEFAULT 0,
+  `universe` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `tech_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `build_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `build_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `build_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `build_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `defs_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `total_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `total_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `total_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `total_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY `id_owner` (`id_owner`),
   KEY `universe` (`universe`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%alliance_points` (
-  `id_ally` int(11) unsigned NOT NULL DEFAULT '0',
-  `id_owner` int(11) unsigned NOT NULL DEFAULT '0',
-  `universe` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `tech_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `tech_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `tech_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `tech_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `build_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `build_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `build_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `build_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `defs_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `defs_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `defs_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `defs_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `fleet_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `fleet_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `fleet_count` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `total_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `total_old_rank` int(11) unsigned NOT NULL DEFAULT '0',
-  `total_points` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `total_count` bigint(20) unsigned NOT NULL DEFAULT '0',
+  `id_ally` INT UNSIGNED NOT NULL DEFAULT 0,
+  `id_owner` INT UNSIGNED NOT NULL DEFAULT 0,
+  `universe` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `tech_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `tech_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `build_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `build_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `build_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `build_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `defs_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `defs_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `fleet_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `total_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `total_old_rank` INT UNSIGNED NOT NULL DEFAULT 0,
+  `total_points` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `total_count` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY `id_ally` (`id_ally`),
   KEY `universe` (`universe`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%system` (
-  `dbVersion` int(10) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `dbVersion` INT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%ticket` (
-  `ticketID` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `universe` tinyint(3) unsigned NOT NULL,
-  `ownerID` int(10) unsigned NOT NULL,
-  `categoryID` tinyint(1) unsigned NOT NULL,
-  `subject` varchar(255) NOT NULL,
-  `status` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `time` int(10) unsigned NOT NULL,
-  PRIMARY KEY (`ticketID`),
-  KEY `ownerID` (`ownerID`),
+  `ticket_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `universe` TINYINT UNSIGNED NOT NULL,
+  `owner_id` INT UNSIGNED NOT NULL,
+  `category_id` TINYINT UNSIGNED NOT NULL,
+  `subject` VARCHAR(255) NOT NULL,
+  `status` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `time` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`ticket_id`),
+  KEY `owner_id` (`owner_id`),
   KEY `universe` (`universe`,`status`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%ticket_answer` (
-  `answerID` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `ownerID` int(10) unsigned NOT NULL,
-  `ownerName` varchar(32) NOT NULL,
-  `ticketID` int(10) unsigned NOT NULL,
-  `time` int(10) unsigned NOT NULL,
-  `subject` varchar(255) NOT NULL,
+  `answer_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `owner_id` INT UNSIGNED NOT NULL,
+  `owner_name` VARCHAR(32) NOT NULL,
+  `ticket_id` INT UNSIGNED NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  `subject` VARCHAR(255) NOT NULL,
   `message` mediumtext NOT NULL,
-  PRIMARY KEY (`answerID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`answer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%ticket_category` (
-  `categoryID` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(32) NOT NULL,
-  PRIMARY KEY (`categoryID`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+  `category_id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(32) NOT NULL,
+  PRIMARY KEY (`category_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%topkb` (
-  `rid` varchar(32) NOT NULL,
-  `units` double(50,0) unsigned NOT NULL,
-  `result` varchar(1) NOT NULL,
-  `time` int(11) NOT NULL,
-  `universe` tinyint(3) unsigned NOT NULL,
+  `rid` VARCHAR(32) NOT NULL,
+  `units` DOUBLE UNSIGNED NOT NULL,
+  `result` VARCHAR(1) NOT NULL,
+  `time` INT UNSIGNED NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL,
   KEY `time` (`universe`,`rid`,`time`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%users` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `username` varchar(32) NOT NULL DEFAULT '',
-  `password` varchar(60) NOT NULL DEFAULT '',
-  `email` varchar(64) NOT NULL DEFAULT '',
-  `email_2` varchar(64) NOT NULL DEFAULT '',
-  `child_of` int(11) NOT NULL DEFAULT '0',
-  `lang` varchar(2) NOT NULL DEFAULT 'de',
-  `authattack` tinyint(1) NOT NULL DEFAULT '0',
-  `authlevel` tinyint(1) NOT NULL DEFAULT '0',
-  `rights` text,
-  `id_planet` int(11) unsigned NOT NULL DEFAULT '0',
-  `universe` tinyint(3) unsigned NOT NULL,
-  `galaxy` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `system` smallint(5) unsigned NOT NULL DEFAULT '0',
-  `planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `darkmatter` double(50,0) NOT NULL DEFAULT '0',
-  `user_lastip` varchar(40) NOT NULL DEFAULT '',
-  `ip_at_reg` varchar(40) NOT NULL DEFAULT '',
-  `register_time` int(11) NOT NULL DEFAULT '0',
-  `onlinetime` int(11) NOT NULL DEFAULT '0',
-  `dpath` varchar(20) NOT NULL DEFAULT 'gow',
-  `bg_img` varchar(55) NOT NULL DEFAULT 'mars',
-  `timezone` varchar(32) NOT NULL DEFAULT 'Europe/London',
-  `planet_sort` tinyint(1) NOT NULL DEFAULT '0',
-  `planet_sort_order` tinyint(1) NOT NULL DEFAULT '0',
-  `spio_anz` int(10) unsigned NOT NULL DEFAULT '1',
-  `settings_fleetactions` tinyint(2) unsigned NOT NULL DEFAULT '3',
-  `settings_esp` tinyint(1) NOT NULL DEFAULT '1',
-  `settings_wri` tinyint(1) NOT NULL DEFAULT '1',
-  `settings_bud` tinyint(1) NOT NULL DEFAULT '1',
-  `settings_mis` tinyint(1) NOT NULL DEFAULT '1',
-  `settings_blockPM` tinyint(1) NOT NULL DEFAULT '0',
-  `urlaubs_modus` tinyint(1) NOT NULL DEFAULT '0',
-  `urlaubs_until` int(11) NOT NULL DEFAULT '0',
-  `db_deaktjava` int(11) NOT NULL DEFAULT '0',
-  `b_tech_planet` int(11) unsigned NOT NULL DEFAULT '0',
-  `b_tech` int(11) unsigned NOT NULL DEFAULT '0',
-  `b_tech_id` smallint(2) unsigned NOT NULL DEFAULT '0',
-  `b_tech_queue` text,
-  `spy_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `computer_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `military_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `defence_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `shield_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `energy_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `hyperspace_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `combustion_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `impulse_motor_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `hyperspace_motor_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `laser_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ionic_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `buster_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `intergalactic_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `expedition_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `metal_proc_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `crystal_proc_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `deuterium_proc_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `graviton_tech` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `ally_id` int(11) unsigned NOT NULL DEFAULT '0',
-  `ally_register_time` int(11) NOT NULL DEFAULT '0',
-  `ally_rank_id` int(11) unsigned NOT NULL DEFAULT '0',
-  `rpg_geologue` tinyint(2) unsigned NOT NULL DEFAULT '0',
-  `rpg_amiral` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_ingenieur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_technocrate` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_espion` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_constructeur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_scientifique` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_commandant` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_stockeur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_defenseur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_destructeur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_general` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_bunker` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_raideur` tinyint(2) NOT NULL DEFAULT '0',
-  `rpg_empereur` tinyint(22) NOT NULL DEFAULT '0',
-  `bana` tinyint(1) NOT NULL DEFAULT '0',
-  `banaday` int(11) NOT NULL DEFAULT '0',
-  `hof` tinyint(1) NOT NULL DEFAULT '1',
-  `spyMessagesMode` tinyint(1) NOT NULL DEFAULT '0',
-  `wons` int(11) unsigned NOT NULL DEFAULT '0',
-  `loos` int(11) unsigned NOT NULL DEFAULT '0',
-  `draws` int(11) unsigned NOT NULL DEFAULT '0',
-  `kbmetal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `kbcrystal` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `lostunits` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `desunits` double(50,0) unsigned NOT NULL DEFAULT '0',
-  `uctime` int(11) NOT NULL DEFAULT '0',
-  `setmail` int(11) NOT NULL DEFAULT '0',
-  `dm_attack` int(11) NOT NULL DEFAULT '0',
-  `dm_defensive` int(11) NOT NULL DEFAULT '0',
-  `dm_buildtime` int(11) NOT NULL DEFAULT '0',
-  `dm_researchtime` int(11) NOT NULL DEFAULT '0',
-  `dm_resource` int(11) NOT NULL DEFAULT '0',
-  `dm_energie` int(11) NOT NULL DEFAULT '0',
-  `dm_fleettime` int(11) NOT NULL DEFAULT '0',
-  `ref_id` int(11) NOT NULL DEFAULT '0',
-  `ref_bonus` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `inactive_mail` tinyint(1) unsigned NOT NULL DEFAULT '0',
-  `user_secret_question_id` tinyint(3) unsigned NOT NULL DEFAULT 0,
-  `user_secret_question_answer` TINYTEXT NOT NULL DEFAULT '',
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,                    -- 0
+  `username` VARCHAR(32) NOT NULL DEFAULT '',                   -- 1
+  `password` VARCHAR(60) NOT NULL DEFAULT '',                   -- 2
+  `email` VARCHAR(64) NOT NULL DEFAULT '',                      -- 3
+  `email_2` VARCHAR(64) NOT NULL DEFAULT '',                    -- 4
+  `child_of` INT NOT NULL DEFAULT 0,
+  `lang` VARCHAR(2) NOT NULL DEFAULT 'de',                      -- 5
+  `authattack` TINYINT NOT NULL DEFAULT 0,                      -- 6
+  `authlevel` TINYINT NOT NULL DEFAULT 0,                       -- 7
+  `rights` TEXT,                                                -- 8
+  `id_planet` INT UNSIGNED NOT NULL DEFAULT 0,                  -- 9
+  `universe` TINYINT UNSIGNED NOT NULL,                         -- 10
+  `galaxy` TINYINT UNSIGNED NOT NULL DEFAULT 0,                 -- 11
+  `system` SMALLINT UNSIGNED NOT NULL DEFAULT 0,                -- 12
+  `planet` TINYINT UNSIGNED NOT NULL DEFAULT 0,                 -- 13
+  `darkmatter` DOUBLE NOT NULL DEFAULT 0,                       -- 14
+  `user_lastip` VARCHAR(40) NOT NULL DEFAULT '',                -- 15
+  `ip_at_reg` VARCHAR(40) NOT NULL DEFAULT '',                  -- 16
+  `register_time` INT UNSIGNED NOT NULL DEFAULT 0,                       -- 17
+  `onlinetime` INT NOT NULL DEFAULT 0,                          -- 18
+  `bg_img` VARCHAR(55) NOT NULL DEFAULT 'mars',
+  `timezone` VARCHAR(32) NOT NULL DEFAULT 'Europe/London',      -- 19
+  `planet_sort` TINYINT NOT NULL DEFAULT 0,                     -- 20
+  `planet_sort_order` TINYINT NOT NULL DEFAULT 0,               -- 21
+  `spio_anz` INT UNSIGNED NOT NULL DEFAULT 1,                   -- 22
+  `settings_fleetactions` TINYINT UNSIGNED NOT NULL DEFAULT 3,  -- 23
+  `settings_esp` TINYINT NOT NULL DEFAULT 1,                    -- 24
+  `settings_wri` TINYINT NOT NULL DEFAULT 1,                    -- 25
+  `settings_bud` TINYINT NOT NULL DEFAULT 1,                    -- 26
+  `settings_mis` TINYINT NOT NULL DEFAULT 1,                    -- 27
+  `settings_blockPM` TINYINT NOT NULL DEFAULT 0,                -- 28
+  `vacation_mode` TINYINT NOT NULL DEFAULT 0,                   -- 29
+  `vacation_until` INT UNSIGNED NOT NULL DEFAULT 0,                      -- 30
+  `delete_mode` INT NOT NULL DEFAULT 0,                         -- 31
+  `b_tech_planet` INT UNSIGNED NOT NULL DEFAULT 0,              -- 32
+  `b_tech` INT UNSIGNED NOT NULL DEFAULT 0,                     -- 33
+  `b_tech_id` SMALLINT UNSIGNED NOT NULL DEFAULT 0,             -- 34
+  `b_tech_queue` TEXT,                                          -- 35
+  `spy_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,               -- 36
+  `computer_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,          -- 37
+  `military_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,          -- 38
+  `armor_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,             -- 39
+  `shield_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,            -- 40
+  `energy_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,            -- 41
+  `hyperspace_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,        -- 42
+  `combustion_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,        -- 43
+  `impulse_motor_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,     -- 44
+  `hyperspace_motor_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,  -- 45
+  `laser_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,             -- 46
+  `ion_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,               -- 47
+  `plasma_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,            -- 48
+  `intergalactic_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,     -- 49
+  `expedition_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,        -- 50
+  `metal_proc_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,        -- 51
+  `crystal_proc_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,      -- 52
+  `deuterium_proc_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,    -- 53
+  `graviton_tech` TINYINT UNSIGNED NOT NULL DEFAULT 0,          -- 54
+  `ally_id` INT UNSIGNED NOT NULL DEFAULT 0,                    -- 55
+  `ally_register_time` INT UNSIGNED NOT NULL DEFAULT 0,                  -- 56
+  `ally_rank_id` INT UNSIGNED NOT NULL DEFAULT 0,               -- 57
+  `rpg_geologist` TINYINT UNSIGNED NOT NULL DEFAULT 0,          -- 58
+  `rpg_admiral` TINYINT NOT NULL DEFAULT 0,                     -- 59
+  `rpg_engineer` TINYINT NOT NULL DEFAULT 0,                    -- 60
+  `rpg_technocrat` TINYINT NOT NULL DEFAULT 0,                  -- 61
+  `rpg_espion` TINYINT NOT NULL DEFAULT 0,                      -- 62
+  `rpg_constructor` TINYINT NOT NULL DEFAULT 0,                 -- 63
+  `rpg_scientist` TINYINT NOT NULL DEFAULT 0,                   -- 64
+  `rpg_commander` TINYINT NOT NULL DEFAULT 0,                   -- 65
+  `rpg_stocker` TINYINT NOT NULL DEFAULT 0,                     -- 66
+  `rpg_defender` TINYINT NOT NULL DEFAULT 0,                    -- 67
+  `rpg_destructor` TINYINT NOT NULL DEFAULT 0,                  -- 68
+  `rpg_general` TINYINT NOT NULL DEFAULT 0,                     -- 69
+  `rpg_bunker` TINYINT NOT NULL DEFAULT 0,                      -- 70
+  `rpg_raider` TINYINT NOT NULL DEFAULT 0,                      -- 71
+  `rpg_emperor` TINYINT NOT NULL DEFAULT 0,                     -- 72
+  `bana` TINYINT NOT NULL DEFAULT 0,                            -- 73
+  `banaday` INT NOT NULL DEFAULT 0,                             -- 74
+  `hof` TINYINT NOT NULL DEFAULT 1,
+  `spy_message_mode` TINYINT NOT NULL DEFAULT 0,
+  `wons` INT UNSIGNED NOT NULL DEFAULT 0,
+  `loos` INT UNSIGNED NOT NULL DEFAULT 0,
+  `draws` INT UNSIGNED NOT NULL DEFAULT 0,
+  `kbmetal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `kbcrystal` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `lostunits` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `desunits` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+  `uctime` INT UNSIGNED NOT NULL DEFAULT 0,
+  `setmail` INT NOT NULL DEFAULT 0,
+  `dm_attack` INT NOT NULL DEFAULT 0,
+  `dm_defensive` INT NOT NULL DEFAULT 0,
+  `dm_buildtime` INT NOT NULL DEFAULT 0,
+  `dm_researchtime` INT NOT NULL DEFAULT 0,
+  `dm_resource` INT NOT NULL DEFAULT 0,
+  `dm_energie` INT NOT NULL DEFAULT 0,
+  `dm_fleettime` INT NOT NULL DEFAULT 0,
+  `ref_id` INT NOT NULL DEFAULT 0,
+  `ref_bonus` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `inactive_mail` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `user_secret_question_id` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `user_secret_question_answer` VARCHAR(255) NOT NULL DEFAULT '',
   `show_fleets_active` BOOLEAN NOT NULL DEFAULT 1,
   `show_news_active` BOOLEAN NOT NULL DEFAULT 1,
+  `last_collect_mine_time` INT NOT NULL DEFAULT 0,
   `is_bot` BOOLEAN NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `authlevel` (`authlevel`),
   KEY `ref_bonus` (`ref_bonus`),
   KEY `universe` (`universe`,`username`,`password`,`onlinetime`,`authlevel`),
   KEY `ally_id` (`ally_id`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%remember_me`(
-    `id`               INT(11) AUTO_INCREMENT,
+    `id`               INT UNSIGNED AUTO_INCREMENT,
     `selector`         VARCHAR(255) NOT NULL,
     `hashed_validator` VARCHAR(255) NOT NULL,
-    `expiration_date`  INT(11) NOT NULL,
-    `user_id`          INT(11) NOT NULL,
-    `universe`         INT(11) NOT NULL,
+    `expiration_date`  INT UNSIGNED NOT NULL,
+    `user_id`          INT UNSIGNED NOT NULL,
+    `universe`         INT NOT NULL,
      PRIMARY KEY(`id`)
-) ENGINE = MyISAM DEFAULT CHARSET = UTF8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%users_to_acs` (
-  `userID` int(10) unsigned NOT NULL,
-  `acsID` int(10) unsigned NOT NULL,
-  KEY `userID` (`userID`),
-  KEY `acsID` (`acsID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
-
-CREATE TABLE `%PREFIX%users_to_extauth` (
-  `id` int(11) NOT NULL,
-  `account` varchar(64) NOT NULL,
-  `mode` varchar(32) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `id` (`id`),
-  KEY `account` (`account`,`mode`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `user_id` INT UNSIGNED NOT NULL,
+  `acs_id` INT UNSIGNED NOT NULL,
+  KEY `user_id` (`user_id`),
+  KEY `acs_id` (`acs_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%users_to_topkb` (
-  `rid` varchar(32) NOT NULL,
-  `uid` int(11) NOT NULL,
-  `username` varchar(128) NOT NULL,
-  `role` tinyint(1) NOT NULL,
+  `rid` VARCHAR(32) NOT NULL,
+  `uid` INT UNSIGNED NOT NULL,
+  `username` VARCHAR(128) NOT NULL,
+  `role` TINYINT NOT NULL,
   KEY `rid` (`rid`,`role`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%users_valid` (
- `validationID` int(11) unsigned NOT NULL AUTO_INCREMENT,
- `userName` varchar(64) NOT NULL,
- `validationKey` varchar(32) NOT NULL,
- `password` varchar(60) NOT NULL,
- `email` varchar(64) NOT NULL,
- `date` int(11) NOT NULL,
- `ip` varchar(40) NOT NULL,
- `language` varchar(3) NOT NULL,
- `universe` tinyint(3) unsigned NOT NULL,
- `referralID` int(11) DEFAULT NULL,
- `externalAuthUID` varchar(128) DEFAULT NULL,
- `externalAuthMethod` varchar(32) DEFAULT NULL,
- `user_secret_question_id` tinyint(3) unsigned NOT NULL DEFAULT 0,
- `user_secret_question_answer` TINYTEXT NOT NULL DEFAULT '',
- PRIMARY KEY (`validationID`,`validationKey`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+ `validation_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+ `username` VARCHAR(64) NOT NULL,
+ `validation_key` VARCHAR(32) NOT NULL,
+ `password` VARCHAR(60) NOT NULL,
+ `email` VARCHAR(64) NOT NULL,
+ `date` INT UNSIGNED NOT NULL,
+ `ip` VARCHAR(40) NOT NULL,
+ `language` VARCHAR(3) NOT NULL,
+ `universe` TINYINT UNSIGNED NOT NULL,
+ `referral_id` INT DEFAULT NULL,
+ `external_auth_uid` VARCHAR(128) DEFAULT NULL,
+ `external_auth_method` VARCHAR(32) DEFAULT NULL,
+ `user_secret_question_id` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+ `user_secret_question_answer` VARCHAR(255) NOT NULL DEFAULT '',
+ PRIMARY KEY (`validation_id`,`validation_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%vars` (
-  `elementID` smallint(5) unsigned NOT NULL,
-  `name` varchar(32) NOT NULL,
-  `class` int(11) NOT NULL,
-  `onPlanetType` set('1','3') NOT NULL,
-  `onePerPlanet` tinyint(4) NOT NULL,
-  `factor` float(4,2) NOT NULL,
-  `maxLevel` int(11) DEFAULT NULL,
-  `cost901` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `cost902` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `cost903` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `cost911` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `cost921` bigint(20) unsigned NOT NULL DEFAULT '0',
-  `consumption1` int(11) unsigned DEFAULT NULL,
-  `consumption2` int(11) unsigned DEFAULT NULL,
-  `speedTech` int(11) unsigned DEFAULT NULL,
-  `speed1` int(11) unsigned DEFAULT NULL,
-  `speed2` int(11) unsigned DEFAULT NULL,
-  `speed2Tech` int(10) unsigned DEFAULT NULL,
-  `speed2onLevel` int(10) unsigned DEFAULT NULL,
-  `speed3Tech` int(10) unsigned DEFAULT NULL,
-  `speed3onLevel` int(10) unsigned DEFAULT NULL,
-  `capacity` int(11) unsigned DEFAULT NULL,
-  `attack` int(10) unsigned DEFAULT NULL,
-  `defend` int(10) unsigned DEFAULT NULL,
-  `timeBonus` int(11) unsigned DEFAULT NULL,
-  `bonusAttack` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusDefensive` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusShield` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusBuildTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusResearchTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusShipTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusDefensiveTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusResource` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusEnergy` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusResourceStorage` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusShipStorage` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusFlyTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusFleetSlots` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusPlanets` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusSpyPower` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusExpedition` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusGateCoolTime` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusMoreFound` float(4,2) NOT NULL DEFAULT '0.00',
-  `bonusAttackUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusDefensiveUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusShieldUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusBuildTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusResearchTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusShipTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusDefensiveTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusResourceUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusEnergyUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusResourceStorageUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusShipStorageUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusFlyTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusFleetSlotsUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusPlanetsUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusSpyPowerUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusExpeditionUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusGateCoolTimeUnit` smallint(1) NOT NULL DEFAULT '0',
-  `bonusMoreFoundUnit` smallint(1) NOT NULL DEFAULT '0',
-  `speedFleetFactor` float(4,2) DEFAULT NULL,
-  `production901` varchar(255) DEFAULT NULL,
-  `production902` varchar(255) DEFAULT NULL,
-  `production903` varchar(255) DEFAULT NULL,
-  `production911` varchar(255) DEFAULT NULL,
-  `production921` varchar(255) DEFAULT NULL,
-  `storage901` varchar(255) DEFAULT NULL,
-  `storage902` varchar(255) DEFAULT NULL,
-  `storage903` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`elementID`),
+  `element_id` SMALLINT UNSIGNED NOT NULL,                    --  0
+  `name` VARCHAR(32) NOT NULL,                                --  1
+  `class` INT NOT NULL,                                       --  2
+  `on_planet_type` set('1','3') NOT NULL,                     --  3
+  `one_per_planet` TINYINT NOT NULL,                          --  4
+  `factor` FLOAT NOT NULL,                                    --  5
+  `max_level` INT DEFAULT NULL,                               --  6
+  `cost901` BIGINT UNSIGNED NOT NULL DEFAULT 0,               --  7
+  `cost902` BIGINT UNSIGNED NOT NULL DEFAULT 0,               --  8
+  `cost903` BIGINT UNSIGNED NOT NULL DEFAULT 0,               --  9
+  `cost911` BIGINT UNSIGNED NOT NULL DEFAULT 0,               --  10
+  `cost921` BIGINT UNSIGNED NOT NULL DEFAULT 0,               --  11
+  `consumption1` INT UNSIGNED DEFAULT NULL,                   --  12
+  `consumption2` INT UNSIGNED DEFAULT NULL,                   --  13
+  `speed_tech` INT UNSIGNED DEFAULT NULL,                     --  14
+  `speed1` INT UNSIGNED DEFAULT NULL,                         --  15
+  `speed2` INT UNSIGNED DEFAULT NULL,                         --  16
+  `speed2_tech` INT UNSIGNED DEFAULT NULL,                    --  17
+  `speed2_on_level` INT UNSIGNED DEFAULT NULL,                --  18
+  `speed3_tech` INT UNSIGNED DEFAULT NULL,                    --  19
+  `speed3_on_level` INT UNSIGNED DEFAULT NULL,                --  20
+  `capacity` INT UNSIGNED DEFAULT NULL,                       --  21
+  `attack` INT UNSIGNED DEFAULT NULL,                         --  22
+  `defend` INT UNSIGNED DEFAULT NULL,                         --  23
+  `time_bonus` INT UNSIGNED DEFAULT NULL,                     --  24
+  `bonus_attack` FLOAT NOT NULL DEFAULT 0.00,                 --  25
+  `bonus_defensive` FLOAT NOT NULL DEFAULT 0.00,              --  26
+  `bonus_shield` FLOAT NOT NULL DEFAULT 0.00,                 --  27
+  `bonus_build_time` FLOAT NOT NULL DEFAULT 0.00,             --  28
+  `bonus_research_time` FLOAT NOT NULL DEFAULT 0.00,          --  29
+  `bonus_ship_time` FLOAT NOT NULL DEFAULT 0.00,              --  30
+  `bonus_defensive_time` FLOAT NOT NULL DEFAULT 0.00,         --  31
+  `bonus_resource` FLOAT NOT NULL DEFAULT 0.00,               --  32
+  `bonus_energy` FLOAT NOT NULL DEFAULT 0.00,                 --  33
+  `bonus_resource_storage` FLOAT NOT NULL DEFAULT 0.00,       --  34
+  `bonus_ship_storage` FLOAT NOT NULL DEFAULT 0.00,           --  35
+  `bonus_fly_time` FLOAT NOT NULL DEFAULT 0.00,               --  36
+  `bonus_fleet_slots` FLOAT NOT NULL DEFAULT 0.00,            --  37
+  `bonus_planets` FLOAT NOT NULL DEFAULT 0.00,                --  38
+  `bonus_spy_power` FLOAT NOT NULL DEFAULT 0.00,              --  39
+  `bonus_expedition` FLOAT NOT NULL DEFAULT 0.00,             --  40
+  `bonus_gate_cool_time` FLOAT NOT NULL DEFAULT 0.00,         --  41
+  `bonus_more_found` FLOAT NOT NULL DEFAULT 0.00,             --  42
+  `bonus_attack_unit` SMALLINT NOT NULL DEFAULT 0,            --  43
+  `bonus_defensive_unit` SMALLINT NOT NULL DEFAULT 0,         --  44
+  `bonus_shield_unit` SMALLINT NOT NULL DEFAULT 0,            --  45
+  `bonus_build_time_unit` SMALLINT NOT NULL DEFAULT 0,        --  46
+  `bonus_research_time_unit` SMALLINT NOT NULL DEFAULT 0,     --  47
+  `bonus_ship_time_unit` SMALLINT NOT NULL DEFAULT 0,         --  48
+  `bonus_defensive_time_unit` SMALLINT NOT NULL DEFAULT 0,    --  49
+  `bonus_resource_unit` SMALLINT NOT NULL DEFAULT 0,          --  50
+  `bonus_energy_unit` SMALLINT NOT NULL DEFAULT 0,            --  51
+  `bonus_resource_storage_unit` SMALLINT NOT NULL DEFAULT 0,  --  52
+  `bonus_ship_storage_unit` SMALLINT NOT NULL DEFAULT 0,      --  53
+  `bonus_fly_time_unit` SMALLINT NOT NULL DEFAULT 0,          --  54
+  `bonus_fleet_slots_unit` SMALLINT NOT NULL DEFAULT 0,       --  55
+  `bonus_planets_unit` SMALLINT NOT NULL DEFAULT 0,           --  56
+  `bonus_spy_power_unit` SMALLINT NOT NULL DEFAULT 0,         --  57
+  `bonus_expedition_unit` SMALLINT NOT NULL DEFAULT 0,        --  58
+  `bonus_gate_cool_time_unit` SMALLINT NOT NULL DEFAULT 0,    --  59
+  `bonus_more_found_unit` SMALLINT NOT NULL DEFAULT 0,        --  60
+  `speed_fleet_factor` FLOAT DEFAULT NULL,                    --  61
+  `production901` VARCHAR(255) DEFAULT NULL,                  --  62
+  `production902` VARCHAR(255) DEFAULT NULL,                  --  63
+  `production903` VARCHAR(255) DEFAULT NULL,                  --  64
+  `production911` VARCHAR(255) DEFAULT NULL,                  --  65
+  `production921` VARCHAR(255) DEFAULT NULL,                  --  66
+  `storage901` VARCHAR(255) DEFAULT NULL,                     --  67
+  `storage902` VARCHAR(255) DEFAULT NULL,                     --  68
+  `storage903` VARCHAR(255) DEFAULT NULL,                     --  69
+  PRIMARY KEY (`element_id`),
   KEY `class` (`class`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%vars_default` (
+  `element_id` SMALLINT UNSIGNED NOT NULL,
+  `name` VARCHAR(32) NOT NULL,
+  `class` INT NOT NULL,
+  `on_planet_type` set('1','3') NOT NULL,
+  `one_per_planet` TINYINT NOT NULL,
+  `factor` FLOAT NOT NULL,
+  `max_level` INT DEFAULT NULL,
+  `cost901` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `cost902` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `cost903` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `cost911` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `cost921` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `consumption1` INT UNSIGNED DEFAULT NULL,
+  `consumption2` INT UNSIGNED DEFAULT NULL,
+  `speed_tech` INT UNSIGNED DEFAULT NULL,
+  `speed1` INT UNSIGNED DEFAULT NULL,
+  `speed2` INT UNSIGNED DEFAULT NULL,
+  `speed2_tech` INT UNSIGNED DEFAULT NULL,
+  `speed2_on_level` INT UNSIGNED DEFAULT NULL,
+  `speed3_tech` INT UNSIGNED DEFAULT NULL,
+  `speed3_on_level` INT UNSIGNED DEFAULT NULL,
+  `capacity` INT UNSIGNED DEFAULT NULL,
+  `attack` INT UNSIGNED DEFAULT NULL,
+  `defend` INT UNSIGNED DEFAULT NULL,
+  `time_bonus` INT UNSIGNED DEFAULT NULL,
+  `bonus_attack` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_defensive` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_shield` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_build_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_research_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_ship_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_defensive_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_resource` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_energy` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_resource_storage` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_ship_storage` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_fly_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_fleet_slots` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_planets` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_spy_power` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_expedition` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_gate_cool_time` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_more_found` FLOAT NOT NULL DEFAULT 0.00,
+  `bonus_attack_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_defensive_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_shield_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_build_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_research_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_ship_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_defensive_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_resource_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_energy_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_resource_storage_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_ship_storage_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_fly_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_fleet_slots_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_planets_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_spy_power_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_expedition_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_gate_cool_time_unit` SMALLINT NOT NULL DEFAULT 0,
+  `bonus_more_found_unit` SMALLINT NOT NULL DEFAULT 0,
+  `speed_fleet_factor` FLOAT DEFAULT NULL,
+  `production901` VARCHAR(255) DEFAULT NULL,
+  `production902` VARCHAR(255) DEFAULT NULL,
+  `production903` VARCHAR(255) DEFAULT NULL,
+  `production911` VARCHAR(255) DEFAULT NULL,
+  `production921` VARCHAR(255) DEFAULT NULL,
+  `storage901` VARCHAR(255) DEFAULT NULL,
+  `storage902` VARCHAR(255) DEFAULT NULL,
+  `storage903` VARCHAR(255) DEFAULT NULL,
+  PRIMARY KEY (`element_id`),
+  KEY `class` (`class`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%vars_rapidfire` (
-  `elementID` int(11) NOT NULL,
-  `rapidfireID` int(11) NOT NULL,
-  `shoots` int(11) NOT NULL,
-  KEY `elementID` (`elementID`),
-  KEY `rapidfireID` (`rapidfireID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+  `element_id` INT NOT NULL,
+  `rapidfire_id` INT NOT NULL,
+  `shoots` INT NOT NULL,
+  KEY `element_id` (`element_id`),
+  KEY `rapidfire_id` (`rapidfire_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE `%PREFIX%vars_requriements` (
-  `elementID` int(11) NOT NULL,
-  `requireID` int(11) NOT NULL,
-  `requireLevel` int(11) NOT NULL,
-  KEY `elementID` (`elementID`),
-  KEY `requireID` (`requireID`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+CREATE TABLE `%PREFIX%vars_rapidfire_default` (
+  `element_id` INT NOT NULL,
+  `rapidfire_id` INT NOT NULL,
+  `shoots` INT NOT NULL,
+  KEY `element_id` (`element_id`),
+  KEY `rapidfire_id` (`rapidfire_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `%PREFIX%config` (`uni`, `VERSION`, `uni_name`, `game_name`, `close_reason`, `OverviewNewsText`, `moduls`, `disclamerAddress`, `disclamerPhone`, `disclamerMail`, `disclamerNotice`) VALUES
-(1, '%VERSION%', '', 'ultimateXnova', '', '', '', '', '', '', '');
+CREATE TABLE `%PREFIX%vars_requirements` (
+  `element_id` INT NOT NULL,
+  `require_id` INT NOT NULL,
+  `require_level` INT NOT NULL,
+  KEY `element_id` (`element_id`),
+  KEY `require_id` (`require_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%vars_requirements_default` (
+  `element_id` INT NOT NULL,
+  `require_id` INT NOT NULL,
+  `require_level` INT NOT NULL,
+  KEY `element_id` (`element_id`),
+  KEY `require_id` (`require_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `%PREFIX%config` (`uni`, `version`, `uni_name`, `game_name`) VALUES
+(1, '%VERSION%', '', 'ultimateXnova');
+
+INSERT INTO `%PREFIX%google_auth` (`callback_url`) VALUES
+('http://localhost/index.php?page=googleAuth&mode=callBack');
+
+INSERT INTO `%PREFIX%discord_auth` (`callback_url`) VALUES
+('');
 
 INSERT INTO `%PREFIX%colony_settings` (`metal_start`) VALUES (500);
 
 INSERT INTO `%PREFIX%cronjobs` (`cronjobID`, `name`, `isActive`, `min`, `hours`, `dom`, `month`, `dow`, `class`, `nextTime`, `lock`) VALUES
 (NULL, 'referral', 1, '0,30', '*', '*', '*', '*', 'ReferralCronjob', 0, NULL),
-(NULL, 'statistic', 1, '0,30', '*', '*', '*', '*', 'StatisticCronjob', 0, NULL),
+(NULL, 'statistic', 1, '*/3', '*', '*', '*', '*', 'StatisticCronjob', 0, NULL),
 (NULL, 'daily', 1, '25', '2', '*', '*', '*', 'DailyCronjob', 0, NULL),
 (NULL, 'cleaner', 1, '45', '2', '*', '*', '6', 'CleanerCronjob', 0, NULL),
 (NULL, 'inactive', 1, '30', '1', '*', '*', '0,3,6', 'InactiveMailCronjob', 0, NULL),
-(NULL, 'teamspeak', 0, '*/3', '*', '*', '*', '*', 'TeamSpeakCronjob', 0, NULL),
 (NULL, 'databasedump', 1, '30', '1', '*', '*', '1', 'DumpCronjob', 0, NULL),
 (NULL, 'tracking', 1, FLOOR(RAND() * 60), FLOOR(RAND() * 24), '*', '*', '0', 'TrackingCronjob', 0, NULL);
 
 INSERT INTO `%PREFIX%system` (`dbVersion`) VALUES
 (%DB_VERSION%);
 
-INSERT INTO `%PREFIX%ticket_category` (`categoryID`, `name`) VALUES
+INSERT INTO `%PREFIX%ticket_category` (`category_id`, `name`) VALUES
 (1, 'Support');
 
-INSERT INTO `%PREFIX%vars` (`elementID`, `name`, `class`, `onPlanetType`, `onePerPlanet`, `factor`, `maxLevel`, `cost901`, `cost902`, `cost903`, `cost911`, `cost921`, `consumption1`, `consumption2`, `speedTech`, `speed1`, `speed2`, `speed2Tech`, `speed2onLevel`, `speed3Tech`, `speed3onLevel`, `capacity`, `attack`, `defend`, `timeBonus`, `bonusAttack`, `bonusDefensive`, `bonusShield`, `bonusBuildTime`, `bonusResearchTime`, `bonusShipTime`, `bonusDefensiveTime`, `bonusResource`, `bonusEnergy`, `bonusResourceStorage`, `bonusShipStorage`, `bonusFlyTime`, `bonusFleetSlots`, `bonusPlanets`, `bonusSpyPower`, `bonusExpedition`, `bonusGateCoolTime`, `bonusMoreFound`, `bonusAttackUnit`, `bonusDefensiveUnit`, `bonusShieldUnit`, `bonusBuildTimeUnit`, `bonusResearchTimeUnit`, `bonusShipTimeUnit`, `bonusDefensiveTimeUnit`, `bonusResourceUnit`, `bonusEnergyUnit`, `bonusResourceStorageUnit`, `bonusShipStorageUnit`, `bonusFlyTimeUnit`, `bonusFleetSlotsUnit`, `bonusPlanetsUnit`, `bonusSpyPowerUnit`, `bonusExpeditionUnit`, `bonusGateCoolTimeUnit`, `bonusMoreFoundUnit`, `speedFleetFactor`, `production901`, `production902`, `production903`, `production911`, `production921`, `storage901`, `storage902`, `storage903`) VALUES
-(1, 'metal_mine', 0, '1', 0, 1.50, 255, 60, 15, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '(30 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL, NULL),
-(2, 'crystal_mine', 0, '1', 0, 1.60, 255, 48, 24, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, '(20 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor);', NULL, NULL, NULL, NULL),
-(3, 'deuterium_sintetizer', 0, '1', 0, 1.50, 255, 225, 75, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, '(10 * $BuildLevel * pow((1.1), $BuildLevel) * (-0.002 * $BuildTemp + 1.28) * (0.1 * $BuildLevelFactor))', '- (30 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL, NULL),
-(4, 'solar_plant', 0, '1', 0, 1.50, 255, 75, 30, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, '(20 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL, NULL),
+INSERT INTO `%PREFIX%vars` (`element_id`, `name`, `class`, `on_planet_type`, `one_per_planet`, `factor`, `max_level`, `cost901`, `cost902`, `cost903`, `cost911`, `cost921`, `consumption1`, `consumption2`, `speed_tech`, `speed1`, `speed2`, `speed2_tech`, `speed2_on_level`, `speed3_tech`, `speed3_on_level`, `capacity`, `attack`, `defend`, `time_bonus`, `bonus_attack`, `bonus_defensive`, `bonus_shield`, `bonus_build_time`, `bonus_research_time`, `bonus_ship_time`, `bonus_defensive_time`, `bonus_resource`, `bonus_energy`, `bonus_resource_storage`, `bonus_ship_storage`, `bonus_fly_time`, `bonus_fleet_slots`, `bonus_planets`, `bonus_spy_power`, `bonus_expedition`, `bonus_gate_cool_time`, `bonus_more_found`, `bonus_attack_unit`, `bonus_defensive_unit`, `bonus_shield_unit`, `bonus_build_time_unit`, `bonus_research_time_unit`, `bonus_ship_time_unit`, `bonus_defensive_time_unit`, `bonus_resource_unit`, `bonus_energy_unit`, `bonus_resource_storage_unit`, `bonus_ship_storage_unit`, `bonus_fly_time_unit`, `bonus_fleet_slots_unit`, `bonus_planets_unit`, `bonus_spy_power_unit`, `bonus_expedition_unit`, `bonus_gate_cool_time_unit`, `bonus_more_found_unit`, `speed_fleet_factor`, `production901`, `production902`, `production903`, `production911`, `production921`, `storage901`, `storage902`, `storage903`) VALUES
+(1, 'metal_mine', 0, '1', 0, 1.50, 255, 60, 15, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '(30 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, '-(10 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, NULL, NULL),
+(2, 'crystal_mine', 0, '1', 0, 1.60, 255, 48, 24, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, '(20 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, '-(10 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor);', NULL, NULL, NULL, NULL),
+(3, 'deuterium_synthesizer', 0, '1', 0, 1.50, 255, 225, 75, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, '(10 * $build_level * pow((1.1), $build_level) * (-0.002 * $build_temp + 1.28) * (0.1 * $build_level_factor))', '- (30 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, NULL, NULL),
+(4, 'solar_plant', 0, '1', 0, 1.50, 255, 75, 30, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, '(20 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, NULL, NULL),
 (6, 'university', 0, '1', 0, 2.00, 255, 100000000, 50000000, 25000000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(12, 'fusion_plant', 0, '1', 0, 1.80, 255, 900, 360, 180, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, '- (10 * $BuildLevel * pow(1.1,$BuildLevel) * (0.1 * $BuildLevelFactor))', '30 * $BuildLevel * pow(1.05 + ($this->USER[$resource[113]] * 0.01), $BuildLevel) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL, NULL),
+(12, 'fusion_plant', 0, '1', 0, 1.80, 255, 900, 360, 180, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, '- (10 * $build_level * pow(1.1,$build_level) * (0.1 * $build_level_factor))', '30 * $build_level * pow(1.05 + ($build_energy * 0.01), $build_level) * (0.1 * $build_level_factor)', NULL, NULL, NULL, NULL),
 (14, 'robot_factory', 0, '1,3', 0, 2.00, 255, 400, 120, 200, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(15, 'nano_factory', 0, '1', 0, 2.00, 255, 1000000, 500000, 100000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(21, 'hangar', 0, '1,3', 0, 2.00, 255, 400, 200, 100, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(22, 'metal_store', 0, '1,3', 0, 2.00, 255, 2000, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $BuildLevel)) * 5000', NULL, NULL),
-(23, 'crystal_store', 0, '1,3', 0, 2.00, 255, 2000, 1000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $BuildLevel)) * 5000', NULL),
-(24, 'deuterium_store', 0, '1,3', 0, 2.00, 255, 2000, 2000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $BuildLevel)) * 5000'),
-(31, 'laboratory', 0, '1', 0, 2.00, 255, 200, 400, 200, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(15, 'nanite_factory', 0, '1', 0, 2.00, 255, 1000000, 500000, 100000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(21, 'shipyard', 0, '1,3', 0, 2.00, 255, 400, 200, 100, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(22, 'metal_storage', 0, '1,3', 0, 2.00, 255, 2000, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $build_level)) * 5000', NULL, NULL),
+(23, 'crystal_storage', 0, '1,3', 0, 2.00, 255, 2000, 1000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $build_level)) * 5000', NULL),
+(24, 'deuterium_tank', 0, '1,3', 0, 2.00, 255, 2000, 2000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $build_level)) * 5000'),
+(31, 'research_lab', 0, '1', 0, 2.00, 255, 200, 400, 200, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (33, 'terraformer', 0, '1', 0, 2.00, 255, 0, 50000, 100000, 1000, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (34, 'ally_deposit', 0, '1', 0, 2.00, 255, 20000, 40000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(41, 'mondbasis', 0, '3', 0, 2.00, 255, 20000, 40000, 20000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(41, 'lunar_base', 0, '3', 0, 2.00, 255, 20000, 40000, 20000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (42, 'phalanx', 0, '3', 0, 2.00, 255, 20000, 40000, 20000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(43, 'sprungtor', 0, '3', 0, 2.00, 255, 2000000, 4000000, 2000000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(44, 'silo', 0, '1', 0, 2.00, 255, 20000, 20000, 1000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(43, 'jump_gate', 0, '3', 0, 2.00, 255, 2000000, 4000000, 2000000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(44, 'missile_silo', 0, '1', 0, 2.00, 255, 20000, 20000, 1000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (106, 'spy_tech', 100, '1,3', 0, 2.00, 255, 200, 1000, 200, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (108, 'computer_tech', 100, '1,3', 0, 2.00, 255, 0, 400, 600, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (109, 'military_tech', 100, '1,3', 0, 2.00, 255, 800, 200, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(110, 'defence_tech', 100, '1,3', 0, 2.00, 255, 200, 600, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(110, 'armor_tech', 100, '1,3', 0, 2.00, 255, 200, 600, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (111, 'shield_tech', 100, '1,3', 0, 2.00, 255, 1000, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (113, 'energy_tech', 100, '1,3', 0, 2.00, 255, 0, 800, 400, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (114, 'hyperspace_tech', 100, '1,3', 0, 2.00, 255, 0, 4000, 2000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -1163,61 +1258,61 @@ INSERT INTO `%PREFIX%vars` (`elementID`, `name`, `class`, `onPlanetType`, `onePe
 (117, 'impulse_motor_tech', 100, '1,3', 0, 2.00, 255, 2000, 4000, 600, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (118, 'hyperspace_motor_tech', 100, '1,3', 0, 2.00, 255, 10000, 20000, 6000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (120, 'laser_tech', 100, '1,3', 0, 2.00, 255, 200, 100, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(121, 'ionic_tech', 100, '1,3', 0, 2.00, 255, 1000, 300, 100, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(122, 'buster_tech', 100, '1,3', 0, 2.00, 255, 2000, 4000, 1000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(121, 'ion_tech', 100, '1,3', 0, 2.00, 255, 1000, 300, 100, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(122, 'plasma_tech', 100, '1,3', 0, 2.00, 255, 2000, 4000, 1000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (123, 'intergalactic_tech', 100, '1,3', 0, 2.00, 255, 240000, 400000, 160000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (124, 'expedition_tech', 100, '1,3', 0, 1.75, 255, 4000, 8000, 4000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (131, 'metal_proc_tech', 100, '1,3', 0, 2.00, 255, 750, 500, 250, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (132, 'crystal_proc_tech', 100, '1,3', 0, 2.00, 255, 1000, 750, 500, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (133, 'deuterium_proc_tech', 100, '1,3', 0, 2.00, 255, 1250, 1000, 750, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (199, 'graviton_tech', 100, '1,3', 0, 3.00, 255, 0, 0, 0, 300000, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(202, 'small_ship_cargo', 200, '1,3', 0, 1.00, NULL, 2000, 2000, 0, 0, 0, 10, 20, 4, 5000, 10000, NULL, NULL, NULL, NULL, 5000, 5, 10, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(203, 'big_ship_cargo', 200, '1,3', 0, 1.00, NULL, 6000, 6000, 0, 0, 0, 50, 50, 1, 7500, 7500, NULL, NULL, NULL, NULL, 25000, 5, 25, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(202, 'small_cargo', 200, '1,3', 0, 1.00, NULL, 2000, 2000, 0, 0, 0, 10, 20, 4, 5000, 10000, NULL, NULL, NULL, NULL, 5000, 5, 10, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(203, 'big_cargo', 200, '1,3', 0, 1.00, NULL, 6000, 6000, 0, 0, 0, 50, 50, 1, 7500, 7500, NULL, NULL, NULL, NULL, 25000, 5, 25, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (204, 'light_hunter', 200, '1,3', 0, 1.00, NULL, 3000, 1000, 0, 0, 0, 20, 20, 1, 12500, 12500, NULL, NULL, NULL, NULL, 50, 50, 10, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (205, 'heavy_hunter', 200, '1,3', 0, 1.00, NULL, 6000, 4000, 0, 0, 0, 75, 75, 2, 10000, 10000, NULL, NULL, NULL, NULL, 100, 150, 25, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(206, 'crusher', 200, '1,3', 0, 1.00, NULL, 20000, 7000, 2000, 0, 0, 300, 300, 2, 15000, 15000, NULL, NULL, NULL, NULL, 800, 400, 50, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(206, 'cruiser', 200, '1,3', 0, 1.00, NULL, 20000, 7000, 2000, 0, 0, 300, 300, 2, 15000, 15000, NULL, NULL, NULL, NULL, 800, 400, 50, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (207, 'battle_ship', 200, '1,3', 0, 1.00, NULL, 45000, 15000, 0, 0, 0, 250, 250, 3, 10000, 10000, NULL, NULL, NULL, NULL, 1500, 1000, 200, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(208, 'colonizer', 200, '1,3', 0, 1.00, NULL, 10000, 20000, 10000, 0, 0, 1000, 1000, 2, 2500, 2500, NULL, NULL, NULL, NULL, 7500, 50, 100, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(208, 'colony_ship', 200, '1,3', 0, 1.00, NULL, 10000, 20000, 10000, 0, 0, 1000, 1000, 2, 2500, 2500, NULL, NULL, NULL, NULL, 7500, 50, 100, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (209, 'recycler', 200, '1,3', 0, 1.00, NULL, 10000, 6000, 2000, 0, 0, 300, 300, 1, 2000, 4000, NULL, NULL, NULL, NULL, 20000, 1, 10, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(210, 'spy_sonde', 200, '1,3', 0, 1.00, NULL, 0, 1000, 0, 0, 0, 1, 1, 1, 100000000, 100000000, NULL, NULL, NULL, NULL, 5, 0, 0, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(210, 'espionage_probe', 200, '1,3', 0, 1.00, NULL, 0, 1000, 0, 0, 0, 1, 1, 1, 100000000, 100000000, NULL, NULL, NULL, NULL, 5, 0, 0, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (211, 'bomber_ship', 200, '1,3', 0, 1.00, NULL, 50000, 25000, 15000, 0, 0, 1000, 1000, 5, 4000, 5000, NULL, NULL, NULL, NULL, 500, 1000, 500, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(212, 'solar_satelit', 200, '1,3', 0, 1.00, NULL, 0, 2000, 500, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, 0, 0, 0, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, '((($BuildTemp + 160) / 6) * (0.1 * $BuildLevelFactor) * $BuildLevel)', NULL, NULL, NULL, NULL),
-(213, 'destructor', 200, '1,3', 0, 1.00, NULL, 60000, 50000, 15000, 0, 0, 1000, 1000, 3, 5000, 5000, NULL, NULL, NULL, NULL, 2000, 2000, 500, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(214, 'dearth_star', 200, '1,3', 0, 1.00, NULL, 5000000, 4000000, 1000000, 0, 0, 1, 1, 3, 200, 200, NULL, NULL, NULL, NULL, 1000000, 200000, 50000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(215, 'battleship', 200, '1,3', 0, 1.00, NULL, 30000, 40000, 15000, 0, 0, 250, 250, 3, 10000, 10000, NULL, NULL, NULL, NULL, 750, 700, 400, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(216, 'lune_noir', 201, '1,3', 0, 1.00, NULL, 8000000, 2000000, 1500000, 0, 0, 250, 250, 3, 900, 900, NULL, NULL, NULL, NULL, 15000000, 150000, 70000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(217, 'ev_transporter', 201, '1,3', 0, 1.00, NULL, 35000, 20000, 1500, 0, 0, 90, 90, 3, 6000, 6000, NULL, NULL, NULL, NULL, 400000000, 50, 120, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(218, 'star_crasher', 201, '1,3', 0, 1.00, NULL, 275000000, 130000000, 60000000, 0, 0, 10000, 10000, 3, 10, 10, NULL, NULL, NULL, NULL, 50000000, 35000000, 2000000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(219, 'giga_recykler', 201, '1,3', 0, 1.00, NULL, 1000000, 600000, 200000, 0, 0, 300, 300, 3, 7500, 7500, NULL, NULL, NULL, NULL, 200000000, 1, 1000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(220, 'dm_ship', 201, '1,3', 0, 1.00, NULL, 6000000, 7000000, 3000000, 0, 0, 100000, 100000, 3, 100, 100, NULL, NULL, NULL, NULL, 6000000, 5, 50000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(401, 'misil_launcher', 400, '1,3', 0, 1.00, NULL, 2000, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 80, 20, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(402, 'small_laser', 400, '1,3', 0, 1.00, NULL, 1500, 500, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 100, 25, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(403, 'big_laser', 400, '1,3', 0, 1.00, NULL, 6000, 2000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 250, 100, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(404, 'gauss_canyon', 400, '1,3', 0, 1.00, NULL, 20000, 15000, 2000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1100, 200, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(405, 'ionic_canyon', 400, '1,3', 0, 1.00, NULL, 2000, 6000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 150, 500, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(406, 'buster_canyon', 400, '1,3', 0, 1.00, NULL, 50000, 50000, 30000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 3000, 300, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(212, 'solar_satellite', 200, '1,3', 0, 1.00, NULL, 0, 2000, 500, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, 0, 0, 0, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, '((($build_temp + 160) / 6) * (0.1 * $build_level_factor) * $build_level)', NULL, NULL, NULL, NULL),
+(213, 'destroyer', 200, '1,3', 0, 1.00, NULL, 60000, 50000, 15000, 0, 0, 1000, 1000, 3, 5000, 5000, NULL, NULL, NULL, NULL, 2000, 2000, 500, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(214, 'death_star', 200, '1,3', 0, 1.00, NULL, 5000000, 4000000, 1000000, 0, 0, 1, 1, 3, 200, 200, NULL, NULL, NULL, NULL, 1000000, 200000, 50000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(215, 'battle_cruiser', 200, '1,3', 0, 1.00, NULL, 30000, 40000, 15000, 0, 0, 250, 250, 3, 10000, 10000, NULL, NULL, NULL, NULL, 750, 700, 400, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(216, 'black_moon', 200, '1,3', 0, 1.00, NULL, 8000000, 2000000, 1500000, 0, 0, 250, 250, 3, 900, 900, NULL, NULL, NULL, NULL, 15000000, 150000, 70000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(217, 'ev_transporter', 200, '1,3', 0, 1.00, NULL, 35000, 20000, 1500, 0, 0, 90, 90, 3, 6000, 6000, NULL, NULL, NULL, NULL, 400000000, 50, 120, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(218, 'star_crasher', 200, '1,3', 0, 1.00, NULL, 275000000, 130000000, 60000000, 0, 0, 10000, 10000, 3, 10, 10, NULL, NULL, NULL, NULL, 50000000, 35000000, 2000000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(219, 'giga_recycler', 200, '1,3', 0, 1.00, NULL, 1000000, 600000, 200000, 0, 0, 300, 300, 3, 7500, 7500, NULL, NULL, NULL, NULL, 200000000, 1, 1000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(220, 'dm_ship', 200, '1,3', 0, 1.00, NULL, 6000000, 7000000, 3000000, 0, 0, 100000, 100000, 3, 100, 100, NULL, NULL, NULL, NULL, 6000000, 5, 50000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(401, 'rocket_launcher', 400, '1,3', 0, 1.00, NULL, 2000, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 80, 20, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(402, 'light_laser', 400, '1,3', 0, 1.00, NULL, 1500, 500, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 100, 25, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(403, 'heavy_laser', 400, '1,3', 0, 1.00, NULL, 6000, 2000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 250, 100, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(404, 'gauss_cannon', 400, '1,3', 0, 1.00, NULL, 20000, 15000, 2000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1100, 200, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(405, 'ion_cannon', 400, '1,3', 0, 1.00, NULL, 2000, 6000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 150, 500, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(406, 'plasma_turret', 400, '1,3', 0, 1.00, NULL, 50000, 50000, 30000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 3000, 300, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (407, 'small_protection_shield', 400, '1,3', 1, 1.00, NULL, 10000, 10000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 2000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (408, 'big_protection_shield', 400, '1,3', 1, 1.00, NULL, 50000, 50000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 10000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (409, 'planet_protector', 401, '1,3', 1, 1.00, NULL, 10000000, 5000000, 2500000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 1000000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(410, 'graviton_canyon', 401, '1,3', 0, 1.00, NULL, 15000000, 15000000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 500000, 80000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(410, 'graviton_cannon', 401, '1,3', 0, 1.00, NULL, 15000000, 15000000, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 500000, 80000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (411, 'orbital_station', 401, '1,3', 1, 1.00, NULL, 5000000000, 2000000000, 500000000, 1000000, 10000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 400000000, 2000000000, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (502, 'interceptor_misil', 500, '1,3', 0, 1.00, NULL, 8000, 0, 2000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 1, 1, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (503, 'interplanetary_misil', 500, '1,3', 0, 1.00, NULL, 12500, 2500, 10000, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 12000, 1, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(601, 'rpg_geologue', 600, '1,3', 0, 1.00, 20, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(602, 'rpg_amiral', 600, '1,3', 0, 1.00, 20, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.05, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(603, 'rpg_ingenieur', 600, '1,3', 0, 1.00, 10, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(604, 'rpg_technocrate', 600, '1,3', 0, 1.00, 10, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, -0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(605, 'rpg_constructeur', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(606, 'rpg_scientifique', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(607, 'rpg_stockeur', 600, '1,3', 0, 1.00, 2, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.50, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(608, 'rpg_defenseur', 600, '1,3', 0, 1.00, 2, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, -0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(601, 'rpg_geologist', 600, '1,3', 0, 1.00, 20, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(602, 'rpg_admiral', 600, '1,3', 0, 1.00, 20, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.05, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(603, 'rpg_engineer', 600, '1,3', 0, 1.00, 10, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.05, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(604, 'rpg_technocrat', 600, '1,3', 0, 1.00, 10, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, -0.05, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(605, 'rpg_constructor', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(606, 'rpg_scientist', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(607, 'rpg_stocker', 600, '1,3', 0, 1.00, 2, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.50, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(608, 'rpg_defender', 600, '1,3', 0, 1.00, 2, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, -0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (609, 'rpg_bunker', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (610, 'rpg_espion', 600, '1,3', 0, 1.00, 2, 0, 0, 0, 0, 5000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.35, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(611, 'rpg_commandant', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 15000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(612, 'rpg_destructeur', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(611, 'rpg_commander', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 15000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(612, 'rpg_destructor', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (613, 'rpg_general', 600, '1,3', 0, 1.00, 3, 0, 0, 0, 0, 5000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(614, 'rpg_raideur', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(615, 'rpg_empereur', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 15000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(614, 'rpg_raider', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(615, 'rpg_emperor', 600, '1,3', 0, 1.00, 1, 0, 0, 0, 0, 15000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (701, 'dm_attack', 700, '1,3', 0, 1.00, NULL, 0, 0, 0, 0, 1500, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 86400, 0.10, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (702, 'dm_defensive', 700, '1,3', 0, 1.00, NULL, 0, 0, 0, 0, 1500, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 86400, 0.00, 0.00, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (703, 'dm_buildtime', 700, '1,3', 0, 1.00, NULL, 0, 0, 0, 0, 750, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 86400, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -1226,7 +1321,10 @@ INSERT INTO `%PREFIX%vars` (`elementID`, `name`, `class`, `onPlanetType`, `onePe
 (706, 'dm_researchtime', 700, '1,3', 0, 1.00, NULL, 0, 0, 0, 0, 1250, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 86400, 0.00, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (707, 'dm_fleettime', 700, '1,3', 0, 1.00, NULL, 0, 0, 0, 0, 3000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 86400, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, -0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
-INSERT INTO `%PREFIX%vars_rapidfire` (`elementID`, `rapidfireID`, `shoots`) VALUES
+INSERT INTO `%PREFIX%vars_default`
+SELECT * FROM `%PREFIX%vars`;
+
+INSERT INTO `%PREFIX%vars_rapidfire` (`element_id`, `rapidfire_id`, `shoots`) VALUES
 (202, 210, 5),
 (202, 212, 5),
 (203, 210, 5),
@@ -1325,7 +1423,10 @@ INSERT INTO `%PREFIX%vars_rapidfire` (`elementID`, `rapidfireID`, `shoots`) VALU
 (220, 210, 5),
 (220, 212, 5);
 
-INSERT INTO `%PREFIX%vars_requriements` (`elementID`, `requireID`, `requireLevel`) VALUES
+INSERT INTO `%PREFIX%vars_rapidfire_default`
+SELECT * FROM `%PREFIX%vars_rapidfire`;
+
+INSERT INTO `%PREFIX%vars_requirements` (`element_id`, `require_id`, `require_level`) VALUES
 (6, 14, 20),
 (6, 31, 22),
 (6, 15, 4),
@@ -1510,6 +1611,9 @@ INSERT INTO `%PREFIX%vars_requriements` (`elementID`, `requireID`, `requireLevel
 (614, 613, 3),
 (615, 614, 1),
 (615, 609, 1);
+
+INSERT INTO `%PREFIX%vars_requirements_default`
+SELECT * FROM `%PREFIX%vars_requirements`;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

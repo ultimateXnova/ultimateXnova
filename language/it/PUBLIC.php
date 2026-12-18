@@ -27,6 +27,7 @@ $LNG['siteTitleBanList'] = "Sala vietata";
 $LNG['siteTitleBattleHall'] = "Sala della battaglia";
 $LNG['siteTitleRules'] = "Regole";
 $LNG['siteTitleNews'] = "Notizie";
+$LNG['siteTitleDisclaimer'] = "Contatti";
 $LNG['siteTitleDisclamer'] = "Contatti";
 $LNG['siteTitleLostPassword'] = "Password dimenticata?";
 
@@ -42,6 +43,7 @@ $LNG['menu_register'] = "Registrazione";
 
 // Seleziona l'universo
 $LNG['chose_a_uni'] = "Scegli l'Universo";
+$LNG['universe'] = 'Universe';
 $LNG['universo'] = "Universo";
 $LNG['uni_closed'] = " (chiuso)";
 
@@ -59,6 +61,14 @@ $LNG['login_error_2'] = "La password non è stata inserita!";
 $LNG['login_error_3'] = "Utente non trovato!";
 $LNG['login_error_4'] = "ReCaptcha non è corretto!";
 $LNG['login_error_5'] = "La password inserita è sbagliata!";
+$LNG['log_err_0'] = "id is unset.";
+$LNG['log_err_1'] = "Wrong csrf, refresh the page and try again.";
+$LNG['log_err_2'] = "Password is empty.";
+$LNG['log_err_3'] = "Mail is empty.";
+$LNG['log_err_4'] = "Login data not found !";
+$LNG['log_err_5'] = "Wrong data, verification is failed.";
+$LNG['log_err_6'] = "Login captcha is wrong.";
+$LNG['log_suc_1'] = "Success.";
 
 $LNG['login_email'] = "Indirizzo e-mail";
 $LNG['loginHeader'] = "Accedi";
@@ -68,6 +78,7 @@ $LNG['loginButton'] = "Accedi";
 $LNG['loginInfo'] = "Con il login accetto %s.";
 $LNG['loginWelcome'] = "Benvenuto in %s";
 $LNG['loginServerDesc'] = "%s è un gioco di strategia spaziale basato su testo. Conquista pianeti, costruisci la tua flotta e combatti contro altri giocatori. <br><b>OpenSource e Free2Play!</b>";
+$LNG['auth_google_btn_text'] = "Continue with Google.";
 
 // Registrati
 $LNG['registerFacebookAccount'] = "Account Facebook";
@@ -91,6 +102,24 @@ $LNG['registerRulesDesc'] = "Sono d'accordo con %s";
 
 $LNG['registerBack'] = "Indietro";
 $LNG['registerNext'] = "Avanti";
+$LNG['reg_err_1'] = 'Game is disabled, you cannot register at the moment.';
+$LNG['reg_err_2'] = "La registrazione in questo universo è chiusa.!";
+$LNG['reg_err_3'] = "Hai selezionato una domanda segreta sbagliata!";
+$LNG['reg_err_4'] = "La risposta alla domanda segreta non può essere vuota!";
+$LNG['reg_err_5'] = "La risposta alla domanda segreta non può essere più lunga di 64 caratteri!";
+$LNG['reg_err_6'] = 'You must enter an username!';
+$LNG['reg_err_7'] = "Il tuo nome utente deve essere composto da numeri, lettere, spazi, _, -, . soltanto!";
+$LNG['reg_err_8'] = "La password deve contenere almeno %s caratteri!";
+$LNG['reg_err_9'] = 'The password is too long';
+$LNG['reg_err_10'] = "Indirizzo e-mail non valido!";
+$LNG['reg_err_11'] = 'E-mail cannot be empty.';
+$LNG['reg_err_12'] = 'E-mail is too long.';
+$LNG['reg_err_13'] = "Devi accettare le regole!";
+$LNG['reg_err_14'] = 'Wrong csrf, refresh the page and try again.';
+$LNG['reg_err_15'] = "Il nome utente è già in uso!";
+$LNG['reg_err_16'] = "L'indirizzo e-mail è già registrato!";
+$LNG['reg_err_17'] = 'Wrong recaptcha';
+$LNG['reg_err_18'] = 'Modified or wrong universe input by form, please refresh the page and try again';
 
 $LNG['registerErrorUniClosed'] = "La registrazione in questo universo è chiusa.!";
 $LNG['registerErrorUsernameEmpty'] = "Devi inserire un nome utente!";
@@ -104,6 +133,14 @@ $LNG['registerErrorMailSame'] = "Hai specificato 2 indirizzi email diversi!";
 $LNG['registerErrorMailExist'] = "L'indirizzo e-mail è già registrato!";
 $LNG['registerErrorRules'] = "Devi accettare le regole!";
 $LNG['registerErrorCaptcha'] = "Il codice di sicurezza non è corretto!";
+$LNG['reg_suc_1'] = 'Thank you for the registration. Check your email to verify your account.';
+$LNG['reg_suc_2'] = 'Your account is waiting for verification, new mail has been sent!';
+$LNG['registerMailVerifyTitle'] = "Attivazione della registrazione sul gioco: %s";
+$LNG['registerMailVerifyError'] = "Impossibile inviare la mail: %s";
+$LNG['reg_complete_mail_title'] = "Benvenuto in %s!";
+$LNG['reg_welcome_msg_sender'] = "Amministratore";
+$LNG['reg_welcome_msg_subject'] = "Benvenuto";
+$LNG['reg_welcome_msg_text'] = "Benvenuto in %s! Per prima cosa costruisci una centrale solare, perché l'energia è necessaria per la produzione delle materie prime. Per costruirne uno, fai clic con il pulsante sinistro del mouse nel menu \"edifici\". Quindi costruisci il quarto edificio dall'alto. </br> Quando hai energia, puoi iniziare a costruire miniere. Vai agli edifici nel menu e costruisci una miniera di metallo, seguita da una miniera di cristallo. </br></br>Per poter costruire navi devi avere un cantiere navale. Per vedere cosa è necessario per sbloccare quell'edificio puoi dare un'occhiata a \"Tecnologie\" nel menu a sinistra.</br>Se hai altre domande puoi guardare la guida per principianti, il nostro forum o aprire un ticket di supporto. </br></br> Il team ti augura buon divertimento nell'esplorazione dell'universo!";
 
 $LNG['registerMailVertifyTitle'] = "Attivazione della registrazione sul gioco: %s";
 $LNG['registerMailVertifyError'] = "Impossibile inviare la mail: %s";
@@ -127,6 +164,8 @@ $LNG['registerSecretQuestionArray'] = array(
  5 => "Qual era la marca della tua prima macchina?",
  6 => "Qual era il tuo cibo preferito da bambino?"
 );
+$LNG['verify_no_user_found'] = "Richiesta non valida!";
+$LNG['verifyAdminMessage'] = "Il nome utente \"%s\" è stato abilitato!";
 $LNG['registerSecretQuestionError_1'] = "Hai selezionato una domanda segreta sbagliata!";
 $LNG['registerSecretQuestionError_2'] = "La risposta alla domanda segreta non può essere vuota!";
 $LNG['registerSecretQuestionError_3'] = "La risposta alla domanda segreta non può essere più lunga di 64 caratteri!";
@@ -182,3 +221,4 @@ $LNG['disclamerLabelAddress'] = "Indirizzo del gioco:";
 $LNG['disclamerLabelPhone'] = "Numero di telefono:";
 $LNG['disclamerLabelMail'] = "E-mail di supporto:";
 $LNG['disclamerLabelNotice'] = "Ulteriori informazioni";
+$LNG['bh_no_battles'] = "There are no battles yet.";

@@ -1,4 +1,5 @@
 <?php
+
 /**
 *  ultimateXnova
 *  based on 2moons by Jan-Otto Kröpke 2009-2016
@@ -16,6 +17,7 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-interface CronjobTask {
-	function run();
+interface CronjobTask
+{
+    public function run();
 }

@@ -1,0 +1,154 @@
+<?php
+
+/**
+*  ultimateXnova
+*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *
+ * For the full copyright and license information, please view the LICENSE
+ *
+ * @package ultimateXnova
+ * @author Jan-Otto Kröpke <slaver7@gmail.com>
+ * @copyright 2009 Lucky
+ * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
+ * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
+ * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
+ * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @link https://github.com/ultimateXnova/ultimateXnova
+ */
+
+class ShowVerifyPage extends AbstractLoginPage
+{
+    public static int $require_module = 0;
+
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    private function _activeUser(): array
+    {
+        global $LNG;
+
+        $validation_id = HTTP::_GP('i', 0);
+        $validation_key = HTTP::_GP('k', '');
+
+        $db = Database::get();
+
+        $sql = "SELECT * FROM %%USERS_VALID%%
+		WHERE validation_id	= :validation_id
+		AND validation_key	= :validation_key;";
+
+        $user_data = $db->selectSingle($sql, [
+            ':validation_id'  => $validation_id,
+            ':validation_key' => $validation_key,
+        ]);
+
+        if (empty($user_data))
+        {
+            $this->printMessage($LNG['verify_no_user_found']);
+        }
+
+        $config = Config::get();
+
+        $sql = "DELETE FROM %%USERS_VALID%% WHERE validation_id = :validation_id;";
+        $db->delete($sql, [
+            ':validation_id' => $validation_id,
+        ]);
+
+        list($user_id, $planet_id) = PlayerUtil::createPlayer(
+            $user_data['universe'],
+            $user_data['username'],
+            $user_data['password'],
+            $user_data['email'],
+            $user_data['language'],
+            0,
+            0,
+            0,
+            null,
+            0,
+            null,
+            $user_data['user_secret_question_id'],
+            $user_data['user_secret_question_answer']
+        );
+
+        if ($config->mail_active == 1)
+        {
+            require('includes/classes/Mail.php');
+            $mail_subject = sprintf(
+                $LNG['reg_complete_mail_title'],
+                $config->game_name,
+                Universe::current()
+            );
+            $mail_raw = $LNG->getTemplate('email_reg_done');
+            $mail_content = str_replace([
+                '{USERNAME}',
+                '{GAMENAME}',
+                '{GAMEMAIL}',
+            ], [
+                $user_data['username'],
+                $config->game_name.' - '.$config->uni_name,
+                $config->smtp_sendmail,
+            ], $mail_raw);
+
+            try
+            {
+                Mail::send(
+                    $user_data['email'],
+                    $user_data['username'],
+                    $mail_subject,
+                    $mail_content
+                );
+            }
+            catch (Exception $e)
+            {
+                // This mail is wayne.
+            }
+        }
+
+        if (!empty($user_data['referralID']))
+        {
+            $sql = "UPDATE %%USERS%% SET
+			`ref_id`	= :referralId,
+			`ref_bonus`	= 1
+			WHERE
+			`id`		= :user_id;";
+
+            $db->update($sql, [
+                ':referralId' => $user_data['referralID'],
+                ':user_id'    => $user_id,
+            ]);
+        }
+
+        $sender_name = $LNG['reg_welcome_msg_sender'];
+        $subject = $LNG['reg_welcome_msg_subject'];
+        $message = sprintf($LNG['reg_welcome_msg_text'], $config->game_name, $user_data['universe']);
+
+        PlayerUtil::sendMessage($user_id, 1, $sender_name, 1, $subject, $message, TIMESTAMP);
+
+        return [
+            'user_id'   => $user_id,
+            'userName'  => $user_data['username'],
+            'planet_id' => $planet_id,
+        ];
+    }
+
+    public function show(): void
+    {
+        $user_data = $this->_activeUser();
+
+        $session = Session::create();
+        $session->userId = (int) $user_data['user_id'];
+        $session->adminAccess = 0;
+        $session->save();
+
+        HTTP::redirectTo('game.php');
+    }
+
+    public function json(): void
+    {
+        global $LNG;
+        $user_data = $this->_activeUser();
+        $this->sendJSON(sprintf($LNG['verify_success'], $user_data['username']));
+    }
+}

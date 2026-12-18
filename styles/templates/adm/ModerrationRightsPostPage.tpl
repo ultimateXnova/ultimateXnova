@@ -1,7 +1,8 @@
+{block name="content"}
 <form action="" method="post">
 <input name="action" type="hidden" value="send">
 <input name="id_1" type="hidden" value="{$id}">
-{include file="overall_header.tpl"}
+
 <table class="table table-dark table-striped table-sm fs-12 w-50 my-5 mx-auto">
 <tr>
 	<th colspan="2">{$ad_authlevel_title}</th>
@@ -25,4 +26,4 @@
 {/foreach}
 <tr><td colspan="3"><input type="submit" value="{$button_submit}"></td></tr>
 </table>
-{include file="overall_footer.tpl"}
+{/block}
