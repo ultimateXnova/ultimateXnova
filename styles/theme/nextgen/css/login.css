@@ -81,10 +81,9 @@ body {
 
 
 .register-container {
-    max-width: 500px;
-    
-    margin: 0 auto;
-    margin-top: 5vh;
+    max-width: 520px;
+    margin: 5vh auto 110px;
+    padding: 28px;
 }
 
 
@@ -110,8 +109,7 @@ body {
     border-radius: 5px;
   }
   .logo {
-   
-    width: 300px;
+    width: 210px;
  }
 
   @media (max-width: 750px) {
@@ -120,8 +118,7 @@ body {
     }
 
     .logo {
-   
-        width: 200px;
+        width: 150px;
      }
      .main-menu {
         padding: 30px !important;
@@ -282,43 +279,85 @@ select.ng-input option {
     text-decoration: underline;
 }
 
-/* buttons */
+/* buttons: sci-fi HUD panels with cut corners */
 .ng-btn {
+    --cut: 10px;
+    --edge: rgba(255, 128, 0, 0.55);
+    --fill-top: rgba(48, 50, 56, 0.95);
+    --fill-bottom: rgba(16, 17, 20, 0.95);
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 10px 16px;
-    font-family: var(--main-font-family);
-    font-size: 0.95rem;
+    padding: 12px 20px;
+    font-family: var(--secondary-font-family);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: #fff;
     text-align: center;
     text-decoration: none;
-    background-color: rgba(33, 37, 41, 0.9);
-    border: 1px solid var(--ng-line);
-    border-radius: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 0;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    background:
+        /* edge on the two cut corners */
+        linear-gradient(135deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        /* faint scanlines */
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, var(--fill-top), var(--fill-bottom));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     cursor: pointer;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+    transition: border-color 0.2s ease;
 }
-.ng-btn:hover, .ng-btn:focus-visible {
+.ng-btn > * {
+    position: relative;
+}
+.ng-btn img {
+    filter: none;
+}
+.ng-btn:hover, .ng-btn:focus, .ng-btn:focus-visible, .ng-btn:active {
     color: #fff;
-    border-color: var(--ng-accent);
-    background-color: rgba(60, 40, 20, 0.9);
-    box-shadow: 0 0 14px var(--ng-accent-soft);
+    text-decoration: none;
     outline: none;
 }
+.ng-btn:hover, .ng-btn:focus-visible {
+    --edge: rgb(255, 150, 40);
+    --fill-top: rgba(64, 66, 72, 0.95);
+    --fill-bottom: rgba(28, 29, 33, 0.95);
+}
 .ng-btn:active {
-    transform: translateY(1px);
+    --fill-top: rgba(20, 21, 24, 0.95);
+    --fill-bottom: rgba(36, 38, 42, 0.95);
 }
 .ng-btn-primary {
+    --edge: rgba(255, 140, 20, 0.85);
+    --fill-top: rgba(140, 62, 0, 0.95);
+    --fill-bottom: rgba(70, 28, 0, 0.95);
     font-weight: 700;
-    letter-spacing: 0.03em;
+}
+.ng-btn-primary:hover, .ng-btn-primary:focus-visible {
+    --edge: rgb(255, 175, 80);
+    --fill-top: rgba(170, 78, 0, 0.98);
+    --fill-bottom: rgba(88, 36, 0, 0.98);
+}
+.ng-btn-primary:active {
+    --fill-top: rgba(70, 28, 0, 0.98);
+    --fill-bottom: rgba(120, 52, 0, 0.98);
 }
 .ng-btn-social {
     margin-top: 10px;
-    background-color: var(--ng-glass);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
 }
-
+.ng-btn[disabled], .ng-btn.is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
 .ng-divider {
     display: flex;
     align-items: center;
@@ -428,5 +467,233 @@ select.ng-input option {
     }
     .login-footer .footer-sep {
         display: none;
+    }
+}
+
+/* ---------- Logo ---------- */
+.logo-link {
+    display: inline-block;
+    padding: 6px 0;
+    line-height: 0;
+}
+.logo-link img.logo {
+    max-width: none;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.logo-link:hover img.logo, .logo-link:focus-visible img.logo {
+    transform: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 128, 0, 0.6));
+}
+.logo-link:focus-visible {
+    outline: none;
+}
+
+/* ---------- Forms (register) ---------- */
+.ng-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.ng-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.ng-label {
+    font-family: var(--secondary-font-family);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+}
+.ng-hint {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.55);
+}
+.ng-check-rules {
+    align-items: flex-start;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+.ng-check-rules input {
+    margin-top: 2px;
+    flex: 0 0 auto;
+}
+.ng-check a, .ng-card a, .ng-rules a {
+    color: var(--ng-accent);
+}
+.ng-alert-success {
+    background-color: rgba(10, 70, 30, 0.65);
+    border-color: rgba(80, 220, 120, 0.5);
+}
+select.ng-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.7) 50%), linear-gradient(135deg, rgba(255, 255, 255, 0.7) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+/* ---------- Content pages (news, rules) ---------- */
+.ng-page {
+    max-width: 900px;
+    margin: 4vh auto 110px;
+    text-align: left;
+}
+.ng-page-title {
+    position: relative;
+    margin: 0 0 22px;
+    padding-bottom: 10px;
+    font-family: var(--secondary-font-family);
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.ng-page-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    height: 2px;
+    background: var(--ng-accent);
+    box-shadow: 0 0 8px var(--ng-accent);
+}
+.ng-card {
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 0.92rem;
+    border-left: 2px solid rgba(255, 128, 0, 0.6);
+}
+.ng-card-title {
+    margin: 0 0 4px;
+    font-family: var(--secondary-font-family);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+}
+.ng-card-meta {
+    margin-bottom: 14px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+.ng-card-meta .bi {
+    color: var(--ng-accent);
+}
+.ng-card-body p:last-child {
+    margin-bottom: 0;
+}
+.ng-card-empty {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+.ng-card-empty .bi {
+    font-size: 1.8rem;
+    color: var(--ng-accent);
+}
+.ng-card-empty p {
+    margin: 0;
+}
+.ng-rules h1, .ng-rules h2, .ng-rules h3 {
+    margin: 28px 0 10px;
+    padding-left: 12px;
+    font-family: var(--secondary-font-family);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    border-left: 3px solid var(--ng-accent);
+}
+.ng-rules > :first-child {
+    margin-top: 0;
+}
+.ng-rules p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 750px) {
+    .register-container {
+        margin-top: 20px;
+        padding: 20px;
+    }
+    .ng-page {
+        margin-top: 20px;
+    }
+    .ng-page-title {
+        font-size: 1.8rem;
+    }
+    .ng-card {
+        padding: 18px;
+    }
+}
+
+/* ---------- Top menu: HUD hover ---------- */
+.menu-container .uk-navbar-nav > li > a {
+    position: relative;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+/* corner brackets */
+.menu-container .uk-navbar-nav > li > a::before {
+    content: "";
+    position: absolute;
+    inset: 22% -10px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.15);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    background:
+        linear-gradient(var(--ng-accent), var(--ng-accent)) top left / 8px 1px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) top left / 1px 8px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) top right / 8px 1px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) top right / 1px 8px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) bottom left / 8px 1px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) bottom left / 1px 8px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) bottom right / 8px 1px no-repeat,
+        linear-gradient(var(--ng-accent), var(--ng-accent)) bottom right / 1px 8px no-repeat;
+}
+/* thin line that opens from the centre */
+.menu-container .uk-navbar-nav > li > a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    width: 0;
+    height: 1px;
+    background: var(--ng-accent);
+    box-shadow: 0 0 6px var(--ng-accent);
+    transform: translateX(-50%);
+    transition: width 0.25s ease;
+    pointer-events: none;
+}
+.menu-container .uk-navbar-nav > li > a:hover,
+.menu-container .uk-navbar-nav > li > a:focus-visible {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 128, 0, 0.7);
+    outline: none;
+}
+.menu-container .uk-navbar-nav > li > a:hover::before,
+.menu-container .uk-navbar-nav > li > a:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+}
+.menu-container .uk-navbar-nav > li > a:hover::after,
+.menu-container .uk-navbar-nav > li > a:focus-visible::after,
+.menu-container .uk-navbar-nav > li > a.uk-active::after {
+    width: 60%;
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-container .uk-navbar-nav > li > a::before,
+    .menu-container .uk-navbar-nav > li > a::after {
+        transition: none;
     }
 }

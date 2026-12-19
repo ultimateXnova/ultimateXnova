@@ -38,7 +38,7 @@ class ShowNewsPage extends AbstractLoginPage
         $news_list = [];
         foreach ($news_data as $c_news)
         {
-            $newsList[] = [
+            $news_list[] = [
                 'title' => $c_news['title'],
                 'from'  => sprintf($LNG['news_from'], _date($LNG['php_tdformat'], $c_news['date']), $c_news['user']),
                 'text'  => makebr($c_news['text']),

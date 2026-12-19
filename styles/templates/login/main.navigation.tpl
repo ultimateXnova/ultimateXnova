@@ -3,7 +3,7 @@
 		<div class="uk-container">
 
 		<nav id="navbar" class="uk-navbar">
-			<div class="uk-navbar-left"><img class="logo" src="styles/resource/images/ultimatexnova.svg" alt="{$gameName}"/></div>
+			<div class="uk-navbar-left"><a class="logo-link" href="index.php" title="{$LNG.siteTitleIndex}"><img class="logo" src="styles/resource/images/ultimatexnova.svg" alt="{$gameName}"/></a></div>
 				<div class="uk-navbar-right">
 				<ul class="uk-navbar-nav">
 					<li class="menu-item">

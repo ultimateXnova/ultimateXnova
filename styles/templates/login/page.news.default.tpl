@@ -1,15 +1,18 @@
 {block name="title" prepend}{$LNG.siteTitleNews}{/block}
-{block name="content"}<h1>{$LNG.siteTitleNews}</h1>
-{foreach $news_list as $c_news}
-{if !$c_news@first}<hr>{/if}
-<div class="box-border dark-blur-bg box-shadow-large">
-    <h1 class="login-heading">{$c_news.title}</h1>
-    <div class="info">{$c_news.from}</div>
-    <br><div><p>{$c_news.text}</p></div>
+{block name="content"}
+<div class="ng-page">
+	<h1 class="ng-page-title">{$LNG.siteTitleNews}</h1>
+	{foreach $news_list as $c_news}
+		<article class="ng-card box-border dark-blur-bg box-shadow-large">
+			<h2 class="ng-card-title">{$c_news.title}</h2>
+			<div class="ng-card-meta"><i class="bi bi-broadcast" aria-hidden="true"></i> {$c_news.from}</div>
+			<div class="ng-card-body">{$c_news.text}</div>
+		</article>
+	{foreachelse}
+		<div class="ng-card ng-card-empty box-border dark-blur-bg box-shadow-large">
+			<i class="bi bi-inbox" aria-hidden="true"></i>
+			<p>{$LNG.news_does_not_exist}</p>
+		</div>
+	{/foreach}
 </div>
-    {foreachelse}
-<div class="box-border dark-blur-bg box-shadow-large">
-    <h1 class="login-heading">{$LNG.news_does_not_exist}</h1>
-</div>
-{/foreach}
 {/block}
