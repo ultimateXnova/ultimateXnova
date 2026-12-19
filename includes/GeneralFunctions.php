@@ -186,14 +186,17 @@ function get_timezone_selector(): array
     $timezones = [];
     $timezone_identifiers = DateTimeZone::listIdentifiers();
 
+    // All regions, incl. Africa, Antarctica and Australia (Oceania = Australia + Pacific), plus UTC.
     foreach ($timezone_identifiers as $value)
     {
-        if (preg_match('/^(America|Antartica|Arctic|Asia|Atlantic|Europe|Indian|Pacific)\//', $value))
+        $ex = explode('/', $value); //obtain continent,city
+        if (!isset($ex[1]))
         {
-            $ex = explode('/', $value); //obtain continent,city
-            $city = isset($ex[2]) ? $ex[1] . ' - ' . $ex[2] : $ex[1]; //in case a timezone has more than one
-            $timezones[$ex[0]][$value] = str_replace('_', ' ', $city);
+            $timezones[$value][$value] = $value; // UTC
+            continue;
         }
+        $city = isset($ex[2]) ? $ex[1] . ' - ' . $ex[2] : $ex[1]; //in case a timezone has more than one
+        $timezones[$ex[0]][$value] = str_replace('_', ' ', $city);
     }
     return $timezones;
 }
