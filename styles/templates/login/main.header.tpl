@@ -2,7 +2,7 @@
 <html lang="{$lang}" class="no-js">
 <head>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	{assign var="REV" value="1.0.0.17" nocache}
+	{assign var="REV" value="1.0.0.19" nocache}
 
 	<!-- Bootstrap 5 - No IE support -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"

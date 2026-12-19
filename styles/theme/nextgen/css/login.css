@@ -265,10 +265,45 @@ select.ng-input option {
     user-select: none;
 }
 .ng-check input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--ng-accent);
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    background-color: var(--ng-glass);
+    border: 1px solid rgba(255, 128, 0, 0.55);
+    border-radius: 3px;
     cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ng-check input::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 11px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+}
+.ng-check:hover input {
+    border-color: rgb(255, 150, 40);
+}
+.ng-check input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ng-accent-soft);
+}
+.ng-check input:checked {
+    background-color: var(--ng-accent);
+    border-color: rgb(255, 150, 40);
+    box-shadow: 0 0 8px var(--ng-accent-soft);
+}
+.ng-check input:checked::after {
+    transform: rotate(45deg) scale(1);
 }
 .ng-link {
     color: rgba(255, 255, 255, 0.75);
@@ -283,8 +318,10 @@ select.ng-input option {
 .ng-btn {
     --cut: 10px;
     --edge: rgba(255, 128, 0, 0.55);
-    --fill-top: rgba(48, 50, 56, 0.95);
-    --fill-bottom: rgba(16, 17, 20, 0.95);
+    --fill-top: rgba(52, 55, 62, 0.95);
+    --fill-mid: rgba(30, 32, 37, 0.95);
+    --fill-bottom: rgba(14, 15, 18, 0.95);
+    --mark: rgba(255, 160, 60, 0.6);
     position: relative;
     overflow: hidden;
     display: inline-flex;
@@ -307,10 +344,19 @@ select.ng-input option {
         /* edge on the two cut corners */
         linear-gradient(135deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
         linear-gradient(315deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        /* HUD corner marks on the two square corners */
+        linear-gradient(var(--mark), var(--mark)) top 3px right 3px / 7px 1px no-repeat,
+        linear-gradient(var(--mark), var(--mark)) top 3px right 3px / 1px 7px no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom 3px left 3px / 7px 1px no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom 3px left 3px / 1px 7px no-repeat,
+        /* light edge along the top */
+        linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.28) 50%, transparent 92%) top / 100% 1px no-repeat,
+        /* soft sheen on the upper half */
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%),
         /* faint scanlines */
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
-        linear-gradient(180deg, var(--fill-top), var(--fill-bottom));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, var(--fill-top) 0%, var(--fill-mid) 55%, var(--fill-bottom) 100%);
+    box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.25);
     cursor: pointer;
     transition: border-color 0.2s ease;
 }
@@ -327,27 +373,36 @@ select.ng-input option {
 }
 .ng-btn:hover, .ng-btn:focus-visible {
     --edge: rgb(255, 150, 40);
-    --fill-top: rgba(64, 66, 72, 0.95);
-    --fill-bottom: rgba(28, 29, 33, 0.95);
+    --mark: rgb(255, 190, 110);
+    --fill-top: rgba(66, 69, 77, 0.95);
+    --fill-mid: rgba(40, 42, 48, 0.95);
+    --fill-bottom: rgba(22, 23, 27, 0.95);
 }
 .ng-btn:active {
-    --fill-top: rgba(20, 21, 24, 0.95);
-    --fill-bottom: rgba(36, 38, 42, 0.95);
+    --fill-top: rgba(18, 19, 22, 0.95);
+    --fill-mid: rgba(26, 28, 32, 0.95);
+    --fill-bottom: rgba(38, 40, 45, 0.95);
 }
 .ng-btn-primary {
     --edge: rgba(255, 140, 20, 0.85);
-    --fill-top: rgba(140, 62, 0, 0.95);
-    --fill-bottom: rgba(70, 28, 0, 0.95);
+    --mark: rgba(255, 210, 150, 0.8);
+    --fill-top: rgba(168, 78, 4, 0.95);
+    --fill-mid: rgba(112, 48, 2, 0.95);
+    --fill-bottom: rgba(62, 24, 0, 0.95);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
     font-weight: 700;
 }
 .ng-btn-primary:hover, .ng-btn-primary:focus-visible {
     --edge: rgb(255, 175, 80);
-    --fill-top: rgba(170, 78, 0, 0.98);
-    --fill-bottom: rgba(88, 36, 0, 0.98);
+    --mark: #fff;
+    --fill-top: rgba(196, 94, 8, 0.98);
+    --fill-mid: rgba(134, 58, 4, 0.98);
+    --fill-bottom: rgba(76, 30, 0, 0.98);
 }
 .ng-btn-primary:active {
-    --fill-top: rgba(70, 28, 0, 0.98);
-    --fill-bottom: rgba(120, 52, 0, 0.98);
+    --fill-top: rgba(62, 24, 0, 0.98);
+    --fill-mid: rgba(96, 40, 2, 0.98);
+    --fill-bottom: rgba(130, 58, 4, 0.98);
 }
 .ng-btn-social {
     margin-top: 10px;
