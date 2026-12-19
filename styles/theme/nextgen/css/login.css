@@ -81,7 +81,7 @@ body {
 
 
 .register-container {
-    max-width: 520px;
+    max-width: 680px;
     margin: 5vh auto 110px;
     padding: 28px;
 }
@@ -314,14 +314,21 @@ select.ng-input option {
     text-decoration: underline;
 }
 
+/* custom properties that the buttons animate on hover */
+@property --ng-glow { syntax: "<color>"; inherits: false; initial-value: rgba(255, 128, 0, 0); }
+@property --edge { syntax: "<color>"; inherits: false; initial-value: rgba(255, 128, 0, 0.55); }
+@property --fill-top { syntax: "<color>"; inherits: false; initial-value: rgba(52, 55, 62, 0.95); }
+@property --fill-mid { syntax: "<color>"; inherits: false; initial-value: rgba(30, 32, 37, 0.95); }
+@property --fill-bottom { syntax: "<color>"; inherits: false; initial-value: rgba(14, 15, 18, 0.95); }
+
 /* buttons: sci-fi HUD panels with cut corners */
 .ng-btn {
     --cut: 10px;
     --edge: rgba(255, 128, 0, 0.55);
+    --line: rgba(255, 255, 255, 0.14);
     --fill-top: rgba(52, 55, 62, 0.95);
     --fill-mid: rgba(30, 32, 37, 0.95);
     --fill-bottom: rgba(14, 15, 18, 0.95);
-    --mark: rgba(255, 160, 60, 0.6);
     position: relative;
     overflow: hidden;
     display: inline-flex;
@@ -337,20 +344,21 @@ select.ng-input option {
     color: #fff;
     text-align: center;
     text-decoration: none;
-    border: 1px solid var(--edge);
+    border: 1px solid var(--line);
     border-radius: 0;
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    /* The clip area reaches 1px beyond the box on every side: Firefox otherwise
+       cuts off the 1px border at fractional positions. The diagonals stay the same. */
+    clip-path: polygon(calc(var(--cut) + 1px) -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% - var(--cut) - 1px),
+        calc(100% - var(--cut) - 1px) calc(100% + 1px), -1px calc(100% + 1px), -1px calc(var(--cut) + 1px));
     background:
         /* edge on the two cut corners */
-        linear-gradient(135deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
-        linear-gradient(315deg, transparent 50%, var(--edge) 50%, var(--edge) calc(50% + 1.5px), transparent calc(50% + 1.5px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
-        /* HUD corner marks on the two square corners */
-        linear-gradient(var(--mark), var(--mark)) top 3px right 3px / 7px 1px no-repeat,
-        linear-gradient(var(--mark), var(--mark)) top 3px right 3px / 1px 7px no-repeat,
-        linear-gradient(var(--mark), var(--mark)) bottom 3px left 3px / 7px 1px no-repeat,
-        linear-gradient(var(--mark), var(--mark)) bottom 3px left 3px / 1px 7px no-repeat,
-        /* light edge along the top */
-        linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.28) 50%, transparent 92%) top / 100% 1px no-repeat,
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        /* 1px accents continuing the cut corners, same colour as the diagonals */
+        linear-gradient(90deg, var(--edge), rgba(255, 128, 0, 0)) top 0 left calc(var(--cut) + 1px) / 70px 1px no-repeat border-box,
+        linear-gradient(270deg, var(--edge), rgba(255, 128, 0, 0)) bottom 0 right calc(var(--cut) + 1px) / 70px 1px no-repeat border-box,
+        /* soft orange shimmer from below, fades in on hover */
+        radial-gradient(120% 90% at 50% 120%, var(--ng-glow), transparent 70%),
         /* soft sheen on the upper half */
         linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%),
         /* faint scanlines */
@@ -358,7 +366,48 @@ select.ng-input option {
         linear-gradient(180deg, var(--fill-top) 0%, var(--fill-mid) 55%, var(--fill-bottom) 100%);
     box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.25);
     cursor: pointer;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.3s ease, --ng-glow 0.35s ease, --fill-top 0.3s ease, --fill-mid 0.3s ease, --fill-bottom 0.3s ease, --edge 0.3s ease;
+}
+/* hover animation: the edges "charge up" in opposite directions (top from the right, bottom from the left) */
+.ng-btn::before, .ng-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 128, 0, 0) 0%, rgb(255, 170, 70) 85%, #fff 100%);
+    box-shadow: 0 0 8px rgba(255, 140, 20, 0.8);
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+}
+.ng-btn::before {
+    top: 0;
+    background: linear-gradient(270deg, rgba(255, 128, 0, 0) 0%, rgb(255, 170, 70) 85%, #fff 100%);
+    transform-origin: right center;
+}
+.ng-btn::after {
+    bottom: 0;
+}
+.ng-btn:hover::before, .ng-btn:focus-visible::before {
+    animation: ngCharge 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.ng-btn:hover::after, .ng-btn:focus-visible::after {
+    animation: ngCharge 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s forwards;
+}
+@keyframes ngCharge {
+    0%   { transform: scaleX(0); opacity: 1; }
+    70%  { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ng-btn:hover::before, .ng-btn:focus-visible::before,
+    .ng-btn:hover::after, .ng-btn:focus-visible::after {
+        animation: none;
+        transform: scaleX(1);
+        opacity: 1;
+    }
 }
 .ng-btn > * {
     position: relative;
@@ -372,8 +421,9 @@ select.ng-input option {
     outline: none;
 }
 .ng-btn:hover, .ng-btn:focus-visible {
+    border-color: var(--edge);
     --edge: rgb(255, 150, 40);
-    --mark: rgb(255, 190, 110);
+    --ng-glow: rgba(255, 128, 0, 0.28);
     --fill-top: rgba(66, 69, 77, 0.95);
     --fill-mid: rgba(40, 42, 48, 0.95);
     --fill-bottom: rgba(22, 23, 27, 0.95);
@@ -385,7 +435,7 @@ select.ng-input option {
 }
 .ng-btn-primary {
     --edge: rgba(255, 140, 20, 0.85);
-    --mark: rgba(255, 210, 150, 0.8);
+    --line: rgba(255, 170, 90, 0.3);
     --fill-top: rgba(168, 78, 4, 0.95);
     --fill-mid: rgba(112, 48, 2, 0.95);
     --fill-bottom: rgba(62, 24, 0, 0.95);
@@ -393,8 +443,8 @@ select.ng-input option {
     font-weight: 700;
 }
 .ng-btn-primary:hover, .ng-btn-primary:focus-visible {
-    --edge: rgb(255, 175, 80);
-    --mark: #fff;
+    --edge: rgb(255, 190, 110);
+    --ng-glow: rgba(255, 170, 70, 0.45);
     --fill-top: rgba(196, 94, 8, 0.98);
     --fill-mid: rgba(134, 58, 4, 0.98);
     --fill-bottom: rgba(76, 30, 0, 0.98);
@@ -626,7 +676,6 @@ select.ng-input {
     margin-bottom: 20px;
     line-height: 1.7;
     font-size: 0.92rem;
-    border-left: 2px solid rgba(255, 128, 0, 0.6);
 }
 .ng-card-title {
     margin: 0 0 4px;
@@ -751,4 +800,174 @@ select.ng-input {
     .menu-container .uk-navbar-nav > li > a::after {
         transition: none;
     }
+}
+
+/* ---------- Content boxes: sci-fi panels ---------- */
+body.login .box-border.dark-blur-bg {
+    --pcut: 18px;
+    --pedge: rgba(255, 128, 0, 0.55);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    /* cut corners top left and bottom right, like the buttons (1px extra for Firefox) */
+    clip-path: polygon(calc(var(--pcut) + 1px) -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% - var(--pcut) - 1px),
+        calc(100% - var(--pcut) - 1px) calc(100% + 1px), -1px calc(100% + 1px), -1px calc(var(--pcut) + 1px));
+    background:
+        /* orange edge on the cut corners */
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--pedge) calc(50% - 0.71px), var(--pedge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--pcut) + 1px) calc(var(--pcut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--pedge) calc(50% - 0.71px), var(--pedge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--pcut) + 1px) calc(var(--pcut) + 1px) no-repeat border-box,
+        /* short glowing accents next to the cuts */
+        linear-gradient(90deg, var(--pedge), rgba(255, 128, 0, 0)) top 0 left calc(var(--pcut) + 1px) / 110px 1px no-repeat border-box,
+        linear-gradient(270deg, var(--pedge), rgba(255, 128, 0, 0)) bottom 0 right calc(var(--pcut) + 1px) / 110px 1px no-repeat border-box,
+        /* faint light along the top edge */
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 90px),
+        /* faint scanlines */
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, rgba(22, 24, 30, 0.72) 0%, rgba(0, 0, 0, 0.62) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ---------- Register: sections, two columns, hints on focus ---------- */
+.ng-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.ng-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 0;
+    font-family: var(--secondary-font-family);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ng-accent);
+}
+.ng-legend::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 128, 0, 0.55), rgba(255, 128, 0, 0));
+}
+.ng-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    align-items: start;
+}
+.ng-grid > .ng-form-row:only-child,
+.ng-grid > .ng-form-row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+.register-container .ng-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+/* long rules only for the field being filled in */
+.register-container .ng-hint {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+.register-container .ng-form-row:focus-within .ng-hint {
+    max-height: 6em;
+    opacity: 1;
+}
+.register-container .ng-check-rules {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 750px) {
+    .ng-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ---------- Footer: sci-fi panel, cut corner top right ---------- */
+body.login .login-footer {
+    --fcut: 14px;
+    --fedge: rgba(255, 128, 0, 0.55);
+    padding-right: calc(20px + var(--fcut));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(-1px -1px, calc(100% - var(--fcut) - 1px) -1px, calc(100% + 1px) calc(var(--fcut) + 1px), calc(100% + 1px) calc(100% + 1px), -1px calc(100% + 1px));
+    background:
+        /* orange diagonal on the cut corner */
+        linear-gradient(225deg, transparent calc(50% - 0.71px), var(--fedge) calc(50% - 0.71px), var(--fedge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top right / calc(var(--fcut) + 1px) calc(var(--fcut) + 1px) no-repeat,
+        /* 1px line continuing the diagonal to the left, fading out */
+        linear-gradient(270deg, var(--fedge), rgba(255, 128, 0, 0)) top 0 right calc(var(--fcut) + 1px) / 160px 1px no-repeat,
+        /* neutral top contour for the rest */
+        linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) top left / calc(100% - var(--fcut)) 1px no-repeat,
+        /* neutral right contour below the cut */
+        linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) bottom right / 1px calc(100% - var(--fcut)) no-repeat,
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, rgba(22, 24, 30, 0.78) 0%, rgba(0, 0, 0, 0.7) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+body.login .login-footer .footer-brand {
+    font-family: var(--secondary-font-family);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+body.login .login-footer .footer-version {
+    border-radius: 0;
+    border-color: rgba(255, 128, 0, 0.45);
+    clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+body.login .login-footer .footer-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 0;
+    background: rgba(255, 128, 0, 0.6);
+    transform: rotate(45deg);
+}
+@media (max-width: 750px) {
+    body.login .login-footer {
+        padding-right: 10px;
+        clip-path: none;
+    }
+}
+
+
+/* ---------- Body text in the secondary font (Rajdhani), as in the register form ---------- */
+body.login {
+    --main-font-family: "Rajdhani", sans-serif;
+    font-family: var(--secondary-font-family);
+}
+body.login .description-container,
+body.login .ng-card-body,
+body.login .ng-rules,
+body.login .ng-check,
+body.login .ng-alert,
+body.login .login-footer {
+    font-family: var(--secondary-font-family);
+    font-size: 1.08rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+body.login .description-container {
+    font-size: 1.15rem;
+}
+body.login .ng-input {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+}
+body.login .ng-hint,
+body.login .ng-card-meta {
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+}
+body.login .login-footer {
+    font-size: 0.98rem;
 }

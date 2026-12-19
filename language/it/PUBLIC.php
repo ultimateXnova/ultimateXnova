@@ -82,6 +82,8 @@ $LNG['auth_google_btn_text'] = "Continue with Google.";
 $LNG['loginRememberMe'] = 'Ricordami';
 $LNG['loginOr'] = 'oppure';
 $LNG['loginShowPassword'] = 'Mostra password';
+$LNG['registerSectionAccount'] = 'Dati di accesso';
+$LNG['registerSectionSecurity'] = 'Sicurezza dell\'account';
 $LNG['auth_discord_btn_text'] = 'Continua con Discord';
 
 // Registrati

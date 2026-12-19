@@ -70,62 +70,67 @@
 			<input type="hidden" name="universe" id="universe" value="{$UNI}">
 		{/if}
 
-		<div class="ng-form-row">
-			<label class="ng-label" for="username">{$LNG.registerUsername}</label>
-			<div class="ng-field">
-				<i class="bi bi-person" aria-hidden="true"></i>
-				<input type="text" class="ng-input" name="username" id="username" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false">
+		<fieldset class="ng-fieldset">
+			<legend class="ng-legend"><i class="bi bi-person-badge" aria-hidden="true"></i>{$LNG.registerSectionAccount}</legend>
+			<div class="ng-grid">
+				<div class="ng-form-row">
+					<label class="ng-label" for="username">{$LNG.registerUsername}</label>
+					<div class="ng-field">
+						<i class="bi bi-person" aria-hidden="true"></i>
+						<input type="text" class="ng-input" name="username" id="username" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false">
+					</div>
+					<small class="ng-hint">{$LNG.registerUsernameDesc}</small>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="email">{$LNG.registerEmail}</label>
+					<div class="ng-field">
+						<i class="bi bi-envelope" aria-hidden="true"></i>
+						<input type="email" class="ng-input" name="email" id="email" autocomplete="email">
+					</div>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="password">{$LNG.registerPassword}</label>
+					<div class="ng-field">
+						<i class="bi bi-lock" aria-hidden="true"></i>
+						<input type="password" class="ng-input" name="password" id="password" autocomplete="new-password">
+						<button type="button" class="ng-field-toggle" aria-label="{$LNG.loginShowPassword}" title="{$LNG.loginShowPassword}"
+							onclick="var p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.firstElementChild.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';">
+							<i class="bi bi-eye" aria-hidden="true"></i>
+						</button>
+					</div>
+					<small class="ng-hint">{$register_password_desc}</small>
+				</div>
+				{if count($languages) > 1}
+					<div class="ng-form-row">
+						<label class="ng-label" for="language">{$LNG.registerLanguage}</label>
+						<select class="ng-input" name="lang" id="language">
+							{html_options options=$languages selected=$lang}
+						</select>
+					</div>
+				{/if}
 			</div>
-			<small class="ng-hint">{$LNG.registerUsernameDesc}</small>
-		</div>
+		</fieldset>
 
-		<div class="ng-form-row">
-			<label class="ng-label" for="password">{$LNG.registerPassword}</label>
-			<div class="ng-field">
-				<i class="bi bi-lock" aria-hidden="true"></i>
-				<input type="password" class="ng-input" name="password" id="password" autocomplete="new-password">
-				<button type="button" class="ng-field-toggle" aria-label="{$LNG.loginShowPassword}" title="{$LNG.loginShowPassword}"
-					onclick="var p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.firstElementChild.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';">
-					<i class="bi bi-eye" aria-hidden="true"></i>
-				</button>
+		<fieldset class="ng-fieldset">
+			<legend class="ng-legend"><i class="bi bi-shield-lock" aria-hidden="true"></i>{$LNG.registerSectionSecurity}</legend>
+			<div class="ng-grid">
+				<div class="ng-form-row">
+					<label class="ng-label" for="secretQuestion">{$LNG.registerSecretQuestionText}</label>
+					<select id="secretQuestion" class="ng-input" name="secretQuestion">
+						{foreach $LNG.registerSecretQuestionArray as $id => $currentQuestion}
+							<option value="{$id}">{$currentQuestion}</option>
+						{/foreach}
+					</select>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="secretQuestionAnswer">{$LNG.registerSecretQuestionAnswerText}</label>
+					<div class="ng-field">
+						<i class="bi bi-key" aria-hidden="true"></i>
+						<input id="secretQuestionAnswer" type="text" class="ng-input" name="secretQuestionAnswer" autocomplete="off">
+					</div>
+				</div>
 			</div>
-			<small class="ng-hint">{$register_password_desc}</small>
-		</div>
-
-		<div class="ng-form-row">
-			<label class="ng-label" for="email">{$LNG.registerEmail}</label>
-			<div class="ng-field">
-				<i class="bi bi-envelope" aria-hidden="true"></i>
-				<input type="email" class="ng-input" name="email" id="email" autocomplete="email">
-			</div>
-			<small class="ng-hint">{$LNG.registerEmailDesc}</small>
-		</div>
-
-		<div class="ng-form-row">
-			<label class="ng-label" for="secretQuestion">{$LNG.registerSecretQuestionText}</label>
-			<select id="secretQuestion" class="ng-input" name="secretQuestion">
-				{foreach $LNG.registerSecretQuestionArray as $id => $currentQuestion}
-					<option value="{$id}">{$currentQuestion}</option>
-				{/foreach}
-			</select>
-		</div>
-
-		<div class="ng-form-row">
-			<label class="ng-label" for="secretQuestionAnswer">{$LNG.registerSecretQuestionAnswerText}</label>
-			<div class="ng-field">
-				<i class="bi bi-key" aria-hidden="true"></i>
-				<input id="secretQuestionAnswer" type="text" class="ng-input" name="secretQuestionAnswer" autocomplete="off">
-			</div>
-		</div>
-
-		{if count($languages) > 1}
-			<div class="ng-form-row">
-				<label class="ng-label" for="language">{$LNG.registerLanguage}</label>
-				<select class="ng-input" name="lang" id="language">
-					{html_options options=$languages selected=$lang}
-				</select>
-			</div>
-		{/if}
+		</fieldset>
 
 		{if !empty($referral_data.name)}
 			<div class="ng-form-row">
