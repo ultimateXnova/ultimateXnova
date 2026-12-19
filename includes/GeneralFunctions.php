@@ -773,5 +773,19 @@ function errorHandler($errno, $errstr, $errfile, $errline): bool
         return false;
     }
 
+    // Deprecations must not break the game on newer PHP versions (e.g. PHP 8.4 deprecates
+    // implicitly nullable parameters, which the bundled libraries still use).
+    // Our own code is logged so it can be fixed, the bundled libraries are ignored.
+    if ($errno === E_DEPRECATED || $errno === E_USER_DEPRECATED)
+    {
+        $libs = DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'libs' . DIRECTORY_SEPARATOR;
+        if (strpos(str_replace('/', DIRECTORY_SEPARATOR, $errfile), $libs) === false)
+        {
+            error_log('Deprecated: ' . $errstr . ' in ' . $errfile . ' on line ' . $errline);
+        }
+
+        return true;
+    }
+
     throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
 }
