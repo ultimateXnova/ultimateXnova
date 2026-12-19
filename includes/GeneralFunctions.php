@@ -186,14 +186,17 @@ function get_timezone_selector(): array
     $timezones = [];
     $timezone_identifiers = DateTimeZone::listIdentifiers();
 
+    // All regions, incl. Africa, Antarctica and Australia (Oceania = Australia + Pacific), plus UTC.
     foreach ($timezone_identifiers as $value)
     {
-        if (preg_match('/^(America|Antartica|Arctic|Asia|Atlantic|Europe|Indian|Pacific)\//', $value))
+        $ex = explode('/', $value); //obtain continent,city
+        if (!isset($ex[1]))
         {
-            $ex = explode('/', $value); //obtain continent,city
-            $city = isset($ex[2]) ? $ex[1] . ' - ' . $ex[2] : $ex[1]; //in case a timezone has more than one
-            $timezones[$ex[0]][$value] = str_replace('_', ' ', $city);
+            $timezones[$value][$value] = $value; // UTC
+            continue;
         }
+        $city = isset($ex[2]) ? $ex[1] . ' - ' . $ex[2] : $ex[1]; //in case a timezone has more than one
+        $timezones[$ex[0]][$value] = str_replace('_', ' ', $city);
     }
     return $timezones;
 }
@@ -768,6 +771,20 @@ function errorHandler($errno, $errstr, $errfile, $errline): bool
     if (!($errno & error_reporting()))
     {
         return false;
+    }
+
+    // Deprecations must not break the game on newer PHP versions (e.g. PHP 8.4 deprecates
+    // implicitly nullable parameters, which the bundled libraries still use).
+    // Our own code is logged so it can be fixed, the bundled libraries are ignored.
+    if ($errno === E_DEPRECATED || $errno === E_USER_DEPRECATED)
+    {
+        $libs = DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'libs' . DIRECTORY_SEPARATOR;
+        if (strpos(str_replace('/', DIRECTORY_SEPARATOR, $errfile), $libs) === false)
+        {
+            error_log('Deprecated: ' . $errstr . ' in ' . $errfile . ' on line ' . $errline);
+        }
+
+        return true;
     }
 
     throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
