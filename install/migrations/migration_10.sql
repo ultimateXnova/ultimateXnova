@@ -955,3 +955,6 @@ UPDATE `%PREFIX%config` SET `moduls` = CONCAT_WS(';', '1', '1', '1', '1', '1', '
 
 -- 8) TeamSpeak was removed
 DELETE FROM `%PREFIX%cronjobs` WHERE `class` = 'TeamSpeakCronjob';
+
+-- 9) version of this release
+UPDATE `%PREFIX%config` SET `version` = '1.8.2';
