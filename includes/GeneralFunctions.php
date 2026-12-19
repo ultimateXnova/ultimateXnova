@@ -543,10 +543,15 @@ function ClearCache(): void
     $config->version	= $version[0].'.'.$version[1].'.'.$REV;
     */
 
+    // Keep the version shown in the game in step with the installed files (install/VERSION),
+    // instead of turning e.g. 1.8.2 into 1.8.git.
     $config = Config::get();
-    $version = explode('.', $config->version);
-    $config->version = $version[0] . '.' . $version[1] . '.' . 'git';
-    $config->save();
+    $version_file = ROOT_PATH . 'install/VERSION';
+    if (is_file($version_file))
+    {
+        $config->version = trim(file_get_contents($version_file));
+        $config->save();
+    }
 }
 
 function allowedTo(string $side): bool

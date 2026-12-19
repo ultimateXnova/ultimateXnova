@@ -38,8 +38,7 @@
 						if (typeError == 'status' || errorText == '') {
 							return;
 						}
-						$('#loginButton').before("<span class='alert alert-danger fs-6 py-1 my-1'>" +
-							errorText + "</span>")
+						$('#loginButton').before($("<div class='alert ng-alert' role='alert'></div>").html(errorText))
 
 					});
 
@@ -69,72 +68,86 @@
 	}
 </script>
 
-	<div style="max-width:300px;" class="box-border description-container dark-blur-bg box-shadow-large">
-		{sprintf($LNG.loginServerDesc, $gameName)}
-		<a class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" href="index.php?page=register">{$LNG.buttonRegister}</a>
-	</div>
-	<div style="max-width:300px;" class="box-border login-container dark-blur-bg box-shadow-large">
+<div class="login-stage">
+	<section class="box-border description-container dark-blur-bg box-shadow-large">
+		<p class="description-text">{sprintf($LNG.loginServerDesc, $gameName)}</p>
+		<a class="ng-btn ng-btn-primary w-100" href="index.php?page=register">{$LNG.buttonRegister}</a>
+	</section>
 
-				<h1 class="login-heading">{$LNG.loginHeader}</h1>
-				<form id="login" action="" method="post">
-					<input id="remembered_email" type="hidden" name="remembered_email" value="{$mem_email}">
-					<input id="remembered_token_selector" type="hidden" name="remembered_token_selector" value="{$mem_token_sel}">
-					<input id="remembered_token_validator" type="hidden" name="remembered_token_validator" value="{$mem_token_valid}">
-					<div class="d-flex flex-column form-group">
+	<section class="box-border login-container dark-blur-bg box-shadow-large" aria-labelledby="login-heading">
+		<h1 id="login-heading" class="login-heading">{$LNG.loginHeader}</h1>
+		<form id="login" action="" method="post" novalidate
+			onsubmit="loginSubmit('{$recaptchaEnable}', '{$use_recaptcha_on_login}'); return false;">
+			<input id="remembered_email" type="hidden" name="remembered_email" value="{$mem_email}">
+			<input id="remembered_token_selector" type="hidden" name="remembered_token_selector" value="{$mem_token_sel}">
+			<input id="remembered_token_validator" type="hidden" name="remembered_token_validator" value="{$mem_token_valid}">
 
-						{if $isMultiUniverse}
-						<select onchange="changeUni(this.value);" class="form-select my-2 w-100" name="universe" id="universe">
-							{foreach $universeSelect as $universeID => $currentUniverse}
-								<option class="fs-6" {if $universeID == $mem_uni_id}selected{/if} value="{$universeID}">{$currentUniverse}</option>
-							{/foreach}
-						</select>
-						{else}
-							{* single universe: no selection, but the universe id must still be sent *}
-							{foreach $universeSelect as $universeID => $currentUniverse}
-								<input type="hidden" name="universe" id="universe" value="{$universeID}">
-							{/foreach}
-						{/if}
+			{if $isMultiUniverse}
+				<label class="visually-hidden" for="universe">Universe</label>
+				<select onchange="changeUni(this.value);" class="ng-input" name="universe" id="universe">
+					{foreach $universeSelect as $universeID => $currentUniverse}
+						<option {if $universeID == $mem_uni_id}selected{/if} value="{$universeID}">{$currentUniverse}</option>
+					{/foreach}
+				</select>
+			{else}
+				{* single universe: no selection, but the universe id must still be sent *}
+				{foreach $universeSelect as $universeID => $currentUniverse}
+					<input type="hidden" name="universe" id="universe" value="{$universeID}">
+				{/foreach}
+			{/if}
 
-						{* login with e-mail address or username *}
-						<input class="form-control fs-6 my-2 w-100" id="email" type="text" name="email" autocomplete="username" placeholder="{$LNG.login_email}" value="{if !empty($mem_email) && $mem_email}{$mem_email}{/if}">
-						<input class="form-control fs-6 my-2 w-100" id="password" type="password" name="password" placeholder="{$LNG.loginPassword}" value="{if $mem_pass}password{/if}">
-						{if $recaptchaEnable && $use_recaptcha_on_login}
-								<div style="overflow:hidden;" class="g-recaptcha form-group w-100 fs-6 my-2 mx-auto d-flex justify-content-start" data-sitekey="{$recaptchaPublicKey}"></div>
-						{/if}
+			{* login with e-mail address or username *}
+			<div class="ng-field">
+				<i class="bi bi-person" aria-hidden="true"></i>
+				<label class="visually-hidden" for="email">{$LNG.login_email}</label>
+				<input class="ng-input" id="email" type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false"
+					placeholder="{$LNG.login_email}" value="{if !empty($mem_email) && $mem_email}{$mem_email}{/if}">
+			</div>
+			<div class="ng-field">
+				<i class="bi bi-lock" aria-hidden="true"></i>
+				<label class="visually-hidden" for="password">{$LNG.loginPassword}</label>
+				<input class="ng-input" id="password" type="password" name="password" autocomplete="current-password"
+					placeholder="{$LNG.loginPassword}" value="{if $mem_pass}password{/if}">
+				<button type="button" class="ng-field-toggle" aria-label="{$LNG.loginShowPassword}" title="{$LNG.loginShowPassword}"
+					onclick="var p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.firstElementChild.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';">
+					<i class="bi bi-eye" aria-hidden="true"></i>
+				</button>
+			</div>
 
-						<div class="form-group d-flex align-items-center justify-content-start my-2">
-							<input id="remember_me" type="checkbox" name="remember_me" {if $mem_pass}checked{/if} value="">
-							<span class="fs-6 px-2">Remember me</span>
-						</div>
+			{if $recaptchaEnable && $use_recaptcha_on_login}
+				<div class="g-recaptcha ng-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
+			{/if}
 
-						<button id="loginButton" class="hover-bg-color-grey btn bg-dark text-white w-100" type="button" onclick="loginSubmit(activeRecaptcha = '{$recaptchaEnable}', use_recaptcha_on_login = '{$use_recaptcha_on_login}');">{$LNG.loginButton}</button>
-
-					</div>
-
-				</form>
-
-				{if isModuleAvailable(MODULE_AUTH_GOOGLE)}
-					<a href="index.php?page=googleAuth&amp;mode=show"
-						class="btn btn-light my-2 d-flex align-items-center border text-dark w-100 fs-6">
-						<img src="https://developers.google.com/identity/images/g-logo.png" alt="Google"
-							style="width:18px; height:18px; margin-right:8px;">
-						<span>{$LNG.auth_google_btn_text}</span>
-					</a>
-				{/if}
-				{if isModuleAvailable(MODULE_AUTH_DISCORD)}
-					<a href="index.php?page=discordAuth&amp;mode=show"
-						class="btn btn-light my-2 d-flex align-items-center border text-dark w-100 fs-6">
-						<img src="styles/theme/nextgen/img/social/discord-mark-white.svg" alt="Discord"
-							style="width:18px; height:18px; margin-right:8px; filter:invert(1);">
-						<span>Continue with Discord</span>
-					</a>
-				{/if}
-
+			<div class="login-options">
+				<label class="ng-check" for="remember_me">
+					<input id="remember_me" type="checkbox" name="remember_me" {if $mem_pass}checked{/if} value="">
+					<span>{$LNG.loginRememberMe}</span>
+				</label>
 				{if $mailEnable}
-					<a class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" href="index.php?page=lostPassword">{$LNG.buttonLostPassword}</a>
+					<a class="ng-link" href="index.php?page=lostPassword">{$LNG.buttonLostPassword}</a>
 				{/if}
+			</div>
 
-	</div>
+			<button id="loginButton" class="ng-btn ng-btn-primary w-100" type="submit">{$LNG.loginButton}</button>
+		</form>
+
+		{if $google_auth_enabled || $discord_auth_enabled}
+			<div class="ng-divider"><span>{$LNG.loginOr}</span></div>
+		{/if}
+		{if $google_auth_enabled}
+			<a href="index.php?page=googleAuth&amp;mode=show" class="ng-btn ng-btn-social w-100">
+				<img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="18" height="18">
+				<span>{$LNG.auth_google_btn_text}</span>
+			</a>
+		{/if}
+		{if $discord_auth_enabled}
+			<a href="index.php?page=discordAuth&amp;mode=show" class="ng-btn ng-btn-social w-100">
+				<img src="styles/theme/nextgen/img/social/discord-mark-white.svg" alt="" width="18" height="18">
+				<span>{$LNG.auth_discord_btn_text}</span>
+			</a>
+		{/if}
+	</section>
+</div>
 
 {/block}
 

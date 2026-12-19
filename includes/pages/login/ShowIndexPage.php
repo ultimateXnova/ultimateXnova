@@ -122,8 +122,48 @@ class ShowIndexPage extends AbstractLoginPage
             'mem_token_valid'        => $mem_token_valid,
             'mem_token_sel'          => $mem_token_sel,
             'mem_uni_id'             => $mem_uni_id,
+            'google_auth_enabled'    => $this->isGoogleAuthConfigured(),
+            'discord_auth_enabled'   => $this->isDiscordAuthConfigured(),
         ]);
 
         $this->display('page.index.default.tpl');
+    }
+
+    // The login buttons are only shown once the admin has entered the credentials,
+    // using the same checks as ShowGoogleAuthPage/ShowDiscordAuthPage::show().
+    private function isGoogleAuthConfigured(): bool
+    {
+        if (!isModuleAvailable(MODULE_AUTH_GOOGLE)
+            || !class_exists('Google_Client'))
+        {
+            return false;
+        }
+
+        $auth_info = Database::get()->selectSingle(
+            "SELECT client_id, client_secret, callback_url FROM %%GOOGLE_AUTH%% LIMIT 1;"
+        );
+
+        return $auth_info
+            && !empty($auth_info['client_id'])
+            && !empty($auth_info['client_secret'])
+            && !empty($auth_info['callback_url']);
+    }
+
+    private function isDiscordAuthConfigured(): bool
+    {
+        if (!isModuleAvailable(MODULE_AUTH_DISCORD))
+        {
+            return false;
+        }
+
+        $auth_info = Database::get()->selectSingle(
+            "SELECT client_id, client_secret, redirect_url, callback_url FROM %%DISCORD_AUTH%% LIMIT 1;"
+        );
+
+        return $auth_info
+            && !empty($auth_info['client_id'])
+            && !empty($auth_info['client_secret'])
+            && !empty($auth_info['redirect_url'])
+            && !empty($auth_info['callback_url']);
     }
 }

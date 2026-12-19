@@ -17,21 +17,6 @@
 						<a class="uk-preserve-width {if $page == 'news'}uk-active{/if}" href="index.php?page=news">{$LNG.siteTitleNews}</a>
 					</li>
 					{/if}
-					{if isModuleAvailable(MODULE_LOGIN_SCREENSHOTS)}
-					<li class="menu-item">
-						<a class="uk-preserve-width {if $page == 'screens'}uk-active{/if}" href="index.php?page=screens">{$LNG.siteTitleScreens}</a>
-					</li>
-					{/if}
-					{if isModuleAvailable(MODULE_LOGIN_BANLIST)}
-					<li class="menu-item">
-						<a class="uk-preserve-width {if $page == 'banList'}uk-active{/if}" href="index.php?page=banList">{$LNG.siteTitleBanList}</a>
-					</li>
-					{/if}
-					{if isModuleAvailable(MODULE_LOGIN_BATTLEHALL)}
-					<li class="menu-item">
-						<a class="uk-preserve-width {if $page == 'battleHall'}uk-active{/if}" href="index.php?page=battleHall">{$LNG.siteTitleBattleHall}</a>
-					</li>
-					{/if}
 					<li class="menu-item">
 						<a class="uk-preserve-width {if $page == 'rules'}uk-active{/if}" href="index.php?page=rules">{$LNG.siteTitleRules}</a>
 					</li>
@@ -86,21 +71,6 @@
 				{if isModuleAvailable(MODULE_LOGIN_NEWS)}
 	  			<li class="menu-item">
 	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'news'}active{/if}" href="index.php?page=news">{$LNG.siteTitleNews}</a>
-	  			</li>
-				{/if}
-				{if isModuleAvailable(MODULE_LOGIN_SCREENSHOTS)}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'screens'}active{/if}" href="index.php?page=screens">{$LNG.siteTitleScreens}</a>
-	  			</li>
-				{/if}
-				{if isModuleAvailable(MODULE_LOGIN_BANLIST)}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'banList'}active{/if}" href="index.php?page=banList">{$LNG.siteTitleBanList}</a>
-	  			</li>
-				{/if}
-				{if isModuleAvailable(MODULE_LOGIN_BATTLEHALL)}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'battleHall'}active{/if}" href="index.php?page=battleHall">{$LNG.siteTitleBattleHall}</a>
 	  			</li>
 				{/if}
 	  			<li class="menu-item">

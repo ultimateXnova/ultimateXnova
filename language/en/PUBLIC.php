@@ -80,6 +80,10 @@ $LNG['loginInfo'] = 'With the login I accept the %s.';
 $LNG['loginWelcome'] = 'Welcome to %s';
 $LNG['loginServerDesc'] = '%s is a text-based space strategy game. Conquer planets, build your fleet, and fight against other players. <br><b>OpenSource and Free2Play!</b>';
 $LNG['auth_google_btn_text'] = "Continue with Google.";
+$LNG['loginRememberMe'] = 'Remember me';
+$LNG['loginOr'] = 'or';
+$LNG['loginShowPassword'] = 'Show password';
+$LNG['auth_discord_btn_text'] = 'Continue with Discord';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Facebook Account';

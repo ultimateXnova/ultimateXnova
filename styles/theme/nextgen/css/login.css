@@ -80,17 +80,6 @@ body {
 
 
 
-.login-container, .description-container{
-    padding: 20px;
-    margin-top: 20vh;
-    
-    float: right;
-}
-.description-container {
-    float: left;
-    text-align: center;
-}
-
 .register-container {
     max-width: 500px;
     
@@ -99,10 +88,7 @@ body {
 }
 
 
-.login-heading {
-    font-size: 1.5em;
-    color: rgba(255,255,255,1);
-}
+
 
 
 
@@ -133,23 +119,6 @@ body {
         display: none;
     }
 
-    .login-container, .description-container{
-        padding: 20px;
-        margin-top: 0vh;
-        width: 100%;
-        float: none;
-        max-width: none !important;
-        margin-bottom: 25px;
-        display: block;
-    }
-
-    .login-container {
-        margin-bottom: 105px !important;
-    }
-    .description-container {
-        float:none;
-        text-align: center;
-    }
     .logo {
    
         width: 200px;
@@ -158,4 +127,306 @@ body {
         padding: 30px !important;
        
       }
+}
+
+/* ---------- Login page (index) ---------- */
+:root {
+    --ng-accent: rgb(255, 128, 0);
+    --ng-accent-soft: rgba(255, 128, 0, 0.35);
+    --ng-glass: rgba(0, 0, 0, 0.35);
+    --ng-line: rgba(255, 255, 255, 0.15);
+}
+
+.login-stage {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 20vh;
+    padding-bottom: 90px; /* keeps the boxes clear of the fixed footer */
+}
+
+.description-container, .login-container {
+    width: 100%;
+    max-width: 320px;
+    padding: 24px;
+    animation: ngFadeUp 0.6s ease both;
+}
+.login-container {
+    animation-delay: 0.1s;
+}
+
+.description-container {
+    text-align: center;
+}
+.description-text {
+    margin: 0 0 16px;
+    line-height: 1.6;
+}
+
+.login-heading {
+    font-family: var(--secondary-font-family);
+    font-size: 1.9em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+#login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* inputs */
+.ng-field {
+    position: relative;
+}
+.ng-field > .bi {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+.ng-input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--main-font-family);
+    font-size: 0.95rem;
+    color: #fff;
+    background-color: var(--ng-glass);
+    border: 1px solid var(--ng-line);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.ng-field .ng-input {
+    padding-left: 38px;
+}
+.ng-field .ng-input[type="password"], .ng-field #password {
+    padding-right: 42px;
+}
+.ng-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+.ng-input:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.ng-input:focus {
+    border-color: var(--ng-accent);
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 3px var(--ng-accent-soft);
+}
+.ng-field:focus-within > .bi {
+    color: var(--ng-accent);
+}
+select.ng-input option {
+    background-color: #111;
+}
+/* keep the autofill colours dark */
+.ng-input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 100px rgba(20, 20, 20, 1) inset;
+    caret-color: #fff;
+}
+
+.ng-field-toggle {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    color: rgba(255, 255, 255, 0.6);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+}
+.ng-field-toggle:hover, .ng-field-toggle:focus-visible {
+    color: var(--ng-accent);
+    outline: none;
+}
+
+/* remember me + lost password */
+.login-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.85rem;
+}
+.ng-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+.ng-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ng-accent);
+    cursor: pointer;
+}
+.ng-link {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+.ng-link:hover, .ng-link:focus-visible {
+    color: var(--ng-accent);
+    text-decoration: underline;
+}
+
+/* buttons */
+.ng-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-family: var(--main-font-family);
+    font-size: 0.95rem;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    background-color: rgba(33, 37, 41, 0.9);
+    border: 1px solid var(--ng-line);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+}
+.ng-btn:hover, .ng-btn:focus-visible {
+    color: #fff;
+    border-color: var(--ng-accent);
+    background-color: rgba(60, 40, 20, 0.9);
+    box-shadow: 0 0 14px var(--ng-accent-soft);
+    outline: none;
+}
+.ng-btn:active {
+    transform: translateY(1px);
+}
+.ng-btn-primary {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+.ng-btn-social {
+    margin-top: 10px;
+    background-color: var(--ng-glass);
+}
+
+.ng-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 6px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+.ng-divider::before, .ng-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--ng-line);
+}
+
+.ng-alert {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: #fff;
+    background-color: rgba(83, 6, 6, 0.65);
+    border: 1px solid rgba(255, 80, 80, 0.5);
+    border-radius: 8px;
+}
+.ng-recaptcha {
+    overflow: hidden;
+}
+
+@keyframes ngFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 750px) {
+    .login-stage {
+        flex-direction: column-reverse; /* login first on phones */
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 20px;
+        padding-bottom: 110px;
+    }
+    .description-container, .login-container {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-background .bg-1, .login-background .bg-3,
+    .description-container, .login-container {
+        animation: none;
+    }
+    .login-background .bg-3 {
+        opacity: 0;
+    }
+}
+
+/* ---------- Footer ---------- */
+.login-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 20px 10px 16px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid rgba(255, 128, 0, 0.35);
+    border-right: 1px solid rgba(255, 128, 0, 0.35);
+    z-index: 10;
+}
+.login-footer a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.login-footer a:hover, .login-footer a:focus-visible {
+    color: var(--ng-accent);
+    text-shadow: 0 0 8px rgba(255, 128, 0, 0.6);
+    outline: none;
+}
+.login-footer .footer-brand {
+    font-family: var(--secondary-font-family);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+}
+.login-footer .footer-version {
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+.login-footer .footer-sep {
+    color: rgba(255, 128, 0, 0.7);
+}
+
+@media (max-width: 750px) {
+    .login-footer {
+        right: 0;
+        justify-content: center;
+        border-right: 0;
+        border-radius: 0;
+        padding: 10px;
+        gap: 4px 14px;
+    }
+    .login-footer .footer-sep {
+        display: none;
+    }
 }

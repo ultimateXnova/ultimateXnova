@@ -162,4 +162,9 @@ $LNG['disclamerLabelMail'] = 'Destek Email:';
 $LNG['disclamerLabelNotice'] = 'Ayrintili bilgi';
 
 //Giris Sayfasi
+$LNG['loginRememberMe'] = 'Beni hatırla';
+$LNG['loginOr'] = 'veya';
+$LNG['loginShowPassword'] = 'Şifreyi göster';
+$LNG['auth_google_btn_text'] = 'Google ile devam et';
+$LNG['auth_discord_btn_text'] = 'Discord ile devam et';
 $LNG['Browser'] = 'Onerilen browser.';

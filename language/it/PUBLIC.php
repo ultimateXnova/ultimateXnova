@@ -79,6 +79,10 @@ $LNG['loginInfo'] = "Con il login accetto %s.";
 $LNG['loginWelcome'] = "Benvenuto in %s";
 $LNG['loginServerDesc'] = "%s è un gioco di strategia spaziale basato su testo. Conquista pianeti, costruisci la tua flotta e combatti contro altri giocatori. <br><b>OpenSource e Free2Play!</b>";
 $LNG['auth_google_btn_text'] = "Continue with Google.";
+$LNG['loginRememberMe'] = 'Ricordami';
+$LNG['loginOr'] = 'oppure';
+$LNG['loginShowPassword'] = 'Mostra password';
+$LNG['auth_discord_btn_text'] = 'Continua con Discord';
 
 // Registrati
 $LNG['registerFacebookAccount'] = "Account Facebook";
