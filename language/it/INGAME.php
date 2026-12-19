@@ -22,6 +22,39 @@
 
 //sposta il modulo
 
+$LNG['lm_market_place'] = "Market Place";
+$LNG['fd_coord'] = "Coord";
+$LNG['fd_giga_recyclers_need'] = "G. Recyclers (N)";
+$LNG['fd_recyclers_need'] = "Recyclers (N)";
+$LNG['fd_action'] = "Action";
+$LNG['fd_go'] = "Go";
+$LNG['fd_no_debris'] = "There are no debris in your range";
+$LNG['fd_refresh'] = "Refresh";
+$LNG['fd_range'] = "range";
+$LNG['lm_find_debris'] = "Find Debris";
+$LNG['lm_flight_simulator'] = "Flight Sim";
+$LNG['fs_flight_sim'] = "Flight Sim.";
+$LNG['fs_time'] = "time";
+$LNG['fs_percantage'] = "%";
+$LNG['fs_time_hours'] = "hours";
+$LNG['fs_time_seconds'] = "seconds";
+$LNG['fs_time_minutes'] = "minutes";
+$LNG['cm_error_1'] = "Mines cannot be collected in vacation mode !";
+$LNG['cm_error_2'] = "Mines cannot be collected under attack !";
+$LNG['cm_error_3'] = "You need to wait %s minutes before next !";
+$LNG['cm_collect_mines_submit'] = "Collect Mines!";
+$LNG['ae_autoexp'] = "Auto Expedition";
+$LNG['ae_galaxy'] = "Galaxy";
+$LNG['ae_system'] = "System";
+$LNG['ae_planet'] = "Planet";
+$LNG['ae_settings'] = "Settings";
+$LNG['ae_send'] = "Send expedition!";
+$LNG['ae_error_1'] = "Not enough expedition slot !";
+$LNG['ae_error_2'] = "Expedition is not possible on vacation mode !";
+$LNG['ae_error_3'] = "Recaptcha is wrong !";
+$LNG['ae_error_4'] = "No fleets found !";
+$LNG['ae_error_5'] = "Deuterium on the planet is not enough to start auto expedition.";
+$LNG['ae_success'] = "Fleet(s) sent to expedition mission, successfully";
 $LNG['cannot_use_in_vac'] = "Non puoi utilizzare questa opzione in modalità vacanza";
 $LNG['rl_relocate'] = "spostare";
 $LNG['rl_info'] = "Hai bisogno di %s materia oscura per spostare il tuo pianeta/luna!";
@@ -64,6 +97,7 @@ $LNG['si_game_speed'] = "Velocità di gioco";
 $LNG['si_fleet_speed'] = "Velocità della flotta";
 $LNG['si_production_speed'] = "Velocità di produzione";
 $LNG['si_storage_multiplier'] = "Moltiplicatore di memoria";
+$LNG['Messages'] = 'Messages';
 
 
 //------------------------------------------------ ----------------------//
@@ -124,11 +158,14 @@ $LNG['lm_galaxy'] = "Galaxy";
 $LNG['lm_empire'] = "Impero";
 $LNG['lm_fleet'] = "Flotta";
 $LNG['lm_buildings'] = "Edifici";
+$LNG['lm_facilities'] = 'Facilities';
 $LNG['lm_research'] = "Ricerca";
+$LNG['lm_shipyard'] = "Hangar";
 $LNG['lm_shipshard'] = "Hangar";
 $LNG['lm_defenses'] = "Difese";
 $LNG['lm_marketplace'] = "Mercato";
 $LNG['lm_resources'] = "Risorse";
+$LNG['lm_officers'] = "Ufficiali";
 $LNG['lm_officiers'] = "Ufficiali";
 $LNG['lm_trader'] = "Mercato";
 $LNG['lm_fleettrader'] = "Mercante di flotte";
@@ -155,6 +192,7 @@ $LNG['lm_battlesim'] = "Simulatore";
 $LNG['lm_playercard'] = "Profilo giocatore";
 $LNG['lm_info'] = "Informazioni";
 $LNG['lm_disclamer'] = "Crediti";
+$LNG['pm_diameter'] = "Diameter";
 
 
 //------------------------------------------------ -----------------------//
@@ -185,6 +223,7 @@ $LNG['ov_of'] = "di";
 $LNG['ov_planet'] = "Pianeta";
 $LNG['ov_server_time'] = "Ora del server";
 $LNG['ov_events'] = "Attività";
+$LNG['ov_diameter'] = 'Diameter';
 $LNG['ov_diametro'] = "Diametro";
 $LNG['ov_distance_unit'] = "km";
 $LNG['ov_temperature'] = "Temperatura";
@@ -218,6 +257,7 @@ $LNG['ov_noreflink'] = "Non hai ancora reclutato nessun giocatore";
 $LNG['ov_chat_online'] = "Giocatori in chat:";
 $LNG['ov_players'] = "Giocatori";
 $LNG['ov_moving_fleets'] = "Flotte in movimento";
+$LNG['ov_ac_password'] = "password";
 
 //azioni di panoramica
 
@@ -239,6 +279,7 @@ $LNG['gl_inactive_twentyeight'] = "28 giorni di inattività";
 $LNG['gl_short_enemy'] = "";
 $LNG['gl_short_friend'] = "";
 $LNG['gl_short_member'] = "";
+$LNG['gl_short_admin'] = "A";
 $LNG['gl_short_strong'] = "S";
 $LNG['gl_short_newbie'] = "N";
 $LNG['gl_short_vacation'] = "VM";
@@ -300,6 +341,14 @@ $LNG['gl_player'] = "Giocatore";
 $LNG['gl_to'] = "a";
 $LNG['gl_to'] = "a";
 $LNG['gl_trade_space'] = "Zona commerciale";
+$LNG['gl_err_in_vacation'] = "Galaxy cannot be viewed in vacation mode.";
+$LNG['gl_planet_short'] = 'P';
+$LNG['gl_moon_short'] = 'M';
+$LNG['gl_debris_short'] = 'DF';
+$LNG['gl_mission_colonize'] = "Colonize";
+$LNG['gl_mission_colonize_not_possible'] = "To colonize this planet, advanced expedition technology and a colony ship are required.";
+$LNG['gl_admin_user_id'] = "User ID";
+$LNG['gl_admin_planet_id'] = "Planet ID";
 
 //------------------------------------------------ -----------------------//
 // Falange del sensore
@@ -361,8 +410,19 @@ $LNG['fl_shortcuts'] = "Scorciatoie";
 $LNG['fl_dlte_shortcut'] = "Elimina";
 $LNG['fl_shortcut_add'] = "Aggiungi";
 $LNG['fl_shortcut_edition'] = "Modifica collegamento";
+$LNG['fl_shortcut_save'] = 'Save Shortcut';
 $GNL['fl_shortcut_save'] = "Salva collegamento";
 $LNG['fl_shortcut_saved'] = "Scorciatoia salvata!";
+$LNG['fl_shortcut_galaxy_err'] = "Galaxy cannot be smaller than zero and bigger than %s";
+$LNG['fl_shortcut_system_err'] = "System cannot be smaller than zero and bigger than %s";
+$LNG['fl_shortcut_planet_err'] = "Planet cannot be smaller than zero and bigger than %s";
+$LNG['fl_shortcut_type_err'] = "Wrong planet type";
+$LNG['fl_shortcut_exist_err'] = "This coordinate has been saved before";
+$LNG['fl_shortcut_name_err_1'] = "Shortcut name cannot be empty.";
+$LNG['fl_shortcut_name_err_2'] = "Shortcut name should be shorter.";
+$LNG['fl_shortcut_exceed_max'] = "Max. %s shortcuts can be saved, consider removing one.";
+$LNG['fl_shortcut_del_err_1'] = "wrong shortcut id";
+$LNG['fl_shortcut_del_suc'] = "Shortcut has been deleted by success";
 $LNG['fl_no_colony'] = "Non esiste alcuna colonia";
 $LNG['fl_send_fleet'] = "Invia flotta";
 $LNG['fl_fleet_speed'] = "Velocità della flotta";
@@ -380,6 +440,7 @@ $LNG['fl_acs_title'] = "Attacco dell'Alleanza";
 $LNG['fl_hold_time'] = "Al volo";
 $LNG['fl_resources'] = "Risorse";
 $LNG['fl_max'] = "massimo";
+$LNG['fl_min'] = 'min';
 $LNG['fl_hours'] = "Ore";
 $LNG['fl_resources_left'] = "Capacità disponibile";
 $LNG['fl_all_resources'] = "Tutte le risorse";
@@ -500,6 +561,7 @@ $LNG['bd_cancel_send'] = "Annulla costruzione";
 $LNG['bd_destroy_time'] = "Durata";
 $LNG['bd_max_ships'] = "massimo";
 $LNG['bd_max_ships_long'] = "Numero massimo di unità possibili da costruire";
+$LNG['bd_resource_settings'] = "Resource Settings";
 $LNG['sys_notenough_money'] = "Non hai abbastanza risorse su %s <a href=\"./game.php?page=buildings&amp;cp=%d&amp;re=0\">[%d:%d:% d]</a> per costruire %s. <br>Le tue risorse sono: %s %s , %s %s e %s %s. <br>Il costo di costruzione è di %s %s , %s %s e %s %s.";
 $LNG['sys_nomore_level'] = "Non c'è nessun edificio ( %s ) da demolire.";
 $LNG['sys_buildlist'] = "Elenco delle costruzioni";
@@ -565,6 +627,7 @@ $LNG['in_rf_from'] = "Rapidfire da";
 $LNG['in_level'] = "Livello";
 $LNG['in_storage'] = "Archiviazione";
 $LNG['in_prod_p_hour'] = "Prod. all'ora";
+$LNG['in_difference'] = 'Difference';
 $LNG['in_differenza'] = "Differenza";
 $LNG['in_range'] = "Range del sensore";
 $LNG['in_title_head'] = "Informazioni su";
@@ -669,6 +732,7 @@ $LNG['al_close_ally'] = "Vuoi chiudere l'Alleanza?";
 $LNG['al_kick_player'] = "Vuoi rimuovere l'utente %s da Alliance?";
 $LNG['al_circular_sended'] = "Messaggio circolare inviato. Questi giocatori riceveranno il tuo messaggio circolare:";
 $LNG['al_all_players'] = "Tutti i giocatori";
+$LNG['al_no_ranks_defined'] = 'Without defined positions';
 $LNG['al_no_ranks_fine'] = "Senza posizioni definite";
 $LNG['al_request_text'] = "Testo della domanda";
 $LNG['al_inside_text'] = "Testo interno";
@@ -867,6 +931,7 @@ $LNG['bu_cancel_request'] = "Annulla richiesta";
 $LNG['bu_accept'] = "Accettato";
 $LNG['bu_decline'] = "Negato";
 $LNG['bu_connected'] = "Connesso";
+$LNG['bu_minutes'] = ' min';
 $LNG['bu_minuti'] = "min";
 $LNG['bu_online'] = "Online";
 $LNG['bu_disconnected'] = "Non in linea";
@@ -1018,9 +1083,12 @@ $LNG['op_dst_mode_sel'][1] = "No";
 $LNG['op_dst_mode_sel'][2] = "Automatico";
 $LNG['op_timezone'] = "Fuso orario";
 $LNG['op_block_pm'] = "Blocca messaggi privati";
+$LNG['multiUniverse']                       = 'Multi Universe';
 
 $LNG['multiUniverso'] = "MultiUniverso";
 $LNG['multiUniverseDescription'] = "Puoi iniziare in un nuovo universo. Gli universi sono indipendenti l'uno dall'altro. Puoi giocare in tutti gli universi con lo stesso account.";
+$LNG['multiUniverseCreated'] = 'Your account has been created in the new universe.';
+$LNG['multiUniverseError'] = 'An error occurred while creating your account in the new universe.';
 $LNG['startInMultiUniverse'] = "Inizia tra ";
 
 //------------------------------------------------ -----------------------//
@@ -1148,6 +1216,8 @@ $LNG['fa_not_attack_yourself'] = "Colpa, non puoi attaccarti";
 $LNG['fa_action_not_allowed'] = "Errore, azione non consentita";
 $LNG['fa_vacation_mode_current'] = "Difetto, sei in modalità vacanza";
 $LNG['fa_sending'] = "Invia";
+$LNG['fa_no_colony_ships'] = 'Not enough colony ships available.';
+$LNG['fa_not_enough_tech_colony'] = "Expedition tech is not high enough to colonize that position.";
 
 //------------------------------------------------ -----------------------//
 // Misseis
@@ -1158,6 +1228,12 @@ $LNG['ma_planet_doesnt_exists'] = "Il pianeta non esiste. ";
 $LNG['ma_wrong_target'] = "Target sbagliato";
 $LNG['ma_no_missiles'] = "Nessun missile";
 $LNG['ma_add_missile_number'] = "Aggiungi quantità di missili! ";
+$LNG['ma_rocket_launcher'] = "Lanciarazzi";
+$LNG['ma_light_laser'] = "Pistola laser leggera";
+$LNG['ma_heavy_laser'] = "Pistola laser pesante";
+$LNG['ma_gauss_cannon'] = "Cannone Gauss";
+$LNG['ma_ion_cannon'] = "Cannone a ioni";
+$LNG['ma_plasma_turret'] = "Cannone al plasma";
 $LNG['ma_misil_launcher'] = "Lanciarazzi";
 $LNG['ma_small_laser'] = "Pistola laser leggera";
 $LNG['ma_big_laser'] = "Pistola laser pesante";

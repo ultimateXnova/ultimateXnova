@@ -1,5 +1,8 @@
 includes/config.php
 includes/error.log
+includes/ENABLE_INSTALL_TOOL
 cache
 includes/libs/opbe/errors
-includes/ENABLE_INSTALL_TOOL
+vendor/
+includes/backups/*
+!includes/backups/.gitkeep

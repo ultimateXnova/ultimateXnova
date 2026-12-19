@@ -18,43 +18,49 @@
  */
 
 define('MODE', 'INGAME');
-define('ROOT_PATH', str_replace('\\', '/',dirname(__FILE__)).'/');
+define('ROOT_PATH', str_replace('\\', '/', dirname(__FILE__)).'/');
 set_include_path(ROOT_PATH.'includes/libs/BBCodeParser2/'.':'.ROOT_PATH.':'.get_include_path());
 require_once('includes/libs/BBCodeParser2/HTML/BBCodeParser2.php');
 
-require 'includes/pages/game/AbstractGamePage.class.php';
-require 'includes/pages/game/ShowErrorPage.class.php';
+require 'includes/pages/game/AbstractGamePage.php';
+require 'includes/pages/game/ShowErrorPage.php';
 require 'includes/common.php';
-/** @var $LNG Language */
 
-$page 		= HTTP::_GP('page', 'overview');
-$mode 		= HTTP::_GP('mode', 'show');
-$page		= str_replace(array('_', '\\', '/', '.', "\0"), '', $page);
-$pageClass	= 'Show'.ucwords($page).'Page';
+$page = HTTP::_GP('page', 'overview');
+$mode = HTTP::_GP('mode', 'show');
+$page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
+$page_class = 'Show'.ucwords($page).'Page';
 
-$path		= 'includes/pages/game/'.$pageClass.'.class.php';
+$path = 'includes/pages/game/'.$page_class.'.php';
 
-if(!file_exists($path)) {
-	ShowErrorPage::printError($LNG['page_doesnt_exist']);
+if (!file_exists($path))
+{
+    ShowErrorPage::printError($LNG['page_doesnt_exist']);
 }
 
 // Added Autoload in feature Versions
 require $path;
 
-$pageObj	= new $pageClass;
+$page_obj = new $page_class();
 // PHP 5.2 FIX
-// can't use $pageObj::$requireModule
-$pageProps	= get_class_vars(get_class($pageObj));
+// can't use $pageObj::$require_module
+$page_props = get_class_vars(get_class($page_obj));
 
-if(isset($pageProps['requireModule']) && $pageProps['requireModule'] !== 0 && !isModuleAvailable($pageProps['requireModule'])) {
-	ShowErrorPage::printError($LNG['sys_module_inactive']);
+if (isset($page_props['require_module'])
+    && $page_props['require_module'] !== 0
+    && !isModuleAvailable($page_props['require_module']))
+{
+    ShowErrorPage::printError($LNG['sys_module_inactive']);
 }
 
-if(!is_callable(array($pageObj, $mode))) {
-	if(!isset($pageProps['defaultController']) || !is_callable(array($pageObj, $pageProps['defaultController']))) {
-		ShowErrorPage::printError($LNG['page_doesnt_exist']);
-	}
-	$mode	= $pageProps['defaultController'];
+if (!is_callable([$page_obj, $mode]))
+{
+    if (!isset($page_props['default_controller'])
+        || !is_callable([$page_obj, $page_props['default_controller']]))
+    {
+        ShowErrorPage::printError($LNG['page_doesnt_exist']);
+    }
+    $mode = $page_props['default_controller'];
 }
 
-$pageObj->{$mode}();
+$page_obj->{$mode}();

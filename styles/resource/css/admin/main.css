@@ -4,7 +4,7 @@
 	font-weight: 500;
 }
 html {
-	background: url('../../../theme/gow/img/background.jpg') 0 0;
+	background: url('../../../theme/nextgen/img/background.jpg') 0 0;
 	background-size: cover;
 	background-position: fixed;
 	height: 100%;
@@ -16,6 +16,10 @@ body {
 
 .content{
 	color: #fff;
+}
+
+a, select, option,.bg-dark{
+	color: #fff!important;
 }
 
 #leftmenu .menu-active{

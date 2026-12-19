@@ -1,4 +1,5 @@
 <?php
+
 /**
 *  ultimateXnova
 *  based on 2moons by Jan-Otto Kröpke 2009-2016
@@ -15,10 +16,11 @@
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
-interface Mission {
-	public function TargetEvent();
+interface Mission
+{
+    public function TargetEvent(): void;
 
-	public function EndStayEvent();
+    public function EndStayEvent(): void;
 
-	public function ReturnEvent();
+    public function ReturnEvent(): void;
 }

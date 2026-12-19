@@ -8,7 +8,7 @@ var Gate	= {
 			alert(data.message);
 			if(!data.error)
 			{
-				parent.$.fancybox.close();
+				parent.Fancybox.close();
 			}
 		});		
 	}

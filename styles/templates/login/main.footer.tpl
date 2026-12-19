@@ -1,5 +1,8 @@
-<footer class="position-fixed bottom-0 left-0 d-flex align-items-center m-0 w-100">
-<a class="fs-6 m-0 rounded px-2 mb-1" href="https://github.com/ultimateXnova/ultimateXnova/" title="ultimateXnova" target="copy">ultimateXnova</a>
+</div>
+<footer class="dark-blur-bg footer-container box-shadow-large">
+<a class="fs-6 m-0 rounded px-2 mb-1 text-white" href="https://ultimatexnova.de/" title="ultimateXnova" target="copy">ultimateXnova</a>{$VERSION} | Designed by <a href="https://github.com/Pfahli" class="text-white" target="_blank">Pfahli</a>
+{if isModuleAvailable(MODULE_LOGIN_DISCLAIMER)}| <a href="index.php?page=disclaimer">{$LNG.siteTitleDisclaimer}</a>{/if}
+
 </footer>
 </div>
 <div id="dialog" style="display:none;"></div>

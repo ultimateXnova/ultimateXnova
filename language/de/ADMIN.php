@@ -17,9 +17,153 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
+// ShowGameSettingsPage, rapidfire settings
+$LNG['rf_title'] = "RapidFire Einstellungen";
+$LNG['rf_rapidfire_rules'] = "Rapidfire Regeln";
+$LNG['rf_add_new_rapidfire_rule'] = "Neue Rapidfire Regel hinzufügen";
+$LNG['rf_turn_back_to_default'] = "Auf Standardeinstellungen zurücksetzen";
+$LNG['rf_against'] = "Gegen";
+$LNG['rf_shoots'] = "Schießt";
+$LNG['rf_action'] = "Aktion";
+$LNG['rf_modify'] = "Bearbeiten";
+$LNG['rf_add_new_rule'] = "Neue Regel hinzufügen";
+$LNG['rf_from'] = "Von";
+$LNG['rf_to'] = "Nach";
+$LNG['rf_shoots'] = "Schießt";
+$LNG['rf_save'] = "Speichern";
+$LNG['rf_err_update_1'] = "Eingaben sind leer oder falsche element_id";
+$LNG['rf_err_remove_1'] = "Falsche Eingabe";
+$LNG['rf_err_add_1'] = "Fehlende Formulardaten, Eingaben prüfen";
+$LNG['rf_err_add_2'] = "Diese Regel existiert bereits, zum Ändern bearbeiten";
+$LNG['rf_suc_add'] = "Erfolgreich hinzugefügt";
 
+// ShowGameSettingsPage, buildings settings
+$LNG['gsb_title'] = "Gebäudeeinstellungen";
+$LNG['gsb_settings'] = "Einstellungen";
+$LNG['gsb_add_new_building'] = "Neues Gebäude hinzufügen";
+$LNG['gsb_default_settings'] = "Standardeinstellungen [Gebäude]";
+$LNG['gsb_cost_grow_factor'] = "Kostensteigerungsfaktor";
+$LNG['gsb_base_cost_metal'] = "Grundkosten Metall";
+$LNG['gsb_base_cost_crystal'] = "Grundkosten Kristall";
+$LNG['gsb_base_cost_deu'] = "Grundkosten Deuterium";
+$LNG['gsb_base_cost_energy'] = "Grundkosten Energie";
+$LNG['gsb_base_cost_dm'] = "Grundkosten DM";
+$LNG['gsb_modify'] = "Ändern";
 
- //-------------- ShowInfosPage.class.php - page.information.default.tpl -------------------- ----//
+// auth google
+$LNG['google_auth_settings'] = "Google Auth Verbindungseinstellungen";
+$LNG['google_auth_info'] = "Diese Funktion kann auf der Modulseite aktiviert/deaktiviert werden.\n
+Registrieren Sie sich in der Google API Console und holen Sie sich Ihre Client- und Secret-IDs von Google.\n
+Legen Sie Ihre Callback-URL korrekt in der Google API Console fest,\n die Seite sollte immer googleAuth sein und der Modus sollte immer callback sein.\n
+Ihre Callback-URLs aus der API Console müssen mit der Callback-URL dieses Formulars übereinstimmen.\n
+Verwenden Sie https, wenn Sie SSL haben.";
+$LNG['google_auth_client_id'] = "Client-ID:";
+$LNG['google_auth_client_secret'] = "Client-Secret:";
+$LNG['google_auth_callback_url'] = "Callback-URL [ vollständiger Link ]";
+
+// DISCORD Auth admin panel
+$LNG['discord_auth_settings'] = "Discord-Auth Verbindungseinstellungen";
+
+$LNG['discord_auth_info'] = "Diese Funktion kann auf der Modulseite aktiviert/deaktiviert werden.\n
+Registrieren Sie sich im Discord Developer Portal, erstellen Sie eine Anwendung und erhalten Sie Ihre Client ID + Client Secret.\n
+Legen Sie Ihre Callback-URI korrekt in den Discord OAuth2-Einstellungen fest,\n die Seite muss immer discordAuth sein und der Modus immer callback.\n
+z.B.: [ http://localhost/index.php?page=discordAuth&mode=callback ] \n
+Ihre Callback-URI im Developer Portal muss exakt mit der Callback-URL dieses Formulars übereinstimmen.\n
+Die Auswahl des Scopes als email ist im Discord Developer Portal ausreichend.\n
+Verwenden Sie https, wenn SSL aktiviert ist.";
+
+$LNG['discord_auth_client_id'] = "Client-ID:";
+$LNG['discord_auth_client_secret'] = "Client-Secret:";
+$LNG['discord_auth_redirect_url'] = "Redirect-URL [ vollständiger Link ]";
+$LNG['discord_auth_callback_url'] = "Callback-URL [ vollständiger Link ] [z.B.: http://localhost/index.php?page=discordAuth&mode=callback]";
+
+// ShowExpeditionSettingsPage , page.expedition_settings.default.tpl
+$LNG['es_allow_fleet_loss'] = "Flottenverlust auf Expedition erlauben";
+$LNG['es_allow_fleet_delay'] = "Flottenverzögerung auf Expedition erlauben";
+$LNG['es_allow_fleet_speedup'] = "Flottenbeschleunigung auf Expedition erlauben";
+$LNG['es_allow_wars'] = "Kämpfe auf Expedition erlauben";
+$LNG['es_allow_dm_finding'] = "Finden von Dunkler Materie auf Expedition erlauben";
+$LNG['es_allow_resources_finding'] = "Finden von Ressourcen auf Expedition erlauben";
+$LNG['es_allow_ships_finding'] = "Finden von Schiffen auf Expedition erlauben";
+$LNG['es_consider_hold_time'] = "Haltezeit bei Expeditionen berücksichtigen";
+$LNG['es_consider_same_coordinate'] = "Gleiche Koordinaten bei Expeditionen berücksichtigen";
+$LNG['es_min_dm_small_event'] = "Min Dunkle Materie (kleines Ereignis)";
+$LNG['es_max_dm_small_event'] = "Max Dunkle Materie (kleines Ereignis)";
+$LNG['es_min_dm_large_event'] = "Min Dunkle Materie (großes Ereignis)";
+$LNG['es_max_dm_large_event'] = "Max Dunkle Materie (großes Ereignis)";
+$LNG['es_min_dm_very_large_event'] = "Min Dunkle Materie (sehr großes Ereignis)";
+$LNG['es_max_dm_very_large_event'] = "Max Dunkle Materie (sehr großes Ereignis)";
+$LNG['es_factors'] = "Faktoren";
+$LNG['es_factor_resources'] = "Faktor für die Menge gefundener Rohstoffe (1 = Standard, 2 = doppelt, 0.5 = halb)";
+$LNG['es_factor_ships'] = "Faktor für die Menge gefundener Schiffe (1 = Standard, 2 = doppelt, 0.5 = halb)";
+$LNG['es_probabilities'] = "Wahrscheinlichkeiten";
+$LNG['es_chances_percent_resources'] = "Chance, Rohstoffe zu finden (Prozent)";
+$LNG['es_chances_percent_darkmatter'] = "Chance, Dunkle Materie zu finden (Prozent)";
+$LNG['es_chances_percent_ships'] = "Chance, Schiffe zu finden (Prozent)";
+$LNG['es_chances_percent_pirates'] = "Chance, auf Piraten zu treffen (Prozent)";
+$LNG['es_darkmatter_yield'] = "Ertrag an Dunkler Materie";
+
+// ShowCollectMinesPage.class.php - page.collect_mines.default.tpl 
+$LNG['cm_collect_mines_under_attack'] = "Erlaube dem Spieler, Minen während eines Angriffs zu sammeln";
+$LNG['cm_time'] = "Minen-Sammelzeit (Minuten)";
+
+//---------------	ShowRelocatePage.class.php - page.relocate.default.tpl ------------------------//
+$LNG['rl_move_fleet_directly'] = "Flotte beim Verlegen direkt bewegen";
+$LNG['rl_price_dm'] = "Verlegungspreis (DM)";
+$LNG['rl_next_time'] = "Nächste Verlegung (Stunden)";
+$LNG['rl_jump_gate_cd_after_relocate'] = "Sprungtor-Abklingzeit nach Verlegung (Stunden)";
+
+//---------------	ShowColonySettingsPage.class.php - page.colony.default.tpl ------------------------//
+$LNG['cs_metal_start'] = "Metall (Start)";
+$LNG['cs_crystal_start'] = "Kristall (Start)";
+$LNG['cs_deuterium_start'] = "Deuterium (Start)";
+$LNG['cs_metal_mine_start'] = "Metallmine Stufe";
+$LNG['cs_crystal_mine_start'] = "Kristallmine Stufe";
+$LNG['cs_deuterium_synthesizer_start'] = "Deuteriummine Stufe";
+$LNG['cs_solar_plant_start'] = "Solarkraftwerk Stufe";
+$LNG['cs_fusion_plant_start'] = "Fusionskraftwerk Stufe";
+$LNG['cs_robot_factory_start'] = "Roboterfabrik Stufe";
+$LNG['cs_nanite_factory_start'] = "Nanitenfabrik Stufe";
+$LNG['cs_shipyard_start'] = "Raumschiffswerft Stufe";
+$LNG['cs_metal_storage_start'] = "Metallspeicher Stufe";
+$LNG['cs_crystal_storage_start'] = "Kristallspeicher Stufe";
+$LNG['cs_deuterium_tank_start'] = "Deuteriumspeicher Stufe";
+$LNG['cs_research_lab_start'] = "Labor Stufe";
+$LNG['cs_terraformer_start'] = "Terraformer Stufe";
+$LNG['cs_university_start'] = "Universität Stufe";
+$LNG['cs_ally_deposit_start'] = "Allianzdepot Stufe";
+$LNG['cs_missile_silo_start'] = "Raketensilo Stufe";
+$LNG['cs_small_cargo_start'] = "Kleines Frachtschiff (Menge)";
+$LNG['cs_big_cargo_start'] = "Großes Frachtschiff (Menge)";
+$LNG['cs_light_hunter_start'] = "Leichter Jäger (Menge)";
+$LNG['cs_heavy_hunter_start'] = "Schwerer Jäger (Menge)";
+$LNG['cs_cruiser_start'] = "Kreuzer (Menge)";
+$LNG['cs_battle_ship_start'] = "Schlachtschiff (Menge)";
+$LNG['cs_colony_ship_start'] = "Kolonieschiff (Menge)";
+$LNG['cs_recycler_start'] = "Recycler (Menge)";
+$LNG['cs_espionage_probe_start'] = "Spionagesonde (Menge)";
+$LNG['cs_bomber_ship_start'] = "Bomber (Menge)";
+$LNG['cs_solar_satellite_start'] = "Solarsatellit (Menge)";
+$LNG['cs_destroyer_start'] = "Zerstörer (Menge)";
+$LNG['cs_death_star_start'] = "Todesstern (Menge)";
+$LNG['cs_ev_transporter_start'] = "EV Transporter (Menge)";
+$LNG['cs_star_crasher_start'] = "Sternenzerstörer (Menge)";
+$LNG['cs_dm_ship_start'] = "DM Schiff (Menge)";
+$LNG['cs_orbital_station_start'] = "Orbitalstation (Menge)";
+$LNG['cs_rocket_launcher_start'] = "Raketenwerfer (Menge)";
+$LNG['cs_light_laser_start'] = "Kleiner Laser (Menge)";
+$LNG['cs_heavy_laser_start'] = "Großer Laser (Menge)";
+$LNG['cs_gauss_cannon_start'] = "Gausskanone (Menge)";
+$LNG['cs_ion_cannon_start'] = "Ionenkanone (Menge)";
+$LNG['cs_plasma_turret_start'] = "Busterkanone (Menge)";
+$LNG['cs_small_protection_shield_start'] = "Kleines Schutzschild (Menge)";
+$LNG['cs_planet_protector_start'] = "Planetenverteidiger (Menge)";
+$LNG['cs_big_protection_shield_start'] = "Großes Schutzschild (Menge)";
+$LNG['cs_graviton_cannon_start'] = "Gravitationskanone (Menge)";
+$LNG['cs_interceptor_misil_start'] = "Abfangrakete (Menge)";
+$LNG['cs_interplanetary_misil_start'] = "Interplanetare Rakete (Menge)";
+
+//-------------- ShowInfosPage.class.php - page.information.default.tpl -------------------- ----//
 $LNG['ad_infos_server'] = "Server";
 $LNG['ad_infos_server_infos'] = "Serverinformationen";
 $LNG['ad_infos_php_version'] = "PHP-Version";
@@ -72,7 +216,6 @@ $LNG['rank_1'] = 'Moderator';
 $LNG['rank_2'] = 'Operator';
 $LNG['rank_3'] = 'Administrator';
 
-
 // 	TIEMPO - TIME
 $LNG['time_days'] = 'Tage';
 $LNG['time_hours'] = 'Stunden';
@@ -90,7 +233,6 @@ $LNG['one_is_no_1'] = 'Nein';
 $LNG['one_is_no_0'] = 'Ja';
 //###########################################################//
 
-
 //---------------	BOTONES - BUTTONS - BUTTONS	------------------------//
 $LNG['button_submit'] = 'Senden';
 $LNG['button_add'] = 'Hinzufügen';
@@ -101,7 +243,6 @@ $LNG['button_reset'] = 'Restart';
 $LNG['button_des_se'] = 'alles auswählen/abwählen';
 //###########################################################//
 
-
 //---------------	ID's	------------------------//
 $LNG['input_id'] = 'ID';
 $LNG['input_id_user'] = 'Spieler ID';
@@ -111,21 +252,18 @@ $LNG['input_id_p_m'] = 'Planet oder Mond ID';
 $LNG['input_id_ally'] = 'Allianz ID';
 //###########################################################//
 
-
 //---------------	RECURSOS - RESOURCES - ROHSTOFFE	------------------------//
 $LNG['resources_title'] = 'Rohstoffe';
 $LNG['count_res'] = 'Anzahl Rohstoffe';
 //###########################################################//
-
 
 //---------------	OFICIALES - OFFICIERS - OFFIZIERE	------------------------//
 $LNG['buildings_title'] = 'Gebäude';
 $LNG['ships_title'] = 'Schiffe';
 $LNG['defenses_title'] = 'Verteidigung';
 $LNG['researchs_title'] = 'Forschung';
-$LNG['officiers_title'] = 'Offiziere';
+$LNG['officers_title'] = 'Offiziere';
 //###########################################################//
-
 
 //---------------	EDITOR	------------------------//
 // GLOBAL - MENU - MENÜ
@@ -136,7 +274,7 @@ $LNG['ad_editor_buildings'] = 'Gebäude';
 $LNG['ad_editor_ships'] = 'Schiffe';
 $LNG['ad_editor_defenses'] = 'Verteidigung';
 $LNG['ad_editor_researchs'] = 'Forschung';
-$LNG['ad_editor_officiers'] = 'Offiziere';
+$LNG['ad_editor_officers'] = 'Offiziere';
 $LNG['ad_editor_personal'] = 'Persönliche Daten';
 $LNG['ad_editor_planets'] = 'Planeten & Monde';
 $LNG['ad_editor_resources'] = 'Rohstoffe';
@@ -234,7 +372,6 @@ $LNG['ad_pla_error_planets5'] = 'Auf den Koordinaten muss ein Planet existieren'
 $LNG['ad_pla_delete_planet_s'] = 'Planet erfolgreich gelöscht';
 //###########################################################//
 
-
 //---------------	PANEL DE SUSPENSIÓN - BAN PANEL - BANN PANEL	------------------------//
 $LNG['bo_the_player'] = 'Spieler ';
 $LNG['bo_the_player2'] = 'Der Spieler ';
@@ -271,14 +408,12 @@ $LNG['bo_ban'] = 'Sperren';
 $LNG['bo_unban'] = 'Entsperren';
 //###########################################################//
 
-
 //---------------	ENCRIPTADOR MD5 - ENCRIPTER MD5	------------------------//
 $LNG['et_md5_encripter'] = 'PW Generator';
 $LNG['et_pass'] = 'Eingabe';
 $LNG['et_result'] = 'Ergebniss';
 $LNG['et_encript'] = 'Generieren';
 //###########################################################//
-
 
 //---------------	CONFIGURACIÓN DE ESTADÍSTICAS - STATS CONFIG - Stats-Config	------------------------//
 $LNG['cs_title'] = 'Einstellungen der Parameter der Statistik';
@@ -296,7 +431,6 @@ $LNG['cs_no'] = 'Nein';
 $LNG['cs_no_view'] = 'Admins ausblenden';
 //###########################################################//
 
-
 //---------------	LISTA DE ERRORES - ERROR LIST - FEHLERLISTE	------------------------//
 $LNG['er_errors'] = ' Fehler';
 $LNG['er_error_list'] = 'Fehlerliste';
@@ -304,7 +438,6 @@ $LNG['er_dlte_all'] = 'Alle löschen';
 $LNG['er_type'] = 'Type';
 $LNG['er_data'] = 'Datum';
 //###########################################################//
-
 
 //---------------	LISTA DE MENSAJES - MESSAGES LIST	------------------------//
 $LNG['ml_message_list'] = 'Nachrichtenliste';
@@ -318,12 +451,9 @@ $LNG['ml_subject'] = 'Betreff';
 $LNG['ml_date_range'] = 'Zeitraum';
 $LNG['ml_deleted'] = 'Nachricht gelöscht';
 
-
 $LNG['ml_page'] = 'Seite';
 
-
 //###########################################################//
-
 
 //---------------	MENSAJE GLOBAL - GLOBAL MESSAGE - Globale Nachrichten	------------------------//
 $LNG['ma_message_sended'] = 'Ihre Nachricht wurde versendet!';
@@ -335,7 +465,7 @@ $LNG['ma_none'] = 'Globale Nachrichten';
 $LNG['ma_message'] = 'Nachricht';
 $LNG['ma_mode'] = 'Versand als';
 $LNG['ma_all'] = 'Alle';
-$LNG['ma_modes'] = array('INGAME Nachricht', 'EMail Nachricht', 'INGAME &amp; EMail Nachricht');
+$LNG['ma_modes'] = ['INGAME Nachricht', 'EMail Nachricht', 'INGAME &amp; EMail Nachricht'];
 //###########################################################//
 
 //---------------	PÁGINA DE INICIO - OVERVIEW	------------------------//
@@ -361,7 +491,6 @@ $LNG['ow_developers'] = 'Entwickler';
 
 //###########################################################//
 
-
 //---------------	CONFIGURACIÓN DEL JUEGO - GAME CONFIG	------------------------//
 $LNG['se_server_parameters'] = 'Server Einstellungen';
 $LNG['se_game_name'] = 'Name (Game)';
@@ -375,10 +504,10 @@ $LNG['se_normal_speed_halt'] = 'Normaler Expospeed: 1 <br> Maximal empfohlene Ei
 $LNG['se_fleet_speed'] = 'Flottenspeed';
 $LNG['se_resources_producion_speed'] = 'Rohstoffspeed';
 $LNG['se_storage_producion_speed'] = 'Speicher Factor';
-$LNG['se_halt_speed'] = 'Expedition-Factor';
+$LNG['se_expedition_speed'] = 'Expedition-Factor';
 $LNG['se_energy_speed'] = 'Energie-Factor';
 $LNG['se_forum_link'] = 'Forum link';
-$LNG['se_server_op_close'] = 'Spiel offen?';
+$LNG['se_server_op_close'] = 'Ist das Spiel geschlossen?';
 $LNG['se_server_status_message'] = 'Schließ-Grund';
 $LNG['se_server_planet_parameters'] = 'Planeteneinstellungen';
 $LNG['se_initial_fields'] = 'Felder HP:';
@@ -540,8 +669,8 @@ $LNG['se_planets_min'] = 'Max. kolonisierbare Planeten ohne Forschungen';
 $LNG['se_planets_min_info'] = 'Von Beginn an hat der Spieler die Möglichkeit die Angegebene Anzahl an Planeten zu besiedeln';
 $LNG['se_planets_tech'] = 'Max. zusätzliche Planetenzahl durch Foschung. (0 = deaktiviert Limit)';
 $LNG['se_planets_tech_info'] = 'Durch Forschung von Astrophysik hat der Spieler die Möglichkeit maximal die angegebene Anzahl an Planeten zusätzlich zu besiedeln.';
-$LNG['se_planets_officier'] = 'Max. zusätzliche Planetenzahl durch Offiziere';
-$LNG['se_planets_officier_info'] = 'Maximaler Bonus an Planeten durch Offiziere. (0 = deaktiviert Limit)';
+$LNG['se_planets_officers'] = 'Max. zusätzliche Planetenzahl durch Offiziere';
+$LNG['se_planets_officers_info'] = 'Maximaler Bonus an Planeten durch Offiziere. (0 = deaktiviert Limit)';
 $LNG['se_planets_per_tech'] = 'Faktor: Planeten pro Stufe Astrophysik';
 $LNG['se_planets_per_tech_info'] = 'Pro geforschter Stufe kann der Spieler die angegebene Anzahl an Planeten zusätzlich besiedeln.';
 $LNG['se_silo_factor'] = 'Raketensilogröße';
@@ -553,9 +682,13 @@ $LNG['se_disclaimerAddress'] = 'Adresse';
 $LNG['se_disclaimerPhone'] = 'Telefonnummer';
 $LNG['se_disclaimerMail'] = 'E-Mail-Adresse';
 $LNG['se_disclaimerNotice'] = 'Weitere Informationen';
+$LNG['se_show_not_learned_ships'] = "Schiffe anzeigen, die noch nicht erforscht wurden";
+$LNG['se_show_not_learned_buildings'] = "Gebäude anzeigen, die noch nicht erforscht wurden";
+$LNG['se_show_not_learned_tech'] = "Technologien anzeigen, die noch nicht erforscht wurden";
+$LNG['se_show_tech_without_research_center'] = "Technologien anzeigen, bevor das Forschungszentrum gebaut wurde";
+$LNG['se_show_ships_without_shipyard'] = "Schiffe anzeigen, bevor die Werft gebaut wurde";
 
 //###########################################################//
-
 
 //---------------	MODERACIÓN - MODERATION	------------------------//
 //	PERMISOS - PERMISSIONS
@@ -583,7 +716,6 @@ $LNG['ad_authlevel_jj'] = '[Zeige Spieler]';
 $LNG['ad_authlevel_tt'] = '[Zeige Alle]';
 //###########################################################//
 
-
 //---------------	FLOTAS EN VUELO - FLYING FLEETS	------------------------//
 
 $LNG['ff_fleetid'] = "ID";
@@ -605,7 +737,6 @@ $LNG['ff_no_fleets'] = "Zurzeit sind keine Flotten unterwegs";
 
 //###########################################################//
 
-
 //---------------	ACTUALIZACIÓN DE ESTADISTICAS - UPDATE STATS	------------------------//
 $LNG['sb_top_memory'] = 'Peak Memory: %p KB / max. %m KB <br>';
 $LNG['sb_final_memory'] = 'Speicherauslastung beim Ende: %e KB / max. %m KB<br>';
@@ -615,16 +746,15 @@ $LNG['sb_stats_updated'] = 'Statistiken Update ausgeführt! <br>Details:<br>';
 $LNG['sb_sql_counts'] = 'SQL Abfrage: %d';
 //###########################################################//
 
-
 //---------------	LISTA DE USUARIOS - USERS LIST	------------------------//
 $LNG['ul_sure_you_want_dlte'] = 'Are you sure that you want to remove?';
 //###########################################################//
 
-
-//---------------	MENU	------------------------//
+//---------------	ADMIN MENU	------------------------//
 $LNG['mu_general'] = 'General';
 $LNG['mu_connected'] = 'Online';
 $LNG['mu_settings'] = 'Server Konfiguration';
+$LNG['mu_improved_game_settings'] = "Verbesserte Spieleinstellungen";
 $LNG['mu_unisettings'] = 'Uni Konfiguration';
 $LNG['mu_chat'] = 'Chat Konfiguration';
 $LNG['mu_global_message'] = 'Globale Nachrichten';
@@ -655,19 +785,27 @@ $LNG['mu_support'] = 'Support-Tickets';
 $LNG['mu_module'] = 'Module';
 $LNG['mu_mod_update'] = 'Mod Versions Control';
 $LNG['mu_fb_options'] = 'Facebook Connect';
-$LNG['mu_ts_options'] = 'Teamspeak Optionen';
 $LNG['mu_game_info'] = 'Informationen';
 $LNG['mu_vaild_users'] = 'Aktive User';
 $LNG['mu_news'] = 'News';
 $LNG['mu_multiip_page'] = 'MultiIP';
 $LNG['mu_clear_cache'] = 'Lösche Cache';
-$LNG['mu_vertify'] = 'Vertify Game Content';
+$LNG['mu_verify'] = 'Verify Game Content';
 $LNG['mu_cronjob'] = 'Cronjobs';
 $LNG['mu_logs'] = 'Admin-Log';
 $LNG['mu_giveaway'] = 'Giveaways';
 $LNG['mu_disclaimer'] = 'Impressum-Einstellungen';
 $LNG['mu_dump'] = 'Datenbank-Backup';
-
+$LNG['mu_colony_settings'] = "Kolonie Einstellungen";
+$LNG['mu_relocate_settings'] = "Umsiedlungs Einstellungen";
+$LNG['mu_collect_mines_settings'] = "Minen Sammel Einstellungen";
+$LNG['mu_bots'] = "Bots";
+$LNG['mu_planet_fields'] = "Planetenfelder";
+$LNG['mu_expedition_settings'] = "Expeditions Einstellungen";
+$LNG['mu_create_universe'] = "Neues Universum erstellen";
+$LNG['mu_google_options'] = "Registrierung über Google";
+$LNG['mu_discord_options'] = "Registrierung über Discord";
+$LNG['mu_reset_universe'] = "Universum Zurücksetzen";
 
 $LNG['vt_error'] = 'HashFile ist nicht verfügbar! - Update durchführen!';
 $LNG['vt_fail'] = 'Geänderte Dateien';
@@ -726,7 +864,6 @@ $LNG['re_reset_all'] = 'Reset Universum';
 $LNG['re_reset_excess'] = 'Options restarted successfully';
 //###########################################################//
 
-
 //---------------	INFORMACIÓN DE CUENTAS - DATA ACCOUNTS	------------------------//
 $LNG['ac_user_id_required'] = 'Bitte w&auml;hle einen Spieler!';
 $LNG['ac_select_one_id'] = 'Bitte w&auml;hle nur einen Spieler!';
@@ -761,7 +898,7 @@ $LNG['ac_coords'] = 'Koordinaten';
 $LNG['ac_diameter'] = 'Durchmesser';
 $LNG['ac_fields'] = 'Felder';
 $LNG['ac_temperature'] = 'Temp.';
-$LNG['ac_officier_research'] = 'Forschung und Offiziere';
+$LNG['ac_officers_research'] = 'Forschung und Offiziere';
 $LNG['ac_recent_destroyed_planets'] = 'Kürzliche zerstörte Monde';
 $LNG['ac_no_moons'] = 'Der Spieler hat keinen Mond';
 $LNG['ac_total_points'] = 'Gesamt: ';
@@ -795,8 +932,8 @@ $LNG['ac_view_text_int'] = 'Zeige interne Seite';
 $LNG['ac_view_text_sol'] = 'Zeige BEwerbungstext';
 $LNG['ac_moons_no'] = '<font color=red>(Kein Mond)</font>';
 $LNG['ac_urlnow'] = 'URL: ';
-$LNG['ac_time_destruyed'] = 'Datum der Zerstörung';
-$LNG['ac_isnodestruyed'] = '<font color=red>(Bisher wurden keine Monde zerstört)</font>';
+$LNG['ac_time_destroyed'] = 'Datum der Zerstörung';
+$LNG['ac_is_not_destroyed'] = '<font color=red>(Bisher wurden keine Monde zerstört)</font>';
 $LNG['ac_no_alliance'] = '<font color=red>(Keine Allianz)</font>';
 $LNG['ac_ali_text_11'] = 'Externe Seite';
 $LNG['ac_ali_text_22'] = 'Interne Seite';
@@ -812,7 +949,6 @@ $LNG['ac_note_k'] = '<table><tr><th width=10%><font color=lime>T+</font></th><th
 $LNG['ac_leyend'] = '[ Legende ]';
 $LNG['ac_no_rank_level'] = 'Sie haben nicht die erforderliche Berechtigung um die Spielerinformationen sehen zu dürfen!';
 //###########################################################//
-
 
 //---------------	BUSCADOR AVANZADO - ADVANCED SEARCH	------------------------//
 $LNG['se_no_data'] = "Keine Ergebnisse/Daten vorhanden";
@@ -937,7 +1073,6 @@ $LNG['se_search_alliance_4'] = "Gründungsdatum";
 $LNG['se_search_alliance_5'] = "Mitgliederzahl";
 //###########################################################//
 
-
 //---------------	CREADOR - MAKER	------------------------//
 $LNG['new_creator_title'] = 'Erstellen';
 $LNG['new_creator_title_u'] = 'Erstelle User';
@@ -989,7 +1124,6 @@ $LNG['mo_fields_avaibles'] = 'Verfügbare Felder';
 $LNG['po_add_moon'] = 'Mond Hinzufügen';
 //###########################################################//
 
-
 // Support
 
 $LNG['sp_admin_answer'] = '%s (Admin) schreib am %s<br><br><font color="red">%s</font>';
@@ -998,14 +1132,13 @@ $LNG['sp_answer_message'] = 'Es wurde auf Ihr Ticket #%d eine Antwort geschriebe
 $LNG['sp_admin_closed'] = '%s (Admin) hat das Ticket am %s geschlossen!';
 $LNG['sp_admin_open'] = '%s (Admin) hat das Ticket am %s geöffnet!';
 
-
 // QuickEditor
 
 $LNG['qe_send'] = 'Absenden';
 $LNG['qe_reset'] = 'Zurücksetzten';
 $LNG['qe_build'] = 'Gebäude';
 $LNG['qe_tech'] = 'Forschung';
-$LNG['qe_officier'] = 'Offiziere';
+$LNG['qe_officers'] = 'Offiziere';
 $LNG['qe_fleet'] = 'Flotte';
 $LNG['qe_defensive'] = 'Verteigung';
 $LNG['qe_resources'] = 'Rohstoffe';
@@ -1030,20 +1163,10 @@ $LNG['qe_submit'] = 'Absenden';
 $LNG['qe_resetr'] = 'Zurücksetzten';
 $LNG['qe_allowmulti'] = 'Erlaube Multi';
 $LNG['qe_name'] = 'Name';
+$LNG['qe_debris'] = "Trümmer";
+$LNG['qe_err_planet_not_found'] = "Planet nicht gefunden, falsche Planeten-ID.";
+$LNG['qe_err_user_not_found'] = "Der Planet (ID: %s) gehört keinem Benutzer, erwäge ihn aus der Datenbank zu entfernen.";
 
-//----------------------------------------------------------------------------//
-//TeamSpeakSettingPage.php
-$LNG['ts_settings'] = 'Teamspeak Einstellungen';
-$LNG['ts_active'] = 'Teamspeak-Mod aktivieren?';
-$LNG['ts_version'] = 'Server-Version:';
-$LNG['ts_udpport'] = 'TCP Port';
-$LNG['ts_tcpport'] = 'UDP Port';
-$LNG['ts_serverip'] = 'Server-IP';
-$LNG['ts_timeout'] = 'Timeout';
-$LNG['ts_server_query'] = 'ServerQuery Port';
-$LNG['ts_login'] = 'ServerQuery Login';
-$LNG['ts_pass'] = 'ServerQuery Password';
-$LNG['ts_cron'] = 'Update Rate';
 
 //----------------------------------------------------------------------------//
 //FacebookSettingPage.php
@@ -1101,14 +1224,34 @@ $LNG['modul_37'] = 'Statistiken Banner';
 $LNG['modul_26'] = 'Suche';
 $LNG['modul_27'] = 'Support Tickets';
 $LNG['modul_28'] = 'Techtree';
-$LNG['modul_45'] = "Universumsinformationen";
+$LNG['modul_43'] = 'Discord';
+$LNG['modul_44'] = 'Mission - Handel';
+$LNG['modul_45'] = 'Forum';
+$LNG['modul_46'] = 'Mission - Transfer';
+$LNG['modul_47'] = 'Server-Info';
+$LNG['modul_48'] = 'Angriffswarnung';
+$LNG['modul_49'] = 'Umsiedeln';
+$LNG['modul_50'] = 'Auto-Expedition';
+$LNG['modul_51'] = 'Minen einsammeln';
+$LNG['modul_52'] = 'Flugsimulator';
+$LNG['modul_53'] = 'Changelog';
+$LNG['modul_54'] = 'Login - News';
+$LNG['modul_55'] = 'Login - Screenshots';
+$LNG['modul_56'] = 'Login - Pranger';
+$LNG['modul_57'] = 'Login - Hall of Fame';
+$LNG['modul_58'] = 'Login - Impressum';
+$LNG['modul_59'] = 'Anmeldung - Google';
+$LNG['modul_60'] = 'Anmeldung - Discord';
+$LNG['modul_61'] = 'Fragen-Seite';
+$LNG['modul_62'] = 'Planetenauswahl';
+$LNG['modul_63'] = 'Trümmerfelder finden';
+$LNG['modul_64'] = 'Marktplatz';
 $LNG['mod_module'] = 'Module';
 $LNG['mod_info'] = 'Module im Game<br><font color="red">Admins können weiterhin die Bereiche betreten!</font>';
 $LNG['mod_active'] = 'AKTIV';
 $LNG['mod_deactive'] = 'NICHT AKTIV';
 $LNG['mod_change_active'] = 'Aktivieren';
 $LNG['mod_change_deactive'] = 'Deaktivieren';
-
 
 //News
 
@@ -1202,7 +1345,6 @@ $LNG['ch_nickchange'] = 'Erlaube Nickwechsel';
 $LNG['ch_botname'] = 'Botname';
 $LNG['ch_channelname'] = 'Standard Channelname';
 
-
 //Active Page
 $LNG['ap_id'] = 'ID';
 $LNG['ap_username'] = 'Benutzername';
@@ -1217,7 +1359,6 @@ $LNG['ap_entfernen'] = ' entfernen möchtest?';
 $LNG['ap_insgesamt'] = 'Insgesamt ';
 $LNG['ap_nicht_aktivierte'] = ' nicht aktivierte User vorhanden.';
 $LNG['ap_nicht_aktivierte_user'] = 'Nicht aktivierte User';
-
 
 //MultiIPPage
 $LNG['mip_ip'] = 'IP';
@@ -1248,11 +1389,9 @@ $LNG['log_ssettings'] = 'Server Konfiguration';
 $LNG['log_usettings'] = 'Uni Konfiguration';
 $LNG['log_statsettings'] = 'Statistik-Optionen';
 $LNG['log_chatsettings'] = 'Chat-Optionen';
-$LNG['log_tssettings'] = 'Teamspeak-Konfiguration';
 $LNG['log_disclamersettings'] = 'Impressum';
 $LNG['log_uni_short'] = 'Uni';
 $LNG['log_universe'] = 'Universum';
-
 
 //Cronjobs
 $LNG['cronName_referral'] = 'Referral-Bonus';
@@ -1260,10 +1399,8 @@ $LNG['cronName_statistic'] = 'Statistiken';
 $LNG['cronName_daily'] = 'Tägliche Aufgaben';
 $LNG['cronName_cleaner'] = 'Alte Daten löschen';
 $LNG['cronName_inactive'] = 'Inaktive löschen';
-$LNG['cronName_teamspeak'] = 'Teamspeakdaten aktualisieren';
 $LNG['cronName_tracking'] = 'Statistik an globalen Server senden.';
 $LNG['cronName_databasedump'] = 'Datenbank-Backup';
-
 
 $LNG['cronjob_id'] = 'ID';
 $LNG['cronjob_name'] = 'Name';
