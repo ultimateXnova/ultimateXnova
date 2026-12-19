@@ -1,0 +1,625 @@
+/*
+ * NextGen in-game look: same design language as the login pages
+ * (cut-corner panels with 1px orange edges, HUD buttons, Rajdhani text).
+ * Loaded after style.css in styles/templates/game/main.header.tpl.
+ */
+
+:root {
+    --main-font-family: "Rajdhani", sans-serif;
+    --ng-accent: rgb(255, 128, 0);
+    --ng-edge: rgba(255, 128, 0, 0.55);
+    --ng-line: rgba(255, 255, 255, 0.12);
+    --ng-glass: rgba(10, 11, 14, 0.6);
+    --ng-text: rgba(255, 255, 255, 0.88);
+    --ng-muted: rgba(255, 255, 255, 0.55);
+}
+
+html, body {
+    font-family: var(--secondary-font-family);
+    letter-spacing: 0.02em;
+}
+body {
+    color: var(--ng-text);
+}
+/* Rajdhani is small for its size: lift the tiny utility sizes a little */
+.fs-12, .font-size-12 { font-size: 14px !important; }
+.fs-11, .font-size-11 { font-size: 13px !important; }
+.fs-10, .font-size-10 { font-size: 12px !important; }
+.fs-9 { font-size: 11px !important; }
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+a {
+    color: var(--ng-accent);
+}
+a:hover {
+    color: rgb(255, 170, 80);
+}
+
+/* ---------- Top bar and header ---------- */
+.top-bar {
+    background:
+        linear-gradient(90deg, rgba(255, 128, 0, 0), var(--ng-edge) 50%, rgba(255, 128, 0, 0)) bottom / 100% 1px no-repeat,
+        rgba(0, 0, 0, 0.8);
+}
+.top-bar a.text-white i {
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.top-bar a.text-white:hover i,
+.top-bar .text-danger {
+    color: var(--ng-accent) !important;
+    text-shadow: 0 0 8px rgba(255, 128, 0, 0.6);
+}
+.menu-container {
+    border-bottom: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 128, 0, 0), var(--ng-edge) 50%, rgba(255, 128, 0, 0)) bottom / 100% 1px no-repeat,
+        rgba(0, 0, 0, 0.5);
+}
+.servertime {
+    font-family: var(--secondary-font-family);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ng-muted) !important;
+}
+
+/* ---------- Panels: cut corners top left and bottom right ---------- */
+.box-border.dark-blur-bg:not(.main-menu-container) {
+    --pcut: 16px;
+    border: 1px solid var(--ng-line);
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(calc(var(--pcut) + 1px) -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% - var(--pcut) - 1px),
+        calc(100% - var(--pcut) - 1px) calc(100% + 1px), -1px calc(100% + 1px), -1px calc(var(--pcut) + 1px));
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--ng-edge) calc(50% - 0.71px), var(--ng-edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--pcut) + 1px) calc(var(--pcut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--ng-edge) calc(50% - 0.71px), var(--ng-edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--pcut) + 1px) calc(var(--pcut) + 1px) no-repeat border-box,
+        linear-gradient(90deg, var(--ng-edge), rgba(255, 128, 0, 0)) top 0 left calc(var(--pcut) + 1px) / 110px 1px no-repeat border-box,
+        linear-gradient(270deg, var(--ng-edge), rgba(255, 128, 0, 0)) bottom 0 right calc(var(--pcut) + 1px) / 110px 1px no-repeat border-box,
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 90px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, rgba(22, 24, 30, 0.72) 0%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+/* ---------- Left main menu ---------- */
+.main-menu-container {
+    border: 1px solid var(--ng-line);
+    border-top: 0;
+    border-radius: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 128, 0, 0), var(--ng-edge) 50%, rgba(255, 128, 0, 0)) bottom / 100% 1px no-repeat,
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, rgba(22, 24, 30, 0.72) 0%, rgba(0, 0, 0, 0.62) 100%);
+    padding: 16px 8px 8px;
+}
+.main-menu li a {
+    --cut: 7px;
+    position: relative;
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    background: linear-gradient(180deg, rgba(40, 43, 50, 0.55), rgba(10, 11, 14, 0.55));
+    padding: 5px 15px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.main-menu li a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 0;
+    background: var(--ng-accent);
+    box-shadow: 0 0 8px rgba(255, 128, 0, 0.8);
+    transform: translateY(-50%);
+    transition: height 0.25s ease;
+}
+.main-menu li a:hover,
+.main-menu li a:focus-visible {
+    transform: none;
+    color: #fff;
+    border-color: rgba(255, 128, 0, 0.45);
+    background: linear-gradient(180deg, rgba(60, 50, 40, 0.6), rgba(20, 14, 8, 0.6));
+    text-decoration: none;
+}
+.main-menu li a:hover::before,
+.main-menu li a:focus-visible::before {
+    height: 60%;
+}
+.main-menu li a.menuActive {
+    color: #fff;
+    border-color: rgba(255, 140, 20, 0.7);
+    background: linear-gradient(180deg, rgba(168, 78, 4, 0.75), rgba(62, 24, 0, 0.75));
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.main-menu li a.menuActive::before {
+    height: 100%;
+    background: rgb(255, 190, 110);
+}
+.toggle-menu-button {
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+    border-color: var(--ng-line);
+    background: rgba(10, 11, 14, 0.6);
+}
+.toggle-menu-button:hover {
+    border-color: var(--ng-edge);
+}
+
+/* ---------- Resources ---------- */
+.resource {
+    --cut: 10px;
+    border-radius: 0;
+    border-color: var(--ng-line);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--ng-edge) calc(50% - 0.71px), var(--ng-edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--ng-edge) calc(50% - 0.71px), var(--ng-edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(160deg, rgba(22, 24, 30, 0.7), rgba(0, 0, 0, 0.6));
+}
+.resource:hover {
+    transform: none;
+    border-radius: 0;
+    border-color: rgba(255, 128, 0, 0.45);
+    background-color: transparent;
+}
+.resource-negative {
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), rgba(255, 70, 50, 0.8) calc(50% - 0.71px), rgba(255, 70, 50, 0.8) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(160deg, rgba(80, 10, 6, 0.8), rgba(30, 0, 0, 0.75));
+    border-color: rgba(255, 70, 50, 0.4);
+}
+.resource-picture {
+    border-radius: 0;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.resource-name {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--ng-muted);
+}
+
+/* ---------- Planet cards ---------- */
+.planet-box {
+    --cut: 14px;
+    border-radius: 0 !important;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.planet-box::before {
+    border-radius: 0;
+}
+.planet-box.planet-active {
+    box-shadow: inset 0 0 0 1px rgba(255, 128, 0, 0.6);
+}
+.planet-name {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- Buttons ---------- */
+.btn, .uk-button, .button-blue, .button-upgrade, .button-upgrade-disabled, .button-downgrade,
+input[type="submit"], input[type="button"], input[type="reset"] {
+    --cut: 6px;
+    --edge: rgba(255, 128, 0, 0.5);
+    border-radius: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(180deg, rgba(52, 55, 62, 0.95), rgba(14, 15, 18, 0.95));
+    color: #fff;
+    font-family: var(--secondary-font-family);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s ease, filter 0.2s ease;
+}
+.btn:hover, .uk-button:hover, .button-blue:hover, .button-upgrade:hover, .button-downgrade:hover,
+input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover,
+.btn:focus-visible, .uk-button:focus-visible {
+    transform: none;
+    color: #fff;
+    border-color: rgb(255, 150, 40);
+    filter: brightness(1.2);
+}
+.btn:focus {
+    box-shadow: none;
+}
+/* primary: upgrade, confirm */
+.button-upgrade, .uk-button-submit, .btn-primary, .btn-success,
+input[type="submit"].button-upgrade {
+    --edge: rgb(255, 190, 110);
+    border-color: rgba(255, 140, 20, 0.85);
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(180deg, rgb(168, 78, 4), rgb(62, 24, 0));
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+/* destructive: downgrade, cancel */
+.button-downgrade, .btn-danger {
+    --edge: rgb(255, 120, 100);
+    color: #fff;
+    border-color: rgba(220, 60, 40, 0.8);
+    background:
+        linear-gradient(135deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top left / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(315deg, transparent calc(50% - 0.71px), var(--edge) calc(50% - 0.71px), var(--edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) bottom right / calc(var(--cut) + 1px) calc(var(--cut) + 1px) no-repeat border-box,
+        linear-gradient(180deg, rgb(150, 30, 20), rgb(60, 8, 4));
+}
+.button-upgrade-disabled, .btn:disabled, .btn.disabled, input[type="submit"]:disabled {
+    filter: grayscale(1) brightness(0.8);
+    opacity: 0.7;
+}
+
+/* ---------- Inputs ---------- */
+.form-control, .form-select,
+input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="search"],
+select, textarea {
+    border-radius: 0 !important;
+    border: 1px solid var(--ng-line);
+    background-color: var(--ng-glass);
+    color: #fff;
+    font-family: var(--secondary-font-family);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus, .form-select:focus,
+input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="email"]:focus,
+select:focus, textarea:focus {
+    outline: none;
+    color: #fff;
+    background-color: rgba(10, 11, 14, 0.8);
+    border-color: rgba(255, 128, 0, 0.7);
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.15);
+}
+select option {
+    background: #0d0f13;
+    color: #fff;
+}
+
+/* ---------- Tables ---------- */
+.table-gow {
+    background: rgba(0, 0, 0, 0.35);
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+    --bs-table-hover-bg: rgba(255, 128, 0, 0.06);
+}
+.table-gow td, .table-gow th {
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--ng-text);
+    vertical-align: middle;
+}
+.table-gow th {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ng-accent);
+    border-bottom: 1px solid var(--ng-edge);
+    background: rgba(255, 128, 0, 0.05);
+}
+.table-gow a {
+    color: var(--ng-accent);
+}
+.table-gow a:hover {
+    color: rgb(255, 170, 80);
+}
+.table-gow tr:hover > td {
+    background-color: rgba(255, 128, 0, 0.04);
+}
+table {
+    background-color: transparent;
+}
+.bg-dark, .bg-black {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ---------- Fleet bar, info texts ---------- */
+.fleetWrapper {
+    --cut: 8px;
+    background:
+        linear-gradient(90deg, var(--ng-edge), rgba(255, 128, 0, 0) 40%) top / 100% 1px no-repeat,
+        rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--ng-line);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+.color-blue, .text-blue {
+    color: rgb(110, 200, 255) !important;
+}
+.text-yellow, .color-yellow {
+    color: rgb(255, 190, 90) !important;
+}
+
+/* ---------- Tooltips and popovers ---------- */
+.tooltip-inner {
+    border-radius: 0;
+    border: 1px solid var(--ng-edge);
+    background: rgba(10, 11, 14, 0.95);
+    font-family: var(--secondary-font-family);
+}
+.popover {
+    border-radius: 0;
+    border: 1px solid var(--ng-edge);
+    background-color: rgba(10, 11, 14, 0.95) !important;
+}
+#tooltipNotify {
+    border-radius: 0;
+    border-color: var(--ng-edge);
+    background: rgba(10, 11, 14, 0.95);
+}
+
+/* ---------- Footer ---------- */
+.footer-container {
+    --fcut: 14px;
+    padding-right: calc(18px + var(--fcut));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(-1px -1px, calc(100% - var(--fcut) - 1px) -1px, calc(100% + 1px) calc(var(--fcut) + 1px), calc(100% + 1px) calc(100% + 1px), -1px calc(100% + 1px));
+    background:
+        linear-gradient(225deg, transparent calc(50% - 0.71px), var(--ng-edge) calc(50% - 0.71px), var(--ng-edge) calc(50% + 0.29px), transparent calc(50% + 0.29px)) top right / calc(var(--fcut) + 1px) calc(var(--fcut) + 1px) no-repeat,
+        linear-gradient(270deg, var(--ng-edge), rgba(255, 128, 0, 0)) top 0 right calc(var(--fcut) + 1px) / 200px 1px no-repeat,
+        linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) top left / calc(100% - var(--fcut)) 1px no-repeat,
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, rgba(22, 24, 30, 0.85) 0%, rgba(0, 0, 0, 0.78) 100%);
+}
+.footer-container a, .footer-container span {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-color: rgba(255, 128, 0, 0.35) !important;
+}
+.footer-container a.text-white:hover, .footer-container span:hover {
+    color: var(--ng-accent) !important;
+    text-decoration: none;
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+    scrollbar-color: rgba(255, 128, 0, 0.5) rgba(0, 0, 0, 0.3);
+    scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-menu li a, .main-menu li a::before, .resource {
+        transition: none;
+    }
+}
+
+/* ---------- Buildings, research, shipyard, facilities ---------- */
+.items_wrapper > .top {
+    background-size: cover !important;
+    background-position: center !important;
+    border: 1px solid var(--ng-line);
+}
+.items_wrapper > .top > .page_title {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75) 25%);
+    border-bottom: 1px solid var(--ng-edge);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+    padding-right: 12px;
+}
+.items_wrapper > .top > .link_resources {
+    background: rgba(10, 11, 14, 0.85);
+    border: 1px solid var(--ng-edge);
+    color: var(--ng-accent);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.items_wrapper > .top > .link_resources:hover {
+    background: rgba(60, 30, 5, 0.9);
+    color: #fff;
+}
+.items_wrapper > .top > .item_big {
+    background: linear-gradient(160deg, rgba(22, 24, 30, 0.96), rgba(6, 7, 9, 0.96));
+    border: 1px solid var(--ng-edge);
+}
+.items_wrapper > .top > .item_big > .top > .right > .title {
+    background: linear-gradient(90deg, rgba(255, 128, 0, 0.18), rgba(255, 128, 0, 0));
+    border-bottom: 1px solid var(--ng-edge);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+.items_wrapper > .top > .item_big > .top > .right > .requirements,
+.items_wrapper > .top > .item_big > .top > .right > .requirements > .top,
+.items_wrapper > .top > .item_big > .top > .right > .requirements > .bottom {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.items_wrapper > .top > .item_big > .top > .right > .requirements > .bottom > .left > .resource {
+    clip-path: none;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--ng-line);
+    height: auto;
+}
+.items_wrapper > .top > .item_big > .top > .right > .requirements > .bottom > .left > .resource:hover {
+    height: auto;
+    margin-bottom: 0;
+}
+.items_wrapper > .bottom > .title {
+    height: 26px;
+    background: linear-gradient(90deg, rgba(255, 128, 0, 0), rgba(255, 128, 0, 0.18) 50%, rgba(255, 128, 0, 0));
+    border-top: 1px solid var(--ng-edge);
+    color: var(--ng-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.items_wrapper > .bottom > .list {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--ng-line);
+    border-top: 0;
+}
+.items_wrapper .item_small,
+.queue_item > .queue_left,
+.queue_wrapper > .queue_item_small {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    background: #050608;
+}
+.items_wrapper .item_small.border-color-passive {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.items_wrapper .item_small.border-color-active,
+.items_wrapper .item_small:hover {
+    border-color: var(--ng-accent);
+    box-shadow: inset 0 0 0 1px rgba(255, 128, 0, 0.5);
+}
+.level_info {
+    border-radius: 0;
+    border: 0;
+    border-left: 1px solid var(--ng-edge);
+    border-bottom: 1px solid var(--ng-edge);
+    background: rgba(10, 11, 14, 0.9);
+    color: rgb(255, 190, 90);
+    padding: 0 4px;
+}
+.item_small .name_info {
+    height: 16px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.6));
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+.queue_wrapper {
+    border-radius: 0;
+    border: 1px solid var(--ng-edge);
+    background: rgba(6, 7, 9, 0.85);
+}
+.button_close {
+    border-radius: 0;
+    background: rgba(10, 11, 14, 0.9);
+    border-color: var(--ng-edge);
+}
+.button_close:hover {
+    background: rgb(168, 78, 4);
+}
+.button_max {
+    border-radius: 0;
+    border: 1px solid rgba(255, 140, 20, 0.85);
+    background: linear-gradient(180deg, rgb(168, 78, 4), rgb(62, 24, 0));
+    box-shadow: none;
+}
+.shipyard_input {
+    background-color: var(--ng-glass) !important;
+    color: #fff !important;
+    border: 1px solid var(--ng-line);
+}
+.shipyard_form > .button_submit {
+    border-radius: 0;
+    border-color: var(--ng-edge);
+    color: var(--ng-accent);
+    background: rgba(10, 11, 14, 0.85);
+    font-family: var(--secondary-font-family);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.shipyard_form > .button_submit:hover {
+    color: #fff;
+    background: rgb(112, 48, 2);
+}
+/* in-page tooltips */
+.tooltip:not([role="tooltip"]) {
+    border-radius: 0;
+    border: 1px solid var(--ng-edge);
+    background: rgba(8, 9, 12, 0.96);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    font-family: var(--secondary-font-family);
+    font-size: 13px;
+    color: var(--ng-text);
+}
+.tooltip_top::after { border-color: var(--ng-edge) transparent transparent transparent; }
+.tooltip_bottom::after { border-color: transparent transparent var(--ng-edge) transparent; }
+.tooltip_right::after { border-color: transparent var(--ng-edge) transparent transparent; }
+.btn-sm {
+    letter-spacing: 0.04em;
+}
+.items_wrapper > .top > .item_big > .bottom {
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--ng-muted);
+}
+/* the cost boxes reuse the .resource class of the header: undo its hover zoom */
+.items_wrapper .resource img,
+.items_wrapper .resource:hover img {
+    transform: none;
+}
+.items_wrapper .resource:hover {
+    transform: none;
+    z-index: auto;
+}
+
+/* ---------- Main menu: grouped, compact rows with icons ---------- */
+.main-menu-container {
+    padding: 12px 8px 10px;
+}
+.main-menu li.menu-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 12px 2px 5px;
+    font-family: var(--secondary-font-family);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ng-accent);
+    user-select: none;
+}
+.main-menu li.menu-group::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ng-edge), rgba(255, 128, 0, 0));
+}
+.main-menu li.menu-group i {
+    font-size: 0.85rem;
+}
+.main-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px;
+    margin-bottom: 3px;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+}
+.main-menu li a i {
+    flex: 0 0 18px;
+    font-size: 1rem;
+    text-align: center;
+    color: rgba(255, 160, 60, 0.8);
+    transition: color 0.2s ease;
+}
+.main-menu li a span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.main-menu li a:hover i,
+.main-menu li a.menuActive i {
+    color: #fff;
+}
+.main-menu li a.menu-admin {
+    border-color: rgba(220, 60, 40, 0.5);
+    background: linear-gradient(180deg, rgba(110, 20, 12, 0.6), rgba(40, 6, 3, 0.6));
+}
+.main-menu li a.menu-commit {
+    font-size: 0.8rem;
+    color: var(--ng-muted);
+}

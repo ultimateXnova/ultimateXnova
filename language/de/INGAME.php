@@ -179,6 +179,11 @@ $LNG['tn_delete_mode'] = 'Ihr Account wird am %s automatisch gelöscht!';
 //----------------------------------------------------------------------------//
 //LEFT MENU
 $LNG['lm_overview'] = 'Übersicht';
+$LNG['lm_group_planet'] = 'Planet';
+$LNG['lm_group_military'] = 'Militär';
+$LNG['lm_group_research'] = 'Forschung';
+$LNG['lm_group_universe'] = 'Universum';
+$LNG['lm_group_trade'] = 'Handel';
 $LNG['lm_galaxy'] = 'Galaxie';
 $LNG['lm_empire'] = 'Imperium';
 $LNG['lm_fleet'] = 'Flotte';

@@ -153,6 +153,11 @@ $LNG['tn_delete_mode'] = 'Tu cuenta se encuentra en modo de eliminación. La mis
 //----------------------------------------------------------------------------//
 //LEFT MENU
 $LNG['lm_overview'] = 'Visión general';
+$LNG['lm_group_planet'] = 'Planeta';
+$LNG['lm_group_military'] = 'Militar';
+$LNG['lm_group_research'] = 'Investigación';
+$LNG['lm_group_universe'] = 'Universo';
+$LNG['lm_group_trade'] = 'Comercio';
 $LNG['lm_galaxy'] = 'Galaxia';
 $LNG['lm_empire'] = 'Imperio';
 $LNG['lm_fleet'] = 'Base de la Flota';

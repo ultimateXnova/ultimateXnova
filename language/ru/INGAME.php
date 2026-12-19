@@ -151,6 +151,11 @@ $LNG['tn_delete_mode'] = 'Аккаунт находится в режиме уд
 
 // Левое меню
 $LNG['lm_overview'] = 'Обзор';
+$LNG['lm_group_planet'] = 'Планета';
+$LNG['lm_group_military'] = 'Армия';
+$LNG['lm_group_research'] = 'Исследования';
+$LNG['lm_group_universe'] = 'Вселенная';
+$LNG['lm_group_trade'] = 'Торговля';
 $LNG['lm_galaxy'] = 'Галактика';
 $LNG['lm_empire'] = 'Империя';
 $LNG['lm_fleet'] = 'Флот';

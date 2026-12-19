@@ -157,6 +157,11 @@ $LNG['tn_delete_mode'] = 'Hesabınız Silme Modunda Silineceği Tarih :';
 // Menu
 $LNG['lm_changelog'] = 'Yenilikler';
 $LNG['lm_overview'] = 'Genel Bakış';
+$LNG['lm_group_planet'] = 'Gezegen';
+$LNG['lm_group_military'] = 'Askeri';
+$LNG['lm_group_research'] = 'Araştırma';
+$LNG['lm_group_universe'] = 'Evren';
+$LNG['lm_group_trade'] = 'Ticaret';
 $LNG['lm_galaxy'] = 'Galaksi';
 $LNG['lm_empire'] = 'İmparatorluk';
 $LNG['lm_fleet'] = 'Filolar';

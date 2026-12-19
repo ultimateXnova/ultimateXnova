@@ -13,7 +13,7 @@
 	{if !empty($goto)}
 	<meta http-equiv="refresh" content="{$gotoinsec};URL={$goto}">
 	{/if}
-	{assign var="REV" value="1.0.0.174" nocache}
+	{assign var="REV" value="1.0.0.179" nocache}
 
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
@@ -33,6 +33,8 @@
 	<!-- NG CSS -->
 	<link rel="stylesheet" href="{$dpath}css/style.css">
 	<link rel="stylesheet" href="{$dpath}css/mobile.css">
+	<link rel="stylesheet" href="{$dpath}css/game-elements.css?v={$REV}">
+	<link rel="stylesheet" href="{$dpath}css/game.css?v={$REV}">
 	<!-- Favicons  -->
 	<link rel="shortcut icon" href="/styles/resource/favicon/favicon.ico" type="image/x-icon">
 	<link rel="apple-touch-icon" sizes="180x180" href="/styles/resource/favicon/apple-touch-icon.png">

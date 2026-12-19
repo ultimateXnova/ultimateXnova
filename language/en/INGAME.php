@@ -159,6 +159,11 @@ $LNG['tn_delete_mode'] = 'The account at %s will be deleted!';
 // Menu
 $LNG['lm_changelog'] = 'Changelog';
 $LNG['lm_overview'] = 'Overview';
+$LNG['lm_group_planet'] = 'Planet';
+$LNG['lm_group_military'] = 'Military';
+$LNG['lm_group_research'] = 'Research';
+$LNG['lm_group_universe'] = 'Universe';
+$LNG['lm_group_trade'] = 'Trade';
 $LNG['lm_galaxy'] = 'Galaxy';
 $LNG['lm_empire'] = 'Empire';
 $LNG['lm_fleet'] = 'Fleet';

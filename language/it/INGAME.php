@@ -154,6 +154,11 @@ $LNG['tn_delete_mode'] = "L\'account su %s verrà eliminato!";
 // Menù
 $LNG['lm_changelog'] = "Registro modifiche";
 $LNG['lm_overview'] = "Panoramica";
+$LNG['lm_group_planet'] = 'Pianeta';
+$LNG['lm_group_military'] = 'Militare';
+$LNG['lm_group_research'] = 'Ricerca';
+$LNG['lm_group_universe'] = 'Universo';
+$LNG['lm_group_trade'] = 'Commercio';
 $LNG['lm_galaxy'] = "Galaxy";
 $LNG['lm_empire'] = "Impero";
 $LNG['lm_fleet'] = "Flotta";
