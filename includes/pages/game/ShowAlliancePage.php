@@ -1205,7 +1205,7 @@ class ShowAlliancePage extends AbstractGamePage
         {
             $apply_list[] = [
                 'username' => $c_apply['username'],
-                'id'       => $c_apply['applyID'],
+                'id'       => $c_apply['apply_id'],
                 'time'     => _date($LNG['php_tdformat'], $c_apply['time'], $USER['timezone']),
             ];
         }

@@ -382,7 +382,10 @@ class ShowUniversePage extends AbstractAdminPage
 
     public function sendCreate(): void
     {
-        $sql = "INSERT INTO %%CONFIG%% SET `users_amount` = 0;";
+        // The free-text columns have no default when the database was migrated from
+        // ultimateXnova (they stay TEXT there), so set them explicitly.
+        $sql = "INSERT INTO %%CONFIG%% SET `users_amount` = 0, `close_reason` = '', `announcement_text` = '',
+        `disclaimer_address` = '', `disclaimer_phone` = '', `disclaimer_mail` = '', `disclaimer_notice` = '';";
         Database::get()->insert($sql, []);
         $this->printMessage('new universe created by success');
     }

@@ -17,7 +17,7 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-define('DB_VERSION_REQUIRED', 9);
+define('DB_VERSION_REQUIRED', 10);
 define('DB_NAME', $database['databasename']);
 define('DB_PREFIX', $database['tableprefix']);
 
