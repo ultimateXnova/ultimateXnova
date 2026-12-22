@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -27,6 +27,13 @@ class ShowBattleHallPage extends AbstractGamePage
     }
 
     public function show(): void
+    {
+        // the hall of fame is a view of the statistics page now
+        $this->redirectTo('game.php?page=statistics&who=4');
+    }
+
+    /** The 100 biggest battles of this universe */
+    public static function collect(): array
     {
         global $USER, $LNG;
 
@@ -65,10 +72,6 @@ class ShowBattleHallPage extends AbstractGamePage
             ];
         }
 
-        $this->assign([
-            'top_kb_list' => $top_kb_list,
-        ]);
-
-        $this->display('page.battleHall.default.tpl');
+        return $top_kb_list;
     }
 }

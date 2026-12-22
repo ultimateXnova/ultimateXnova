@@ -837,3 +837,8 @@ width: 350px;
 }
 
 }
+
+/* report: open the 3D replay */
+.ng-br-open { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; color: #fff; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; background: rgba(255, 128, 0, .2); border: 1px solid #ff8000; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.ng-br-open:hover { color: #fff; background: rgba(255, 128, 0, .35); }
+.ng-br-open i { font-size: 1.2em; }

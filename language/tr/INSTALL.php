@@ -2,7 +2,7 @@
 
 /**
  *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -14,7 +14,7 @@
  * @copyright 2024 Pfahli (https://github.com/Pfahli)
  * @licence MIT
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/ultimateXnova
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 // Turkce'ye Ibrahim Senyer tarafindan cevirilmistir. Butun Haklari saklidir (C) 2013

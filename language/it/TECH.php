@@ -1,23 +1,20 @@
 <?php
 /**
-* UltimateXnova
-* basato su 2moons di Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * Per informazioni complete su copyright e licenza, consultare la LICENZA
+ * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @pacchetto UltimateXnova
- * @autore Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Fortunato
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licenza MIT
- * @versione 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @author Dany92 (Italian translation)
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Schiavista
+// Copyright (C) 2010-2012 Schiavista
 
 
 $LNG['shortNames'] = array (
@@ -406,3 +403,13 @@ $LNG['longDescription'] = array(
 911 => 'L\'energia è necessaria per la produzione di ogni risorsa.',
 921 => 'La materia oscura è una risorsa molto misteriosa. Nessuno sa davvero da dove provenga. A volte appare dal nulla e talvolta si trova persino nelle vecchie navi. Alcuni addirittura dicono che non esiste, ma è stato dimostrato il contrario. Puoi usare la materia oscura per assumere gli ufficiali più esperti dell\'universo.',
 );
+
+// ---- translations added 2026-12 ----
+$LNG['bonus']['Attack'] = 'Attacco';
+$LNG['bonus']['Defensive'] = 'Difesa';
+$LNG['bonus']['Shield'] = 'Scudo';
+$LNG['bonus']['Resource'] = 'Produzione di risorse';
+$LNG['bonus']['Energy'] = 'Produzione di energia';
+$LNG['bonus']['FleetSlots'] = 'Slot flotta';
+$LNG['bonus']['Planets'] = 'Pianeti';
+$LNG['bonus']['Expedition'] = 'Spedizioni';

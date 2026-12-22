@@ -105,3 +105,51 @@ $LNG['questions'][2][4]['body'] = <<< BODY
 <h3>Gestion de l'Alliance</h3>
 <p>Dans ce menu, vous pouvez modifier la description de l'Alliance, la supprimer, modifier les rangs ou grades, les pactes ou encore éditer les membres.<br> Le texte externe est une brève description de votre Alliance pour tous les membres qui visitent la page de l'Alliance, alors que le texte interne est un contenu exclusif pour les membres de l'Alliance, comme ennemis.<br>Dans les paramètres, vous pouvez également modifier l'image qui est affichée pour l'Alliance et vous pouvez aussi spécifier l'état du recrutement. Vous pouvez modifier le nom du rang de l'administrateur, qui est typiquement «leader» ou «fondateur»<br>"Dissoudre l'Alliance" est la fonction qui permet de supprimer l'Alliance définitivement.</p>
 BODY;
+
+// ---- translations added 2026-12 ----
+$LNG['questions'][1]['icon'] = 'bi-rocket-takeoff';
+$LNG['questions'][1][4]['title'] = 'Comment utiliser la vue 3D ?';
+$LNG['questions'][1][4]['body'] = '<p>Cliquez sur un bâtiment, un vaisseau ou une défense pour ouvrir son panneau. Faites glisser pour pivoter, utilisez la molette pour zoomer, double-cliquez pour réinitialiser. Le fond 3D se règle dans les options.</p>';
+$LNG['questions'][2]['icon'] = 'bi-graph-up-arrow';
+$LNG['questions'][2][3]['title'] = 'Qu\'est-ce que la matière noire ?';
+$LNG['questions'][2][3]['body'] = '<p>La matière noire est une monnaie spéciale. Vous la gagnez notamment grâce aux succès et la dépensez chez le marchand ou en améliorations.</p>';
+$LNG['questions'][2][5]['title'] = 'Où voir toutes mes planètes d\'un coup ?';
+$LNG['questions'][2][5]['body'] = '<p>L\'empire affiche la production, les bâtiments, les recherches, les vaisseaux et la défense de toutes vos planètes dans une seule vue.</p>';
+$LNG['questions'][3]['category'] = 'Flotte & combat';
+$LNG['questions'][3]['icon'] = 'bi-bullseye';
+$LNG['questions'][3][1]['title'] = 'Comment envoyer une flotte ?';
+$LNG['questions'][3][1]['body'] = '<p>Passez par le menu Flotte ou envoyez-la directement depuis la galaxie. Choisissez les vaisseaux, la cible, la mission et la vitesse ; le temps de vol et le carburant sont affichés avant l\'envoi.</p>';
+$LNG['questions'][3][2]['title'] = 'Que signifie « sauver » sa flotte ?';
+$LNG['questions'][3][2]['body'] = '<p>Sauver sa flotte, c\'est mettre flotte et ressources hors de portée pendant que vous êtes hors ligne, par exemple avec un déploiement que vous rappelez ensuite. Une flotte en vol ne peut pas être attaquée sur la planète.</p>';
+$LNG['questions'][3][3]['title'] = 'Qu\'arrive-t-il à ma défense en combat ?';
+$LNG['questions'][3][3]['body'] = '<p>Une partie de la défense détruite se reconstruit après le combat. Les missiles interplanétaires détruisent la défense définitivement ; les missiles d\'interception vous en protègent.</p>';
+$LNG['questions'][3][4]['title'] = 'Comment se forme une lune ?';
+$LNG['questions'][3][4]['body'] = '<p>Le champ de débris d\'un combat peut créer une lune. Chaque tranche de 100 000 unités de débris ajoute 1 % de chance, jusqu\'à 20 %.</p>';
+$LNG['questions'][3][5]['title'] = 'Qu\'est-ce qu\'une attaque groupée ?';
+$LNG['questions'][3][5]['body'] = '<p>Plusieurs joueurs attaquent ensemble. Le premier lance une attaque et invite d\'autres flottes via « Union », qui arrivent alors en même temps.</p>';
+$LNG['questions'][3][6]['title'] = 'Comment récolter les champs de débris ?';
+$LNG['questions'][3][6]['body'] = '<p>Les recycleurs récoltent les champs de débris. Les champs proches de vous sont affichés dans la galaxie.</p>';
+$LNG['questions'][4]['category'] = 'Alliance & communication';
+$LNG['questions'][4]['icon'] = 'bi-people';
+$LNG['questions'][4][1]['title'] = 'Comment fonder ou rejoindre une alliance ?';
+$LNG['questions'][4][1]['body'] = '<p>Sous Alliance, vous pouvez fonder votre propre alliance avec un tag et un nom, ou chercher des alliances existantes et postuler.</p>';
+$LNG['questions'][4][2]['title'] = 'Où se trouve le chat ?';
+$LNG['questions'][4][2]['body'] = '<p>Ouvrez le chat avec le bouton en bas à droite. Il est partagé par tous les joueurs de votre univers.</p>';
+$LNG['questions'][4][3]['title'] = 'Comment garder une vue d\'ensemble sur mes messages ?';
+$LNG['questions'][4][3]['body'] = '<p>Les messages sont classés dans des dossiers comme espionnage, combat et joueurs. Les non lus sont comptés dans la barre du haut, et vous pouvez en supprimer plusieurs à la fois.</p>';
+$LNG['questions'][4][4]['title'] = 'Que sont les bots ?';
+$LNG['questions'][4][4]['body'] = '<p>Les bots sont des joueurs contrôlés par l\'ordinateur. Ils construisent, recherchent et volent comme des joueurs normaux et font vivre l\'univers.</p>';
+$LNG['questions'][5]['category'] = 'Compte & sécurité';
+$LNG['questions'][5]['icon'] = 'bi-shield-lock';
+$LNG['questions'][5][1]['title'] = 'Comment me connecter ?';
+$LNG['questions'][5][1]['body'] = '<p>Avec votre nom d\'utilisateur ou votre adresse e-mail et votre mot de passe. Un seul compte fonctionne dans tous les univers ; changez d\'univers en haut à gauche.</p>';
+$LNG['questions'][5][2]['title'] = 'J\'ai oublié mon mot de passe.';
+$LNG['questions'][5][2]['body'] = '<p>« Mot de passe perdu ? » sur la page d\'accueil vous envoie par e-mail un lien pour définir un nouveau mot de passe.</p>';
+$LNG['questions'][5][3]['title'] = 'Comment mieux protéger mon compte ?';
+$LNG['questions'][5][3]['body'] = '<p>Activez la connexion à deux facteurs dans les options. Vous recevrez alors un code supplémentaire par e-mail à chaque connexion.</p>';
+$LNG['questions'][5][4]['title'] = 'Qu\'est-ce que le mode vacances ?';
+$LNG['questions'][5][4]['body'] = '<p>En mode vacances, personne ne peut vous attaquer, mais la production et les constructions sont en pause. Activez-le dans les options.</p>';
+$LNG['questions'][5][5]['title'] = 'Puis-je avoir plusieurs comptes ?';
+$LNG['questions'][5][5]['body'] = '<p>Non, un seul compte par personne. Les détails figurent dans le règlement.</p>';
+$LNG['questions'][5][6]['title'] = 'J\'ai trouvé un bug.';
+$LNG['questions'][5][6]['body'] = '<p>Les pages d\'erreur affichent un code d\'erreur et le signalent automatiquement à l\'équipe. Vous pouvez aussi ouvrir un ticket sous Aide & support.</p>';

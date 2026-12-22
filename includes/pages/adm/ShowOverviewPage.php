@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -61,7 +61,18 @@ class ShowOverviewPage extends AbstractAdminPage
             }
         }
 
+        // Key figures for the dashboard tiles (emulated universe)
+        $db = Database::get();
+        $universe = Universe::getEmulated();
+        $stats = [
+            'players' => (int) $db->selectSingle('SELECT COUNT(*) as c FROM %%USERS%% WHERE universe = :u AND is_bot = 0;', [':u' => $universe], 'c'),
+            'online'  => (int) $db->selectSingle('SELECT COUNT(*) as c FROM %%USERS%% WHERE universe = :u AND is_bot = 0 AND onlinetime >= :t;', [':u' => $universe, ':t' => TIMESTAMP - 15 * 60], 'c'),
+            'fleets'  => (int) $db->selectSingle('SELECT COUNT(*) as c FROM %%FLEETS%% WHERE fleet_universe = :u;', [':u' => $universe], 'c'),
+            'tickets' => (int) $db->selectSingle('SELECT COUNT(*) as c FROM %%TICKETS%% WHERE universe = :u AND status = 0;', [':u' => $universe], 'c'),
+        ];
+
         $this->assign([
+            'adm_stats'         => $stats,
             'ow_none'           => $LNG['ow_none'],
             'ow_overview'       => $LNG['ow_overview'],
             'ow_welcome_text'   => $LNG['ow_welcome_text'],

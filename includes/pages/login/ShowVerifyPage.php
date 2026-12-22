@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -72,9 +72,17 @@ class ShowVerifyPage extends AbstractLoginPage
             $user_data['user_secret_question_answer']
         );
 
+        // Confirmed e-mail: the address came through a mailed link or from Google/Discord
+        $mail_confirmed = ((int) $config->user_valid === 1 && (int) $config->mail_active === 1 && (int) $config->mail_use === 1)
+            || !empty($user_data['external_auth_method']);
+        $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [
+            ':v' => $mail_confirmed ? 1 : 0, ':id' => $user_id,
+        ]);
+        Modules::fire('register.verified', (int) $user_id, $user_data);
+
         if ($config->mail_active == 1)
         {
-            require('includes/classes/Mail.php');
+            require_once 'includes/classes/Mail.php';
             $mail_subject = sprintf(
                 $LNG['reg_complete_mail_title'],
                 $config->game_name,
@@ -106,19 +114,8 @@ class ShowVerifyPage extends AbstractLoginPage
             }
         }
 
-        if (!empty($user_data['referralID']))
-        {
-            $sql = "UPDATE %%USERS%% SET
-			`ref_id`	= :referralId,
-			`ref_bonus`	= 1
-			WHERE
-			`id`		= :user_id;";
-
-            $db->update($sql, [
-                ':referralId' => $user_data['referralID'],
-                ':user_id'    => $user_id,
-            ]);
-        }
+        // recruited through a player's link: bonus for the new player, the recruiter is paid at level 2
+        Referral::onRegister((int) $user_id, (int) ($user_data['referral_id'] ?? 0), (int) $user_data['universe'], (string) ($user_data['ip'] ?? ''));
 
         $sender_name = $LNG['reg_welcome_msg_sender'];
         $subject = $LNG['reg_welcome_msg_subject'];

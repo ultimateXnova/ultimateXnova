@@ -1,18 +1,18 @@
 <?php
 
 /**
- *  2Moons
+ *  ultimateXnova
  *   by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
- * @package 2Moons
+ * @package ultimateXnova
  * @author Jan-Otto Kröpke <slaver7@gmail.com>
  * @copyright 2009 Lucky
  * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
  * @licence MIT
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/2Moons
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 class ShowDoUpgradePage extends AbstractInstallPage
@@ -46,7 +46,7 @@ class ShowDoUpgradePage extends AbstractInstallPage
 
         @set_time_limit(600);
 
-        $file_name = '2MoonsBackup_' . date('Y_m_d_H_i_s', TIMESTAMP) . '.sql';
+        $file_name = 'ultimateXnovaBackup_' . date('Y_m_d_H_i_s', TIMESTAMP) . '.sql';
         $file_path = 'includes/backups/' . $file_name;
         require 'includes/classes/SQLDumper.php';
         $dump = new SQLDumper();

@@ -1,22 +1,19 @@
 <?php
 /**
-* UltimateXnova
-* basato su 2moons di Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * Per informazioni complete su copyright e licenza, consultare la LICENZA
+ * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @pacchetto UltimateXnova
- * @autore Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Fortunato
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licenza MIT
- * @versione 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @author Dany92 (Italian translation)
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Schiavista
+// Copyright (C) 2010-2012 Schiavista
 $LNG['faq_overview'] = "FAQ";
 
 $LNG['questions'] = array();
@@ -121,3 +118,49 @@ $LNG['questions'][2][4]['body'] = <<<BODY
 <h3>Management of Alliance</h3>
 <p>In this menu you can s edit the description of the Alliance, if you wish to delete, if you want to edit the "patents" or ranks, the pacts and still edit the members<br>The external text is a brief description of your Alliance for all members who visit the page of the Alliance, as also the inner text serves to exclusive content only of the members of the Alliance, as enemy, allied coordenadadas, coordinates, etc.<br>Also in the settings, you can edit the image that's displayed from the Alliance and also you can s specify the text of the application. you can also change the name of the position of administrator, that is typically "Leader" or "founder"<br>"Dissolve Alliance" is the function that makes clear the Alliance. If you want to abandon the Alliance but do you want to delete, then do Give/Accept Alliance</p>
 BODY;
+
+// ---- translations added 2026-12 ----
+$LNG['questions'][1]['icon'] = 'bi-rocket-takeoff';
+$LNG['questions'][1][4]['title'] = 'Come si usa la vista 3D?';
+$LNG['questions'][1][4]['body'] = '<p>Clicca su un edificio, una nave o una difesa per aprirne il pannello. Trascina per ruotare, usa la rotella per lo zoom, fai doppio clic per ripristinare. Lo sfondo 3D si imposta nelle opzioni.</p>';
+$LNG['questions'][2]['icon'] = 'bi-graph-up-arrow';
+$LNG['questions'][2][5]['title'] = 'Dove vedo tutti i pianeti insieme?';
+$LNG['questions'][2][5]['body'] = '<p>L\'impero mostra produzione, edifici, ricerche, navi e difese di tutti i pianeti in un\'unica panoramica.</p>';
+$LNG['questions'][3]['category'] = 'Flotta & combattimento';
+$LNG['questions'][3]['icon'] = 'bi-bullseye';
+$LNG['questions'][3][1]['title'] = 'Come invio una flotta?';
+$LNG['questions'][3][1]['body'] = '<p>Usa il menu Flotta oppure inviala direttamente dalla galassia. Scegli navi, obiettivo, missione e velocità; tempo di volo e carburante vengono mostrati prima.</p>';
+$LNG['questions'][3][2]['title'] = 'Cosa significa “salvare” la flotta?';
+$LNG['questions'][3][2]['body'] = '<p>Salvare significa portare flotta e risorse fuori portata mentre sei offline, ad esempio con un volo di schieramento che richiami più tardi. Una flotta in volo non può essere attaccata sul pianeta.</p>';
+$LNG['questions'][3][3]['title'] = 'Cosa succede alle mie difese in combattimento?';
+$LNG['questions'][3][3]['body'] = '<p>Una parte delle difese distrutte si ricostruisce dopo la battaglia. I missili interplanetari distruggono le difese definitivamente; i missili intercettori ti proteggono da essi.</p>';
+$LNG['questions'][3][4]['title'] = 'Come nasce una luna?';
+$LNG['questions'][3][4]['body'] = '<p>Il campo di detriti di una battaglia può creare una luna. Ogni 100.000 unità di detriti aggiungono l\'1 % di probabilità, fino al 20 %.</p>';
+$LNG['questions'][3][5]['title'] = 'Cos\'è un attacco di alleanza?';
+$LNG['questions'][3][5]['body'] = '<p>Più giocatori attaccano insieme. Il primo lancia un attacco e invita altre flotte tramite “Unione”, che poi arrivano tutte nello stesso momento.</p>';
+$LNG['questions'][3][6]['title'] = 'Come raccolgo i campi di detriti?';
+$LNG['questions'][3][6]['body'] = '<p>I riciclatori raccolgono i campi di detriti. I campi vicini a te sono mostrati nella galassia.</p>';
+$LNG['questions'][4]['category'] = 'Alleanza & comunicazione';
+$LNG['questions'][4]['icon'] = 'bi-people';
+$LNG['questions'][4][1]['title'] = 'Come fondo o entro in un\'alleanza?';
+$LNG['questions'][4][1]['body'] = '<p>Alla voce Alleanza puoi fondare la tua alleanza con un tag e un nome, oppure cercare alleanze esistenti e candidarti.</p>';
+$LNG['questions'][4][2]['title'] = 'Dov\'è la chat?';
+$LNG['questions'][4][2]['body'] = '<p>Apri la chat con il pulsante in basso a destra. È condivisa da tutti i giocatori del tuo universo.</p>';
+$LNG['questions'][4][3]['title'] = 'Come tengo sotto controllo i messaggi?';
+$LNG['questions'][4][3]['body'] = '<p>I messaggi sono suddivisi in cartelle come spionaggio, combattimento e giocatori. Quelli non letti sono contati nella barra in alto, e puoi eliminarne diversi in una volta.</p>';
+$LNG['questions'][4][4]['title'] = 'Cosa sono i bot?';
+$LNG['questions'][4][4]['body'] = '<p>I bot sono giocatori controllati dal computer. Costruiscono, ricercano e volano come giocatori normali e tengono vivo l\'universo.</p>';
+$LNG['questions'][5]['category'] = 'Account & sicurezza';
+$LNG['questions'][5]['icon'] = 'bi-shield-lock';
+$LNG['questions'][5][1]['title'] = 'Come accedo?';
+$LNG['questions'][5][1]['body'] = '<p>Con il tuo nome utente o il tuo indirizzo e-mail e la tua password. Un solo account vale in tutti gli universi; cambia universo in alto a sinistra.</p>';
+$LNG['questions'][5][2]['title'] = 'Ho dimenticato la password.';
+$LNG['questions'][5][2]['body'] = '<p>“Password dimenticata?” nella pagina iniziale ti invia via e-mail un link per impostare una nuova password.</p>';
+$LNG['questions'][5][3]['title'] = 'Come posso proteggere meglio il mio account?';
+$LNG['questions'][5][3]['body'] = '<p>Attiva l\'accesso a due fattori nelle opzioni. Riceverai poi un codice aggiuntivo via e-mail a ogni accesso.</p>';
+$LNG['questions'][5][4]['title'] = 'Cos\'è la modalità vacanza?';
+$LNG['questions'][5][4]['body'] = '<p>In modalità vacanza nessuno può attaccarti, ma produzione e costruzioni sono in pausa. Attivala nelle opzioni.</p>';
+$LNG['questions'][5][5]['title'] = 'Posso avere più account?';
+$LNG['questions'][5][5]['body'] = '<p>No, un solo account per persona. I dettagli sono nelle regole.</p>';
+$LNG['questions'][5][6]['title'] = 'Ho trovato un bug.';
+$LNG['questions'][5][6]['body'] = '<p>Le pagine di errore mostrano un codice di errore e lo segnalano automaticamente al team. Puoi anche aprire un ticket in Aiuto & supporto.</p>';

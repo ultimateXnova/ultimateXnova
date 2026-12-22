@@ -45,10 +45,10 @@ var updateUrls = function(that, universe) {
 		});
 	} else {
 		that.parents('form').attr('action', function(i, old) {
-			return LoginConfig.basePath+'uni'+universe+'/'+$(this).data('action');
+			return LoginConfig.basePath+$(this).data('action');
 		});
 		$('.fb_login').attr('href', function(i, old) {
-			return LoginConfig.basePath+'uni'+universe+'/'+$(this).data('href');
+			return LoginConfig.basePath+$(this).data('href');
 		});
 	}
 }

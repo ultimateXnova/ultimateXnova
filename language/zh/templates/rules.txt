@@ -1,0 +1,111 @@
+<div class="ng-rulebook">
+	<nav class="ng-rule-nav">
+		<a href="#rule-1" onclick="var r=document.getElementById('rule-1');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>01</b>公平竞赛</a>
+		<a href="#rule-2" onclick="var r=document.getElementById('rule-2');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>02</b>您的账号</a>
+		<a href="#rule-3" onclick="var r=document.getElementById('rule-3');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>03</b>共享网络连接</a>
+		<a href="#rule-4" onclick="var r=document.getElementById('rule-4');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>04</b>休假与代管</a>
+		<a href="#rule-5" onclick="var r=document.getElementById('rule-5');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>05</b>输送资源</a>
+		<a href="#rule-6" onclick="var r=document.getElementById('rule-6');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>06</b>反复攻击</a>
+		<a href="#rule-7" onclick="var r=document.getElementById('rule-7');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>07</b>漏洞、脚本与作弊</a>
+		<a href="#rule-8" onclick="var r=document.getElementById('rule-8');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>08</b>尊重</a>
+		<a href="#rule-9" onclick="var r=document.getElementById('rule-9');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>09</b>名称</a>
+		<a href="#rule-10" onclick="var r=document.getElementById('rule-10');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>10</b>真实货币</a>
+		<a href="#rule-11" onclick="var r=document.getElementById('rule-11');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>11</b>团队与处罚</a>
+		<a href="#rule-12" onclick="var r=document.getElementById('rule-12');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>12</b>规则变更</a>
+	</nav>
+	<div class="ng-rule-grid">
+		<section class="ng-rule" id="rule-1">
+			<header><span class="ng-rule-no">01</span><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><h2>公平竞赛</h2></header>
+			<div class="ng-rule-body">
+<p>ultimateXnova 依靠公平竞赛而充满活力。请以您希望别人对待您的方式来游戏。对于界限模糊的情况，团队将根据这些规则的精神作出裁决。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-2">
+			<header><span class="ng-rule-no">02</span><i class="bi bi-person-badge" aria-hidden="true"></i><h2>您的账号</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>每人在<b>每个宇宙中只能拥有一个账号</b>。</li>
+<li>账号归其电子邮件地址的所有者所有。<b>切勿泄露您的登录信息</b>，即使是对团队也不行。</li>
+<li>账号不得出售或以换取任何回报的方式转让。只有在与团队协商同意后，才允许免费转让账号。</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-3">
+			<header><span class="ng-rule-no">03</span><i class="bi bi-wifi" aria-hidden="true"></i><h2>共享网络连接</h2></header>
+			<div class="ng-rule-body">
+<p>如果多人使用同一网络连接进行游戏（家庭、合租、学校），请<b>事先通过工单</b>报备。这些账号之间不得互动：不得相互攻击、运输、交易或部署舰队。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-4">
+			<header><span class="ng-rule-no">04</span><i class="bi bi-airplane" aria-hidden="true"></i><h2>休假与代管</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>如果您较长时间不在，请使用度假模式。</li>
+<li>账号代管最长可连续<b>48 小时</b>，且必须事先<b>通过工单</b>报备。</li>
+<li>代管者只能进行建造、研究和保护舰队。不允许攻击、向其他玩家运输资源或进行交易。</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-5">
+			<header><span class="ng-rule-no">05</span><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h2>输送资源</h2></header>
+			<div class="ng-rule-body">
+<p>禁止在<b>没有公平补偿</b>的情况下向更强的玩家提供资源、舰船或其他好处。交易在公平且于<b>24 小时内</b>完成的情况下是允许的。请以市场汇率作为参考。不寻常的交易请事先通过工单报备。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-6">
+			<header><span class="ng-rule-no">06</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i><h2>反复攻击</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>同一目标在 24 小时内<b>最多只能被攻击五次</b>。星球和月球分别算作独立目标。</li>
+<li>间谍、导弹攻击和远征不计入次数。</li>
+<li>例外：处于正式宣战状态的联盟之间不受此限制。战争必须<b>至少提前 24 小时</b>公开宣布。仅为规避本规则而发动的战争<b>是被禁止的</b>。</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-7">
+			<header><span class="ng-rule-no">07</span><i class="bi bi-bug" aria-hidden="true"></i><h2>漏洞、脚本与作弊</h2></header>
+			<div class="ng-rule-body">
+<p>请通过工单报告漏洞，<b>不得利用漏洞</b>。禁止使用自动进行游戏或为您带来不公平优势的程序、脚本或浏览器扩展。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-8">
+			<header><span class="ng-rule-no">08</span><i class="bi bi-chat-heart" aria-hidden="true"></i><h2>尊重</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>请保持<b>尊重</b>——无论是在聊天、消息、联盟页面还是在 Discord 上。</li>
+<li>禁止侮辱、威胁、骚扰、歧视以及发布极端主义或色情内容。</li>
+<li>禁止为其他游戏或网站做广告，禁止发送垃圾信息。</li>
+<li>不得公开他人的个人数据。</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-9">
+			<header><span class="ng-rule-no">09</span><i class="bi bi-tag" aria-hidden="true"></i><h2>名称</h2></header>
+			<div class="ng-rule-body">
+<p>玩家、星球和联盟名称不得具有冒犯性，也不得暗示您是团队成员。团队可以更改不合适的名称。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-10">
+			<header><span class="ng-rule-no">10</span><i class="bi bi-currency-euro" aria-hidden="true"></i><h2>真实货币</h2></header>
+			<div class="ng-rule-body">
+<p>资源、暗物质或账号等游戏内容不得在游戏之外以真实货币进行交易。商店购买的内容仅限您自己的账号使用。</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-11">
+			<header><span class="ng-rule-no">11</span><i class="bi bi-people" aria-hidden="true"></i><h2>团队与处罚</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>团队由管理员和版主组成。他们<b>绝不会索要您的密码</b>。</li>
+<li>根据情节轻重，团队可以对账号进行警告、取消所获优势、封禁或删除。</li>
+<li>申诉请通过工单提交，不要在聊天中公开进行。</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-12">
+			<header><span class="ng-rule-no">12</span><i class="bi bi-pencil-square" aria-hidden="true"></i><h2>规则变更</h2></header>
+			<div class="ng-rule-body">
+<p>这些规则可能会有变更。重要变更将在新闻中公布。</p>
+			</div>
+		</section>
+	</div>
+</div>

@@ -97,10 +97,10 @@ return (new PhpCsFixer\Config())
 },
 
 // path to bat file inside vendor
-"php-cs-fixer.executablePath": "C:\\xampp\\htdocs\\steemnova\\steemnova-1.8-x\\vendor\\bin\\php-cs-fixer.bat",
+"php-cs-fixer.executablePath": "C:\\xampp\\htdocs\\ultimateXnova\\ultimateXnova\\vendor\\bin\\php-cs-fixer.bat",
 
 // path to config file cs-fixer
-"php-cs-fixer.config": "C:\\xampp\\htdocs\\steemnova\\steemnova-1.8-x\\.php-cs-fixer.dist.php",
+"php-cs-fixer.config": "C:\\xampp\\htdocs\\ultimateXnova\\ultimateXnova\\.php-cs-fixer.dist.php",
 "php-cs-fixer.allowRisky": true,
 "php-cs-fixer.onsave": true
 }

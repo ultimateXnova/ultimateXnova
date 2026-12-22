@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -58,6 +58,12 @@ class Universe
                 $universe = (int) $_SESSION['admin_uni'];
             }
 
+            // a signed-in player is always in their own universe, the address does not name it
+            if ($universe === 0 && !UNIS_WILDCAST && in_array(MODE, ['INGAME', 'ADMIN', 'CRON', 'REPORT'], true))
+            {
+                $universe = self::ofPlayer();
+            }
+
             if ($universe === 0)
             {
                 if (UNIS_WILDCAST)
@@ -101,7 +107,11 @@ class Universe
                 if ($universe === 0
                     || !self::exists($universe))
                 {
-                    HTTP::redirectToUniverse(ROOT_UNI);
+                    if (UNIS_WILDCAST)
+                    {
+                        HTTP::redirectToUniverse(ROOT_UNI);
+                    }
+                    $universe = ROOT_UNI;
                 }
             }
         }
@@ -116,6 +126,20 @@ class Universe
         }
 
         return $universe;
+    }
+
+    /** Universe of the signed-in player, 0 without a sign-in */
+    private static function ofPlayer(): int
+    {
+        if (empty($_COOKIE['ultimateXnova']))
+        {
+            return 0;
+        }
+        $user_id = (int) Session::load()->userId;
+        $universe = $user_id > 0
+            ? (int) Database::get()->selectSingle('SELECT universe FROM %%USERS%% WHERE id = :id;', [':id' => $user_id], 'universe') : 0;
+
+        return self::exists($universe) ? $universe : 0;
     }
 
     /**
@@ -171,7 +195,9 @@ class Universe
 
         $session = Session::load();
         $session->emulatedUniverse = $universe_id;
-        $session->save();
+        // Saved by the session's shutdown handler. Saving here closed the PHP
+        // session early, so later changes in the same request were lost
+        // (e.g. adminAccess set by the admin login never stuck).
 
         self::$emulated_universe = $universe_id;
 

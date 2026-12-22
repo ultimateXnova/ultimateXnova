@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -123,6 +123,12 @@ class ShowFleetMissilePage extends AbstractGamePage
             $error[] = $LNG['fl_in_vacation_player'];
         }
 
+        $blocked = fleetBlocked($USER, (int) $target['id_owner'], 10);
+        if ($blocked !== '')
+        {
+            $error[] = $blocked;
+        }
+
         $sql = "SELECT total_points FROM %%USER_POINTS%% WHERE id_owner = :ownerId;";
 
         $user2points = $db->selectSingle($sql, [
@@ -137,16 +143,17 @@ class ShowFleetMissilePage extends AbstractGamePage
             ':userId' => $USER['id'],
         ]);
 
+        $user2points['id_owner'] = (int) $target['id_owner'];
         $is_noob_protect = CheckNoobProtec($USER, $user2points, $target_user);
 
         if ($is_noob_protect['NoobPlayer'])
         {
-            $error[] = $LNG['fl_week_player'];
+            $error[] = $is_noob_protect['PointsNoob'] ? $LNG['fl_week_player'] : sprintf($LNG['fl_level_noob'], $is_noob_protect['TargetLevel'], $is_noob_protect['OwnLevel']);
         }
 
         if ($is_noob_protect['StrongPlayer'])
         {
-            $error[] = $LNG['fl_strong_player'];
+            $error[] = $is_noob_protect['PointsStrong'] ? $LNG['fl_strong_player'] : sprintf($LNG['fl_level_strong'], $is_noob_protect['TargetLevel'], $is_noob_protect['OwnLevel']);
         }
 
         if (!empty($error))

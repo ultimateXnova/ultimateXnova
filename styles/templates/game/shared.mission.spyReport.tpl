@@ -2,6 +2,15 @@
 	<div class="fs-11 text-center fw-bold text-white bg-dark py-1 px-2 my-2">
 		<a class="text-decoration-none" href="game.php?page=galaxy&amp;galaxy={$targetPlanet.galaxy}&amp;system={$targetPlanet.system}">{$title}</a>
 	</div>
+	{if isset($targetInfo)}
+	<div class="spyWho fs-11 px-2 pb-2">
+		<span>{$LNG.sys_spy_player}: <b class="reportPlayer">{$targetInfo.name}</b>{if $targetInfo.tag != ''} <span class="reportAlly">[{$targetInfo.tag}]</span>{/if}</span>
+		{if $targetInfo.level > 0}<span>{$LNG.sys_spy_level} {$targetInfo.level}</span>{/if}
+		{if $targetInfo.rank > 0}<span>{$LNG.sys_spy_rank} {$targetInfo.rank} · {$targetInfo.points|number} {$LNG.sys_spy_points}</span>{/if}
+		<span>{$LNG.sys_spy_probes}: {$targetInfo.probes|number}</span>
+		<span>{$LNG.sys_spy_tech}: {$targetInfo.tech[0]}</span>
+	</div>
+	{/if}
 	{foreach $spyData as $Class => $elementIDs}
 	<div class="d-flex flex-column">
 	<span class="d-flex w-100 bg-light-black py-1 px-2 text-white fs-11">{$LNG.tech.$Class}</span>
@@ -19,7 +28,7 @@
 			</thead>
 			<tbody>
 				<tr>
-					<td><img src='./styles/theme/nextgen/gebaeude/{$elementID}.{if $elementID >=600 && $elementID <= 699}jpg{else}gif{/if}'></td>
+					<td><img src='./styles/theme/nextgen/{$elementID|ngimg}'></td>
 				</tr>
 				<tr>
 					<td>{$LNG.shortDescription.$elementID}</td>

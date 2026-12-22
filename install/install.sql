@@ -1,6 +1,6 @@
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -43,6 +43,7 @@ CREATE TABLE `%PREFIX%alliance` (
   `ally_web` VARCHAR(255) DEFAULT '',
   `ally_text` TEXT,
   `ally_image` VARCHAR(255) DEFAULT '',
+  `ally_emblem` VARCHAR(32) NOT NULL DEFAULT '',
   `ally_request` VARCHAR(1000) DEFAULT NULL,
   `ally_request_notallow` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   `ally_request_min_points` BIGINT UNSIGNED NOT NULL DEFAULT 0,
@@ -209,7 +210,7 @@ CREATE TABLE `%PREFIX%colony_settings` (
 
 CREATE TABLE `%PREFIX%config` (
   `uni` INT NOT NULL AUTO_INCREMENT,                                --  0
-  `version` VARCHAR(8) NOT NULL DEFAULT '1.8.git',                  --  1
+  `version` VARCHAR(32) NOT NULL DEFAULT '2.0.2',                       --  1
   `sql_revision` INT NOT NULL DEFAULT 0,                            --  2
   `users_amount` INT UNSIGNED NOT NULL DEFAULT 1,                   --  3
   `game_speed` BIGINT UNSIGNED NOT NULL DEFAULT 2500,               --  4
@@ -236,10 +237,10 @@ CREATE TABLE `%PREFIX%config` (
   `noob_protection` INT NOT NULL DEFAULT 1,                         --  25
   `noob_protection_max_points` INT NOT NULL DEFAULT 5000,           --  26
   `noob_protection_multiplier` INT NOT NULL DEFAULT 5,              --  27
-  `forum_url` VARCHAR(128) NOT NULL DEFAULT 'https://2moons.de',    --  28
+  `forum_url` VARCHAR(128) NOT NULL DEFAULT 'https://ultimatexnova.de',    --  28
   `adm_attack` TINYINT UNSIGNED NOT NULL DEFAULT 0,                 --  29
   `debug` TINYINT UNSIGNED NOT NULL DEFAULT 0,                      --  30
-  `lang` VARCHAR(2) NOT NULL DEFAULT '',                            --  31
+  `lang` VARCHAR(5) NOT NULL DEFAULT '',                            --  31
   `stat` TINYINT UNSIGNED NOT NULL DEFAULT 0,                       --  32
   `stat_level` TINYINT UNSIGNED NOT NULL DEFAULT 2,                 --  33
   `stat_last_update` INT NOT NULL DEFAULT 0,                        --  34
@@ -271,6 +272,10 @@ CREATE TABLE `%PREFIX%config` (
   `ga_active` VARCHAR(42) NOT NULL DEFAULT 0,                       --  60
   `ga_key` VARCHAR(42) NOT NULL DEFAULT '',
   `moduls` VARCHAR(1000) NOT NULL DEFAULT '',
+  `theme_color` VARCHAR(7) NOT NULL DEFAULT '#ff8000',
+  `theme_user_choice` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `login_theme_color` VARCHAR(7) NOT NULL DEFAULT '',
+  `theme_background` VARCHAR(255) NOT NULL DEFAULT 'space3d',
   `trade_allowed_ships` VARCHAR(255) NOT NULL DEFAULT '202,203,204,205,206,207,208,209,210,211,212,213,214,215',
   `trade_charge` VARCHAR(5) NOT NULL DEFAULT 30,
   `chat_closed` TINYINT NOT NULL DEFAULT 0,
@@ -279,8 +284,8 @@ CREATE TABLE `%PREFIX%config` (
   `chat_allowdelmes` TINYINT NOT NULL DEFAULT 1,
   `chat_logmessage` TINYINT NOT NULL DEFAULT 1,
   `chat_nickchange` TINYINT NOT NULL DEFAULT 1,
-  `chat_botname` VARCHAR(15) NOT NULL DEFAULT '2Moons',
-  `chat_channelname` VARCHAR(15) NOT NULL DEFAULT '2Moons',
+  `chat_botname` VARCHAR(15) NOT NULL DEFAULT 'ultimateXnova',
+  `chat_channelname` VARCHAR(15) NOT NULL DEFAULT 'ultimateXnova',
   `chat_socket_active` TINYINT NOT NULL DEFAULT 0,
   `chat_socket_host` VARCHAR(64) NOT NULL DEFAULT '',
   `chat_socket_ip` VARCHAR(40) NOT NULL DEFAULT '',
@@ -323,10 +328,17 @@ CREATE TABLE `%PREFIX%config` (
   `timezone` VARCHAR(32) NOT NULL DEFAULT 'Europe/London',
   `dst` ENUM('0','1','2') NOT NULL DEFAULT '2',
   `energySpeed` SMALLINT NOT NULL DEFAULT 1,
-  `disclaimer_address` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_name` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_address` VARCHAR(512) NOT NULL DEFAULT '',
   `disclaimer_phone` VARCHAR(255) NOT NULL DEFAULT '',
   `disclaimer_mail` VARCHAR(255) NOT NULL DEFAULT '',
-  `disclaimer_notice` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_notice` TEXT NOT NULL,
+  `disclaimer_responsible` VARCHAR(512) NOT NULL DEFAULT '',
+  `disclaimer_register` VARCHAR(255) NOT NULL DEFAULT '',
+  `disclaimer_vat` VARCHAR(64) NOT NULL DEFAULT '',
+  `daily_bonus_dm` INT UNSIGNED NOT NULL DEFAULT 500,
+  `daily_bonus_streak_dm` INT UNSIGNED NOT NULL DEFAULT 100,
+  `daily_bonus_streak_max` TINYINT UNSIGNED NOT NULL DEFAULT 7,
   `alliance_create_min_points` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   `show_unlearned_ships` BOOLEAN NOT NULL DEFAULT 1,
   `show_unlearned_buildings` BOOLEAN NOT NULL DEFAULT 1,
@@ -408,6 +420,175 @@ CREATE TABLE `%PREFIX%google_auth` (
   `callback_url` VARCHAR(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`)
 )ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%bots` (
+  `user_id` INT UNSIGNED NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL,
+  `offset` DECIMAL(4,3) NOT NULL DEFAULT 0,
+  `persona` VARCHAR(16) NOT NULL DEFAULT 'balanced',
+  `stance` VARCHAR(12) NOT NULL DEFAULT 'neutral',
+  `tz_shift` TINYINT NOT NULL DEFAULT 0,
+  `day_start` TINYINT UNSIGNED NOT NULL DEFAULT 8,
+  `day_end` TINYINT UNSIGNED NOT NULL DEFAULT 23,
+  `loner` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `last_action` INT UNSIGNED NOT NULL DEFAULT 0,
+  `lang` VARCHAR(5) NOT NULL DEFAULT '',
+  PRIMARY KEY (`user_id`),
+  KEY `universe` (`universe`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%bot_settings` (
+  `universe` TINYINT UNSIGNED NOT NULL,
+  `active` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `factor` DECIMAL(4,2) NOT NULL DEFAULT 1.00,
+  `spread` DECIMAL(4,2) NOT NULL DEFAULT 0.20,
+  `radius` SMALLINT UNSIGNED NOT NULL DEFAULT 15,
+  `pace` TINYINT UNSIGNED NOT NULL DEFAULT 2,
+  `alliances` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `alliance_size` TINYINT UNSIGNED NOT NULL DEFAULT 8,
+  `lang_shares` VARCHAR(255) NOT NULL DEFAULT '{"de":85,"en":15}',
+  `last_tick` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`universe`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%chat_msg` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `channel` VARCHAR(8) NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `ally_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `sender_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `sender_name` VARCHAR(64) NOT NULL DEFAULT '',
+  `recipient_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `text` VARCHAR(1000) NOT NULL DEFAULT '',
+  `source` VARCHAR(8) NOT NULL DEFAULT 'game',
+  `discord_id` VARCHAR(32) NOT NULL DEFAULT '',
+  `created` INT UNSIGNED NOT NULL DEFAULT 0,
+  `deleted` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `room` (`channel`, `universe`, `ally_id`, `id`),
+  KEY `dm` (`recipient_id`, `sender_id`, `id`),
+  KEY `sender` (`sender_id`, `created`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_mute` (
+  `user_id` INT UNSIGNED NOT NULL,
+  `until` INT UNSIGNED NOT NULL DEFAULT 0,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `muted_by` INT UNSIGNED NOT NULL DEFAULT 0,
+  `created` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_report` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `message_id` BIGINT UNSIGNED NOT NULL,
+  `reporter_id` INT UNSIGNED NOT NULL,
+  `reason` VARCHAR(255) NOT NULL DEFAULT '',
+  `created` INT UNSIGNED NOT NULL DEFAULT 0,
+  `status` VARCHAR(10) NOT NULL DEFAULT 'open',
+  `handled_by` VARCHAR(64) NOT NULL DEFAULT '',
+  `discord_msg_id` VARCHAR(32) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `once` (`message_id`, `reporter_id`),
+  KEY `status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_read` (
+  `user_id` INT UNSIGNED NOT NULL,
+  `peer_id` INT UNSIGNED NOT NULL,
+  `last_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`user_id`, `peer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_settings` (
+  `id` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `enabled` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `swear_words` TEXT,
+  `link_whitelist` TEXT,
+  `bot_chat_recent` TEXT NULL,
+  `max_len` SMALLINT UNSIGNED NOT NULL DEFAULT 400,
+  `rate_count` TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  `rate_window` SMALLINT UNSIGNED NOT NULL DEFAULT 20,
+  `discord_token` VARCHAR(128) NOT NULL DEFAULT '',
+  `discord_global_channel` VARCHAR(32) NOT NULL DEFAULT '',
+  `discord_uni_channels` TEXT,
+  `discord_admin_channel` VARCHAR(32) NOT NULL DEFAULT '',
+  `discord_cursor` TEXT,
+  `discord_last_sync` INT UNSIGNED NOT NULL DEFAULT 0,
+  `bot_chat_idle` SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+  `bot_chat_last` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%oauth_providers` (
+  `provider` VARCHAR(16) NOT NULL,
+  `enabled` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `client_id` VARCHAR(255) NOT NULL DEFAULT '',
+  `client_secret` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`provider`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%login_tokens` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `purpose` VARCHAR(16) NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `expires` INT UNSIGNED NOT NULL,
+  `attempts` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `data` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `user_purpose` (`user_id`, `purpose`),
+  KEY `token_hash` (`token_hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%security_settings` (
+  `id` TINYINT UNSIGNED NOT NULL,
+  `pw_min_len` TINYINT UNSIGNED NOT NULL DEFAULT 8,
+  `pw_mixed` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `pw_common` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `max_failures` TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  `lock_minutes` SMALLINT UNSIGNED NOT NULL DEFAULT 5,
+  `twofa_players` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `twofa_staff` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO `%PREFIX%security_settings` (`id`) VALUES (1);
+
+CREATE TABLE `%PREFIX%backup_settings` (
+  `id` TINYINT UNSIGNED NOT NULL,
+  `interval_hours` SMALLINT UNSIGNED NOT NULL DEFAULT 24,
+  `keep_local` SMALLINT UNSIGNED NOT NULL DEFAULT 7,
+  `last_run` INT UNSIGNED NOT NULL DEFAULT 0,
+  `last_result` TEXT,
+  `sftp_active` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `sftp_protocol` VARCHAR(5) NOT NULL DEFAULT 'sftp',
+  `sftp_host` VARCHAR(255) NOT NULL DEFAULT '',
+  `sftp_port` SMALLINT UNSIGNED NOT NULL DEFAULT 22,
+  `sftp_user` VARCHAR(255) NOT NULL DEFAULT '',
+  `sftp_pass` VARCHAR(255) NOT NULL DEFAULT '',
+  `sftp_path` VARCHAR(255) NOT NULL DEFAULT '/backups',
+  `sftp_hostkey` VARCHAR(64) NOT NULL DEFAULT '',
+  `s3_active` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `s3_endpoint` VARCHAR(255) NOT NULL DEFAULT '',
+  `s3_region` VARCHAR(64) NOT NULL DEFAULT '',
+  `s3_bucket` VARCHAR(255) NOT NULL DEFAULT '',
+  `s3_prefix` VARCHAR(255) NOT NULL DEFAULT 'ultimatexnova',
+  `s3_key` VARCHAR(255) NOT NULL DEFAULT '',
+  `s3_secret` VARCHAR(255) NOT NULL DEFAULT '',
+  `dav_active` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `dav_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `dav_user` VARCHAR(255) NOT NULL DEFAULT '',
+  `dav_pass` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO `%PREFIX%backup_settings` (`id`) VALUES (1);
+
+CREATE TABLE `%PREFIX%chat_bot_queue` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `channel` VARCHAR(8) NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `bot_id` INT UNSIGNED NOT NULL,
+  `text` VARCHAR(400) NOT NULL,
+  `due` INT UNSIGNED NOT NULL,
+  `started` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `due` (`due`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%discord_auth` (
   `id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -607,7 +788,20 @@ CREATE TABLE `%PREFIX%news` (
   `date` INT UNSIGNED NOT NULL,
   `title` VARCHAR(64) NOT NULL,
   `text` TEXT NOT NULL,
+  `scope` VARCHAR(8) NOT NULL DEFAULT 'both',
+  `style` VARCHAR(8) NOT NULL DEFAULT 'default',
+  `on_login` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `category` VARCHAR(16) NOT NULL DEFAULT 'general',
+  `lang` VARCHAR(4) NOT NULL DEFAULT 'de',
   PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%news_lang` (
+  `news_id` INT UNSIGNED NOT NULL,
+  `lang` VARCHAR(4) NOT NULL,
+  `title` VARCHAR(64) NOT NULL,
+  `text` TEXT NOT NULL,
+  PRIMARY KEY (`news_id`, `lang`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%notes` (
@@ -864,6 +1058,24 @@ CREATE TABLE `%PREFIX%topkb` (
   KEY `time` (`universe`,`rid`,`time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS `%PREFIX%accounts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email` VARCHAR(64) NOT NULL,
+  `username` VARCHAR(32) NOT NULL DEFAULT '',
+  `password` VARCHAR(255) NOT NULL DEFAULT '',
+  `lang` VARCHAR(5) NOT NULL DEFAULT 'de',
+  `theme_color` VARCHAR(7) NOT NULL DEFAULT '',
+  `bg_img` VARCHAR(55) NOT NULL DEFAULT '',
+  `account_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `newsletter` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `newsletter_token` CHAR(32) NOT NULL DEFAULT '',
+  `created` INT UNSIGNED NOT NULL DEFAULT 0,
+  `last_login` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`),
+  KEY `username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE `%PREFIX%users` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,                    -- 0
   `username` VARCHAR(32) NOT NULL DEFAULT '',                   -- 1
@@ -871,7 +1083,7 @@ CREATE TABLE `%PREFIX%users` (
   `email` VARCHAR(64) NOT NULL DEFAULT '',                      -- 3
   `email_2` VARCHAR(64) NOT NULL DEFAULT '',                    -- 4
   `child_of` INT NOT NULL DEFAULT 0,
-  `lang` VARCHAR(2) NOT NULL DEFAULT 'de',                      -- 5
+  `lang` VARCHAR(5) NOT NULL DEFAULT 'de',                      -- 5
   `authattack` TINYINT NOT NULL DEFAULT 0,                      -- 6
   `authlevel` TINYINT NOT NULL DEFAULT 0,                       -- 7
   `rights` TEXT,                                                -- 8
@@ -885,7 +1097,10 @@ CREATE TABLE `%PREFIX%users` (
   `ip_at_reg` VARCHAR(40) NOT NULL DEFAULT '',                  -- 16
   `register_time` INT UNSIGNED NOT NULL DEFAULT 0,                       -- 17
   `onlinetime` INT NOT NULL DEFAULT 0,                          -- 18
-  `bg_img` VARCHAR(55) NOT NULL DEFAULT 'mars',
+  `daily_bonus_day` INT UNSIGNED NOT NULL DEFAULT 0,
+  `daily_bonus_streak` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `bg_img` VARCHAR(55) NOT NULL DEFAULT '',
+  `banner_style` VARCHAR(16) NOT NULL DEFAULT '',
   `timezone` VARCHAR(32) NOT NULL DEFAULT 'Europe/London',      -- 19
   `planet_sort` TINYINT NOT NULL DEFAULT 0,                     -- 20
   `planet_sort_order` TINYINT NOT NULL DEFAULT 0,               -- 21
@@ -968,6 +1183,10 @@ CREATE TABLE `%PREFIX%users` (
   `show_fleets_active` BOOLEAN NOT NULL DEFAULT 1,
   `show_news_active` BOOLEAN NOT NULL DEFAULT 1,
   `last_collect_mine_time` INT NOT NULL DEFAULT 0,
+  `email_verified` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `twofa_mail` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `theme_color` VARCHAR(7) NOT NULL DEFAULT '',
+  `email_verify_key` VARCHAR(32) NOT NULL DEFAULT '',
   `is_bot` BOOLEAN NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `authlevel` (`authlevel`),
@@ -1219,13 +1438,50 @@ INSERT INTO `%PREFIX%cronjobs` (`cronjobID`, `name`, `isActive`, `min`, `hours`,
 (NULL, 'cleaner', 1, '45', '2', '*', '*', '6', 'CleanerCronjob', 0, NULL),
 (NULL, 'inactive', 1, '30', '1', '*', '*', '0,3,6', 'InactiveMailCronjob', 0, NULL),
 (NULL, 'databasedump', 1, '30', '1', '*', '*', '1', 'DumpCronjob', 0, NULL),
-(NULL, 'tracking', 1, FLOOR(RAND() * 60), FLOOR(RAND() * 24), '*', '*', '0', 'TrackingCronjob', 0, NULL);
+(NULL, 'bots', 1, '*/5', '*', '*', '*', '*', 'BotCronjob', 0, NULL),
+(NULL, 'backup', 1, '7', '*', '*', '*', '*', 'BackupCronjob', 0, NULL);
+
+INSERT INTO `%PREFIX%chat_settings` (`id`) VALUES (1);
+
+CREATE TABLE `%PREFIX%stats_visits` (
+  `day` DATE NOT NULL,
+  `page` VARCHAR(24) NOT NULL,
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `uniques` INT UNSIGNED NOT NULL DEFAULT 0,
+  `mobile` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`day`, `page`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%stats_seen` (
+  `day` DATE NOT NULL,
+  `hash` BINARY(16) NOT NULL,
+  PRIMARY KEY (`day`, `hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%stats_salt` (
+  `day` DATE NOT NULL,
+  `salt` BINARY(16) NOT NULL,
+  PRIMARY KEY (`day`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%stats_referrers` (
+  `day` DATE NOT NULL,
+  `host` VARCHAR(100) NOT NULL,
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`day`, `host`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%stats_active` (
+  `day` DATE NOT NULL,
+  `universe` TINYINT UNSIGNED NOT NULL,
+  `user_id` INT UNSIGNED NOT NULL,
+  `hits` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`day`, `universe`, `user_id`),
+  KEY `user` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `%PREFIX%system` (`dbVersion`) VALUES
 (%DB_VERSION%);
 
 INSERT INTO `%PREFIX%ticket_category` (`category_id`, `name`) VALUES
-(1, 'Support');
+(1, 'Support'),
+(99, 'Fehlerbericht');
 
 INSERT INTO `%PREFIX%vars` (`element_id`, `name`, `class`, `on_planet_type`, `one_per_planet`, `factor`, `max_level`, `cost901`, `cost902`, `cost903`, `cost911`, `cost921`, `consumption1`, `consumption2`, `speed_tech`, `speed1`, `speed2`, `speed2_tech`, `speed2_on_level`, `speed3_tech`, `speed3_on_level`, `capacity`, `attack`, `defend`, `time_bonus`, `bonus_attack`, `bonus_defensive`, `bonus_shield`, `bonus_build_time`, `bonus_research_time`, `bonus_ship_time`, `bonus_defensive_time`, `bonus_resource`, `bonus_energy`, `bonus_resource_storage`, `bonus_ship_storage`, `bonus_fly_time`, `bonus_fleet_slots`, `bonus_planets`, `bonus_spy_power`, `bonus_expedition`, `bonus_gate_cool_time`, `bonus_more_found`, `bonus_attack_unit`, `bonus_defensive_unit`, `bonus_shield_unit`, `bonus_build_time_unit`, `bonus_research_time_unit`, `bonus_ship_time_unit`, `bonus_defensive_time_unit`, `bonus_resource_unit`, `bonus_energy_unit`, `bonus_resource_storage_unit`, `bonus_ship_storage_unit`, `bonus_fly_time_unit`, `bonus_fleet_slots_unit`, `bonus_planets_unit`, `bonus_spy_power_unit`, `bonus_expedition_unit`, `bonus_gate_cool_time_unit`, `bonus_more_found_unit`, `speed_fleet_factor`, `production901`, `production902`, `production903`, `production911`, `production921`, `storage901`, `storage902`, `storage903`) VALUES
 (1, 'metal_mine', 0, '1', 0, 1.50, 255, 60, 15, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '(30 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, '-(10 * $build_level * pow((1.1), $build_level)) * (0.1 * $build_level_factor)', NULL, NULL, NULL, NULL),

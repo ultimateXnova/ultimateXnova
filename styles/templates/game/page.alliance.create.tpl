@@ -1,27 +1,16 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<form action="game.php?page=alliance&amp;mode=create&amp;action=send" method="POST">
-		<table class="table table-gow table-sm fs-12">
-		<tr>
-			<th colspan=2>{$LNG.al_make_alliance}</th>
-		</tr>
-		<tr>
-			<td>{$LNG.al_make_ally_tag_required}</td>
-			<td>
-				<input class="form-control bg-dark text-white" type="text" name="atag" size="8" maxlength="8" value="">
-			</td>
-		</tr>
-		<tr>
-			<td>{$LNG.al_make_ally_name_required}</th>
-			<td>
-				<input class="form-control bg-dark text-white" type="text" name="aname" size="20" maxlength="30" value="">
-			</td>
-		</tr>
-		<tr>
-			<td colspan="2">
-				<input class="btn btn-dark text-white p-1 fs-12 fw-bold" type="submit" value="{$LNG.al_make_submit}">
-			</td>
-		</tr>
-	</table>
-</form>
+<div class="ng-aa">
+	<header class="ng-aa-head">
+		<a class="ng-aa-back" href="game.php?page=alliance"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>{$LNG.al_back}</span></a>
+		<h1><i class="bi bi-flag" aria-hidden="true"></i>{$LNG.al_make_alliance}</h1>
+	</header>
+	<form action="game.php?page=alliance&amp;mode=create&amp;action=send" method="post" class="ng-ally-card">
+		<div class="ng-aa-grid">
+			<label><span>{$LNG.al_make_ally_tag_required}</span><input type="text" name="atag" maxlength="8" minlength="3" required autofocus></label>
+			<label class="is-half"><span>{$LNG.al_make_ally_name_required}</span><input type="text" name="aname" maxlength="30" minlength="3" required></label>
+		</div>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-flag" aria-hidden="true"></i>{$LNG.al_make_submit}</button></div>
+	</form>
+</div>
 {/block}

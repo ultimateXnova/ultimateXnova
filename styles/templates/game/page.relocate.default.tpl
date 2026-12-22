@@ -1,44 +1,21 @@
-
 {block name="title" prepend}{$LNG.lm_overview}{/block}
 {block name="content"}
-
-<form method="POST" action="game.php?page=relocate&mode=send">
-<table class="table table-gow table-sm fs-12">
-  <tr>
-    <th colspan="3">
-      <span class="color-blue">{ucwords($LNG['rl_relocate'])}</span>
-    </th>
-  </tr>
-  <tr>
-    <td colspan="3">
-      <span class="text-gray">{$info}</span>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <input style="height:24px;" class="" name="galaxy" size="20" value="{$galaxy}" type="text" placeholder="Galaxy">
-    </td>
-    <td>
-      <input style="height:24px;" class="" name="system" size="20" value="{$system}" type="text" placeholder="System">
-    </td>
-    <td>
-      <input style="height:24px;" class="" name="planet" size="20" value="{$planet}" type="text" placeholder="Planet">
-    </td>
-  </tr>
-  <tr>
-    <td colspan="3">
-      <input class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" value="{ucwords($LNG.rl_relocate)}" type="submit">
-    </td>
-  </tr>
-</table>
-</form>
-
-<div class="item_list">
-	<div class="relocate_wrapper">
-		<span class="info_text blue thick"></span>
-
-	</div>
+<div class="ng-aa">
+	<form method="post" action="game.php?page=relocate&amp;mode=send" class="ng-ally-card">
+		<h2><i class="bi bi-arrows-move" aria-hidden="true"></i>{ucwords($LNG.rl_relocate)}</h2>
+		<p class="ng-aa-muted" style="margin:0 0 12px">{$info nofilter}</p>
+		<div class="ng-fl-target">
+			<label><span>{$LNG.fl_destiny}</span>
+				<span class="ng-fl-coords">
+					<input type="text" name="galaxy" value="{$galaxy}" maxlength="2" inputmode="numeric" aria-label="{$LNG.gl_galaxy}" required>
+					<i>:</i>
+					<input type="text" name="system" value="{$system}" maxlength="3" inputmode="numeric" aria-label="{$LNG.gl_solar_system}" required>
+					<i>:</i>
+					<input type="text" name="planet" value="{$planet}" maxlength="2" inputmode="numeric" aria-label="{$LNG.gl_pos}" required>
+				</span>
+			</label>
+		</div>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-arrows-move" aria-hidden="true"></i>{ucwords($LNG.rl_relocate)}</button></div>
+	</form>
 </div>
-
-
 {/block}

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -18,7 +18,7 @@
  */
 
 // Translated into English by QwataKayean . All rights reversed (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 
 $LNG['back'] = 'Back';
 $LNG['continue'] = 'Continue';
@@ -35,7 +35,7 @@ $LNG['title_install'] = 'Installation';
 $LNG['intro_lang'] = 'Language';
 $LNG['intro_install'] = 'To installation';
 $LNG['intro_welcome'] = 'Hello user of ultimateXnova!';
-$LNG['intro_text'] = 'This game is based on SteemNova, which was the successor of 2Moons and originated in XNova<br><br>The installation system will guide you through the installation or upgrading from a previous version to the latest one. Each question, a problem, please dont hesitate to ask our development and support in case of doubt!<br><br>The ultimateXnova is an Open Source project, licensed under the GNU GPL v3. For this to be verified, please click the link above where it refers to "lincense"<br><br>Before the installation can be started a small test to see if your plan/domain has all the requirements to support the ultimateXnova';
+$LNG['intro_text'] = 'The installation system will guide you through the installation or upgrading from a previous version to the latest one. Each question, a problem, please dont hesitate to ask our development and support in case of doubt!<br><br>The ultimateXnova is an Open Source project, licensed under the GNU GPL v3. For this to be verified, please click the link above where it refers to "lincense"<br><br>Before the installation can be started a small test to see if your plan/domain has all the requirements to support the ultimateXnova';
 $LNG['intro_upgrade_head'] = 'ultimateXnova already installed?';
 $LNG['intro_upgrade_text'] = '<p>You have already installed ultimateXnova and want easy updating?</p><p>Here you can update your old database with just a few clicks!</p>';
 

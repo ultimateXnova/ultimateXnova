@@ -44,11 +44,7 @@ function calculateRatios(){
 			var ratio =  offer.getReference() / cost.getReference();
 			tradeOffer.find('.total_value').text(offer.getReference().toFixed(0));
 			var n = tradeOffer.find('.ratio').text(ratio.toFixed(2));
-			if(ratio < 1) {
-				n.css({'color': '#F00'});
-			} else {
-				n.css({'color': '#0F0'});
-			}
+			n.toggleClass('is-bad', ratio < 1).toggleClass('is-good', ratio >= 1);
 		});
 }
 
@@ -57,7 +53,7 @@ $(document).ready(function() {
 	interval	= window.setInterval(Refrash, 1000);
 	Refrash();
 
-	$('input[name=ratio-metal], input[name=ratio-crystal], input[name=ratio-deuterium]').change(function(e){
+	$('input[name=ratio-metal], input[name=ratio-cristal], input[name=ratio-deuterium]').on('input change', function(e){
 		calculateRatios();
 	});
 	calculateRatios();

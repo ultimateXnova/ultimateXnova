@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -18,7 +18,7 @@
  */
 
 // Translated into English by QwataKayean . All rights reversed (C) 2012
-// 2Moons - Copyright (C) 2010-2012 J�n Kropke
+// Copyright (C) 2010-2012 J�n Kropke
 
 // Site Title
 $LNG['siteTitleIndex'] = 'Home';
@@ -47,7 +47,7 @@ $LNG['universe'] = 'Universe';
 $LNG['uni_closed'] = ' (closed)';
 
 // Button
-$LNG['buttonRegister'] = 'Register Now!';
+$LNG['buttonRegister'] = 'Sign up for free';
 $LNG['buttonScreenshot'] = 'Screenshots';
 $LNG['buttonLostPassword'] = 'Lost Password?';
 
@@ -60,6 +60,8 @@ $LNG['login_error_2'] = "Password is not entered !";
 $LNG['login_error_3'] = "User is not found !";
 $LNG['login_error_4'] = "ReCaptcha is not correct !";
 $LNG['login_error_5'] = "Entered password is wrong !";
+$LNG['login_bye_title'] = "Logged out, see you soon!";
+$LNG['login_bye_text'] = "Your session has ended.";
 
 $LNG['log_err_0'] = "id is unset.";
 $LNG['log_err_1'] = "Wrong csrf, refresh the page and try again.";
@@ -106,6 +108,8 @@ $LNG['registerCaptchaDesc'] = 'Please enter the characters below in the empty fi
 $LNG['registerCaptchaReload'] = 'Reload Captcha.';
 $LNG['registerRules'] = 'Rules';
 $LNG['registerRulesDesc'] = 'I agree with the %s';
+$LNG['registerPrivacyDesc'] = 'I have read and acknowledged the %s.';
+$LNG['registerErrorPrivacy'] = 'Please confirm that you have read the privacy policy.';
 
 $LNG['registerBack'] = 'Back';
 $LNG['registerNext'] = 'Next';
@@ -203,6 +207,52 @@ $LNG['disclamerLabelAddress'] = 'Game Address:';
 $LNG['disclamerLabelPhone'] = 'Telephone Nr.:';
 $LNG['disclamerLabelMail'] = 'Support Email:';
 $LNG['disclamerLabelNotice'] = 'More information';
+$LNG['imprintProvider'] = 'Information pursuant to § 5 DDG';
+$LNG['imprintContact'] = 'Contact';
+$LNG['imprintMail'] = 'Email';
+$LNG['imprintPhone'] = 'Phone';
+$LNG['imprintRegister'] = 'Register & tax';
+$LNG['imprintRegisterEntry'] = 'Register entry';
+$LNG['imprintVat'] = 'VAT ID (§ 27a UStG)';
+$LNG['imprintResponsible'] = 'Responsible under § 18 (2) MStV';
+$LNG['imprintDispute'] = 'Consumer dispute resolution';
+$LNG['imprintDisputeText'] = 'We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.';
+$LNG['imprintMissing'] = 'This information will be added shortly.';
+$LNG['siteTitlePrivacy'] = 'Privacy';
+$LNG['privacyTitle'] = 'Privacy policy';
+$LNG['privacyController'] = 'Controller (Art. 4 (7) GDPR)';
+$LNG['privacyContact'] = 'Contact for privacy matters';
+$LNG['privacyUpdated'] = 'Last updated';
+$LNG['privacyMissing'] = 'The controller details will be added shortly.';
+$LNG['consentTitle'] = 'Cookies & privacy';
+$LNG['consentText'] = 'We only use technically necessary cookies for the login. There is no tracking and no advertising.';
+$LNG['consentTextStats'] = 'We use necessary cookies for the login. With your consent we also use Google Analytics to improve the site.';
+$LNG['consentMore'] = 'Learn more';
+$LNG['consentOk'] = 'Got it';
+$LNG['consentAll'] = 'Accept all';
+$LNG['consentEssential'] = 'Necessary only';
+$LNG['privacy_sections'] = [
+	'overview' => ['bi-shield-lock', 'In short', 'We only process the data needed to run the game. We do not sell data, show ads or use tracking or analytics services.'],
+	'hosting' => ['bi-hdd-network', 'Hosting and server logs', 'When you open our pages, the server processes technically required data: IP address, date and time, the page requested, browser and operating system. This keeps the service secure and stable (Art. 6 (1) (f) GDPR). Server logs are deleted after 14 days at the latest unless needed to investigate a security incident.'],
+	'account' => ['bi-person-vcard', 'Game account', 'For registration we store your user name, email address, password (only as a secure hash), language, registration date and the IP address at login, plus your game data: planets, fleets, research, messages, alliance and points. The legal basis is the performance of the user agreement (Art. 6 (1) (b) GDPR). We also use IP addresses to detect multiple accounts and abuse (Art. 6 (1) (f) GDPR).'],
+	'chat' => ['bi-chat-dots', 'Chat and messages', 'Chat and in-game messages are stored so recipients can read them. Reported messages may be viewed by moderators to check rule violations (Art. 6 (1) (b) and (f) GDPR). When the Discord bridge is active, messages from the global chat are sent with user names to our Discord server.'],
+	'cookies' => ['bi-cookie', 'Cookies and local storage', 'We only set technically necessary cookies: a session cookie for the login and, if you choose "remember me", a cookie that recognises your device. Settings such as the layout of the menu bar are kept in your browser\'s local storage. Your choice in the cookie notice is stored there too. No consent is required for this (§ 25 (2) no. 2 TDDDG).'],
+	'mail' => ['bi-envelope', 'Emails', 'We send emails for registration, password resets, sign-in links and important account notices. You only receive newsletters unless you turned them off in the settings, and you can unsubscribe at any time.'],
+	'security' => ['bi-key', 'Two-factor and third-party sign-in', 'If you enable two-factor sign-in, we store the secret key encrypted. If you sign in through a third party such as Discord, we receive your identifier, your name and possibly your email address from it. The provider\'s privacy policy also applies.'],
+	'cdn' => ['bi-cloud-arrow-down', 'External libraries', 'Some libraries (Bootstrap, icons) are loaded from the jsDelivr content delivery network, which receives your IP address. We have a legitimate interest in fast and reliable delivery (Art. 6 (1) (f) GDPR).'],
+	'stats' => ['bi-graph-up', 'Visitor statistics without cookies', 'We count views of our public pages with our own method on our server. To count a visitor only once per day, we create a checksum from the IP address, browser identifier and a random value that changes daily. The IP address is not stored; the random value and checksums are deleted the next day, so no conclusions about individuals are possible. We also store the name of the website you came from. In the game we count page views per player and day to evaluate activity; this data is deleted after 180 days. The legal basis is our legitimate interest in improving the service (Art. 6 (1) (f) GDPR).'],
+	'recaptcha' => ['bi-robot', 'Google reCAPTCHA', 'To protect against automated sign-ups we use Google reCAPTCHA (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). Your IP address and browser details, among others, are sent to Google, also to the USA. The legal basis is our legitimate interest in preventing abuse (Art. 6 (1) (f) GDPR).'],
+	'storage' => ['bi-hourglass-split', 'Retention', 'We keep your data as long as your account exists. If you delete your account or it stays inactive for a long time, the account data is deleted after the period announced in the game. Statutory retention duties remain unaffected.'],
+	'rights' => ['bi-person-check', 'Your rights', 'You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21 GDPR). Contact us at the address above. You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).'],
+	'minors' => ['bi-people', 'Children', 'You must be at least 16 years old to use the game, or have your parents\' consent (Art. 8 GDPR).'],
+];
 
 // battle hall
 $LNG['bh_no_battles'] = "There are no battles yet.";
+$LNG['news_close'] = 'Close';
+$LNG['news_cat_general'] = 'General';
+$LNG['news_cat_update'] = 'Update';
+$LNG['news_cat_event'] = 'Event';
+$LNG['news_cat_maintenance'] = 'Maintenance';
+$LNG['news_cat_community'] = 'Community';
+$LNG['news_all'] = 'All';

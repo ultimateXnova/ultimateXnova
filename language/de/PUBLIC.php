@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -45,7 +45,7 @@ $LNG['universe'] = 'Universum';
 $LNG['uni_closed'] = ' (Geschlossen)';
 
 // Button
-$LNG['buttonRegister'] = 'Erstelle deinen Account!';
+$LNG['buttonRegister'] = 'Jetzt kostenlos registrieren';
 $LNG['buttonScreenshot'] = 'Screenshots';
 $LNG['buttonLostPassword'] = 'Passwort vergessen?';
 
@@ -133,6 +133,8 @@ $LNG['registerErrorMailInvalid'] = 'Ungültige E-Mail-Adresse!';
 $LNG['registerErrorMailSame'] = 'Sie haben 2 unterschiedliche E-Mail-Adressen angegeben!';
 $LNG['registerErrorMailExist'] = 'Die E-Mail-Adresse ist bereits registriert!';
 $LNG['registerErrorRules'] = 'Du musst die Regeln akzeptieren!';
+$LNG['registerPrivacyDesc'] = 'Ich habe die %s gelesen und zur Kenntnis genommen.';
+$LNG['registerErrorPrivacy'] = 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.';
 $LNG['registerErrorCaptcha'] = 'Der Sicherheitscode ist falsch!';
 
 $LNG['registerMailVerifyTitle'] = 'Aktivierung der Registrierung auf der Website: %s';
@@ -195,6 +197,8 @@ $LNG['login_error_2'] = "Passwort wurde nicht eingegeben!";
 $LNG['login_error_3'] = "Benutzer wurde nicht gefunden!";
 $LNG['login_error_4'] = "ReCaptcha ist nicht korrekt!";
 $LNG['login_error_5'] = "Das eingegebene Passwort ist falsch!";
+$LNG['login_bye_title'] = "Logout erfolgreich, bis bald!";
+$LNG['login_bye_text'] = "Deine Sitzung wurde beendet.";
 //Rules
 $LNG['rulesHeader'] = 'Regelwerk';
 
@@ -208,3 +212,49 @@ $LNG['disclamerLabelAddress'] = 'Adresse:';
 $LNG['disclamerLabelPhone'] = 'Telefon Nr.:';
 $LNG['disclamerLabelMail'] = 'E-Mail Adresse:';
 $LNG['disclamerLabelNotice'] = 'Weitere Informationen';
+$LNG['imprintProvider'] = 'Angaben gemäß § 5 DDG';
+$LNG['imprintContact'] = 'Kontakt';
+$LNG['imprintMail'] = 'E-Mail';
+$LNG['imprintPhone'] = 'Telefon';
+$LNG['imprintRegister'] = 'Register & Steuern';
+$LNG['imprintRegisterEntry'] = 'Registereintrag';
+$LNG['imprintVat'] = 'USt-IdNr. (§ 27a UStG)';
+$LNG['imprintResponsible'] = 'Verantwortlich nach § 18 Abs. 2 MStV';
+$LNG['imprintDispute'] = 'Verbraucherstreitbeilegung';
+$LNG['imprintDisputeText'] = 'Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.';
+$LNG['imprintMissing'] = 'Die Angaben werden in Kürze ergänzt.';
+$LNG['siteTitlePrivacy'] = 'Datenschutz';
+$LNG['privacyTitle'] = 'Datenschutzerklärung';
+$LNG['privacyController'] = 'Verantwortlicher (Art. 4 Nr. 7 DSGVO)';
+$LNG['privacyContact'] = 'Kontakt in Datenschutzfragen';
+$LNG['privacyUpdated'] = 'Stand';
+$LNG['privacyMissing'] = 'Die Angaben zum Verantwortlichen werden in Kürze ergänzt.';
+$LNG['consentTitle'] = 'Cookies & Datenschutz';
+$LNG['consentText'] = 'Wir verwenden nur technisch notwendige Cookies für den Login. Es gibt kein Tracking und keine Werbung.';
+$LNG['consentTextStats'] = 'Wir verwenden notwendige Cookies für den Login. Mit deiner Zustimmung nutzen wir zusätzlich Google Analytics, um die Seite zu verbessern.';
+$LNG['consentMore'] = 'Mehr erfahren';
+$LNG['consentOk'] = 'Verstanden';
+$LNG['consentAll'] = 'Alle akzeptieren';
+$LNG['consentEssential'] = 'Nur notwendige';
+$LNG['privacy_sections'] = [
+	'overview' => ['bi-shield-lock', 'Das Wichtigste in Kürze', 'Wir verarbeiten nur die Daten, die für den Betrieb des Spiels nötig sind. Wir verkaufen keine Daten, zeigen keine Werbung und nutzen keine Tracking- oder Analysedienste.'],
+	'hosting' => ['bi-hdd-network', 'Hosting und Server-Logs', 'Beim Aufruf der Seiten verarbeitet unser Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das dient dem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Server-Logs werden nach spätestens 14 Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls gebraucht werden.'],
+	'account' => ['bi-person-vcard', 'Spielkonto', 'Für die Registrierung speichern wir Benutzernamen, E-Mail-Adresse, Passwort (nur als sicherer Hash), Sprache, Registrierungsdatum und die IP-Adresse beim Login. Dazu kommen die Spieldaten: Planeten, Flotten, Forschung, Nachrichten, Allianz und Punkte. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Die IP-Adressen nutzen wir auch, um Mehrfachkonten und Missbrauch zu erkennen (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'chat' => ['bi-chat-dots', 'Chat und Nachrichten', 'Chat- und Ingame-Nachrichten werden gespeichert, damit Empfänger sie lesen können. Gemeldete Nachrichten können von Moderatoren eingesehen werden, um Regelverstöße zu prüfen (Art. 6 Abs. 1 lit. b und f DSGVO). Wenn die Discord-Anbindung aktiv ist, werden Nachrichten aus dem globalen Chat mit Benutzernamen an unseren Discord-Server übertragen.'],
+	'cookies' => ['bi-cookie', 'Cookies und lokaler Speicher', 'Wir setzen nur technisch notwendige Cookies: ein Sitzungs-Cookie für den Login und, wenn du „Angemeldet bleiben“ wählst, ein Cookie zur Wiedererkennung deines Geräts. Einstellungen wie die Belegung der Menüleiste speichern wir im lokalen Speicher deines Browsers. Auch deine Auswahl im Cookie-Hinweis speichern wir dort. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG).'],
+	'mail' => ['bi-envelope', 'E-Mails', 'Wir senden E-Mails für die Registrierung, das Zurücksetzen des Passworts, Anmelde-Links und wichtige Hinweise zum Konto. Newsletter erhältst du nur, wenn du sie in den Einstellungen nicht abgewählt hast; du kannst sie jederzeit abbestellen.'],
+	'security' => ['bi-key', 'Zwei-Faktor-Anmeldung und Anmeldung mit Drittanbietern', 'Wenn du die Zwei-Faktor-Anmeldung einschaltest, speichern wir den geheimen Schlüssel verschlüsselt. Meldest du dich über einen Drittanbieter wie Discord an, erhalten wir von diesem deine Kennung, deinen Namen und gegebenenfalls deine E-Mail-Adresse. Es gelten zusätzlich die Datenschutzbestimmungen des jeweiligen Anbieters.'],
+	'cdn' => ['bi-cloud-arrow-down', 'Externe Bibliotheken', 'Einige Programmbibliotheken (Bootstrap, Icons) laden wir über das Content Delivery Network jsDelivr. Dabei wird deine IP-Adresse an den Betreiber übertragen. Wir haben ein berechtigtes Interesse an einer schnellen und zuverlässigen Auslieferung (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'stats' => ['bi-graph-up', 'Reichweitenmessung ohne Cookies', 'Wir zählen Aufrufe unserer öffentlichen Seiten mit einem eigenen Verfahren auf unserem Server. Um Besucher eines Tages nur einmal zu zählen, bilden wir aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert eine Prüfsumme. Die IP-Adresse wird dabei nicht gespeichert; Zufallswert und Prüfsummen werden am Folgetag gelöscht, sodass kein Rückschluss auf Personen möglich ist. Zusätzlich speichern wir den Namen der Website, von der du gekommen bist. Im Spiel zählen wir pro Spieler und Tag die Seitenaufrufe, um die Aktivität auszuwerten; diese Daten löschen wir nach 180 Tagen. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'recaptcha' => ['bi-robot', 'Google reCAPTCHA', 'Zum Schutz vor automatisierten Anmeldungen nutzen wir Google reCAPTCHA (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei werden unter anderem deine IP-Adresse und Angaben zum Browser an Google übertragen, auch in die USA. Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'storage' => ['bi-hourglass-split', 'Speicherdauer', 'Wir speichern deine Daten, solange dein Konto besteht. Löschst du dein Konto oder ist es lange inaktiv, werden die Kontodaten nach Ablauf der im Spiel angekündigten Frist gelöscht. Gesetzliche Aufbewahrungspflichten bleiben unberührt.'],
+	'rights' => ['bi-person-check', 'Deine Rechte', 'Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO). Wende dich dafür an die oben genannte Kontaktadresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).'],
+	'minors' => ['bi-people', 'Kinder und Jugendliche', 'Für die Nutzung des Spiels musst du mindestens 16 Jahre alt sein oder die Einwilligung deiner Eltern haben (Art. 8 DSGVO).'],
+];
+$LNG['news_close'] = 'Schließen';
+$LNG['news_cat_general'] = 'Allgemein';
+$LNG['news_cat_update'] = 'Update';
+$LNG['news_cat_event'] = 'Event';
+$LNG['news_cat_maintenance'] = 'Wartung';
+$LNG['news_cat_community'] = 'Community';
+$LNG['news_all'] = 'Alle';

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -77,7 +77,7 @@ class ShowInfosPage extends AbstractAdminPage
         $db_version = Database::get()->selectSingle($sql, [], 'dbVersion');
 
         $this->assign([
-            'info_information'     => sprintf($LNG['info_information'], 'https://github.com/koraykarakus/steemnova-1.8-x/issues'),
+            'info_information'     => sprintf($LNG['info_information'], 'https://github.com/ultimateXnova/ultimateXnova/issues'),
             'info'                 => $_SERVER['SERVER_SOFTWARE'],
             'php_version'          => PHP_VERSION,
             'php_api_version'      => PHP_SAPI,
@@ -97,6 +97,14 @@ class ShowInfosPage extends AbstractAdminPage
             'errorlog'             => ini_get('error_log'),
             'errorloglines'        => $lines,
             'db_version'           => $db_version,
+            // name => [present, wanted]: an extension should be there, safe mode and Suhosin should not
+            'info_flags'           => [
+                'JSON'                     => [function_exists('json_encode'), true],
+                'BCMath'                   => [extension_loaded('bcmath'), true],
+                'cURL'                     => [extension_loaded('curl'), true],
+                $LNG['ad_infos_safe_mode'] => [(bool) ini_get('safe_mode'), false],
+                'Suhosin'                  => [(bool) ini_get('suhosin.request.max_value_length'), false],
+            ],
             'php_tz'               => $date_time_php->getOffset() / 3600,
             'conf_tz'              => $date_time_server->getOffset() / 3600,
             'user_tz'              => $date_time_user->getOffset() / 3600,
@@ -106,4 +114,20 @@ class ShowInfosPage extends AbstractAdminPage
 
     }
 
+    public function clearCache(): void
+    {
+        global $LNG;
+        self::requirePost();
+        ClearCache();
+        $this->done($LNG['cc_cache_clear'], 'admin.php?page=infos');
+    }
+
+    public function updateStats(): void
+    {
+        global $LNG;
+        self::requirePost();
+        require_once 'includes/classes/statbuilder.php';
+        $result = (new statbuilder())->makeStats();
+        $this->done($LNG['sb_stats_updated'].' '.trim(strip_tags(sprintf($LNG['sb_stats_update'], $result['total_time']))), 'admin.php?page=infos');
+    }
 }

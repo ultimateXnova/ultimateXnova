@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -32,10 +32,10 @@ class InactiveMailCronjob
             /** @var Language[] $langObjects */
             $langObjects = [];
 
-            require 'includes/classes/Mail.php';
+            require_once 'includes/classes/Mail.php';
 
             $sql = 'SELECT `id`, `username`, `lang`, `email`, `onlinetime`, `timezone`, `universe`
-			FROM %%USERS%% WHERE `inactive_mail` = 0 AND `onlinetime` < :time;';
+			FROM %%USERS%% WHERE `inactive_mail` = 0 AND `is_bot` = 0 AND `onlinetime` < :time;';
 
             $inactiveUsers = Database::get()->select($sql, [
                 ':time' => TIMESTAMP - $config->del_user_sendmail * 24 * 60 * 60,

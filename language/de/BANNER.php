@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -25,4 +25,5 @@ $LNG['ub_defenses'] = 'Verteidigung';
 
 $LNG['ub_fights'] = 'Kämpfe';
 $LNG['ub_quote'] = 'Quote';
-$LNG['ub_rank'] = 'Rank';
+$LNG['ub_rank'] = 'Rang';
+$LNG['ub_wins'] = 'Siege';

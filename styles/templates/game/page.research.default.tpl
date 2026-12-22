@@ -1,232 +1,184 @@
 {block name="title" prepend}{$LNG.lm_research}{/block}
 {block name="content"}
-
+{include file="research.tabs.tpl"}
 <script>
-  function showItem(id){
-
-    if ($('#item_big_' + id).hasClass('d-none')) {
-      $('.buildItemBig').addClass('d-none');
-      $('.buildItemSmall').removeClass('border-color-active').removeClass('border-color-passive');
-      $('#item_big_' + id).removeClass('d-none');
-      $('#item_small_' + id).addClass('border-color-active');
-    }else {
-      $('#item_big_' + id).addClass('d-none');
-      $('#item_small_' + id).addClass('border-color-passive').removeClass('border-color-active');
-    }
-
+  function showItem(id) {
+    var big = $('#item_big_' + id), open = big.hasClass('hidden');
+    $('.items_wrapper .item_big').addClass('hidden');
+    $('.items_wrapper .item_small').removeClass('border-color-active');
+    if (open) { big.removeClass('hidden'); $('#item_small_' + id).addClass('border-color-active'); }
+    $('.items_wrapper > .top').toggleClass('has-info', open);
   }
-
 </script>
-
-<script>
-  $(document).ready(function(){
-    $('.closeButton').hover(
-      function(){
-      $('.queueItemFirst').tooltip('hide');
-    },
-    function(){
-      $(this).parent().parent().tooltip('show');
-    }
-  );
-  });
-
-  $(document).ready(function(){
-    $('.button-upgrade-small').hover(
-      function(){
-      $(this).parent().parent().tooltip('hide');
-    },
-    function(){
-      $(this).parent().parent().tooltip('show');
-    }
-  );
-  });
-</script>
-
 
 {if $IsLabinBuild}
-<div class="hidden-div">{$LNG.bd_building_lab}</div>
+<div class="ng-sy-alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>{$LNG.bd_building_lab}</div>
 {/if}
 
-<div class="ItemsWrapper">
-
-<div style="background:url('{$dpath}images/research.webp');" class="itemShow d-flex justify-content-center align-items-center w-100 bg-black position-relative border-orange">
-
-{foreach $ResearchList as $ID => $Element}
-<div id="item_big_{$ID}" class="buildItemBig position-absolute top-0 left-0 d-flex flex-column d-none rounded border border-1 border-dark p-0 m-0 w-100">
-  <div class="d-flex w-100 itemTop">
-    <div class="d-flex align-items-start justify-content-center bg-black">
-        <img class="mx-2 hover-pointer" onclick="return Dialog.info({$ID})" src="{$dpath}gebaeude/{$ID}.gif" alt="{$LNG.tech.{$ID}}" width="120" height="120">
-    </div>
-    <div class="d-flex flex-column w-100 bg-light-black">
-      <div class="bg-blue d-flex justify-content-start mb-2 text-white fw-bold">
-        <div class="d-flex px-2">
-          <span class="fs-12 {if $Element.costOverflowTotal > 0}color-red hover-pointer{else}color-yellow{/if} p-0" {if $Element.costOverflowTotal > 0} data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true" title="
-            <table class='table fs-12'>
-              <thead>
-                <tr><th colspan='2' class='text-center'>{$LNG.bd_remaining}</th></tr>
-              </thead>
-              <tbody>
-                {foreach $Element.costOverflow as $ResType => $ResCount}
-                <tr>
-                  <td>{$LNG.tech.$ResType}</td>
-                  <td>{$ResCount|number}</td>
-                </tr>
-                {/foreach}
-              </tbody>
-            </table>"
-            {/if}
-            >
-            {$LNG.tech.{$ID}}
-          </span>
-          <span class="fs-12 text-white" id="val_{$ID} p-0">
-          &nbsp;({$LNG.bd_lvl}&nbsp;{$Element.level}{if $Element.maxLevel != 255}/{$Element.maxLevel}{/if})
-          </span>
+<div class="items_wrapper ng-rs">
+  <div class="top ng-rs-top{if isset($premium_views.lab)} top-base top-hangar{/if}"{if !isset($premium_views.lab)} style="background:url('{$dpath}images/research.webp');"{/if}>
+    {if isset($premium_views.lab)}<div class="ng-stage">{include file=$premium_views.lab}</div>{/if}
+    {foreach $ResearchList as $ID => $Element}
+    <div class="item_big hidden ng-bi" id="item_big_{$ID}">
+      <header class="ng-bi-head">
+        <img class="ng-bi-thumb hover-pointer" onclick="return Dialog.info({$ID})" src="{$dpath}{$ID|ngimg}" alt="{$LNG.tech.{$ID}}" width="64" height="64">
+        <div class="ng-bi-title">
+          <h3>{$LNG.tech.{$ID}}</h3>
+          <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$Element.level}{if $Element.levelToBuild < $Element.maxLevel}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$Element.levelToBuild + 1}</b>{/if}{if $Element.maxLevel != 255}<small>/{$Element.maxLevel}</small>{/if}</span>
         </div>
-
+        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="Info"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </header>
+      <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
+      <div class="ng-bi-stats">
+        <div class="ng-bi-stat"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><small>{$LNG.fgf_time}</small><b>{pretty_time($Element.elementTime)}</b></span></div>
       </div>
-      <div class="d-flex mx-2 justify-content-between">
-        <div class="m-0 p-0">
-          <span class="d-flex flex-column">
-            {foreach $Element.costResources as $RessID => $RessAmount}
-            <div class="d-flex align-items-center my-1">
-              <img data-bs-toggle="tooltip"
-              data-bs-placement="left"
-              data-bs-html="true"
-              title="{$LNG.tech.$RessID}" src='{$dpath}gebaeude/{$RessID}.{if $RessID >=600 && $RessID <= 699}jpg{else}gif{/if}'>
-              <span class="mx-1 fs-11 {if $Element.costOverflow[$RessID] == 0}text-white{else}color-red{/if}">{$RessAmount|number}</span>
-            </div>
-            {/foreach}
-              <span class="fs-10 my-1 text-white">{$LNG.fgf_time}&nbsp;:&nbsp;{pretty_time($Element.elementTime)}</span>
-          </span>
-        </div>
-        <div class="d-flex flex-column justify-content-start align-items-end">
-          {if $Element.maxLevel == $Element.levelToBuild}
-            <span class="fs-12" style="color:#ffd600">{$LNG.bd_maxlevel} || <button>End Game</button></span>
-          {elseif $IsLabinBuild || $IsFullQueue || !$Element.buyable}
-          <span class="fs-12" style="color:#ffd600">
-            <button data-bs-toggle="tooltip"
-            data-bs-placement="top"
-            data-bs-html="true" title="{$LNG.bd_build_next_level}
-            {$Element.levelToBuild + 1}" class="button-upgrade-disabled" type="button" name="button">
-              {$LNG.bd_build}
-            </button>
-          </span>
-          {else}
-              <form action="game.php?page=research" method="post" class="build_form">
-                <input type="hidden" name="cmd" value="insert">
-                <input type="hidden" name="tech" value="{$ID}">
-                <button type="submit" class="button-upgrade" data-bs-toggle="tooltip"
-                data-bs-placement="top"
-                data-bs-html="true"
-                title = "{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}">
-                  {$LNG.bd_build}
-                </button>
-              </form>
-            {/if}
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="d-flex w-100 bg-light-black itemInfo">
-    <p class="text-white fs-11 p-2">{$LNG.shortDescription[$ID]}</p>
-  </div>
-</div>
-{/foreach}
-</div>
-
-<div class="d-flex flex-wrap justify-content-start bg-black pb-2 border-orange">
-  <div class="d-flex w-100 justify-content-start m-2">
-    <span class="color-yellow fs-12 fw-bolt">{$LNG.lm_research}</span>
-    <span class="color-yellow fs-12 fw-bolt">&nbsp;|&nbsp;{$LNG.st_points}&nbsp;[{$userTechPoints}]</span>
-  </div>
-  <div class="mx-2 d-flex flex-wrap">
-          {foreach $ResearchList as $ID => $Element}
-      <div class="buildItemSmall position-relative d-flex user-select-none" onclick="showItem({$ID})" id="item_small_{$ID}"
-      data-bs-toggle="tooltip"
-      data-bs-placement="top"
-      data-bs-html="true"
-      title="{$LNG.tech.{$ID}}
-      {if !$Element.technologySatisfied && !empty($Element.requirements)}
-      <table class='table-tooltip'>
-        <thead>
-          <tr><th colspan='2' class='color-red'>{$LNG.tech_not_satisfied}</th></tr>
-        </thead>
-        <tbody>
-          {foreach $Element.requirements as $currentRequire}
-          <tr>
-            <td class='color-red'>
-              <img class='mx-2 hover-pointer' src='{$dpath}gebaeude/{$currentRequire.requireID}.gif' alt='{$LNG.tech.{$currentRequire.requireID}}' width='30' height='30'>
-            </td>
-            <td class='color-red align-middle text-start'><span class='color-blue'>{$LNG.tech.{$currentRequire.requireID}}</span>&nbsp;({$currentRequire.neededLevel}&nbsp;/&nbsp;<span class='color-yellow'>{$currentRequire.currentLevel}</span>)</td>
-          </tr>
+      {if !empty($Element.requirements)}
+      <div class="ng-bi-req{if $Element.technologySatisfied} is-ok{/if}">
+        <small><i class="bi {if $Element.technologySatisfied}bi-check2-circle{else}bi-lock{/if}" aria-hidden="true"></i>{$LNG.bd_requirements}</small>
+        <div class="ng-bi-req-list">
+          {foreach $Element.requirements as $req}
+            <span class="{if $req.currentLevel >= $req.neededLevel}is-ok{else}is-miss{/if}" title="{$LNG.tech.{$req.requireID}}" onclick="return Dialog.info({$req.requireID})">
+              <img src="{$dpath}{$req.requireID|ngimg}" alt="">
+              <em>{$LNG.tech.{$req.requireID}}</em>
+              <b>{$req.currentLevel}/{$req.neededLevel}</b>
+            </span>
           {/foreach}
-        </tbody>
-      </table>
-      {/if}" >
-      {if $IsLabinBuild || $IsFullQueue || !$Element.buyable || !$Element.technologySatisfied}
-         <div class="black-screen d-flex position-absolute top-0 end-0 hover-pointer"></div>
+        </div>
+      </div>
       {/if}
-      <div class="levelInfo d-flex align-items-center justify-content-center position-absolute bottom-0 end-0 text-yellow bg-dark fs-11">{$Element.level}</div>
-        <img class="hover-pointer" src="{$dpath}gebaeude/{$ID}.gif" alt="{$LNG.tech.{$ID}}" width="80" height="80">
-        {if !$IsLabinBuild && !$IsFullQueue && $Element.buyable && $Element.technologySatisfied}
-           <form action="game.php?page=research" method="post" class="position-absolute top-0 left-0">
-             <input type="hidden" name="cmd" value="insert">
-             <input type="hidden" name="tech" value="{$ID}">
-             <button  type="submit" class="button-upgrade-small position-absolute top-0 left-0 d-flex" data-bs-toggle="tooltip"
-             data-bs-placement="top"
-             data-bs-html="true"
-             title = "{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}">
-             </button>
-           </form>
+      <div class="ng-bi-costs">
+        {foreach $Element.costResources as $RessID => $RessAmount}
+          <div class="ng-bi-res{if $Element.costOverflow[$RessID] > 0} is-short{/if}" title="{$LNG.tech.$RessID}">
+            <img src="{if isset($ngResIco[$RessID])}{$dpath}img/res/{$ngResIco[$RessID]}.webp{else}{$dpath}{$RessID|ngimg}{/if}" alt="">
+            <span><small>{$LNG.tech.$RessID}</small><b>{$RessAmount|number}</b>{if $Element.costOverflow[$RessID] > 0}<em>−{$Element.costOverflow[$RessID]|number}</em>{/if}</span>
+          </div>
+        {/foreach}
+      </div>
+      <div class="ng-bi-actions">
+        {if $Element.maxLevel == $Element.levelToBuild}
+          <button type="button" class="button-upgrade ng-bi-note" disabled aria-disabled="true"><i class="bi bi-check2-all" aria-hidden="true"></i>{$LNG.bd_maxlevel}</button>
+        {elseif $IsLabinBuild}
+          <button type="button" class="button-upgrade ng-bi-note" disabled aria-disabled="true"><i class="bi bi-hourglass-split" aria-hidden="true"></i>{$LNG.bd_building_lab}</button>
+        {elseif !$IsFullQueue && $Element.buyable && $Element.technologySatisfied}
+          <form action="game.php?page=research" method="post" class="build_form">
+            <input type="hidden" name="cmd" value="insert">
+            <input type="hidden" name="tech" value="{$ID}">
+            <button type="submit" class="button-upgrade"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
+          </form>
+        {else}
+          <button type="button" class="button-upgrade" disabled title="{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
         {/if}
       </div>
+    </div>
+    {/foreach}
+    <span class="page_title">{$LNG.lm_research}</span>
+    {if !empty($Queue)}
+      <aside id="buildlist" class="ng-q" aria-label="{$LNG.lm_research}">
+        {foreach $Queue as $List}
+          {$id = $List.element}
+          {if $List@first}
+            <div class="ng-q-now" data-el="{$id}" title="{$LNG.tech.{$id}}" onclick="if (!event.target.closest('form')) showItem({$id})">
+              <div class="ng-q-ring" style="--p:0">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ng-q-track" cx="50" cy="50" r="45"/><circle class="ng-q-arc" cx="50" cy="50" r="45" pathLength="100"/></svg>
+                <img src="{$dpath}{$id|ngimg}" alt="{$LNG.tech.{$id}}" width="72" height="72">
+                <span class="ng-q-pct">0%</span>
+              </div>
+              <div class="ng-q-info">
+                <small class="ng-q-label"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_in_progress}</small>
+                <strong>{$LNG.tech.{$id}}</strong>
+                <span class="ng-q-lvl">{$LNG.bd_lvl} {$List.level - 1}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$List.level}</b></span>
+                <span class="ng-q-k">{$LNG.bd_q_left}</span>
+                <span class="ng-q-time" id="time" data-time="{$List.time}"></span>
+                <span class="ng-q-end"><i class="bi bi-flag-fill" aria-hidden="true"></i>{$LNG.bd_q_done} {$List.display}</span>
+                <div id="progressbar" class="ng-q-bar" data-time="{$List.resttime}"></div>
+              </div>
+              <form action="game.php?page=research" method="post" class="ng-q-cancel">
+                <input type="hidden" name="cmd" value="cancel">
+                <button type="submit" title="{$LNG.bd_cancel}" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+              </form>
+            </div>
+            {if !$List@last}<div class="ng-q-next">{/if}
+          {else}
+              <div class="ng-q-chip" title="{$LNG.tech.{$id}} · {$List.display}">
+                <img src="{$dpath}{$id|ngimg}" alt="" width="34" height="34">
+                <span class="ng-q-chip-txt"><span>{$LNG.tech.{$id}}</span><b>{$LNG.bd_lvl} {$List.level}</b></span>
+                <form action="game.php?page=research" method="post">
+                  <input type="hidden" name="listid" value="{$List@iteration}">
+                  <input type="hidden" name="cmd" value="remove">
+                  <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x" aria-hidden="true"></i></button>
+                </form>
+              </div>
+            {if $List@last}</div>{/if}
+          {/if}
+        {/foreach}
+      </aside>
+      <script>
+        (function () {
+          var q = document.getElementById('buildlist'); if (!q) return;
+          var ring = q.querySelector('.ng-q-ring'), pct = q.querySelector('.ng-q-pct'), t = q.querySelector('#time'), bar = q.querySelector('#progressbar');
+          var total = +t.dataset.time || 0, rest = +bar.dataset.time || 0, t0 = Date.now();
+          function tick() {
+            var left = Math.max(0, rest - (Date.now() - t0) / 1000), p = total > 0 ? Math.min(100, Math.max(0, 100 - left / total * 100)) : 100;
+            ring.style.setProperty('--p', p.toFixed(2)); pct.textContent = Math.floor(p) + '%';
+          }
+          tick(); setInterval(tick, 1000);
+        })();
+      </script>
+    {/if}
+  </div>
+
+  <div class="bottom">
+    <div class="title ng-bstats">
+      <div class="ng-bstat ng-bstat-fields">
+        <i class="bi bi-cpu" aria-hidden="true"></i>
+        <div class="ng-bstat-body">
+          
+          <div class="ng-bstat-row"><span>{$LNG.lm_research}</span><b>{$rsTotal|number}</b><em>{count($ResearchList)} {$LNG.lm_technology}</em></div>
+        </div>
+      </div>
+      <div class="ng-bstat ng-bstat-points">
+        <i class="bi bi-trophy" aria-hidden="true"></i>
+        <div class="ng-bstat-body">
+          <div class="ng-bstat-row"><span>{$LNG.st_points}</span><b>{$userTechPoints}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="list">
+      {foreach $ResearchList as $ID => $Element}
+        <div class="item_small" onclick="showItem({$ID})" id="item_small_{$ID}">
+          <div class="tooltip tooltip_top">
+            <table class="table table-gow table-sm fs-12">
+              <thead><tr><th colspan="2">{$LNG.tech.{$ID}}</th></tr></thead>
+              <tbody>
+                {if !$Element.technologySatisfied && !empty($Element.requirements)}
+                  <tr><th colspan="2" class="color-red">{$LNG.tech_not_satisfied}</th></tr>
+                  {foreach $Element.requirements as $req}
+                    <tr>
+                      <td class="color-red"><img class="mx-2" src="{$dpath}{$req.requireID|ngimg}" alt="" width="30" height="30"></td>
+                      <td class="color-red align-middle text-end"><span class="color-blue">{$LNG.tech.{$req.requireID}}</span>&nbsp;(<span class="color-yellow">{$req.currentLevel}</span>&nbsp;/&nbsp;{$req.neededLevel})</td>
+                    </tr>
+                  {/foreach}
+                {/if}
+              </tbody>
+            </table>
+          </div>
+          <div class="level_info">{$Element.level}</div>
+          {if !(!$IsLabinBuild && !$IsFullQueue && $Element.buyable && $Element.technologySatisfied && $Element.maxLevel != $Element.levelToBuild)}<div class="black-screen"></div>{/if}
+          <img class="hover-pointer" src="{$dpath}{$ID|ngimg}" alt="{$LNG.tech.{$ID}}" width="90" height="90">
+          {if !$IsLabinBuild && !$IsFullQueue && $Element.buyable && $Element.technologySatisfied && $Element.maxLevel != $Element.levelToBuild}
+            <form action="game.php?page=research" method="post">
+              <input type="hidden" name="cmd" value="insert">
+              <input type="hidden" name="tech" value="{$ID}">
+              <button type="submit" class="button_upgrade_small" onclick="event.stopPropagation()">
+                <div class="tooltip tooltip_top">{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}</div>
+              </button>
+            </form>
+          {/if}
+          <div class="name_info">{$LNG.tech.{$ID}}</div>
+        </div>
       {/foreach}
     </div>
-</div>
-
-</div>
-
-
-  {if !empty($Queue)}
-  <div id="buildlist" class="ItemsWrapper d-flex flex-wrap justify-content-start w-100 mx-auto my-2 py-2 bg-black border-orange">
-  		{foreach $Queue as $List}
-  		{$ID = $List.element}
-      <div class="d-flex align-items-center {if $List@first}w-100{/if}">
-        <div class="queueItemFirst position-relative d-flex flex-column" data-bs-toggle="tooltip"
-        data-bs-placement="top"
-        data-bs-html="true"
-        title="{$LNG.tech.{$ID}}&nbsp;,&nbsp;<span data-time='{$List.endtime}' >{$List.display}</span>">
-        <img class="m-0 hover-pointer" onclick="return Dialog.info({$ID})" src="{$dpath}gebaeude/{$ID}.gif" alt="{$LNG.tech.{$ID}}" width="80" height="80">
-        <span class="position-absolute d-flex align-items-center justify-content-center top-0 start-0 levelInfo fs-11 bg-dark text-yellow py-1">{$List.level}</span>
-
-
-        <form class="d-flex mx-auto align-items-center justify-content-center" action="game.php?page=research" method="post" >
-          {if !$List@first}
-          <input type="hidden" name="listid" value="{$List@iteration}">
-          <input type="hidden" name="cmd" value="remove">
-          {else}
-          <input type="hidden" name="cmd" value="cancel">
-          {/if}
-          <button class="closeButton btn btn-dark d-flex position-absolute bottom-0 rounded end-0 p-0 bi bi-x-square color-red" type="submit" name="button"
-            data-bs-toggle="tooltip"
-            data-bs-placement="right"
-            data-bs-html="true"
-            title="{$LNG.bd_cancel}">
-          </button>
-        </form>
-      </div>
-        {if $List@first}
-        <div class="d-flex flex-column align-items-start justify-content-start w-100 mx-2">
-          <div style="border-radius:10px;height:12px;" id="progressbar" class="d-flex align-items-center my-2" data-time="{$List.resttime}"></div>
-          <span class="fs-12 text-yellow">{$LNG['tech'][{$ID}]}&nbsp;:&nbsp;{$List.level}</span>
-          <span class="text-center my-2 text-yellow fs-12" id="time" data-time="{$List.time}"></span>
-          <span class="fs-12 text-yellow">{$List.display}</span>
-        </div>
-        {/if}
-      </div>
-
-  	{/foreach}
   </div>
-  {/if}
-
+</div>
 {/block}

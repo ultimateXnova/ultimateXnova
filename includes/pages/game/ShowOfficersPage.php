@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -135,7 +135,8 @@ class ShowOfficersPage extends AbstractGamePage
         $dm_list = [];
         $officer_list = [];
 
-        if (isModuleAvailable(MODULE_DMEXTRAS))
+        // with the premium items the 24h boosters are sold on the items page
+        if (isModuleAvailable(MODULE_DMEXTRAS) && !(defined('MODULE_ITEMS') && isModuleAvailable(MODULE_ITEMS)))
         {
             foreach ($RESLIST['dmfunc'] as $c_element)
             {

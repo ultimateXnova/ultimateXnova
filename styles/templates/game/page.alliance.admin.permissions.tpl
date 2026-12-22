@@ -1,75 +1,58 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-{$countRank = count($availableRanks)}
-<form action="game.php?page=alliance&amp;mode=admin&amp;action=permissionsSend" method="post">
-<input type="hidden" value="1" name="send">
-	<table class="table table-gow table-sm fs-12">
-	<tr>
-				<th colspan="{$countRank + 2}">{$LNG.al_configura_ranks} <span style="float:right;"><button
-							id="create_new_alliance_rank">+</button></span></th>
-	</tr>
-	<tr>
-		<td>{$LNG.al_dlte}</td>
-		<td>{$LNG.al_rank_name}</td>
-		{foreach $availableRanks as $rankName}
-		<td><img src="styles/resource/images/alliance/{$rankName}.png" alt="" width="16" height="16"></td>
-		{/foreach}
-	</tr>
-	{foreach $rankList as $rowId => $rankRow}
-	<tr>
-					<td><a href="game.php?page=alliance&amp;mode=admin&amp;action=permissionsSend&amp;deleteRank={$rowId}"><img
-								src="styles/resource/images/alliance/CLOSE.png" alt="" width="16" height="16"></a></td>
-		<td><input type="text" name="rank[{$rowId}][rankName]" value="{$rankRow.rankName}"></td>
-		{foreach $availableRanks as $rankId => $rankName}
-						<td><input type="checkbox" name="rank[{$rowId}][{$rankId}]" value="1" {if $rankRow[$rankName]}
-									checked{/if}{if !$ownRights[$rankName]} disabled{/if}></td>
-		{/foreach}
-	</tr>
-	{foreachelse}
-	<tr>
-		<td colspan="{$countRank + 2}">{$LNG.al_no_ranks_defined}</td>
-	</tr>
-	{/foreach}
-	<tr>
-		<td colspan="{$countRank + 2}"><input type="submit" value="{$LNG.al_save}"></td>
-	</tr>
-	<tr>
-			<th colspan="{$countRank + 2}">{$LNG.gl_legend}</th>
-	</tr>
-		{foreach $availableRanks as $rankName}
-	<tr>
-			<td><img src="styles/resource/images/alliance/{$rankName}.png" alt="" width="16" height="16"></td>
-			<td colspan="{$countRank + 1}">{$LNG.al_rank_desc[$rankName]}</td>
-	</tr>
-		{/foreach}
-	<tr>
-			<th colspan="{$countRank + 2}"><a href="game.php?page=alliance&amp;mode=admin">{$LNG.al_back}</a></th>
-	</tr>
-	</table>
-</form>
+<div class="ng-aa">
+{include file="page.alliance.admin.nav.tpl"}
 
-<div id="new_alliance_rank" title="{$LNG.al_create_new_rank}" style="display:none;">
+<section class="ng-ally-card">
+	<h2><i class="bi bi-diagram-3" aria-hidden="true"></i>{$LNG.al_configura_ranks}</h2>
 	<form action="game.php?page=alliance&amp;mode=admin&amp;action=permissionsSend" method="post">
-		<table>
-	<tr>
-				<td><label for="rankName">{$LNG.al_rank_name}</label></td>
-				<td><input type="text" name="newrank[rankName]" size="20" maxlength="32" id="rankName" required></td>
-	</tr>
-			<tr>
-				<th colspan="{$countRank + 2}">&nbsp;</th>
-			</tr>
-	{foreach $availableRanks as $rankId => $rankName}
-	<tr>
-							<td><img src="styles/resource/images/alliance/{$rankName}.png" alt="{$rankName}" width="16"
-									height="16">&nbsp;<label for="rank_{$rankId}">{$LNG.al_rank_desc[$rankName]}</label></td>
-							<td><input type="checkbox" name="newrank[{$rankId}]" value="1" id="rank_{$rankId}"
-									title="{$LNG.al_rank_desc[$rankName]}"></td>
-	</tr>
-	{/foreach}
-	<tr>
-		<td colspan="{$countRank + 2}"><input type="submit" value="{$LNG.al_create}"></td>
-	</tr>
+	<input type="hidden" value="1" name="send">
+	{if $rankList}
+	<div class="ng-aa-scroll">
+	<table class="ng-aa-table ng-aa-ranks">
+		<thead><tr>
+			<th>{$LNG.al_rank_name}</th>
+			{foreach $availableRanks as $rankName}<th class="is-icon"><i class="bi {$rankIcons[$rankName]}" title="{$rankDesc[$rankName]}" aria-label="{$rankDesc[$rankName]}"></i></th>{/foreach}
+			<th class="is-icon"><span class="visually-hidden">{$LNG.al_dlte}</span></th>
+		</tr></thead>
+		<tbody>
+		{foreach $rankList as $rowId => $rankRow}
+		<tr>
+			<td><input type="text" name="rank[{$rowId}][rank_name]" value="{$rankRow.rank_name}" maxlength="32" aria-label="{$LNG.al_rank_name}" required></td>
+			{foreach $availableRanks as $rankId => $rankName}
+			<td class="is-icon"><input type="checkbox" name="rank[{$rowId}][{$rankId}]" value="1" aria-label="{$rankRow.rank_name}: {$rankDesc[$rankName]}"{if $rankRow[$rankName]} checked{/if}{if !$ownRights[$rankName]} disabled{/if}></td>
+			{/foreach}
+			<td class="is-icon"><a class="ng-aa-icon is-danger" href="game.php?page=alliance&amp;mode=admin&amp;action=permissionsSend&amp;deleteRank={$rowId}" onclick="return confirm('{$LNG.al_dlte|escape:'javascript'}: {$rankRow.rank_name|escape:'javascript'}?');" title="{$LNG.al_dlte}" aria-label="{$LNG.al_dlte}"><i class="bi bi-trash3" aria-hidden="true"></i></a></td>
+		</tr>
+		{/foreach}
+		</tbody>
 	</table>
-</form>
+	</div>
+	<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-check2" aria-hidden="true"></i>{$LNG.al_save}</button></div>
+	{else}
+	<p class="ng-aa-empty">{$LNG.al_no_ranks_defined}</p>
+	{/if}
+	</form>
+</section>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-plus-circle" aria-hidden="true"></i>{$LNG.al_create_new_rank}</h2>
+	<form action="game.php?page=alliance&amp;mode=admin&amp;action=permissionsSend" method="post">
+		<div class="ng-aa-grid"><label class="is-wide"><span>{$LNG.al_rank_name}</span><input type="text" name="newrank[rankName]" maxlength="32" required></label></div>
+		<div class="ng-aa-rights">
+			{foreach $availableRanks as $rankId => $rankName}
+			<label><input type="checkbox" name="newrank[{$rankId}]" value="1"><i class="bi {$rankIcons[$rankName]}" aria-hidden="true"></i><span>{$rankDesc[$rankName]}</span></label>
+			{/foreach}
+		</div>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-plus-lg" aria-hidden="true"></i>{$LNG.al_create}</button></div>
+	</form>
+</section>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-info-circle" aria-hidden="true"></i>{$LNG.gl_legend}</h2>
+	<ul class="ng-aa-legend">
+		{foreach $availableRanks as $rankName}<li><i class="bi {$rankIcons[$rankName]}" aria-hidden="true"></i>{$rankDesc[$rankName]}</li>{/foreach}
+	</ul>
+</section>
 </div>
 {/block}

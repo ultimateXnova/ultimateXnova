@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -119,3 +119,8 @@ $LNG['sql_close_reason'] = 'El juego está actualmente cerrado';
 $LNG['sql_welcome'] = 'Bienvenido a ';
 
 // Translated into Spanish by Scofield06 . All rights reversed (C) 2011
+
+// ---- translations added 2026-12 ----
+$LNG['reg_pdo_active'] = 'Soporte para la extensión &raquo;PDO&laquo;';
+$LNG['reg_pdo_desc'] = '<strong>Requisito</strong> — PHP debe tener soporte para PDO.';
+$LNG['step8_need_fields'] = 'Debes rellenar todos los campos.';

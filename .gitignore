@@ -3,6 +3,14 @@ includes/error.log
 includes/ENABLE_INSTALL_TOOL
 cache
 includes/libs/opbe/errors
-vendor/
+/vendor/
 includes/backups/*
 !includes/backups/.gitkeep
+# premium modules are distributed separately, never in the public repository
+/premium/*
+!/premium/README.md
+!/premium/.htaccess
+# backgrounds uploaded by admins
+/styles/theme/nextgen/img/background/custom/
+# images uploaded for newsletters
+/styles/theme/nextgen/img/newsletter/

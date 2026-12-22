@@ -1,64 +1,19 @@
 {block name="content"}
-
-<div class="bg-black w-75  p-3 my-3 mx-auto fs-12 d-flex flex-column">
-	<div class="form-group d-flex w-100">
-		<span class="text-yellow fw-bold">{$LNG.ti_header}</span>
-	</div>
-	<div class="form-group d-flex my-2 py-2 border border-1 border-secondary">
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_id}</span>
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_username}</span>
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_subject}</span>
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_answers}</span>
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_date}</span>
-		<span class="col text-center text-yellow fw-bold">{$LNG.ti_status}</span>
-	</div>
-	{foreach $ticketList as $TicketID => $TicketInfo}
-	{if $TicketInfo.status < 2}
-	<div class="form-group d-flex my-2 py-2 border border-1 border-secondary align-items-center">
-			<span class="col text-center">
-				<a class="" href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">#{$TicketID}</a>
-			</span>
-			<span class="col">
-				<a class="" href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">{$TicketInfo.username}</a>
-			</span>
-			<span class="col">
-				<a class="" href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">{$TicketInfo.subject}</a>
-			</span>
-			<span class="col">{$TicketInfo.answer - 1}</span>
-			<span class="col">{$TicketInfo.time}</span>
-			<span class="col">
-				{if $TicketInfo.status == 0}
-				<span style="color:green">{$LNG.ti_status_open}</span>
-				{elseif $TicketInfo.status == 1}
-				<span style="color:orange">{$LNG.ti_status_answer}</span>
-				{/if}
-			</span>
-	</div>
-	{/if}
-	{/foreach}
-	{foreach $ticketList as $TicketID => $TicketInfo}
-	{if $TicketInfo.status == 2}
-	<div class="form-group d-flex">
-		<span class="col"><a href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">#{$TicketID}</a></span>
-		<span class="col"><a href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">{$TicketInfo.username}</a></span>
-		<span class="col"><a href="admin.php?page=support&amp;mode=view&amp;id={$TicketID}">{$TicketInfo.subject}</a></span>
-		<span class="col">{$TicketInfo.answer - 1}</span>
-		<span class="col">{$TicketInfo.time}</span>
-		<span class="col"><span style="color:red">{$LNG.ti_status_closed}</span></span>
-	</div>
-	{/if}
-	{/foreach}
-	<div class="form-group d-flex w-100">
-		<span class="text-center fw-bold text-yellow d-flex w-100">{$LNG.ti_status_closed}</span>
-	</div>
-	<div class="form-group d-flex">
-		<span class="col">{$LNG.ti_id}</span>
-		<span class="col">{$LNG.ti_username}</span>
-		<span class="col">{$LNG.ti_subject}</span>
-		<span class="col">{$LNG.ti_answers}</span>
-		<span class="col">{$LNG.ti_date}</span>
-		<span class="col">{$LNG.ti_status}</span>
-	</div>
+<div class="adm-page">
+<form class="pa-bar" action="admin.php" method="get" role="search" data-finder="pa-results">
+	<input type="hidden" name="page" value="support"><input type="hidden" name="f" value="{$filter}">
+	<label class="pa-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="q" value="{$q}" placeholder="{$LNG.pa_search_ticket}" aria-label="{$LNG.pa_search_ticket}" autocomplete="off"></label>
+</form>
+<div id="pa-results" class="pa-results" aria-live="polite">
+	<nav class="pa-chips">{foreach $chips as $c}<a href="admin.php?page=support&amp;f={$c.key}{if $q}&amp;q={$q|escape:'url'}{/if}" data-value="{$c.key}"{if $filter == $c.key} class="is-active"{/if}>{$c.label} <b>{$c.count}</b></a>{/foreach}</nav>
+	<div class="pa-count">{$total}{include file="part.pager.tpl"}</div>
+	{if $rows}<div class="pa-scroll"><table class="pa-table"><thead><tr><th>{$LNG.ti_subject}</th><th>{$LNG.pa_player}</th><th>{$LNG.ti_status}</th><th>{$LNG.ti_answers}</th><th>{$LNG.pa_last_answer}</th></tr></thead><tbody>
+	{foreach $rows as $r}<tr data-href="admin.php?page=support&amp;mode=view&amp;id={$r.id}">
+		<td><a href="admin.php?page=support&amp;mode=view&amp;id={$r.id}">{$r.subject}</a><small>#{$r.id}{if $r.category} · {$r.category}{/if}</small></td>
+		<td>{$r.player}</td><td><span class="pa-tag {$r.class}">{$r.state}</span></td><td class="is-num">{$r.answers}</td><td title="{$r.last}">{$r.ago}</td>
+	</tr>{/foreach}
+	</tbody></table></div><div class="pa-count is-foot">{include file="part.pager.tpl"}</div>
+	{else}<p class="adm-empty">{$LNG.pa_none}</p>{/if}
 </div>
-
+</div>
 {/block}

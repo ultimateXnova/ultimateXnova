@@ -63,13 +63,9 @@ function refreshFormData() {
 	$("#duration").text(hours + (":" + dezInt(minutes, 2) + ":" + dezInt(seconds,2) + " h"));
 	$("#distance").text(NumberGetHumanReadable(dataFlyDistance));
 	$("#maxspeed").text(NumberGetHumanReadable(data.maxspeed));
-	if (dataFlyCargoSpace >= 0) {
-		$("#consumption").html("<font color=\"lime\">" + NumberGetHumanReadable(dataFlyConsumption) + "</font>");
-		$("#storage").html("<font color=\"lime\">" + NumberGetHumanReadable(dataFlyCargoSpace) + "</font>");
-	} else {
-		$("#consumption").html("<font color=\"red\">" + NumberGetHumanReadable(dataFlyConsumption) + "</font>");
-		$("#storage").html("<font color=\"red\">" + NumberGetHumanReadable(dataFlyCargoSpace) + "</font>");
-	}
+	var ok = dataFlyCargoSpace >= 0;
+	$("#consumption").text(NumberGetHumanReadable(dataFlyConsumption)).toggleClass('is-ok', ok).toggleClass('is-bad', !ok);
+	$("#storage").text(NumberGetHumanReadable(dataFlyCargoSpace)).toggleClass('is-ok', ok).toggleClass('is-bad', !ok);
 }
 
 function setACSTarget(galaxy, solarsystem, planet, type, tacs) {
@@ -133,6 +129,7 @@ function maxResource(id) {
 
 function minResource(id){
 	$('#' + id + "_to_transport").val(0);
+	calculateTransportCapacity();
 }
 
 
@@ -153,13 +150,7 @@ function calculateTransportCapacity() {
 	var crystal = Math.abs(document.getElementsByName("crystal")[0].value);
 	var deuterium = Math.abs(document.getElementsByName("deuterium")[0].value);
 	transportCapacity = data.fleetroom - data.consumption - metal - crystal - deuterium;
-	if (transportCapacity < 0) {
-		$('#remainingresources').val(NumberGetHumanReadable(transportCapacity));
-		document.getElementById("remainingresources").innerHTML = "<font color=red>" + NumberGetHumanReadable(transportCapacity) + "</font>";
-	} else {
-		$('#remainingresources').val(NumberGetHumanReadable(transportCapacity));
-		document.getElementById("remainingresources").innerHTML = "<font color=lime>" + NumberGetHumanReadable(transportCapacity) + "</font>";
-	}
+	$('#remainingresources').val(NumberGetHumanReadable(transportCapacity)).toggleClass('is-bad', transportCapacity < 0).toggleClass('is-ok', transportCapacity >= 0);
 	return transportCapacity;
 }
 
@@ -240,31 +231,16 @@ function AddShortCut() {
 		dataType: 'json',
 		success: function (data) 
 		{
-			alert(data.msg);
+			NotifyBox(data.msg);
 			if (data.status == 1) 
 			{
-				const td = `
-				<td id="sc_${data.id}" style="width: 25%;">
-					<div class="sc_wrapper">
-						<a href="javascript:setTarget(${data.galaxy},${data.system},${data.planet},${data.type});updateVars();">
-							${data.name}
-							${data.type_name}
-							&nbsp;[${data.galaxy}:${data.system}:${data.planet}]
-						</a>
-						<button class="sc_delete" type="button" onclick="deleteShortCut(${data.id})"></button>
-					</div>
-				</td>`;
-
-    			let lastRow = $('#shortcut_list tr:last');
-
-				if (lastRow.find('td').length >= 4)
-				{
-					$('#shortcut_list').append('<tr>' + td + '</tr>');
-				}
-				else
-				{
-					lastRow.append(td);
-				}
+				// a chip like the ones the page renders
+				const chip = `<span class="ng-fl-chip" id="sc_${data.id}">
+					<a href="javascript:setTarget(${data.galaxy},${data.system},${data.planet},${data.type});updateVars();"><i class="bi bi-bookmark" aria-hidden="true"></i>${data.name} ${data.type_name}<em>${data.galaxy}:${data.system}:${data.planet}</em></a>
+					<button type="button" onclick="deleteShortCut(${data.id})" aria-label="x"><i class="bi bi-x" aria-hidden="true"></i></button>
+				</span>`;
+				$('#sc_none').remove();
+				$('#shortcut_list').append(chip);
 			}
 		}
 	});
@@ -284,7 +260,7 @@ function  deleteShortCut(id)
 		dataType: 'json',
 		success: function (data) 
 		{
-			alert(data.msg);
+			NotifyBox(data.msg);
 			if (data.status == 1) 
 			{
 				$('#sc_'+id).remove();

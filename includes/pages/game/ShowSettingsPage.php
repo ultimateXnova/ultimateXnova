@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -16,6 +16,8 @@
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
+
+require_once ROOT_PATH.'includes/classes/StatBanner.php';
 
 class ShowSettingsPage extends AbstractGamePage
 {
@@ -58,6 +60,9 @@ class ShowSettingsPage extends AbstractGamePage
         $this->display('page.settings.vacation.tpl');
     }
 
+    private const PUSH_ICONS = ['attack' => 'bi-shield-exclamation', 'spy' => 'bi-eye', 'message' => 'bi-envelope', 'build' => 'bi-building',
+        'research' => 'bi-lightbulb', 'fleet' => 'bi-send'];
+
     public function show(): void
     {
         global $USER, $LNG, $config;
@@ -96,6 +101,16 @@ class ShowSettingsPage extends AbstractGamePage
             'username'        => $USER['username'],
             'email'           => $USER['email'],
             'permaEmail'      => $USER['email_2'],
+            'twofa_mail'      => (int) $USER['twofa_mail'],
+            'twofa_available' => $this->twofaAvailable(),
+            'settings_extra'  => Modules::html('settings.fields', $USER),
+            'settings_top'    => Modules::html('settings.top', $USER),
+            'settings_logins' => Modules::html('settings.logins', $USER),
+            'theme_choice'    => (int) Config::get()->theme_user_choice === 1 && isModuleAvailable(MODULE_THEME_CHOICE),
+            'theme_own'       => ThemeColor::normalize((string) $USER['theme_color']),
+            'theme_uni'       => ThemeColor::resolve(),
+            'theme_presets'   => array_map(static fn ($key) => $GLOBALS['LNG'][$key], ThemeColor::PRESETS),
+            'pw_hint'         => $this->passwordHint(),
             'userLang'        => $USER['lang'],
             'planetSort'      => $USER['planet_sort'],
             'planetOrder'     => $USER['planet_sort_order'],
@@ -113,11 +128,31 @@ class ShowSettingsPage extends AbstractGamePage
             'userid'          => $USER['id'],
             'ref_active'      => $config->ref_active,
             'SELF_URL'        => PROTOCOL.HTTP_HOST.HTTP_ROOT,
-            'bg_img'          => !empty($USER['bg_img']) ? $USER['bg_img'] : 'mars',
+            'bg_img'          => (string) ($USER['bg_img'] ?? ''),
+            'bg_auto'         => ThemeColor::universeBackground(Universe::current(), ThemeColor::resolve(0, $USER)),
             'bg_images'       => self::BACKGROUND_IMAGES,
+            'banner_style'    => StatBanner::style((string) ($USER['banner_style'] ?? '')),
+            'banner_styles'   => array_combine(StatBanner::STYLES, array_map(fn ($s) => $LNG['ub_style_'.$s] ?? $s, StatBanner::STYLES)),
             'is_multi_universe'   => count(Universe::getAvailableUniverses()) > 1,
             'available_universes' => $available_universes,
             'new_uni_msg'         => $new_uni_msg,
+        ]);
+
+        // push notifications: the choices of this player, the event list and the hours for the quiet time
+        require_once 'includes/classes/PushService.php';
+        $push_prefs = PushService::available() ? PushService::prefs((int) $USER['id']) : ['events' => [], 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
+        $push_events = [];
+        foreach (PushService::EVENTS as $ev) {
+            $push_events[$ev] = ['label' => $LNG['push_ev_'.$ev], 'icon' => self::PUSH_ICONS[$ev], 'on' => in_array($ev, $push_prefs['events'], true)];
+        }
+        $this->assign([
+            'push_ok'     => PushService::available(),
+            'push_prefs'  => $push_prefs,
+            'push_events' => $push_events,
+            'push_hours'  => range(0, 23),
+            // the background pictures to choose from (file name => label)
+            'bg_list'     => ['mars' => 'Orange Mars', 'light_green' => 'Green Canyon', 'intense_blue' => 'Blue Nightsky', 'dark_blue' => 'Dark Horizon',
+                'mountains' => 'Foggy Mountains', 'orbit' => 'Orbit', 'supernova' => 'Supernova', 'spaceport' => 'Spaceport'],
         ]);
 
         $this->display('page.settings.default.tpl');
@@ -217,9 +252,24 @@ class ShowSettingsPage extends AbstractGamePage
         return true;
     }
 
+    /** saved from the page by fetch: answers as JSON instead of the message screen */
+    private bool $ajax = false;
+
+    protected function printMessage(string $msg, array $redirect_buttons = [], array $redirect = [], bool $full = true): void
+    {
+        if ($this->ajax)
+        {
+            global $LNG;
+            $this->sendJSON(['ok' => $msg === $LNG['op_options_changed'], 'msg' => $msg]);
+        }
+        parent::printMessage($msg, $redirect_buttons, $redirect, $full);
+    }
+
     public function send(): void
     {
         global $USER;
+        $this->ajax = (int) HTTP::_GP('ajax', 0) === 1;
+        Modules::fire('settings.save', $USER);
         if ($USER['vacation_mode'] == 1)
         {
             $this->sendVacation();
@@ -312,6 +362,11 @@ class ShowSettingsPage extends AbstractGamePage
         $planetOrder = HTTP::_GP('planetOrder', 0);
 
         $queueMessages = HTTP::_GP('queueMessages', 0);
+
+        // 3D views off: a setting of this device, kept in a cookie for ten years
+        $no3d = HTTP::_GP('no3d', 0) == 1;
+        setcookie('ng_no3d', $no3d ? '1' : '', ['expires' => $no3d ? TIMESTAMP + 315360000 : TIMESTAMP - 3600, 'path' => '/', 'secure' => HTTP::isHTTPS(), 'httponly' => false, 'samesite' => 'Lax']);
+        $_COOKIE['ng_no3d'] = $no3d ? '1' : '';
         $spy_message_mode = HTTP::_GP('spy_message_mode', 0);
 
         $spycount = HTTP::_GP('spycount', 1.0);
@@ -329,11 +384,20 @@ class ShowSettingsPage extends AbstractGamePage
         // ultimateXnova: background image of the nextgen design
         $bg_img = HTTP::_GP('user_background_image', '');
 
+        // design of the statistics banner ('' = the default one)
+        $banner_style = StatBanner::style(HTTP::_GP('banner_style', (string) ($USER['banner_style'] ?? '')));
+        $banner_style = $banner_style === StatBanner::STYLES[0] ? '' : $banner_style;
+
         // Verify
 
-        if (!in_array($bg_img, self::BACKGROUND_IMAGES, true))
+        // '' = follow the universe (its upload or the image that suits the key colour)
+        if ($bg_img === 'auto')
         {
-            $bg_img = !empty($USER['bg_img']) ? $USER['bg_img'] : 'mars';
+            $bg_img = '';
+        }
+        elseif ($bg_img !== ThemeColor::SPACE3D && !in_array($bg_img, self::BACKGROUND_IMAGES, true))
+        {
+            $bg_img = (string) ($USER['bg_img'] ?? '');
         }
 
         $adminprotection = ($adminprotection == 1 && $USER['authlevel'] != AUTH_USR) ? $USER['authlevel'] : 0;
@@ -394,12 +458,45 @@ class ShowSettingsPage extends AbstractGamePage
             }
         }
 
+        require_once 'includes/classes/SecureLogin.php';
+        if (!empty($newpassword))
+        {
+            $problem = $newpassword !== $newpassword2 ? 'pw_rule_repeat'
+                : SecureLogin::passwordProblem($newpassword, $USER['username'], $USER['email']);
+            if ($problem === '' && !password_verify($password, $USER['password']))
+            {
+                $problem = 'pw_rule_current';
+            }
+            if ($problem !== '')
+            {
+                $this->printMessage($LNG[$problem], [['label' => $LNG['sys_back'], 'url' => 'game.php?page=settings']]);
+            }
+        }
+
+        // own key colour, when the universe allows it ('' = colour of the universe)
+        if ((int) Config::get()->theme_user_choice === 1 && isModuleAvailable(MODULE_THEME_CHOICE))
+        {
+            $theme = HTTP::_GP('theme_mode', 'uni') === 'own' ? ThemeColor::normalize(HTTP::_GP('theme_color', '')) : '';
+            if ($theme !== ThemeColor::normalize((string) $USER['theme_color']))
+            {
+                $db->update('UPDATE %%USERS%% SET theme_color = :c WHERE id = :id;', [':c' => $theme, ':id' => $USER['id']]);
+            }
+        }
+
+        // Two-factor sign-in with a code by e-mail
+        $twofa = HTTP::_GP('twofa_mail', 0) === 1 ? 1 : 0;
+        if ($twofa !== (int) $USER['twofa_mail'])
+        {
+            $db->update('UPDATE %%USERS%% SET twofa_mail = :t WHERE id = :id;', [':t' => $twofa, ':id' => $USER['id']]);
+        }
+
         if (!empty($newpassword)
             && !empty($password)
             && password_verify($password, $USER['password'])
             && $newpassword == $newpassword2)
         {
             $newpass = PlayerUtil::cryptPassword($newpassword);
+            Multiverse::setPassword((int) $USER['id'], $newpass);
             $sql = "UPDATE %%USERS%% SET password = :newpass WHERE id = :userID;";
             $db->update($sql, [
                 ':newpass' => $newpass,
@@ -436,6 +533,11 @@ class ShowSettingsPage extends AbstractGamePage
                     ':userID'   => $USER['id'],
                     ':email'    => $email,
                 ], 'count');
+                // the address must not belong to another account in any universe
+                $Count += (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%ACCOUNTS%% WHERE email = :m AND id <> :a;', [
+                    ':m' => mb_strtolower($email),
+                    ':a' => Accounts::ofUser($USER),
+                ], 'c');
 
                 if (!empty($Count))
                 {
@@ -446,12 +548,15 @@ class ShowSettingsPage extends AbstractGamePage
                 }
                 else
                 {
-                    $sql = "UPDATE %%USERS%% SET email = :email, setmail = :time WHERE id = :userID;";
+                    // a new address has to be confirmed again before chatting
+                    $sql = "UPDATE %%USERS%% SET email = :email, setmail = :time, email_verified = 0 WHERE id = :userID;";
                     $db->update($sql, [
                         ':email'  => $email,
                         ':time'   => (TIMESTAMP + 604800),
                         ':userID' => $USER['id'],
                     ]);
+                    // the account and its players in the other universes follow
+                    Accounts::setEmail(Accounts::ofUser($USER), $email);
                 }
             }
         }
@@ -511,7 +616,8 @@ class ShowSettingsPage extends AbstractGamePage
 		lang					= :language,
 		hof						= :queueMessages,
 		spy_message_mode		= :spy_message_mode,
-		bg_img					= :bg_img
+		bg_img					= :bg_img,
+		banner_style			= :banner_style
 		WHERE id = :userID;";
 
         $db->update($sql, [
@@ -530,6 +636,7 @@ class ShowSettingsPage extends AbstractGamePage
             ':queueMessages'    => $queueMessages,
             ':spy_message_mode' => $spy_message_mode,
             ':bg_img'           => $bg_img,
+            ':banner_style'     => $banner_style,
             ':userID'           => $USER['id'],
         ]);
 
@@ -537,5 +644,17 @@ class ShowSettingsPage extends AbstractGamePage
             'label' => $LNG['sys_forward'],
             'url'   => 'game.php?page=settings',
         ]]);
+    }
+
+    private function twofaAvailable(): bool
+    {
+        require_once 'includes/classes/SecureLogin.php';
+        return (int) Config::get()->mail_active === 1 && (int) SecureLogin::settings()['twofa_players'] === 1;
+    }
+
+    private function passwordHint(): string
+    {
+        require_once 'includes/classes/SecureLogin.php';
+        return SecureLogin::passwordHint();
     }
 }

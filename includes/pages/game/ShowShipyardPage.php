@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -174,7 +174,7 @@ class ShowShipyardPage extends AbstractGamePage
 
     public function show(): void
     {
-        global $USER, $PLANET, $LNG, $RESOURCE, $RESLIST, $config, $REQUIREMENTS;
+        global $USER, $PLANET, $LNG, $RESOURCE, $RESLIST, $config, $REQUIREMENTS, $PRICELIST, $COMBATCAPS;
 
         if ($PLANET[$RESOURCE[21]] == 0
             && !$config->show_ships_no_shipyard)
@@ -215,7 +215,7 @@ class ShowShipyardPage extends AbstractGamePage
         {
             if (!empty($build_to_do))
             {
-                $max_build_queue = $config->max_elements_ships;
+                $max_build_queue = queueLimit((int) $config->max_elements_ships, $USER, 'ship');
                 if ($max_build_queue != 0
                     && $count >= $max_build_queue)
                 {
@@ -331,11 +331,74 @@ class ShowShipyardPage extends AbstractGamePage
                 'AlreadyBuild'        => $already_build,
                 'technologySatisfied' => BuildFunctions::isTechnologieAccessible($USER, $PLANET, $element),
                 'requirements'        => $require_array,
+                'attack'              => (float) ($COMBATCAPS[$element]['attack'] ?? 0),
+                'shield'              => (float) ($COMBATCAPS[$element]['shield'] ?? 0),
+                'structure'           => (float) (($PRICELIST[$element]['cost'][901] ?? 0) + ($PRICELIST[$element]['cost'][902] ?? 0)),
+                'capacity'            => (float) ($PRICELIST[$element]['capacity'] ?? 0),
+                'speed'               => (float) ($PRICELIST[$element]['speed'] ?? 0),
+            ];
+        }
+
+        // data for the low-poly hangar / defence scene above the list
+        $hangar_counts = [];
+        foreach ($element_ids as $hangar_element)
+        {
+            $hangar_counts[$hangar_element] = (float) $PLANET[$RESOURCE[$hangar_element]];
+        }
+        $hangar_queue = null;
+        if (!empty($element_queue))
+        {
+            $hangar_first = reset($element_queue);
+            if (!empty($hangar_first))
+            {
+                $hangar_queue = [
+                    'id'       => (int) $hangar_first[0],
+                    'time'     => (float) BuildFunctions::getBuildingTime($USER, $PLANET, $hangar_first[0]),
+                    'progress' => (float) $PLANET['b_shipyard'],
+                    'count'    => (float) $hangar_first[1],
+                ];
+            }
+        }
+        $hangar_type = $PLANET['planet_type'] == 3 ? 'mond' : preg_replace('/planet.*$/', '', (string) $PLANET['image']);
+        $hangar_view = [
+            'mode'   => $mode == 'defense' ? 'defense' : 'fleet',
+            'type'   => in_array($hangar_type, ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'], true) ? $hangar_type : 'trocken',
+            'counts' => $hangar_counts,
+            'queue'  => $hangar_queue,
+        ];
+        // a hit on this planet in the last 24 hours leaves the hall damaged; the damage fades as repairs go on
+        $log_top = (int) Database::get()->selectSingle('SELECT MAX(fleet_id) AS m FROM %%LOG_FLEETS%%;', [], 'm');
+        $last_hit = (int) Database::get()->selectSingle('SELECT MAX(fleet_start_time) AS t FROM %%LOG_FLEETS%% WHERE fleet_id > :min AND fleet_end_id = :pid AND fleet_owner != :u AND fleet_mission IN (1, 2, 9) AND fleet_start_time <= :now AND fleet_start_time > :since AND fleet_end_stay >= fleet_start_time;', [':min' => $log_top - 20000, ':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP, ':since' => TIMESTAMP - 86400], 't');
+        if ($last_hit > 0)
+        {
+            $hangar_view['damage'] = ['level' => round(1 - (TIMESTAMP - $last_hit) / 86400, 3), 'seed' => $last_hit % 9973 + 1];
+        }
+        if ($mode == 'defense')
+        {
+            // the defence page shows the planet's base with the turrets around the buildings
+            $hangar_view['levels'] = [];
+            $hangar_view['names'] = [];
+            foreach ([1, 2, 3, 4, 6, 12, 14, 15, 21, 22, 23, 24, 31, 33, 34, 41, 42, 43, 44] as $base_element)
+            {
+                $hangar_view['levels'][$base_element] = isset($RESOURCE[$base_element], $PLANET[$RESOURCE[$base_element]]) ? (int) $PLANET[$RESOURCE[$base_element]] : 0;
+                $hangar_view['names'][$base_element] = $LNG['tech'][$base_element] ?? (string) $base_element;
+            }
+            $hangar_view['defense'] = $hangar_counts;
+            $hangar_view['ships'] = [];
+            $hangar_view['attack'] = ['debris' => (float) ($PLANET['debris_metal'] ?? 0) + (float) ($PLANET['debris_crystal'] ?? 0), 'force' => false];
+            $hangar_view['incoming'] = (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 'n');
+            $hangar_view['production'] = [
+                'metal'     => $PLANET['metal'] < $PLANET['metal_max'] ? max(0, (float) $PLANET['metal_perhour']) : 0.0,
+                'crystal'   => $PLANET['crystal'] < $PLANET['crystal_max'] ? max(0, (float) $PLANET['crystal_perhour']) : 0.0,
+                'deuterium' => $PLANET['deuterium'] < $PLANET['deuterium_max'] ? max(0, (float) $PLANET['deuterium_perhour']) : 0.0,
             ];
         }
 
         $this->assign([
+            'ngResIco'          => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'],
             'elementList'       => $element_list,
+            'syTotal'           => array_sum(array_column($element_list, 'available')),
+            'hangar_view'       => $hangar_view,
             'NotBuilding'       => $not_building,
             'BuildList'         => $build_list,
             'maxlength'         => strlen($config->max_fleet_per_build),

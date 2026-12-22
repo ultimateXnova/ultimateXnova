@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -92,7 +92,7 @@ class ShowInformationPage extends AbstractGamePage
                 continue;
             }
 
-            $ship_array[$c_ship] = max(0, min($ships[$c_ship], $PLANET[$RESOURCE[$c_ship]]));
+            $ship_array[$c_ship] = max(0, min((int) $ships[$c_ship], (int) $PLANET[$RESOURCE[$c_ship]]));
 
             if (empty($ship_array[$c_ship]))
             {
@@ -241,6 +241,12 @@ class ShowInformationPage extends AbstractGamePage
 
         $this->setWindow('popup');
         $this->initTemplate();
+
+        if (!isset($RESOURCE[$element_id], $PRICELIST[$element_id]))
+        {
+            $this->printMessage($LNG['info_unknown']);
+            return;
+        }
 
         $production_table = [];
         $fleet_info = [];
@@ -396,6 +402,19 @@ class ShowInformationPage extends AbstractGamePage
                 502 => $PLANET[$RESOURCE[502]],
                 503 => $PLANET[$RESOURCE[503]],
             ];
+        }
+
+        // largest absolute value per resource, for the bars in the level table
+        foreach (['production', 'storage'] as $kind)
+        {
+            if (empty($production_table[$kind])) continue;
+            foreach ($production_table[$kind] as $row)
+            {
+                foreach ($row as $c_id => $v)
+                {
+                    $production_table['max'][$kind][$c_id] = max($production_table['max'][$kind][$c_id] ?? 1, abs($v));
+                }
+            }
         }
 
         $this->assign([

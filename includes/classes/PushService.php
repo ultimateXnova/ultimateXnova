@@ -1,0 +1,405 @@
+<?php
+
+/**
+ * ultimateXnova: browser push notifications (Web Push, RFC 8030/8291/8292), written without external libraries.
+ *
+ * Players switch it on per device in the settings and pick the events they want and a quiet time.
+ * Events are found by a short scan that runs at most once a minute in the background of page views and the cronjob:
+ * incoming attacks and spies, new private messages, finished buildings and research, returning fleets.
+ */
+class PushService
+{
+    public const EVENTS = ['attack', 'spy', 'message', 'build', 'research', 'fleet'];
+
+    private const SCAN_EVERY = 60;   // seconds between two scans
+    private const FLEET_AHEAD = 90;  // returning fleets are announced this long before they land (the row is gone after)
+
+    private static bool $ready = false;
+
+    private static function t(string $name): string
+    {
+        return '`'.DB_PREFIX.'push_'.$name.'`';
+    }
+
+    /** the three tables, created on first use */
+    public static function ensureTables(): void
+    {
+        if (self::$ready) return;
+        $db = Database::get();
+        $db->query('CREATE TABLE IF NOT EXISTS '.self::t('subs').' (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id INT UNSIGNED NOT NULL,
+            endpoint_hash CHAR(40) NOT NULL,
+            endpoint TEXT NOT NULL,
+            p256dh VARCHAR(120) NOT NULL,
+            auth VARCHAR(40) NOT NULL,
+            agent VARCHAR(120) NOT NULL DEFAULT \'\',
+            created INT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY (id), UNIQUE KEY endpoint_hash (endpoint_hash), KEY user_id (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;');
+        $db->query('CREATE TABLE IF NOT EXISTS '.self::t('prefs').' (
+            user_id INT UNSIGNED NOT NULL,
+            events VARCHAR(200) NOT NULL DEFAULT \'\',
+            quiet_from TINYINT NOT NULL DEFAULT -1,
+            quiet_to TINYINT NOT NULL DEFAULT -1,
+            quiet_attacks TINYINT NOT NULL DEFAULT 1,
+            PRIMARY KEY (user_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;');
+        $db->query('CREATE TABLE IF NOT EXISTS '.self::t('state').' (
+            id TINYINT UNSIGNED NOT NULL,
+            vapid_public VARCHAR(120) NOT NULL DEFAULT \'\',
+            vapid_private TEXT NOT NULL,
+            last_scan INT UNSIGNED NOT NULL DEFAULT 0,
+            fleet_until INT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY (id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;');
+        self::$ready = true;
+    }
+
+    // ---------------------------------------------------------------- keys
+
+    private static function b64u(string $s): string
+    {
+        return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
+    }
+
+    private static function unb64u(string $s): string
+    {
+        return (string) base64_decode(strtr($s, '-_', '+/').str_repeat('=', (4 - strlen($s) % 4) % 4));
+    }
+
+    private static function rawPublic($key): string
+    {
+        $d = openssl_pkey_get_details($key);
+        return "\x04".str_pad($d['ec']['x'], 32, "\0", STR_PAD_LEFT).str_pad($d['ec']['y'], 32, "\0", STR_PAD_LEFT);
+    }
+
+    private static function newKey()
+    {
+        return openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    }
+
+    /** VAPID key pair of this server, made once */
+    private static function vapid(): array
+    {
+        self::ensureTables();
+        $db = Database::get();
+        $row = $db->selectSingle('SELECT vapid_public, vapid_private FROM '.self::t('state').' WHERE id = 1;');
+        if (!empty($row['vapid_private'])) {
+            return ['public' => $row['vapid_public'], 'private' => $row['vapid_private']];
+        }
+        $key = self::newKey();
+        openssl_pkey_export($key, $pem);
+        $pub = self::b64u(self::rawPublic($key));
+        $db->insert('INSERT INTO '.self::t('state').' SET id = 1, vapid_public = :p, vapid_private = :k, last_scan = :t
+            ON DUPLICATE KEY UPDATE vapid_public = VALUES(vapid_public), vapid_private = VALUES(vapid_private);',
+            [':p' => $pub, ':k' => $pem, ':t' => TIMESTAMP]);
+        return ['public' => $pub, 'private' => $pem];
+    }
+
+    public static function publicKey(): string
+    {
+        return self::vapid()['public'];
+    }
+
+    public static function available(): bool
+    {
+        return function_exists('openssl_pkey_derive') && function_exists('hash_hkdf') && function_exists('curl_init');
+    }
+
+    // ---------------------------------------------------------------- subscriptions and choices
+
+    public static function subscribe(int $user_id, string $endpoint, string $p256dh, string $auth, string $agent): bool
+    {
+        if (!preg_match('#^https://#', $endpoint) || strlen(self::unb64u($p256dh)) !== 65 || strlen(self::unb64u($auth)) !== 16) {
+            return false;
+        }
+        self::ensureTables();
+        $db = Database::get();
+        $db->insert('INSERT INTO '.self::t('subs').' SET user_id = :u, endpoint_hash = :h, endpoint = :e, p256dh = :p, auth = :a, agent = :g, created = :t
+            ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), p256dh = VALUES(p256dh), auth = VALUES(auth), agent = VALUES(agent);',
+            [':u' => $user_id, ':h' => sha1($endpoint), ':e' => $endpoint, ':p' => $p256dh, ':a' => $auth, ':g' => mb_substr($agent, 0, 120), ':t' => TIMESTAMP]);
+        // first device: everything on, the player trims it in the settings
+        $db->insert('INSERT IGNORE INTO '.self::t('prefs').' SET user_id = :u, events = :e;', [':u' => $user_id, ':e' => implode(',', self::EVENTS)]);
+        return true;
+    }
+
+    public static function unsubscribe(int $user_id, string $endpoint): void
+    {
+        self::ensureTables();
+        Database::get()->delete('DELETE FROM '.self::t('subs').' WHERE user_id = :u AND endpoint_hash = :h;', [':u' => $user_id, ':h' => sha1($endpoint)]);
+    }
+
+    public static function devices(int $user_id): int
+    {
+        self::ensureTables();
+        return (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM '.self::t('subs').' WHERE user_id = :u;', [':u' => $user_id], 'n');
+    }
+
+    public static function prefs(int $user_id): array
+    {
+        self::ensureTables();
+        $row = Database::get()->selectSingle('SELECT * FROM '.self::t('prefs').' WHERE user_id = :u;', [':u' => $user_id]);
+        if (empty($row)) {
+            return ['events' => self::EVENTS, 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
+        }
+        return ['events' => array_values(array_intersect(self::EVENTS, explode(',', $row['events']))),
+            'quiet_from' => (int) $row['quiet_from'], 'quiet_to' => (int) $row['quiet_to'], 'quiet_attacks' => (int) $row['quiet_attacks']];
+    }
+
+    public static function savePrefs(int $user_id, array $events, int $from, int $to, bool $quiet_attacks): void
+    {
+        self::ensureTables();
+        $events = array_values(array_intersect(self::EVENTS, $events));
+        $from = $from >= 0 && $from <= 23 ? $from : -1;
+        $to = $to >= 0 && $to <= 23 ? $to : -1;
+        Database::get()->insert('INSERT INTO '.self::t('prefs').' SET user_id = :u, events = :e, quiet_from = :f, quiet_to = :t, quiet_attacks = :q
+            ON DUPLICATE KEY UPDATE events = VALUES(events), quiet_from = VALUES(quiet_from), quiet_to = VALUES(quiet_to), quiet_attacks = VALUES(quiet_attacks);',
+            [':u' => $user_id, ':e' => implode(',', $events), ':f' => $from, ':t' => $to, ':q' => $quiet_attacks ? 1 : 0]);
+    }
+
+    // ---------------------------------------------------------------- sending
+
+    /** push one message to every device of a player that wants this kind of event; returns the devices reached */
+    public static function notify(int $user_id, string $event, string $title, string $body, string $url, string $tag = ''): int
+    {
+        if (!self::available()) return 0;
+        self::ensureTables();
+        $db = Database::get();
+        $subs = $db->select('SELECT id, endpoint, p256dh, auth FROM '.self::t('subs').' WHERE user_id = :u;', [':u' => $user_id]);
+        if (empty($subs)) return 0;
+        if ($event !== 'test') {
+            $p = self::prefs($user_id);
+            if (!in_array($event, $p['events'], true)) return 0;
+            $hard = in_array($event, ['attack', 'spy'], true) && $p['quiet_attacks'];
+            if (!$hard && self::quietNow($user_id, $p['quiet_from'], $p['quiet_to'])) return 0;
+        }
+        $payload = json_encode(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $sent = 0;
+        foreach ($subs as $s) {
+            $code = self::send($s['endpoint'], $s['p256dh'], $s['auth'], $payload, in_array($event, ['attack', 'spy'], true) ? 'high' : 'normal');
+            if ($code >= 200 && $code < 300) {
+                $sent++;
+            } elseif ($code === 404 || $code === 410) {
+                // the browser dropped this subscription
+                $db->delete('DELETE FROM '.self::t('subs').' WHERE id = :i;', [':i' => $s['id']]);
+            }
+        }
+        return $sent;
+    }
+
+    private static function quietNow(int $user_id, int $from, int $to): bool
+    {
+        if ($from < 0 || $to < 0 || $from === $to) return false;
+        $tz = (string) Database::get()->selectSingle('SELECT timezone FROM %%USERS%% WHERE id = :u;', [':u' => $user_id], 'timezone');
+        try { $now = new DateTime('now', new DateTimeZone($tz ?: date_default_timezone_get())); } catch (Exception $e) { $now = new DateTime(); }
+        $h = (int) $now->format('G');
+        return $from < $to ? ($h >= $from && $h < $to) : ($h >= $from || $h < $to);
+    }
+
+    /** encrypt (aes128gcm) and post one message; returns the HTTP status */
+    private static function send(string $endpoint, string $p256dh, string $auth, string $payload, string $urgency): int
+    {
+        try {
+            $body = self::encrypt($p256dh, $auth, $payload);
+            if ($body === null) return 410;
+
+            // VAPID: a short signed token for the push service of this endpoint
+            $v = self::vapid();
+            $p = parse_url($endpoint);
+            $aud = $p['scheme'].'://'.$p['host'].(isset($p['port']) ? ':'.$p['port'] : '');
+            $head = self::b64u(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+            $claims = self::b64u(json_encode(['aud' => $aud, 'exp' => time() + 12 * 3600, 'sub' => 'https://'.($_SERVER['HTTP_HOST'] ?? 'game.ultimatexnova.de')]));
+            openssl_sign($head.'.'.$claims, $der, openssl_pkey_get_private($v['private']), OPENSSL_ALGO_SHA256);
+            $jwt = $head.'.'.$claims.'.'.self::b64u(self::derToRaw($der));
+
+            $ch = curl_init($endpoint);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 6,
+                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_HTTPHEADER => [
+                    'Content-Type: application/octet-stream',
+                    'Content-Encoding: aes128gcm',
+                    'TTL: 86400',
+                    'Urgency: '.$urgency,
+                    'Authorization: vapid t='.$jwt.', k='.$v['public'],
+                ],
+            ]);
+            curl_exec($ch);
+            $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            return $code;
+        } catch (Throwable $e) {
+            return 0;
+        }
+    }
+
+    public static function pemFromRaw(string $raw): string
+    {
+        return "-----BEGIN PUBLIC KEY-----\n".chunk_split(base64_encode(hex2bin('3059301306072a8648ce3d020106082a8648ce3d030107034200').$raw), 64, "\n")."-----END PUBLIC KEY-----\n";
+    }
+
+    /** RFC 8291 message encryption (aes128gcm, one record) for the browser key p256dh and its auth secret */
+    public static function encrypt(string $p256dh, string $auth, string $payload): ?string
+    {
+        $ua_pub = self::unb64u($p256dh);
+        $auth_secret = self::unb64u($auth);
+        if (strlen($ua_pub) !== 65 || strlen($auth_secret) !== 16) return null;
+        // ECDH with a fresh key pair
+        $as_key = self::newKey();
+        $as_pub = self::rawPublic($as_key);
+        $shared = openssl_pkey_derive(openssl_pkey_get_public(self::pemFromRaw($ua_pub)), $as_key);
+        if ($shared === false) return null;
+        $ikm = hash_hkdf('sha256', $shared, 32, "WebPush: info\0".$ua_pub.$as_pub, $auth_secret);
+        $salt = random_bytes(16);
+        $cek = hash_hkdf('sha256', $ikm, 16, "Content-Encoding: aes128gcm\0", $salt);
+        $nonce = hash_hkdf('sha256', $ikm, 12, "Content-Encoding: nonce\0", $salt);
+        $tag = '';
+        $cipher = openssl_encrypt($payload."\x02", 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, $tag, '', 16);
+        return $salt.pack('N', 4096).chr(65).$as_pub.$cipher.$tag;
+    }
+
+    /** ECDSA signature: DER sequence to the plain 64 bytes JWT wants */
+    private static function derToRaw(string $der): string
+    {
+        $pos = 2;
+        if (ord($der[1]) & 0x80) $pos += ord($der[1]) & 0x7f;
+        $out = '';
+        for ($i = 0; $i < 2; $i++) {
+            $len = ord($der[$pos + 1]);
+            $int = substr($der, $pos + 2, $len);
+            $out .= str_pad(ltrim($int, "\0"), 32, "\0", STR_PAD_LEFT);
+            $pos += 2 + $len;
+        }
+        return $out;
+    }
+
+    // ---------------------------------------------------------------- finding events
+
+    private static function txt(string $lang): array
+    {
+        $de = [
+            'attack' => 'Angriff im Anflug', 'spy' => 'Spionage im Anflug', 'missile' => 'Raketenangriff im Anflug',
+            'attack_b' => '%s greift %s an · Ankunft %s', 'spy_b' => 'Spionagesonden von %s auf %s · Ankunft %s',
+            'message' => 'Neue Nachricht von %s', 'build' => 'Bau fertig', 'build_b' => '%s auf %s ist fertig',
+            'research' => 'Forschung fertig', 'research_b' => '%s ist erforscht', 'fleet' => 'Flotte kehrt zurück',
+            'fleet_b' => 'Ankunft auf %s um %s',
+        ];
+        $en = [
+            'attack' => 'Attack incoming', 'spy' => 'Spy probes incoming', 'missile' => 'Missile attack incoming',
+            'attack_b' => '%s attacks %s · arrival %s', 'spy_b' => 'Probes from %s on %s · arrival %s',
+            'message' => 'New message from %s', 'build' => 'Building finished', 'build_b' => '%s on %s is done',
+            'research' => 'Research finished', 'research_b' => '%s is researched', 'fleet' => 'Fleet returning',
+            'fleet_b' => 'Arrival at %s at %s',
+        ];
+        return $lang === 'de' ? $de : $en;
+    }
+
+    /** at most once a minute: look for what happened since the last look */
+    public static function maybeScan(): void
+    {
+        if (!self::available()) return;
+        try {
+            self::ensureTables();
+            $db = Database::get();
+            $state = $db->selectSingle('SELECT last_scan, fleet_until FROM '.self::t('state').' WHERE id = 1;');
+            if (empty($state)) { self::vapid(); return; }
+            $from = (int) $state['last_scan'];
+            $now = TIMESTAMP;
+            if ($now - $from < self::SCAN_EVERY) return;
+            // claim this scan; a parallel request that loses the race does nothing
+            $db->update('UPDATE '.self::t('state').' SET last_scan = :n WHERE id = 1 AND last_scan = :o;', [':n' => $now, ':o' => $from]);
+            if ($db->rowCount() < 1) return;
+            if ($from < $now - 3600) $from = $now - 3600; // after a long pause only the last hour
+
+            $users = $db->select('SELECT DISTINCT user_id FROM '.self::t('subs').';');
+            if (empty($users)) {
+                $db->update('UPDATE '.self::t('state').' SET fleet_until = :n WHERE id = 1;', [':n' => $now + self::FLEET_AHEAD]);
+                return;
+            }
+            $ids = implode(',', array_map(static fn ($r) => (int) $r['user_id'], $users));
+            $info = [];
+            foreach ($db->select('SELECT id, lang, timezone FROM %%USERS%% WHERE id IN ('.$ids.');') as $u) $info[(int) $u['id']] = $u;
+            $time = static function (int $uid, int $ts) use ($info): string {
+                $d = new DateTime('@'.$ts);
+                try { $d->setTimezone(new DateTimeZone((string) ($info[$uid]['timezone'] ?? ''))); }
+                catch (Throwable $e) { $d->setTimezone(new DateTimeZone(date_default_timezone_get())); }
+                return $d->format('H:i');
+            };
+            $T = static fn (int $uid) => self::txt(($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en');
+            $coord = static fn ($g, $s, $p) => '['.$g.':'.$s.':'.$p.']';
+
+            // incoming attacks, spies, missiles (sent since the last scan)
+            $rows = $db->select('SELECT f.fleet_target_owner AS uid, f.fleet_mission AS m, f.fleet_start_time AS at, f.fleet_start_galaxy AS sg, f.fleet_start_system AS ss, f.fleet_start_planet AS sp,
+                    f.fleet_end_galaxy AS eg, f.fleet_end_system AS es, f.fleet_end_planet AS ep, f.fleet_end_type AS et
+                FROM %%FLEETS%% f WHERE f.fleet_target_owner IN ('.$ids.') AND f.fleet_owner <> f.fleet_target_owner
+                AND f.fleet_mission IN (1,2,6,9,10) AND f.fleet_mess = 0 AND f.start_time > :f AND f.start_time <= :n;', [':f' => $from, ':n' => $now]);
+            foreach ($rows as $r) {
+                $uid = (int) $r['uid']; $t = $T($uid);
+                $spy = (int) $r['m'] === 6;
+                $title = $spy ? $t['spy'] : ((int) $r['m'] === 10 ? $t['missile'] : $t['attack']);
+                $body = sprintf($spy ? $t['spy_b'] : $t['attack_b'], $coord($r['sg'], $r['ss'], $r['sp']), $coord($r['eg'], $r['es'], $r['ep']).((int) $r['et'] === 3 ? ' ☾' : ''), $time($uid, (int) $r['at']));
+                self::notify($uid, $spy ? 'spy' : 'attack', $title, $body, '/game.php?page=fleetTable', 'inc-'.$r['eg'].':'.$r['es'].':'.$r['ep']);
+            }
+
+            // private messages
+            $rows = $db->select('SELECT message_owner AS uid, message_from AS who, message_subject AS sub, message_text AS txt FROM %%MESSAGES%%
+                WHERE message_owner IN ('.$ids.') AND message_type = 1 AND message_time > :f AND message_time <= :n;', [':f' => $from, ':n' => $now]);
+            foreach ($rows as $r) {
+                $uid = (int) $r['uid'];
+                $text = trim(html_entity_decode(strip_tags((string) $r['txt']), ENT_QUOTES, 'UTF-8'));
+                self::notify($uid, 'message', sprintf($T($uid)['message'], strip_tags((string) $r['who'])), mb_strimwidth($text !== '' ? $text : (string) $r['sub'], 0, 140, '…'), '/game.php?page=command&f=system', 'msg');
+            }
+
+            // direct messages in the chat (private messages between players live there)
+            if (class_exists('ChatService')) {
+                $rows = $db->select('SELECT recipient_id AS uid, sender_name AS who, text FROM %%CHAT_MSG%%
+                    WHERE channel = \'dm\' AND recipient_id IN ('.$ids.') AND created > :f AND created <= :n;', [':f' => $from, ':n' => $now]);
+                foreach ($rows as $r) {
+                    $uid = (int) $r['uid'];
+                    self::notify($uid, 'message', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth((string) $r['text'], 0, 140, '…'), '/game.php?page=overview', 'dm');
+                }
+            }
+
+            // finished buildings and research
+            $names = static function (string $lang) {
+                static $cache = [];
+                if (!isset($cache[$lang])) {
+                    $l = new Language($lang);
+                    $l->includeData(['TECH']);
+                    $cache[$lang] = is_array($l['tech']) ? $l['tech'] : [];
+                }
+                return $cache[$lang];
+            };
+            $rows = $db->select('SELECT id_owner AS uid, name, galaxy, `system`, planet, b_building_id AS q FROM %%PLANETS%%
+                WHERE id_owner IN ('.$ids.') AND b_building > :f AND b_building <= :n;', [':f' => $from, ':n' => $now]);
+            foreach ($rows as $r) {
+                $uid = (int) $r['uid']; $lang = ($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en';
+                $q = @unserialize((string) $r['q']);
+                $el = is_array($q) && isset($q[0][0]) ? (int) $q[0][0] : 0;
+                $nm = $names($lang)[$el] ?? '';
+                self::notify($uid, 'build', self::txt($lang)['build'], sprintf(self::txt($lang)['build_b'], $nm ?: '…', $r['name'].' '.$coord($r['galaxy'], $r['system'], $r['planet'])), '/game.php?page=buildings', 'build-'.$r['galaxy'].':'.$r['system'].':'.$r['planet']);
+            }
+            $rows = $db->select('SELECT id AS uid, b_tech_id AS el FROM %%USERS%% WHERE id IN ('.$ids.') AND b_tech > :f AND b_tech <= :n;', [':f' => $from, ':n' => $now]);
+            foreach ($rows as $r) {
+                $uid = (int) $r['uid']; $lang = ($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en';
+                self::notify($uid, 'research', self::txt($lang)['research'], sprintf(self::txt($lang)['research_b'], $names($lang)[(int) $r['el']] ?? '…'), '/game.php?page=research', 'research');
+            }
+
+            // own fleets on the way home: announced shortly before they land
+            $until = $now + self::FLEET_AHEAD;
+            $rows = $db->select('SELECT fleet_owner AS uid, fleet_end_time AS at, fleet_start_galaxy AS g, fleet_start_system AS s, fleet_start_planet AS p, fleet_id AS id FROM %%FLEETS%%
+                WHERE fleet_owner IN ('.$ids.') AND fleet_mess = 1 AND fleet_end_time > :f AND fleet_end_time <= :u;', [':f' => max((int) $state['fleet_until'], $now - 60), ':u' => $until]);
+            foreach ($rows as $r) {
+                $uid = (int) $r['uid'];
+                self::notify($uid, 'fleet', $T($uid)['fleet'], sprintf($T($uid)['fleet_b'], $coord($r['g'], $r['s'], $r['p']), $time($uid, (int) $r['at'])), '/game.php?page=fleetTable', 'fleet-'.$r['id']);
+            }
+            $db->update('UPDATE '.self::t('state').' SET fleet_until = :u WHERE id = 1;', [':u' => $until]);
+        } catch (Throwable $e) {
+            // notifications must never break a page
+        }
+    }
+}

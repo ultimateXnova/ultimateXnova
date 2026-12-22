@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -50,9 +50,19 @@ class Cronjob
         ]);
 
         $cronjobPath = 'includes/classes/cronjob/'.$cronjobClassName.'.class.php';
+        if (!is_file($cronjobPath) && !class_exists($cronjobClassName))
+        {
+            // the job belongs to a premium package that is not installed
+            self::reCalculateCronjobs($cronjobID);
+            $db->update('UPDATE %%CRONJOBS%% SET `lock` = NULL WHERE cronjobID = :id;', [':id' => $cronjobID]);
 
-        // die hard, if file not exists.
-        require_once($cronjobPath);
+            return;
+        }
+
+        if (is_file($cronjobPath))
+        {
+            require_once($cronjobPath);
+        }
 
         /** @var CronjobTask $cronjobObj  */
         $cronjobObj = new $cronjobClassName();

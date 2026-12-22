@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -20,7 +20,7 @@
 // Traduzido por QwataKayean. Todos os Direitos Reservados © 2010-2012
 // Texto escrito conforme o Acordo Ortográfico a ser inserido em 2011 pelo Ministério da Educação de Portugal - convertido pelo Lince.
 
-// 2Moons - Copyright (C) 2012  Jan Kröpke
+// Copyright (C) 2012  Jan Kröpke
 
 $LNG['back'] = 'Voltar';
 $LNG['continue'] = 'Continuar';

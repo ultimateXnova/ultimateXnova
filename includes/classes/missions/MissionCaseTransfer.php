@@ -1,12 +1,12 @@
 <?php
 
 /**
-*  ultimateXnova / Steemnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  ultimateXnova
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
- * @package Steemnova
+ * @package ultimateXnova
  * @author Adam Jordanek <dotevo@gmail.com>
  * @licence MIT
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -129,9 +129,64 @@ class ShowEmpirePage extends AbstractGamePage
             $planet_list['tech'][$elementID] = $USER[$RESOURCE[$elementID]];
         }
 
+        // totals for the summary tiles
+        $sum = ['perHour' => [901 => 0, 902 => 0, 903 => 0], 'res' => [901 => 0, 902 => 0, 903 => 0], 'fields' => 0, 'fieldsMax' => 0, 'fleet' => 0, 'defense' => 0, 'planets' => 0, 'moons' => 0];
+        foreach ($planets as $c_planet)
+        {
+            $c_planet['planet_type'] == 1 ? $sum['planets']++ : $sum['moons']++;
+            $sum['fields'] += $c_planet['field_current'];
+            $sum['fieldsMax'] += CalculateMaxPlanetFields($c_planet);
+        }
+        foreach ([901, 902, 903] as $rid)
+        {
+            $sum['perHour'][$rid] = array_sum($planet_list['resourcePerHour'][$rid] ?? []);
+            $sum['res'][$rid] = array_sum($planet_list['resource'][$rid] ?? []);
+        }
+        foreach (['fleet', 'defense'] as $kind)
+        {
+            foreach ($planet_list[$kind] ?? [] as $row)
+            {
+                $sum[$kind] += array_sum($row);
+            }
+        }
+
+        // own points and ranks, then the members of the own alliance side by side
+        $kinds = ['total', 'build', 'tech', 'fleet', 'defs'];
+        $myPoints = $db->selectSingle('SELECT * FROM %%USER_POINTS%% WHERE id_owner = :id AND universe = :uni;', [':id' => $USER['id'], ':uni' => Universe::current()]) ?: [];
+
+        $allyMembers = [];
+        $allyRank = [];
+        $allyMax = [];
+        if (!empty($USER['ally_id']))
+        {
+            $allyMembers = $db->select('SELECT u.id, u.username, COALESCE(p.total_points, 0) AS total_points, COALESCE(p.build_points, 0) AS build_points,
+                COALESCE(p.tech_points, 0) AS tech_points, COALESCE(p.fleet_points, 0) AS fleet_points, COALESCE(p.defs_points, 0) AS defs_points, COALESCE(p.total_rank, 0) AS total_rank
+                FROM %%USERS%% u LEFT JOIN %%USER_POINTS%% p ON p.id_owner = u.id AND p.universe = :uni
+                WHERE u.ally_id = :ally AND u.universe = :uni ORDER BY total_points DESC;', [':ally' => $USER['ally_id'], ':uni' => Universe::current()]);
+            foreach ($kinds as $kind)
+            {
+                $values = array_map('floatval', array_column($allyMembers, $kind.'_points'));
+                $allyMax[$kind] = max(1, ...($values ?: [0]));
+                rsort($values);
+                $mine = (float) ($myPoints[$kind.'_points'] ?? 0);
+                $allyRank[$kind] = 1 + count(array_filter($values, fn ($v) => $v > $mine));
+            }
+        }
+
         $this->assign([
             'colspan'     => count($planets) + 2,
             'planet_list' => $planet_list,
+            'empireSum'   => $sum,
+            'myPoints'    => $myPoints,
+            'pointKinds'  => $kinds,
+            'allyMembers' => $allyMembers,
+            'allyRank'    => $allyRank,
+            'allyMax'     => $allyMax,
+            'myId'        => $USER['id'],
+            'resIco'      => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy'],
+            'prodIds'     => [901, 902, 903],
+            'splitIcons'  => ['build' => 'building', 'tech' => 'cpu', 'fleet' => 'rocket', 'defs' => 'shield'],
+            'matrixSects' => ['build', 'fleet', 'defense', 'missiles'],
         ]);
 
         $this->display('page.empire.default.tpl');

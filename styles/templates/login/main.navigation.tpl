@@ -29,16 +29,18 @@
 				<i class="bi bi-list d-flex d-md-none px-3 fs-2 menu_icon" data-bs-toggle="offcanvas"
 					data-bs-target="#phoneMenu"></i>
 
-				<div class="dropdown">
-				<button style="width:120px;height:32px;" class="btn btn-secondary dropdown-toggle p-1 menu-item justify-content-center" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown">
-					{$LNG.registerLanguage}
+				<div class="dropdown ng-lang">
+				<button class="ng-lang-btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{$LNG.registerLanguage}">
+					<img src="styles/theme/nextgen/img/lang/{$lang}.svg" class="lang-flag" alt="">
+					<span>{$lang|upper}</span>
 				</button>
-				<ul style="width:auto;" class="dropdown-menu flex-column bg-dark p-0" aria-labelledby="dropdownMenuButton1">
+				<ul class="dropdown-menu dropdown-menu-end ng-lang-menu" aria-labelledby="dropdownMenuButton1">
 						{foreach $languages as $langKey => $langName}
-						<li class="d-flex w-100">
-								<a class="text-decoration-none hover-bg-color-grey menu-item w-100 px-2" href="?page={$page}&amp;lang={$langKey}" rel="alternate" hreflang="{$langKey}" title="{$langName}">
-									<img src="styles/theme/nextgen/img/lang/{$langKey}.svg" class="lang-flag" alt="{$langKey}">
+						<li>
+								<a class="{if $langKey == $lang}is-current{/if}" href="?page={$page}&amp;lang={$langKey}" rel="alternate" hreflang="{$langKey}" title="{$langName}">
+									<img src="styles/theme/nextgen/img/lang/{$langKey}.svg" class="lang-flag" alt="">
 									<span>{$langName}</span>
+									{if $langKey == $lang}<i class="bi bi-check2" aria-hidden="true"></i>{/if}
 								</a>
 							</li>
 						{/foreach}

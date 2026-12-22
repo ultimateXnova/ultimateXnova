@@ -1,104 +1,80 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<p>
-	<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="2">{$LNG.al_diplo_head}</th>
-	</tr>
-	<tr>
-		<td colspan="2">{$LNG.al_diplo_info}</th>
-	</tr>
-	{foreach $diploList.0 as $diploMode => $diploAlliances}
-	<tr>
-		<th colspan="2">{$LNG.al_diplo_level.$diploMode}</th>
-	</tr>
-		{foreach $diploAlliances as $diploID => $diploName}
-		<tr>
-			<td style="width:90%">{$diploName}</td>
-			<td>
-						<a href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}"
-							onclick="return confirm('{$LNG.al_diplo_confirm_delete}');"><img src="styles/resource/images/false.png"
-								alt="" width="16" height="16"></a>
-			</td>
-		</tr>
-		{foreachelse}
-		<tr>
-			<td colspan="2">{$LNG.al_diplo_no_entry}</td>
-		</tr>
-		{/foreach}
-	<tr>
-		<td colspan="2">
-					<a href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyCreate&amp;diploMode={$diploMode}"
-						onclick="return Dialog.open(this.href, 650, 300);">{$LNG.al_diplo_create}</a>
-		</td>
-	</tr>
+<div class="ng-aa">
+{include file="page.alliance.admin.nav.tpl"}
+
+<div class="ng-aa-cols">
+<section class="ng-ally-card">
+	<h2><i class="bi bi-flag" aria-hidden="true"></i>{$LNG.al_diplo_head}</h2>
+	<div class="ng-aa-pacts">
+	{foreach $diploList.0 as $lvl => $allies}
+		<div class="ng-aa-pact is-l{$lvl}">
+			<h3><i class="bi {$diploIcons[$lvl]}" aria-hidden="true"></i>{$diploLevels[$lvl]}<small>{$allies|@count}</small></h3>
+			{if $allies}
+			<ul>
+				{foreach $allies as $did => $dname}
+				<li><span>{$dname}</span><a class="ng-aa-icon is-danger" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$did}" onclick="return confirm('{$LNG.al_diplo_confirm_delete|escape:'javascript'}');" title="{$LNG.al_dlte}" aria-label="{$LNG.al_dlte}"><i class="bi bi-x-lg" aria-hidden="true"></i></a></li>
+				{/foreach}
+			</ul>
+			{/if}
+		</div>
 	{/foreach}
-	</table>
-</p>
-<p>
-	<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="2">{$LNG.al_diplo_accept}</th>
-	</tr>
-	{if array_filter($diploList.1)}
-		{foreach $diploList.1 as $diploMode => $diploAlliances}
-		{if !empty($diploAlliances)}
-		<tr>
-			<th colspan="2">{$LNG.al_diplo_level.$diploMode}</th>
-		</tr>
-		{foreach $diploAlliances as $diploID => $diploName}
-		<tr>
-			<td style="width:90%">{$diploName}</td>
-			<td>
-								<a href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyAccept&amp;id={$diploID}"
-									onclick="return confirm('{$LNG.al_diplo_accept_yes_confirm}');"><img
-										src="styles/resource/images/true.png" alt="" width="16" height="16"></a>
-								<a href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}"
-									onclick="return confirm('{$LNG.al_diplo_accept_no_confirm}');"><img
-										src="styles/resource/images/false.png" alt="" width="16" height="16"></a>
-			</td>
-		</tr>
-		{/foreach}
-		{/if}
-		{/foreach}
+	</div>
+</section>
+
+<div class="ng-aa-stack">
+<section class="ng-ally-card">
+	<h2><i class="bi bi-plus-circle" aria-hidden="true"></i>{$LNG.al_diplo_create}</h2>
+	{if $diploAllies}
+	<form id="ng-diplo-form" class="ng-aa-grid">
+		<label class="is-wide"><span>{$LNG.al_diplo_ally}</span>{html_options name=ally_id options=$diploAllies}</label>
+		<label class="is-wide"><span>{$LNG.al_diplo_level_des}</span>{html_options name=level options=$diploLevels}</label>
+		<label class="is-wide"><span>{$LNG.al_diplo_text} <em class="ng-aa-muted"><span id="ng-diplo-cnt">0</span>/5000</em></span><textarea name="text" rows="4" maxlength="5000" required oninput="document.getElementById('ng-diplo-cnt').textContent=this.value.length"></textarea></label>
+		<div class="ng-aa-save is-wide"><button type="submit" class="ng-aa-btn"><i class="bi bi-send" aria-hidden="true"></i>{$LNG.al_circular_send_submit}</button></div>
+	</form>
 	{else}
-	<tr>
-		<td colspan="2">{$LNG.al_diplo_no_accept}</td>
-	</tr>
+	<p class="ng-aa-empty">{$LNG.al_diplo_no_entry}</p>
 	{/if}
-	</table>
-</p>
-<p>
-	<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="2">{$LNG.al_diplo_accept_send}</th>
-	</tr>
-	{if array_filter($diploList.2)}
-		{foreach $diploList.2 as $diploMode => $diploAlliances}
-		{if !empty($diploAlliances)}
-		<tr>
-			<th colspan="2">{$LNG.al_diplo_level.$diploMode}</th>
-		</tr>
-		{foreach $diploAlliances as $diploID => $diploName}
-		<tr>
-			<td style="width:90%">{$diploName}</td>
-			<td>
-								<a href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}"
-									onclick="return confirm('{$LNG.al_diplo_confirm_delete}');"><img src="styles/resource/images/false.png"
-										alt="" width="16" height="16"></a>
-			</td>
-		</tr>
-		{/foreach}
-		{/if}
-		{/foreach}
-	{else}
-	<tr>
-		<td colspan="2">{$LNG.al_diplo_no_accept}</td>
-	</tr>
-	{/if}
-	<tr>
-		<th colspan="2"><a href="game.php?page=alliance&amp;mode=admin">{$LNG.al_back}</a></th>
-	</tr>
-	</table>
-</p>
+</section>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-inbox" aria-hidden="true"></i>{$LNG.al_diplo_accept}</h2>
+	<ul class="ng-aa-list">
+	{foreach $diploList.1 as $lvl => $allies}{foreach $allies as $did => $dname}
+		<li><div><i class="bi {$diploIcons[$lvl]}" aria-hidden="true"></i><b>{$dname}</b><span>{$diploLevels[$lvl]}</span></div>
+			<span class="ng-aa-acts">
+				<a class="ng-aa-icon is-ok" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyAccept&amp;id={$did}" onclick="return confirm('{$LNG.al_diplo_accept_yes_confirm|escape:'javascript'}');" title="{$LNG.al_acept_request}" aria-label="{$LNG.al_acept_request}"><i class="bi bi-check-lg" aria-hidden="true"></i></a>
+				<a class="ng-aa-icon is-danger" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$did}" onclick="return confirm('{$LNG.al_diplo_accept_no_confirm|escape:'javascript'}');" title="{$LNG.al_decline_request}" aria-label="{$LNG.al_decline_request}"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
+			</span></li>
+	{/foreach}{/foreach}
+	</ul>
+	{if !$diploHasIn}<p class="ng-aa-empty">{$LNG.al_diplo_no_accept}</p>{/if}
+</section>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-send" aria-hidden="true"></i>{$LNG.al_diplo_accept_send}</h2>
+	<ul class="ng-aa-list">
+	{foreach $diploList.2 as $lvl => $allies}{foreach $allies as $did => $dname}
+		<li><div><i class="bi {$diploIcons[$lvl]}" aria-hidden="true"></i><b>{$dname}</b><span>{$diploLevels[$lvl]}</span></div>
+			<span class="ng-aa-acts"><a class="ng-aa-icon is-danger" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$did}" onclick="return confirm('{$LNG.al_diplo_confirm_delete|escape:'javascript'}');" title="{$LNG.al_dlte}" aria-label="{$LNG.al_dlte}"><i class="bi bi-x-lg" aria-hidden="true"></i></a></span></li>
+	{/foreach}{/foreach}
+	</ul>
+	{if !$diploHasOut}<p class="ng-aa-empty">{$LNG.al_diplo_no_accept}</p>{/if}
+</section>
+</div>
+</div>
+</div>
+<script>
+(function () {
+	var f = document.getElementById('ng-diplo-form');
+	if (!f) return;
+	f.addEventListener('submit', function (e) {
+		e.preventDefault();
+		$.post('game.php?page=alliance&mode=admin&action=diplomacyCreateProcessor&ajax=1', $(f).serialize(), function (data) {
+			NotifyBox(data.message);
+			if (!data.error) setTimeout(function () { location.reload(); }, 600);
+		}, 'json');
+	});
+})();
+</script>
 {/block}

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -308,7 +308,7 @@ class ShowResearchPage extends AbstractGamePage
         }
 
         if ($config->max_elements_tech != 0
-            && $config->max_elements_tech <= $ActualCount)
+            && queueLimit((int) $config->max_elements_tech, $USER, 'tech') <= $ActualCount)
         {
             return false;
         }
@@ -369,6 +369,12 @@ class ShowResearchPage extends AbstractGamePage
             $build_level += $addLevel;
 
             if ($PRICELIST[$elementId]['max'] < $build_level)
+            {
+                return false;
+            }
+
+            // a queued level is paid when it starts, but only what could be paid now may be added
+            if (!BuildFunctions::isElementBuyable($USER, $PLANET, $elementId, BuildFunctions::getElementPrice($USER, $PLANET, $elementId, false, $build_level)))
             {
                 return false;
             }
@@ -507,7 +513,8 @@ class ShowResearchPage extends AbstractGamePage
 
             $cost_overflow = BuildFunctions::getRestPrice($USER, $PLANET, $c_element_id, $cost_resources);
             $element_time = BuildFunctions::getBuildingTime($USER, $PLANET, $c_element_id, $cost_resources);
-            $buyable = $queue_count != 0 || BuildFunctions::isElementBuyable(
+            // only what can be paid now, also when the list already holds something
+            $buyable = BuildFunctions::isElementBuyable(
                 $USER,
                 $PLANET,
                 $c_element_id,
@@ -546,10 +553,24 @@ class ShowResearchPage extends AbstractGamePage
             ];
         }
 
+        // 3D lab: every technology with its level, the running research with its remaining time
+        $lab_view = ['levels' => [], 'queue' => null];
+        foreach ($RESLIST['tech'] as $lab_id)
+        {
+            $lab_view['levels'][$lab_id] = (int) $USER[$RESOURCE[$lab_id]];
+        }
+        if (!empty($tech_queue))
+        {
+            $lab_view['queue'] = ['id' => (int) $tech_queue[0]['element'], 'rest' => (int) $tech_queue[0]['resttime'], 'total' => (int) $tech_queue[0]['time']];
+        }
+
         $this->assign([
+            'lab_view'       => $lab_view,
+            'ngResIco'       => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'],
             'ResearchList'   => $research_list,
+            'rsTotal'        => array_sum(array_column($research_list, 'level')),
             'IsLabinBuild'   => !$continue,
-            'IsFullQueue'    => $config->max_elements_tech == 0 || $config->max_elements_tech == count($tech_queue),
+            'IsFullQueue'    => $config->max_elements_tech == 0 || queueLimit((int) $config->max_elements_tech, $USER, 'tech') <= count($tech_queue),
             'Queue'          => $tech_queue,
             'userTechPoints' => pretty_number($USER['tech_points']),
         ]);

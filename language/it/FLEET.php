@@ -1,23 +1,20 @@
 <?php
 /**
-* UltimateXnova
-* basato su 2moons di Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * Per informazioni complete su copyright e licenza, consultare la LICENZA
+ * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @pacchetto UltimateXnova
- * @autore Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Fortunato
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licenza MIT
- * @versione 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @author Dany92 (Italian translation)
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Schiavista
+// Copyright (C) 2010-2012 Schiavista
 
 $LNG['and'] = 'and';
 $LNG['e'] = 'e';
@@ -240,3 +237,18 @@ $LNG['type_planet_short_3'] = 'M';
 $LNG['type_planet_1'] = 'Pianeta';
 $LNG['type_planet_2'] = 'Detriti';
 $LNG['type_planet_3'] = 'Luna';
+
+// ---- translations added 2026-12 ----
+$LNG['sys_report_support'] = 'supporto';
+$LNG['sys_report_units'] = 'unità';
+$LNG['sys_spy_player'] = 'Giocatore';
+$LNG['sys_spy_level'] = 'Livello';
+$LNG['sys_spy_rank'] = 'Posizione';
+$LNG['sys_spy_points'] = 'punti';
+$LNG['sys_spy_probes'] = 'Le tue sonde';
+$LNG['sys_spy_tech'] = 'Tecn. spionaggio';
+$LNG['sys_spy_you'] = 'tu';
+$LNG['sys_spy_target'] = 'obiettivo';
+$LNG['sys_spy_by'] = 'Spiato da';
+$LNG['sys_spy_probe_count'] = 'sonde';
+$LNG['sys_spy_kill_chance'] = 'Probabilità di abbattimento';

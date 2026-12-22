@@ -1,19 +1,15 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
@@ -31,60 +27,67 @@ class ShowModulePage extends AbstractAdminPage
     {
         global $LNG;
 
-        $config = Config::get(Universe::getEmulated());
-
-        $module = explode(';', $config->moduls);
-
-        $ids = range(0, MODULE_AMOUNT - 1);
-
-        $modules = [];
-        foreach ($ids as $c_id => $c_name)
-        {
-            $modules[$c_id] = [
-                'name'  => $LNG['modul_'.$c_id],
-                'state' => isset($module[$c_id]) ? $module[$c_id] : 1,
-            ];
-        }
-
-        asort($modules);
-
         $this->assign([
-            'Modules' => $modules,
+            'module_groups' => Modules::catalogue(Config::get(Universe::getEmulated()), $LNG),
+            'module_icons'  => Modules::ICONS,
+            'module_global_groups' => Modules::GLOBAL_GROUPS,
+            'module_unis'   => count(Universe::getAvailableUniverses()),
+            'module_msg'    => HTTP::_GP('msg', ''),
         ]);
-
         $this->display('page.modules.default.tpl');
     }
 
+    /** Stores all switches at once (unchecked = off); premium modules without package stay off */
+    public function save(): void
+    {
+        $on = (array) ($_POST['module'] ?? []);
+        $value = static fn (int $id): int => Modules::isCore($id) || (!empty($on[$id]) && Modules::installed($id)) ? 1 : 0;
+
+        // universe modules: this universe, or every universe when asked
+        $targets = HTTP::_GP('all_universes', 0) === 1 ? Universe::getAvailableUniverses() : [Universe::getEmulated()];
+        foreach ($targets as $universe)
+        {
+            $config = Config::get((int) $universe);
+            $states = explode(';', (string) $config->moduls);
+            for ($id = 0; $id < Modules::amount(); $id++)
+            {
+                if (!Modules::isGlobal($id))
+                {
+                    $states[$id] = $value($id);
+                }
+            }
+            $config->moduls = implode(';', $states);
+            $config->save();
+        }
+
+        // server modules live with the first universe
+        $root = Config::get(ROOT_UNI);
+        $states = explode(';', (string) $root->moduls);
+        for ($id = 0; $id < Modules::amount(); $id++)
+        {
+            if (Modules::isGlobal($id))
+            {
+                $states[$id] = $value($id);
+            }
+        }
+        $root->moduls = implode(';', $states);
+        $root->save();
+        ClearCache();
+
+        HTTP::redirectTo('admin.php?page=module&msg=saved');
+    }
+
+    /** Old single switch links keep working */
     public function change(): void
     {
-        global $LNG;
-
         $config = Config::get(Universe::getEmulated());
-
-        $type = HTTP::_GP('type', '');
         $id = HTTP::_GP('id', 0);
-        $module = explode(';', $config->moduls);
-
-        if ($type == 'activate')
-        {
-            $module[$id] = 1;
-        }
-        else
-        {
-            $module[$id] = 0;
-        }
-
-        $config->moduls = implode(";", $module);
+        $states = explode(';', (string) $config->moduls);
+        $states[$id] = (HTTP::_GP('type', '') === 'activate' && Modules::installed($id)) ? 1 : 0;
+        $config->moduls = implode(';', $states);
         $config->save();
         ClearCache();
 
-        $redirect_button = [];
-        $redirect_button[] = [
-            'url'   => 'admin.php?page=module&mode=show',
-            'label' => $LNG['uvs_back'],
-        ];
-
-        $this->printMessage($LNG['settings_successful'], $redirect_button);
+        HTTP::redirectTo('admin.php?page=module&msg=saved');
     }
-
 }

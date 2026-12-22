@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -28,6 +28,13 @@ class ShowBanListPage extends AbstractGamePage
 
     public function show(): void
     {
+        // the pillory is a view of the statistics page now
+        $this->redirectTo('game.php?page=statistics&who=5&side='.(int) HTTP::_GP('side', 1));
+    }
+
+    /** One page of the pillory */
+    public static function collect(): array
+    {
         global $USER, $LNG;
 
         $page = HTTP::_GP('side', 1);
@@ -40,7 +47,7 @@ class ShowBanListPage extends AbstractGamePage
             ':universe' => Universe::current(),
         ], 'count');
 
-        $max_page = ceil($ban_count / BANNED_USERS_PER_PAGE);
+        $max_page = max(1, (int) ceil($ban_count / BANNED_USERS_PER_PAGE));
         $page = max(1, min($page, $max_page));
 
         $sql = "SELECT * FROM %%BANNED%% 
@@ -68,13 +75,11 @@ class ShowBanListPage extends AbstractGamePage
             ];
         }
 
-        $this->assign([
+        return [
             'ban_list'    => $ban_list,
             'ban_count'   => $ban_count,
             'page_number' => $page,
             'max_page'    => $max_page,
-        ]);
-
-        $this->display('page.banList.default.tpl');
+        ];
     }
 }

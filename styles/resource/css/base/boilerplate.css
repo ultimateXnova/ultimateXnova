@@ -51,7 +51,7 @@ body { margin: 0; font-size: 1em; line-height: 1.4; }
    ========================================================================== */
 
 a { color: #00e; }
-a:visited { color: #551a8b; }
+/* ultimateXnova: no own colour for visited links, they keep the colour of their component */
 a:hover { color: #06e; }
 a:focus { outline: thin dotted; }
 

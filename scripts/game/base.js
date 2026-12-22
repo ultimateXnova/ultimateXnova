@@ -121,6 +121,7 @@ function GetRestTimeFormat(Secs) {
 }
 
 function OpenPopup(target_url, win_name, width, height) {
+	if (/page=phalanx/.test(target_url)) { Dialog.modal(target_url, width); return false; }
 	var new_win = window.open(target_url+'&ajax=1', win_name, 'scrollbars=yes,statusbar=no,toolbar=no,location=no,directories=no,resizable=no,menubar=no,width='+width+',height='+height+',screenX='+((screen.width-width) / 2)+",screenY="+((screen.height-height) / 2)+",top="+((screen.height-height) / 2)+",left="+((screen.width-width) / 2));
 	new_win.focus();
 }
@@ -148,8 +149,54 @@ function handleErr(errMessage, url, line)
 }
 
 var Dialog	= {
+	// information opens in an in-page modal (no iframe): the page is fetched and its content placed in the modal
 	info: function(ID){
-		return Dialog.open('game.php?page=information&id='+ID, 590, (ID > 600 && ID < 800 || ID > 900 && ID < 930) ? 210 : ((ID > 100 && ID < 200) ? 300 : 620));
+		Dialog.modal('game.php?page=information&id='+ID);
+		return false;
+	},
+
+	modal: function(url, width) {
+		var m = document.getElementById('ng-modal');
+		if (!m) {
+			m = document.createElement('div'); m.id = 'ng-modal'; m.className = 'ng-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+			m.innerHTML = '<div class="ng-modal-box"><button type="button" class="ng-modal-x" aria-label="Close"><i class="bi bi-x-lg"></i></button><div class="ng-modal-body"></div></div>';
+			document.body.appendChild(m);
+			m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.closest('.ng-modal-x')) Dialog.closeModal(); });
+			document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.classList.contains('is-open')) Dialog.closeModal(); });
+		}
+		var body = m.querySelector('.ng-modal-body');
+		m.querySelector('.ng-modal-box').style.width = width ? 'min(' + Math.max(width + 80, 560) + 'px, 100%)' : '';
+		body.innerHTML = '<div class="ng-modal-load"><i class="bi bi-arrow-repeat"></i></div>';
+		m.classList.add('is-open'); document.documentElement.classList.add('ng-modal-open');
+		Dialog._load(url, { credentials: 'same-origin' });
+	},
+
+	// loads a page into the modal; forms inside it are sent in place so the modal stays open
+	_load: function(url, init) {
+		var m = document.getElementById('ng-modal'), body = m.querySelector('.ng-modal-body');
+		fetch(url, init).then(function (r) { return r.text(); }).then(function (html) {
+			var doc = new DOMParser().parseFromString(html, 'text/html'), c = doc.querySelector('content.content-wrapper') || doc.querySelector('#content') || doc.body;
+			c.querySelectorAll('.blur-bg-danger, .hack').forEach(function (x) { x.remove(); });
+			body.innerHTML = c.innerHTML; body.scrollTop = 0;
+			body.querySelectorAll('script').forEach(function (s) { if (s.src) { s.remove(); return; } var n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n); });
+			body.querySelectorAll('form').forEach(function (f) {
+				if (f.target && f.target !== '_self') return;
+				f.addEventListener('submit', function (ev) {
+					if (ev.defaultPrevented) return; ev.preventDefault();
+					var a = f.getAttribute('action') || url, get = (f.method || 'get').toLowerCase() === 'get', fd = new FormData(f);
+					if (ev.submitter && ev.submitter.name) fd.append(ev.submitter.name, ev.submitter.value);
+					body.classList.add('is-busy');
+					if (get) Dialog._load(a + (a.indexOf('?') < 0 ? '?' : '&') + new URLSearchParams(fd), { credentials: 'same-origin' });
+					else Dialog._load(a, { method: 'POST', body: fd, credentials: 'same-origin' });
+				});
+			});
+			body.classList.remove('is-busy');
+		}).catch(function () { body.innerHTML = '<div class="ng-modal-load"><i class="bi bi-exclamation-triangle"></i></div>'; });
+	},
+
+	closeModal: function() {
+		var m = document.getElementById('ng-modal'); if (!m) return;
+		m.classList.remove('is-open'); document.documentElement.classList.remove('ng-modal-open');
 	},
 
 	alert: function(msg, callback){
@@ -159,7 +206,14 @@ var Dialog	= {
 		}
 	},
 
-	PM: function(ID, Subject, Message) {
+	PM: function(ID, Subject, Message, Name) {
+		// private messages are chat conversations now
+		var chat = window.ngChat || (window.parent && window.parent !== window && window.parent.ngChat);
+		if (chat && chat.openDm) {
+			Dialog.closeModal();
+			chat.openDm(ID, typeof Name === 'string' ? Name : '');
+			return false;
+		}
 		if(typeof Subject !== 'string')
 			Subject	= '';
 
@@ -179,11 +233,18 @@ var Dialog	= {
 	},
 
 	AllianceChat: function() {
-	    return OpenPopup('game.php?page=chat&action=alliance', "alliance_chat", 960, 900);
+		// the chat dock at the bottom right, alliance room; the old window only without the dock
+		if (window.ngChat && window.ngChat.openRoom) { window.ngChat.openRoom('ally'); return false; }
+		return OpenPopup('game.php?page=chat&action=alliance', "alliance_chat", 960, 900);
 	},
 
+	// every in-game popup now opens in the page modal (no iframe)
 	open: function (url, width, height) {
-  		
+		Dialog.modal(url, width);
+		return false;
+	},
+
+	_iframe: function (url, width, height) {
 		$('#footer').addClass('hidden');
 
 		new Fancybox(
@@ -221,9 +282,16 @@ function NotifyBox(text) {
 }
 
 
+// the footer clock shows the player's own local time (browser time zone)
+var ngClockFmt = null;
 function UhrzeitAnzeigen() {
-   $(".servertime").text(getFormatedDate(serverTime.getTime(), tdformat));
+   if (!ngClockFmt) {
+      var lang = document.documentElement.lang || navigator.language;
+      ngClockFmt = new Intl.DateTimeFormat(lang, { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+   }
+   $(".servertime").text(ngClockFmt.format(new Date()));
 }
+$(UhrzeitAnzeigen);
 
 
 $.widget("custom.catcomplete", $.ui.autocomplete, {
@@ -282,5 +350,147 @@ $(function() {
 		});
 
 		return false;
+	});
+});
+
+// resource bar: the details of a box show in one floating card below it (outside the clipped box)
+(function () {
+	var tip = null, cur = null;
+	function show(box) {
+		var src = box.querySelector('.resource-tooltip'); if (!src) return;
+		if (!tip) { tip = document.createElement('div'); tip.className = 'ng-res-tip'; document.body.appendChild(tip); }
+		var name = (box.querySelector('.resource-name') || {}).textContent || '', img = box.querySelector('.resource-picture img');
+		var rows = src.innerHTML.split(/<br\s*\/?>/i).map(function (r) { return r.trim(); }).filter(Boolean).map(function (r) {
+			var i = r.indexOf(':'); if (i < 0) return '<dt>' + r + '</dt><dd></dd>';
+			var v = r.slice(i + 1).trim(), cls = /^-/.test(v.replace(/<[^>]+>/g, '').trim()) ? ' class="is-down"' : '';
+			return '<dt>' + r.slice(0, i) + '</dt><dd' + cls + '>' + v + '</dd>';
+		}).join('');
+		tip.innerHTML = '<h4>' + (img ? '<img src="' + img.src + '" alt="">' : '') + name.trim() + '</h4><dl>' + rows + '</dl>';
+		var r = box.getBoundingClientRect();
+		tip.style.top = (r.bottom + 6) + 'px';
+		tip.style.left = Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8)) + 'px';
+		tip.classList.add('is-on'); cur = box;
+	}
+	document.addEventListener('mouseover', function (e) {
+		var box = e.target.closest && e.target.closest('.menu-container .resource');
+		if (box && box !== cur) show(box);
+		else if (!box && cur) { cur = null; if (tip) tip.classList.remove('is-on'); }
+	});
+	window.addEventListener('scroll', function () { if (cur) { cur = null; tip.classList.remove('is-on'); } }, { passive: true });
+})();
+
+// cut corners: clip-path cuts the border off at the diagonal; draw that diagonal in the border colour
+(function () {
+	var SKIP = { IMG: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, CANVAS: 1, VIDEO: 1, IFRAME: 1, SVG: 1, svg: 1, OPTION: 1, BR: 1, HR: 1 };
+	function line(deg, pos, n, c) {
+		c = c === 'var' ? 'var(--ngcl)' : c;
+		return 'linear-gradient(' + deg + 'deg, transparent calc(50% - 0.6px), ' + c + ' calc(50% - 0.6px), ' + c + ' calc(50% + 0.6px), transparent calc(50% + 0.6px)) ' + pos + ' / ' + n + 'px ' + n + 'px no-repeat';
+	}
+	function fix(el) {
+		if (SKIP[el.tagName] || el.classList.contains('ng-cornerline')) return;
+		if (el.dataset.ngCut === '2' || (el.dataset.ngCut && el.querySelector(':scope > .ng-cornerline'))) return;
+		var cs = getComputedStyle(el), cp = cs.clipPath;
+		if (!cp || cp.indexOf('polygon') !== 0) return;
+		var side = parseFloat(cs.borderTopWidth) ? 'Top' : (parseFloat(cs.borderLeftWidth) ? 'Left' : (parseFloat(cs.borderRightWidth) ? 'Right' : (parseFloat(cs.borderBottomWidth) ? 'Bottom' : '')));
+		if (!side) return;
+		var c = cs['border' + side + 'Color'], bw = parseFloat(cs['border' + side + 'Width']);
+		if (!c || /rgba\([^)]*,\s*0\)$/.test(c) || c === 'transparent') return;
+		var p = cp.replace(/\s+/g, ' '), m, layers = [];
+		if ((m = p.match(/^polygon\((?:evenodd, |nonzero, )?([\d.]+)px 0px/)) && p.indexOf('0px ' + m[1] + 'px') > 0) layers.push(line(135, 'top left', +m[1], c));
+		if ((m = p.match(/100% calc\(100% - ([\d.]+)px\), calc\(100% - \1px\) 100%/))) layers.push(line(315, 'bottom right', +m[1], c));
+		if ((m = p.match(/calc\(100% - ([\d.]+)px\) 0px, 100% \1px/))) layers.push(line(225, 'top right', +m[1], c));
+		if ((m = p.match(/([\d.]+)px 100%, 0px calc\(100% - \1px\)/))) layers.push(line(45, 'bottom left', +m[1], c));
+		if (!layers.length) return;
+		el.dataset.ngCut = /auto|scroll/.test(cs.overflowX + cs.overflowY) ? 2 : 1;
+		if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) {
+			// a scroll container would move a child with its content: paint the lines as its own background layers
+			var imgs = layers.map(function (l) { return l.split(') ')[0] + ')'; });
+			var n = layers.length, rep = function (v) { return Array(n + 1).join(v + ', '); };
+			el.style.backgroundImage = layers.map(function (l) { return l.replace(/\) (top|bottom).*$/, ')'); }).join(', ') + ', ' + cs.backgroundImage;
+			el.style.backgroundPosition = layers.map(function (l) { return l.match(/\) ((?:top|bottom) (?:left|right))/)[1]; }).join(', ') + ', ' + cs.backgroundPosition;
+			el.style.backgroundSize = layers.map(function (l) { return l.match(/\/ (\S+ \S+) no-repeat/)[1]; }).join(', ') + ', ' + cs.backgroundSize;
+			el.style.backgroundRepeat = rep('no-repeat') + cs.backgroundRepeat;
+			el.style.backgroundOrigin = rep('border-box') + cs.backgroundOrigin;
+			el.style.backgroundAttachment = rep('scroll') + cs.backgroundAttachment;
+			return;
+		}
+		if (cs.position === 'static') el.style.position = 'relative';
+		var s = document.createElement('ng-cl'); s.className = 'ng-cornerline'; s.setAttribute('aria-hidden', 'true');
+		s.style.cssText = 'position:absolute;inset:-' + bw + 'px;pointer-events:none;z-index:6;background:' + layers.join(',').split(c).join('var(--ngcl)');
+		s.style.setProperty('--ngcl', c); el.dataset.ngSide = side;
+		el.appendChild(s);
+	}
+	function scan(root) {
+		if (root.nodeType !== 1) return;
+		fix(root);
+		var all = root.getElementsByTagName('*');
+		for (var i = 0; i < all.length; i++) fix(all[i]);
+	}
+	var queue = [], pending = false;
+	function flush() { pending = false; var q = queue; queue = []; q.forEach(scan); }
+	function later(n) { queue.push(n); if (!pending) { pending = true; setTimeout(flush, 120); } }
+	function start() {
+		scan(document.body);
+		new MutationObserver(function (list) {
+			list.forEach(function (r) { if (r.target.nodeType === 1 && r.target.dataset.ngCut === '1' && !r.target.querySelector(':scope > .ng-cornerline')) fix(r.target); r.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.classList.contains('ng-cornerline')) later(n); }); });
+		}).observe(document.body, { childList: true, subtree: true });
+	}
+	// the border colour changes on hover, focus and active states: let the diagonal follow it
+	function recolor(el) {
+		var line = el.querySelector(':scope > .ng-cornerline'); if (!line) return;
+		line.style.setProperty('--ngcl', getComputedStyle(el)['border' + (el.dataset.ngSide || 'Top') + 'Color']);
+	}
+	function follow(e) {
+		var el = e.target && e.target.closest && e.target.closest('[data-ng-cut="1"]'); if (!el) return;
+		recolor(el); setTimeout(function () { recolor(el); }, 60); setTimeout(function () { recolor(el); }, 260);
+	}
+	['mouseover', 'mouseout', 'focusin', 'focusout', 'click'].forEach(function (t) { document.addEventListener(t, follow, true); });
+	document.addEventListener('transitionend', function (e) { if (e.target.dataset && e.target.dataset.ngCut === '1') recolor(e.target); }, true);
+	setInterval(function () { document.querySelectorAll('[data-ng-cut="1"]').forEach(recolor); }, 1500);
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// confirm dialog in the game style: Dialog.ask({title, html, ok, cancel, icon, danger}).then(yes => …)
+Dialog.ask = function (o) {
+	return new Promise(function (done) {
+		var w = document.createElement('div');
+		w.className = 'ng-modal ng-ask is-open'; w.setAttribute('role', 'alertdialog'); w.setAttribute('aria-modal', 'true');
+		w.innerHTML = '<div class="ng-modal-box ng-ask-box' + (o.danger ? ' is-danger' : '') + '"><div class="ng-ask-head"><i class="bi ' + (o.icon || 'bi-question-circle') + '"></i><h3></h3></div>'
+			+ '<div class="ng-ask-body">' + (o.html || '') + '</div><div class="ng-ask-foot' + (o.danger ? ' is-danger' : '') + '"><button type="button" class="ng-ask-yes"></button><button type="button" class="ng-ask-no"></button></div></div>';
+		w.querySelector('h3').textContent = o.title || '';
+		w.querySelector('.ng-ask-no').textContent = o.cancel || 'Cancel';
+		w.querySelector('.ng-ask-yes').textContent = o.ok || 'OK';
+		function close(v) { document.removeEventListener('keydown', key); w.remove(); document.documentElement.classList.remove('ng-modal-open'); done(v); }
+		function key(e) { if (e.key === 'Escape') close(false); }
+		w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.ng-ask-no')) close(false); else if (e.target.closest('.ng-ask-yes')) close(true); });
+		document.addEventListener('keydown', key);
+		document.body.appendChild(w); document.documentElement.classList.add('ng-modal-open');
+		if (o.cancel === false) { w.querySelector('.ng-ask-no').remove(); w.querySelector('.ng-ask-yes').focus(); } else w.querySelector('.ng-ask-no').focus();
+	});
+};
+
+// popups one after another (daily bonus, achievements ...)
+var ngAskChain = Promise.resolve();
+function ngQueueAsk(o) { ngAskChain = ngAskChain.then(function () { return Dialog.ask(o); }); return ngAskChain; }
+$(function () {
+	var list = window.ngAchNotices, t = window.ngAchT;
+	if (list && list.length && t) {
+		var icon = { ach: 'bi-trophy', obj: 'bi-bullseye', bonus: 'bi-stars', level: 'bi-arrow-up-circle' };
+		// several unlocks at once become one list
+		var html = '<ul class="ng-ach-pop">' + list.map(function (n) {
+			return '<li><i class="bi ' + (icon[n.kind] || 'bi-trophy') + '"></i><span>' + $('<i>').text(n.title).html() + '</span>'
+				+ (n.points ? '<em>+' + n.points + ' ' + t.ach_points + '</em>' : '') + (n.reward ? '<b>' + $('<i>').text(n.reward).html() + '</b>' : '') + '</li>';
+		}).join('') + '</ul>';
+		var first = list[0];
+		ngQueueAsk({ icon: icon[first.kind] || 'bi-trophy', title: first.kind === 'level' ? first.title : (first.kind === 'obj' ? t.got_obj : first.kind === 'bonus' ? t.got_bonus : t.got_ach), html: html, ok: t.ok, cancel: false });
+	}
+	// countdowns in dropdowns
+	document.querySelectorAll('.top-bar [data-ng-left]').forEach(function (el) {
+		var end = Date.now() + (+el.dataset.ngLeft) * 1000;
+		(function tick() {
+			var s = Math.max(0, Math.round((end - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+			el.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+			if (s > 0) setTimeout(tick, 30000);
+		})();
 	});
 });

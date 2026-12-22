@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070c">
+<title>ultimateXnova – offline</title>
+<style>
+	html, body { height: 100%; margin: 0; background: #05070c; color: #e9edf5; font: 16px/1.5 system-ui, sans-serif; }
+	body { display: grid; place-items: center; text-align: center; padding: 24px; box-sizing: border-box;
+		background: radial-gradient(60% 50% at 50% 70%, rgba(255, 128, 0, .16), transparent 70%), #05070c; }
+	img { width: min(260px, 70vw); margin-bottom: 28px; }
+	h1 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; }
+	p { margin: 0 0 22px; color: rgba(233, 237, 245, .7); }
+	button { padding: 11px 26px; border: 1px solid #ff8000; background: rgba(255, 128, 0, .15); color: #fff; font: inherit; font-weight: 700;
+		letter-spacing: .08em; text-transform: uppercase; cursor: pointer; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+</style>
+</head>
+<body>
+<main>
+	<img src="/styles/resource/images/ultimatexnova.svg" alt="ultimateXnova">
+	<h1>Keine Verbindung</h1>
+	<p>Sobald du wieder online bist, geht es weiter. · No connection right now.</p>
+	<button type="button" onclick="location.reload()">Erneut versuchen</button>
+</main>
+</body>
+</html>

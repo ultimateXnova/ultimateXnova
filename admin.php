@@ -1,19 +1,15 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
@@ -34,6 +30,16 @@ if ($USER['authlevel'] == AUTH_USR)
     HTTP::redirectTo('game.php');
 }
 
+// actions start from the admin centre itself, never from another website
+$from = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$foreign = $from !== '' ? !in_array($from, ['same-origin', 'none'], true)
+    : ($origin !== '' && strcasecmp((string) preg_replace('#^https?://#i', '', $origin), $_SERVER['HTTP_HOST'] ?? '') !== 0);
+if ($foreign && ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['mode'])))
+{
+    HTTP::redirectTo('admin.php');
+}
+
 $uni = HTTP::_GP('uni', 0);
 
 if ($USER['authlevel'] == AUTH_ADM && !empty($uni))
@@ -45,18 +51,60 @@ $page = HTTP::_GP('page', 'overview');
 $mode = HTTP::_GP('mode', 'show');
 
 $page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
+
+// addresses of the pages that were merged into the player, planet and alliance management
+$moved = static function (string $page): string {
+    $id = max(HTTP::_GP('id_u', 0), HTTP::_GP('id', 0));
+    $list = ['online' => 'players&f=online', 'banned' => 'players&f=banned', 'vacation' => 'players&f=vacation', 'inactives' => 'players&f=inactive',
+        'admin' => 'players&f=staff', 'planet' => 'planets', 'p_connect' => 'planets', 'moon' => 'planets&t=moon', 'alliance' => 'alliances'];
+
+    return match (strtolower($page)) {
+        'search'                  => $list[HTTP::_GP('search', '')] ?? 'players',
+        'accountdata', 'accounts' => $id > 0 ? 'players&mode=view&id='.$id : 'players',
+        'quickeditor'             => HTTP::_GP('mode', '') === 'planet' ? 'planets&mode=edit&id='.$id : 'players&mode=view&id='.$id,
+        'banned'                  => 'players&f=banned',
+        'active'                  => 'players&mode=pending',
+        'multi'                   => 'players&mode=multi',
+        'rights'                  => 'staff',
+        'relocate', 'planetfields' => 'universe&t=planets',
+        'collectmines'            => 'universe&t=economy',
+        'colonysettings'          => 'universe&t=start',
+        'expedition'              => 'universe&t=expedition',
+        'stats'                   => 'server&t=general',
+        'disclaimer'              => 'server&t=imprint',
+        'dump'                    => 'backup',
+        'index'                   => 'overview',
+        'clearcache', 'statsupdate', 'verify' => 'infos',
+        'passencripter'           => 'players',
+        'sendmessages'            => 'news',
+        'googleauth', 'discordauth' => 'oauth',
+        'create'                  => 'players&mode=create',
+        default                   => '',
+    };
+};
+if ($moved($page) !== '')
+{
+    HTTP::redirectTo('admin.php?page='.$moved($page));
+}
 $pageClass = 'Show'.ucwords($page).'Page';
 
 $path = 'includes/pages/adm/'.$pageClass.'.php';
 
 $session = Session::create();
 
+// No second password: a logged-in game user with a staff rank (non-players
+// were already sent back to game.php above) gets admin access directly.
 if ($session->adminAccess != 1)
 {
-    $path = 'includes/pages/adm/ShowLoginPage.php';
-    $pageClass = "ShowLoginPage";
+    $session->adminAccess = 1;
 }
 
+if ($pageClass === 'ShowLoginPage' || $pageClass === 'ShowLogoutPage')
+{
+    HTTP::redirectTo($pageClass === 'ShowLoginPage' ? 'admin.php?page=overview' : 'game.php?page=overview');
+}
+
+$path = Modules::pagePath('adm', $pageClass) ?? $path;
 if (!file_exists($path))
 {
     ShowErrorPage::printError($LNG['page_doesnt_exist']);

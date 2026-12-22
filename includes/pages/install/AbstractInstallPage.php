@@ -1,18 +1,18 @@
 <?php
 
 /**
- *  2Moons
+ *  ultimateXnova
  *   by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
- * @package 2Moons
+ * @package ultimateXnova
  * @author Jan-Otto Kröpke <slaver7@gmail.com>
  * @copyright 2009 Lucky
  * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
  * @licence MIT
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/2Moons
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 abstract class AbstractInstallPage
@@ -86,7 +86,7 @@ abstract class AbstractInstallPage
         $this->tpl_obj->assign_vars([
             'lang'       => $LNG->getLanguage(),
             'Selector'   => $LNG->getAllowedLangs(false),
-            'title'      => $LNG['title_install'] . ' &bull; 2Moons',
+            'title'      => $LNG['title_install'] . ' &bull; ultimateXnova',
             'header'     => $LNG['menu_install'],
             'canUpgrade' => file_exists('includes/config.php') && filesize('includes/config.php') !== 0,
         ]);

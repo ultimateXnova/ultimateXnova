@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -27,3 +27,6 @@ $LNG['ub_fights'] = 'Walki';
 $LNG['ub_quote'] = 'Ilość';
 $LNG['ub_rank'] = 'Rank';
 // Translated into Polish by Sirgomo . All rights reversed (C) 2012
+
+// ---- translations added 2026-12 ----
+$LNG['ub_wins'] = 'Zwycięstwa';

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -638,6 +638,12 @@ class ResourceUpdate
                         );
                     }
 
+                    // card data for the command centre: what was missing where
+                    $message .= CommandCenter::payload(['k' => 'build', 'e' => (int) $element, 'pid' => (int) $this->planet['id'], 'name' => $this->planet['name'],
+                        'g' => (int) $this->planet['galaxy'], 's' => (int) $this->planet['system'], 'p' => (int) $this->planet['planet'], 't' => (int) $this->planet['planet_type'],
+                        'max' => !empty($have_no_more_level),
+                        'have' => [901 => (float) $this->planet['metal'], 902 => (float) $this->planet['crystal'], 903 => (float) $this->planet['deuterium']],
+                        'cost' => [901 => (float) ($cost_resources[901] ?? 0), 902 => (float) ($cost_resources[902] ?? 0), 903 => (float) ($cost_resources[903] ?? 0)]]);
                     PlayerUtil::sendMessage(
                         $this->user['id'],
                         0,
@@ -846,6 +852,10 @@ class ResourceUpdate
                         pretty_number($cost_resources[903]),
                         $LNG['tech'][903]
                     );
+                    $message .= CommandCenter::payload(['k' => 'build', 'e' => (int) $element, 'pid' => (int) $planet['id'], 'name' => $planet['name'], 'research' => true,
+                        'g' => (int) $planet['galaxy'], 's' => (int) $planet['system'], 'p' => (int) $planet['planet'], 't' => (int) $planet['planet_type'],
+                        'have' => [901 => (float) $planet['metal'], 902 => (float) $planet['crystal'], 903 => (float) $planet['deuterium']],
+                        'cost' => [901 => (float) $cost_resources[901], 902 => (float) $cost_resources[902], 903 => (float) $cost_resources[903]]]);
                     PlayerUtil::sendMessage(
                         $this->user['id'],
                         0,

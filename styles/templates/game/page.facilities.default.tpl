@@ -30,7 +30,7 @@
 <div id="item_big_{$id}" class="buildItemBig position-absolute top-0 left-0 d-flex flex-column d-none rounded border border-1 border-dark p-0 m-0 w-100">
   <div class="d-flex w-100 itemTop">
     <div class="d-flex align-items-start justify-content-center bg-black">
-        <img class="mx-2 hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}gebaeude/{$id}.gif" alt="{$LNG.tech.{$id}}" width="120" height="120">
+        <img class="mx-2 hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}gebaeude3d/{$id}.webp" alt="{$LNG.tech.{$id}}" width="120" height="120">
     </div>
     <div class="d-flex flex-column w-100 bg-light-black">
   		<div class="bg-blue d-flex justify-content-start mb-2 text-white fw-bold">
@@ -73,7 +73,7 @@
   					  <img data-bs-toggle="tooltip"
     					data-bs-placement="left"
     					data-bs-html="true"
-    					title="{$LNG.tech.$ress_id}" src='{$dpath}gebaeude/{$ress_id}.{if $ress_id >=600 && $ress_id <= 699}jpg{else}gif{/if}'>
+    					title="{$LNG.tech.$ress_id}" src='{$dpath}{$ress_id|ngimg}'>
               <span class="mx-1 fs-11 {if $element.cost_overflow[$ress_id] == 0}text-white{else}color-red{/if}">{$ress_amount|number}</span>
             </div>
   					{/foreach}
@@ -191,7 +191,7 @@
             {foreach $element.requirements as $c_require}
             <tr>
               <td class='color-red'>
-                <img class='mx-2 hover-pointer' src='{$dpath}gebaeude/{$c_require.require_id}.gif' alt='{$LNG.tech.{$c_require.require_id}}' width='30' height='30'>
+                <img class='mx-2 hover-pointer' src='{$dpath}{$c_require.require_id|ngimg}' alt='{$LNG.tech.{$c_require.require_id}}' width='30' height='30'>
               </td>
               <td class='color-red align-middle text-start'><span class='color-blue'>{$LNG.tech.{$c_require.require_id}}</span>&nbsp;({$c_require.needed_level}&nbsp;/&nbsp;<span class='color-yellow'>{$c_require.current_level}</span>)</td>
             </tr>
@@ -205,7 +205,7 @@
            ($is_busy.research && ($id == 6 || $id == 31)) || ($is_busy.shipyard && ($id == 15 || $id == 21))}
            <div class="black-screen d-flex position-absolute top-0 end-0 hover-pointer"></div>
            {/if}
-          <img class="hover-pointer" src="{$dpath}gebaeude/{$id}.gif" alt="{$LNG.tech.{$id}}" width="80" height="80">
+          <img class="hover-pointer" src="{$dpath}gebaeude3d/{$id}.webp" alt="{$LNG.tech.{$id}}" width="80" height="80">
           {if $can_build_element && $is_room_ok && $element.buyable && $element.technology_satisfied &&
              !($is_busy.research && ($id == 6 || $id == 31)) && !($is_busy.shipyard && ($id == 15 || $id == 21))}
              <form action="game.php?page=facilities" method="post" class="position-absolute top-0 left-0">
@@ -235,7 +235,7 @@
         data-bs-placement="top"
         data-bs-html="true"
         title="{$LNG.tech.{$id}}&nbsp;,&nbsp;<span data-time='{$List.endtime}' >{$List.display}</span>">
-          <img class="m-0 hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}gebaeude/{$id}.gif" alt="{$LNG.tech.{$id}}" width="80" height="80">
+          <img class="m-0 hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}gebaeude3d/{$id}.webp" alt="{$LNG.tech.{$id}}" width="80" height="80">
           <span class="position-absolute d-flex align-items-center justify-content-center top-0 start-0 levelInfo fs-11 bg-dark text-yellow py-1">{$List.level}</span>
 
           <form class="d-flex mx-auto align-items-center justify-content-center" action="game.php?page=facilities" method="post" >

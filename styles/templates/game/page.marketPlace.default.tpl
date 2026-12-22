@@ -1,333 +1,242 @@
 {block name="title" prepend}{$LNG.lm_marketplace}{/block}
 {block name="content"}
+<div class="ng-mp">
+	<div class="ng-mp-head">
+		<h2><i class="bi bi-shop" aria-hidden="true"></i> {$LNG.market_info_header}</h2>
+		<div class="ng-mp-notes">
+			<span><i class="bi bi-lock" aria-hidden="true"></i> {$LNG.market_note_final}</span>
+			<span><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {$LNG.market_note_ratio}</span>
+		</div>
+	</div>
 
-<table style="width:80%">
-	<tr>
-		<th colspan="2">
-			{$LNG.market_info_header}
-		</th>
-	</tr>
-	<tr>
-		<td>
-			<button id="resourceMBtn" class="marketOption selected">Resource market</button>
-		</td>
-		<td>
-			<button id="fleetMBtn" class="marketOption">Fleet market</button>
-		</td>
-	</tr>
-	<tr>
-		<td colspan="2">
-			<p>
-				{$LNG.market_info_description}
-			</p>
-		</td>
-	</tr>
+	<div class="ng-tabs ng-mp-tabs">
+		<button type="button" id="resourceMBtn" class="ng-tab marketOption selected is-active"><i class="bi bi-box-seam" aria-hidden="true"></i> {$LNG.market_tab_res} <em>{$mp_res_count}</em></button>
+		<button type="button" id="fleetMBtn" class="ng-tab marketOption"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i> {$LNG.market_tab_fleet} <em>{$mp_fleet_count}</em></button>
+	</div>
 
-	<tr>
-		<td>
-			{$LNG.market_ship_as_first}
-		</td>
-		<td>
+	<div class="ng-mp-tools">
+		<label class="ng-mp-field">
+			<span>{$LNG.market_ship}</span>
 			<select id="shipT">
 				<option value="1">{$LNG.shortNames[202]}</option>
 				<option value="2" selected>{$LNG.shortNames[203]}</option>
 			</select>
-		</td>
-	</tr>
-</table>
+		</label>
+		<div class="ng-mp-field ng-mp-ratio">
+			<span>{$LNG.market_ref}</span>
+			<div>
+				<label><img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt="{$LNG.tech.901}"><input type="number" min="1" name="ratio-metal" value="4"></label>
+				<b>:</b>
+				<label><img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt="{$LNG.tech.902}"><input type="number" min="1" name="ratio-cristal" value="2"></label>
+				<b>:</b>
+				<label><img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt="{$LNG.tech.903}"><input type="number" min="1" name="ratio-deuterium" value="1"></label>
+			</div>
+		</div>
+	</div>
 
-<table style="width:50%">
-	<tr class="ratio">
-		<td>Reference ratio:</td>
-		<td>
-			<input type="number" name="ratio-metal" value="4" style="width: 30%"/>:<input type="number" name="ratio-cristal" value="2" style="width: 30%"/>:<input type="number"name="ratio-deuterium" value="1" style="width: 30%"/>
-		</td>
-	</tr>
-</table>
+	{if $message}<div class="ng-mp-msg"><i class="bi bi-info-circle" aria-hidden="true"></i> {$message}</div>{/if}
 
-{if $message}
-<table style="width:80%">
-	<tr>
-		<th>
-			{$LNG.fcm_info}
-		</th>
-	</tr>
-	<tr>
-		<td>
-			{$message}
-		</td>
-	</tr>
-</table>
-{/if}
-
-<br/><br/>
-<div id="resourceMarketBox" style="display:none">
-<table id="tradeList" style="width:80%;white-space: nowrap;" class="tablesorter">
-	<thead>
-		<tr class="no-background no-border center">
-			<td></th>
-			<th></th>
-			<th><img src="{$dpath}images/metal.gif"/></th>
-			<th><img src="{$dpath}images/crystal.gif"/></th>
-			<th><img src="{$dpath}images/deuterium.gif"/></th>
-			<th></th>
-			<th></th>
-			<th></th>
-			<th></th>
-			<th></th>
-			<th></th>
-			<th class="LC" style="display: none;"></th>
-			<th class="HC"></th>
-			<th></th>
-		</tr>
-		<tr>
-			<th>ID</th>
-			<th>{$LNG['gl_player']}</th>
-			<th>{$LNG['tech'][901]}</th>
-			<th>{$LNG['tech'][902]}</th>
-			<th>{$LNG['tech'][903]}</th>
-			<th>{$LNG.market_p_total}</th>
-			<th>{$LNG.market_p_ratio}</th>
-			<th>{$LNG.market_p_end}</th>
-			<th  class="no-background no-border center">-></th>
-			<th>{$LNG.market_p_cost_type}</th>
-			<th>{$LNG.market_p_cost_amount}</th>
-			<th>{$LNG.market_p_from_duration}</th>
-			<th class="LC" style="display: none;">{$LNG.market_p_to_duration}</th>
-			<th class="HC">{$LNG.market_p_to_duration}</th>
-			<th>{$LNG.market_p_buy}</th>
-		</tr>
-	</thead>
-	<tbody>
-
-	{foreach name=FlyingFleets item=FlyingFleetRow from=$flying_fleet_fist}
-	{if $FlyingFleetRow.type == 0}
-	<tr class='{if {$FlyingFleetRow.diplo} == 5}
-	 trade-enemy
-		{elseif ({$FlyingFleetRow.diplo} != NULL && {$FlyingFleetRow.diplo} <= 3) || {$FlyingFleetRow.from_alliance} == 1}
-		 trade-ally
-		  {/if}
-	{if $FlyingFleetRow.possible_to_buy != true} trade-disallowed {/if}'>
-		<td>{$smarty.foreach.FlyingFleets.iteration}</td>
-		<td class="table_username">{$FlyingFleetRow.username}</td>
-		<td class="resource_metal">{$FlyingFleetRow.fleet_resource_metal|number}</td>
-		<td class="resource_crystal">{$FlyingFleetRow.fleet_resource_crystal|number}</td>
-		<td class="resource_deuterium">{$FlyingFleetRow.fleet_resource_deuterium|number}</td>
-		<td class="total_value"></td>
-		<td class="ratio"></td>
-		<td data-time="{$FlyingFleetRow.end}">{pretty_fly_time({$FlyingFleetRow.end})}</td>
-		<td class="no-background no-border">
-			{if $FlyingFleetRow.fleet_wanted_resource_id == 1}
-			<img src="{$dpath}images/metal.gif"/>
-			{elseif $FlyingFleetRow.fleet_wanted_resource_id == 2}
-			<img src="{$dpath}images/crystal.gif"/>
-			{elseif $FlyingFleetRow.fleet_wanted_resource_id == 3}
-			<img src="{$dpath}images/deuterium.gif"/>
-			{/if}
-		</td>
-		<td class="wanted-resource-{$FlyingFleetRow.fleet_wanted_resource_id}">{$FlyingFleetRow.fleet_wanted_resource}</td>
-		<td class="wanted-resource-amount">{$FlyingFleetRow.fleet_wanted_resource_amount|number}</td>
-		<td>{pretty_fly_time({$FlyingFleetRow.from_duration})}</td>
-		<td class="LC" style="display: none;">{pretty_fly_time({$FlyingFleetRow.to_lc_duration})}</td>
-		<td class="HC">{pretty_fly_time({$FlyingFleetRow.to_hc_duration})}</td>
-		<td>
-			{if $FlyingFleetRow.possible_to_buy == true}
-			<form class="market_form" action="game.php?page=marketPlace&amp;action=buy" method="post">
-				<input name="fleetID" value="{$FlyingFleetRow.id}" type="hidden">
-				<input value="{$LNG.market_p_submit}" type="submit">
-			</form>
+	<div id="resourceMarketBox">
+		<section class="ng-mp-card">
+			<h3>{$LNG.market_offers}</h3>
+			{if $mp_res_count}
+			<div class="ng-mp-scroll">
+			<table id="tradeList" class="ng-mp-table tablesorter">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>{$LNG.gl_player}</th>
+						<th class="is-num"><img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt=""> {$LNG.tech.901}</th>
+						<th class="is-num"><img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt=""> {$LNG.tech.902}</th>
+						<th class="is-num"><img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt=""> {$LNG.tech.903}</th>
+						<th class="is-num">{$LNG.market_p_total}</th>
+						<th class="is-num">{$LNG.market_p_ratio}</th>
+						<th>{$LNG.market_p_end}</th>
+						<th class="is-num">{$LNG.market_price}</th>
+						<th>{$LNG.market_p_from_duration}</th>
+						<th class="LC">{$LNG.market_p_to_duration}</th>
+						<th class="HC">{$LNG.market_p_to_duration}</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+				{foreach name=FlyingFleets item=row from=$flying_fleet_fist}
+				{if $row.type == 0}
+				<tr class="{if $row.diplo == 5}trade-enemy{elseif ($row.diplo != NULL && $row.diplo <= 3) || $row.from_alliance == 1}trade-ally{/if}{if !$row.possible_to_buy} trade-disallowed{/if}">
+					<td class="is-muted">{$smarty.foreach.FlyingFleets.iteration}</td>
+					<td class="table_username">{$row.username}</td>
+					<td class="is-num resource_metal">{$row.fleet_resource_metal|number}</td>
+					<td class="is-num resource_crystal">{$row.fleet_resource_crystal|number}</td>
+					<td class="is-num resource_deuterium">{$row.fleet_resource_deuterium|number}</td>
+					<td class="is-num total_value"></td>
+					<td class="is-num ratio"></td>
+					<td data-time="{$row.end}">{pretty_fly_time({$row.end})}</td>
+					<td class="is-num ng-mp-price wanted-resource-{$row.fleet_wanted_resource_id}">{if $row.fleet_wanted_resource_id == 1}<img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt="">{elseif $row.fleet_wanted_resource_id == 2}<img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt="">{elseif $row.fleet_wanted_resource_id == 3}<img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt="">{/if}<span class="wanted-resource-amount">{$row.fleet_wanted_resource_amount|number}</span></td>
+					<td>{pretty_fly_time({$row.from_duration})}</td>
+					<td class="LC">{pretty_fly_time({$row.to_lc_duration})}</td>
+					<td class="HC">{pretty_fly_time({$row.to_hc_duration})}</td>
+					<td class="ng-mp-act">
+						{if $row.possible_to_buy}
+						<form class="market_form" action="game.php?page=marketPlace&amp;action=buy" method="post">
+							<input name="fleetID" value="{$row.id}" type="hidden">
+							<button type="submit" class="ng-mp-buy">{$LNG.market_p_buy}</button>
+						</form>
+						{else}<span class="ng-mp-no">{$row.reason}</span>{/if}
+					</td>
+				</tr>
+				{/if}
+				{/foreach}
+				</tbody>
+			</table>
+			</div>
 			{else}
-				{$FlyingFleetRow.reason}
+			<div class="ng-mp-empty"><i class="bi bi-inbox" aria-hidden="true"></i> {$LNG.market_empty}</div>
 			{/if}
-		</td>
-	</tr>
+		</section>
 
-	{/if}
-	{/foreach}
-	</tbody>
-</table>
-<hr>
-
-<table id="resourceHistoryList" style="width:80%;white-space: nowrap;" class="tablesorter">
-	<thead>
-		<tr>
-			<th>ID</th>
-			<th>{$LNG.tkb_datum}</th>
-			<th>{$LNG['tech'][901]}</th>
-			<th>{$LNG['tech'][902]}</th>
-			<th>{$LNG['tech'][903]}</th>
-			<th  class="no-background no-border center">-></th>
-			<th>{$LNG.market_p_cost_amount}</th>
-		</tr>
-	</thead>
-	<tbody>
-		{foreach name=History item=row from=$resource_history}
-		<tr>
-			<td>{$smarty.foreach.History.iteration}</td>
-			<td>{$row.time}</td>
-			<td>{$row.metal}</td>
-			<td>{$row.crystal}</td>
-			<td>{$row.deuterium}</td>
-			<td class="no-background no-border center">
-				{if $row.res_type == 1}<img src="{$dpath}images/metal.gif"/>
-				{elseif $row.res_type == 2}<img src="{$dpath}images/crystal.gif"/>
-				{elseif $row.res_type == 3}<img src="{$dpath}images/deuterium.gif"/>{/if}</td>
-			<td>{$row.amount}</td>
-		</tr>
-		{/foreach}
-	</tbody>
-</table>
-
-</div>
-<div id="fleetMarketBox"  style="display:none">
-<table id="tradeFleetList" style="width:80%;white-space: nowrap;" class="tablesorter">
-	<thead>
-		<tr>
-			<th>ID</th>
-			<th>{$LNG['gl_player']}</th>
-			<th>{$LNG['market_fleet']}</th>
-			<th>{$LNG.market_p_end}</th>
-			<th  class="no-background no-border center">-></th>
-			<th>{$LNG.market_p_cost_type}</th>
-			<th>{$LNG.market_p_cost_amount}</th>
-			<th>{$LNG.market_p_from_duration}</th>
-			<th class="LC" style="display: none;">{$LNG.market_p_to_duration}</th>
-			<th class="HC">{$LNG.market_p_to_duration}</th>
-			<th>{$LNG.market_p_buy}</th>
-		</tr>
-	</thead>
-	<tbody>
-
-	{foreach name=FlyingFleets item=FlyingFleetRow from=$flying_fleet_fist}
-	{if $FlyingFleetRow.type == 1}
-	<tr class='{if {$FlyingFleetRow.diplo} == 5}
-	 trade-enemy
-		{elseif ({$FlyingFleetRow.diplo} != NULL && {$FlyingFleetRow.diplo} <= 3) || {$FlyingFleetRow.from_alliance} == 1}
-		 trade-ally
-		  {/if}
-	{if $FlyingFleetRow.possible_to_buy != true} trade-disallowed {/if}'>
-		<td>{$smarty.foreach.FlyingFleets.iteration}</td>
-		<td class="table_username">{$FlyingFleetRow.username}</td>
-		<td>{$FlyingFleetRow.fleet}</td>
-		<td data-time="{$FlyingFleetRow.end}">{pretty_fly_time({$FlyingFleetRow.end})}</td>
-		<td class="no-background no-border">
-			{if $FlyingFleetRow.fleet_wanted_resource_id == 1}
-			<img src="{$dpath}images/metal.gif"/>
-			{elseif $FlyingFleetRow.fleet_wanted_resource_id == 2}
-			<img src="{$dpath}images/crystal.gif"/>
-			{elseif $FlyingFleetRow.fleet_wanted_resource_id == 3}
-			<img src="{$dpath}images/deuterium.gif"/>
-			{/if}
-		</td>
-		<td class="wanted-resource-{$FlyingFleetRow.fleet_wanted_resource_id}">{$FlyingFleetRow.fleet_wanted_resource}</td>
-		<td class="wanted-resource-amount">{$FlyingFleetRow.fleet_wanted_resource_amount|number}</td>
-		<td>{pretty_fly_time({$FlyingFleetRow.from_duration})}</td>
-		<td class="LC" style="display: none;">{pretty_fly_time({$FlyingFleetRow.to_lc_duration})}</td>
-		<td class="HC">{pretty_fly_time({$FlyingFleetRow.to_hc_duration})}</td>
-		<td>
-			{if $FlyingFleetRow.possible_to_buy == true}
-			<form class="market_form" action="game.php?page=marketPlace&amp;action=buy" method="post">
-				<input name="fleetID" value="{$FlyingFleetRow.id}" type="hidden">
-				<input value="{$LNG.market_p_submit}" type="submit">
-			</form>
+		<section class="ng-mp-card">
+			<h3>{$LNG.market_history}</h3>
+			{if $resource_history}
+			<div class="ng-mp-scroll">
+			<table id="resourceHistoryList" class="ng-mp-table tablesorter">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>{$LNG.tkb_datum}</th>
+						<th class="is-num">{$LNG.tech.901}</th>
+						<th class="is-num">{$LNG.tech.902}</th>
+						<th class="is-num">{$LNG.tech.903}</th>
+						<th class="is-num">{$LNG.market_price}</th>
+					</tr>
+				</thead>
+				<tbody>
+				{foreach name=History item=row from=$resource_history}
+				<tr>
+					<td class="is-muted">{$smarty.foreach.History.iteration}</td>
+					<td>{$row.time}</td>
+					<td class="is-num">{$row.metal}</td>
+					<td class="is-num">{$row.crystal}</td>
+					<td class="is-num">{$row.deuterium}</td>
+					<td class="is-num ng-mp-price">{if $row.res_type == 1}<img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt="">{elseif $row.res_type == 2}<img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt="">{elseif $row.res_type == 3}<img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt="">{/if}<span>{$row.amount}</span></td>
+				</tr>
+				{/foreach}
+				</tbody>
+			</table>
+			</div>
 			{else}
-				{$FlyingFleetRow.reason}
+			<div class="ng-mp-empty"><i class="bi bi-clock-history" aria-hidden="true"></i> {$LNG.market_hist_empty}</div>
 			{/if}
-		</td>
-	</tr>
+		</section>
+	</div>
 
-	{/if}
-	{/foreach}
-	</tbody>
-</table>
-<hr/>
+	<div id="fleetMarketBox" hidden>
+		<section class="ng-mp-card">
+			<h3>{$LNG.market_offers}</h3>
+			{if $mp_fleet_count}
+			<div class="ng-mp-scroll">
+			<table id="tradeFleetList" class="ng-mp-table tablesorter">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>{$LNG.gl_player}</th>
+						<th>{$LNG.market_fleet}</th>
+						<th>{$LNG.market_p_end}</th>
+						<th class="is-num">{$LNG.market_price}</th>
+						<th>{$LNG.market_p_from_duration}</th>
+						<th class="LC">{$LNG.market_p_to_duration}</th>
+						<th class="HC">{$LNG.market_p_to_duration}</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+				{foreach name=FlyingFleets item=row from=$flying_fleet_fist}
+				{if $row.type == 1}
+				<tr class="{if $row.diplo == 5}trade-enemy{elseif ($row.diplo != NULL && $row.diplo <= 3) || $row.from_alliance == 1}trade-ally{/if}{if !$row.possible_to_buy} trade-disallowed{/if}">
+					<td class="is-muted">{$smarty.foreach.FlyingFleets.iteration}</td>
+					<td class="table_username">{$row.username}</td>
+					<td class="ng-mp-fleet">{$row.fleet}</td>
+					<td data-time="{$row.end}">{pretty_fly_time({$row.end})}</td>
+					<td class="is-num ng-mp-price">{if $row.fleet_wanted_resource_id == 1}<img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt="">{elseif $row.fleet_wanted_resource_id == 2}<img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt="">{elseif $row.fleet_wanted_resource_id == 3}<img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt="">{/if}<span>{$row.fleet_wanted_resource_amount|number}</span></td>
+					<td>{pretty_fly_time({$row.from_duration})}</td>
+					<td class="LC">{pretty_fly_time({$row.to_lc_duration})}</td>
+					<td class="HC">{pretty_fly_time({$row.to_hc_duration})}</td>
+					<td class="ng-mp-act">
+						{if $row.possible_to_buy}
+						<form class="market_form" action="game.php?page=marketPlace&amp;action=buy" method="post">
+							<input name="fleetID" value="{$row.id}" type="hidden">
+							<button type="submit" class="ng-mp-buy">{$LNG.market_p_buy}</button>
+						</form>
+						{else}<span class="ng-mp-no">{$row.reason}</span>{/if}
+					</td>
+				</tr>
+				{/if}
+				{/foreach}
+				</tbody>
+			</table>
+			</div>
+			{else}
+			<div class="ng-mp-empty"><i class="bi bi-inbox" aria-hidden="true"></i> {$LNG.market_empty}</div>
+			{/if}
+		</section>
 
-<table id="fleetHistoryList" style="width:80%;white-space: nowrap;" class="tablesorter">
-	<thead>
-		<tr>
-			<th>ID</th>
-			<th>{$LNG.tkb_datum}</th>
-			<th>{$LNG['market_fleet']}</th>
-			<th  class="no-background no-border center">-></th>
-			<th>{$LNG.market_p_cost_amount}</th>
-		</tr>
-	</thead>
-	<tbody>
-		{foreach name=History item=row from=$fleet_history}
-		<tr>
-			<td>{$smarty.foreach.History.iteration}</td>
-			<td>{$row.time}</td>
-			<td>{$row.fleet_str}</td>
-			<td class="no-background no-border center">
-				{if $row.res_type == 1}<img src="{$dpath}images/metal.gif"/>
-				{elseif $row.res_type == 2}<img src="{$dpath}images/crystal.gif"/>
-				{elseif $row.res_type == 3}<img src="{$dpath}images/deuterium.gif"/>{/if}</td>
-			<td>{$row.amount}</td>
-		</tr>
-		{/foreach}
-	</tbody>
-</table>
-
+		<section class="ng-mp-card">
+			<h3>{$LNG.market_history}</h3>
+			{if $fleet_history}
+			<div class="ng-mp-scroll">
+			<table id="fleetHistoryList" class="ng-mp-table tablesorter">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>{$LNG.tkb_datum}</th>
+						<th>{$LNG.market_fleet}</th>
+						<th class="is-num">{$LNG.market_price}</th>
+					</tr>
+				</thead>
+				<tbody>
+				{foreach name=History item=row from=$fleet_history}
+				<tr>
+					<td class="is-muted">{$smarty.foreach.History.iteration}</td>
+					<td>{$row.time}</td>
+					<td class="ng-mp-fleet">{$row.fleet_str}</td>
+					<td class="is-num ng-mp-price">{if $row.res_type == 1}<img src="{$dpath}img/res/metal.webp" class="ng-res-ico" alt="">{elseif $row.res_type == 2}<img src="{$dpath}img/res/crystal.webp" class="ng-res-ico" alt="">{elseif $row.res_type == 3}<img src="{$dpath}img/res/deuterium.webp" class="ng-res-ico" alt="">{/if}<span>{$row.amount}</span></td>
+				</tr>
+				{/foreach}
+				</tbody>
+			</table>
+			</div>
+			{else}
+			<div class="ng-mp-empty"><i class="bi bi-clock-history" aria-hidden="true"></i> {$LNG.market_hist_empty}</div>
+			{/if}
+		</section>
+	</div>
 </div>
 <script src="scripts/base/jquery.tablesorter.js"></script>
 <script>
-function reloadMarketBox() {
-	var cl = $("#resourceMBtn").attr("class");
-	var resB = $("#resourceMarketBox");
-	if(cl !=null && cl.indexOf("selected") != -1)
-		resB.attr("style","display: inline");
-	else
-		resB.attr("style","display: none");
-
-	cl = $("#fleetMBtn").attr("class");
-	var fleetB = $("#fleetMarketBox");
-	if(cl !=null && cl.indexOf("selected") != -1)
-		fleetB.attr("style","display: inline");
-	else
-		fleetB.attr("style","display: none");
-}
-
-$(function() {
-// Set the default
-reloadMarketBox();
-//
-$("#resourceMBtn, #fleetMBtn").on("click", function(){
-	$(".marketOption").removeClass("selected");
-	$(this).addClass("selected");
-	reloadMarketBox();
-});
-
-$("#tradeList").tablesorter({
-	headers: {},
-	debug: false
-});
-
-$("#tradeFleetList").tablesorter({
-	headers: {},
-	debug: false
-});
-
-$('#shipT').on('change', function (e) {
-    var optionSelected = $("option:selected", this);
-    var valueSelected = this.value;
-		if(valueSelected == 1) {
-			$('.HC').hide();
-			$('.LC').show();
-		}
-		if(valueSelected == 2) {
-			$('.LC').hide();
-			$('.HC').show();
-		}
-});
-
-$('#shipT').trigger("change");
-
-$(".market_form").submit( function() {
-	var c = confirm("{$LNG.market_confirm_are_you_sure}");
-	if (c) {
-		$(this).append('<input type="hidden" name="shipType" value="' + $("#shipT").val() + '">')
+$(function () {
+	function show(which) {
+		$('#resourceMarketBox').prop('hidden', which !== 'res');
+		$('#fleetMarketBox').prop('hidden', which !== 'fleet');
+		$('#resourceMBtn').toggleClass('selected is-active', which === 'res');
+		$('#fleetMBtn').toggleClass('selected is-active', which === 'fleet');
+		try { localStorage.setItem('uxnMarketTab', which); } catch (e) {}
 	}
-	return c;
+	$('#resourceMBtn').on('click', function () { show('res'); });
+	$('#fleetMBtn').on('click', function () { show('fleet'); });
+	try { if (localStorage.getItem('uxnMarketTab') === 'fleet') show('fleet'); } catch (e) {}
+
+	$('#tradeList, #tradeFleetList').tablesorter({ headers: {}, debug: false });
+
+	$('#shipT').on('change', function () {
+		var lc = this.value == 1;
+		$('.ng-mp .LC').toggle(lc);
+		$('.ng-mp .HC').toggle(!lc);
+	}).trigger('change');
+
+	$('.market_form').on('submit', function () {
+		var c = confirm({$LNG.market_confirm_are_you_sure|json});
+		if (c) $(this).append('<input type="hidden" name="shipType" value="' + $('#shipT').val() + '">');
+		return c;
+	});
 });
-});</script>
+</script>
 {/block}

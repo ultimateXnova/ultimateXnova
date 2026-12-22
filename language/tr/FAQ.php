@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -18,9 +18,9 @@
  */
 
 // Turkce'ye Ibrahim Senyer tarafindan cevirilmistir. Butun Haklari saklidir (C) 2013
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 // Translated into Turkish by Ibraihm Senyer . All rights reversed (C) 2013
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 
 $LNG['faq_overview'] = "FAQ";
 
@@ -139,3 +139,49 @@ $LNG['questions'][2][4]['body'] = <<<BODY
 <p>Bu menuden ittifakla ilgili bilgileri duzenleyebilirsiniz. Ittifagin tanimi,  metinler ve sayfasi gibi. Ayni zamanda uyeleri yonet menusuyle rutbeler belirleyip, uyelerin yekilerini atayabilirsiniz. Eger ilerde ittifagi devretmek isterseniz uyelerden birine Sag Kol ozelligi vermeniz gerkmektedir.
 <br> Ayni zamanda ittifagi dagit menusuyle de ittifagi dagitabilirsiniz Ama ittifaktan ayril dediginizde İttifak belirlediginiz Sag Kol’a devredilir. Ayni zamanda kurucu yada kurucunun yetki verdigi uyeler bu sayfadan uye basvurularini degerlendirebilir. </p>
 BODY;
+
+// ---- translations added 2026-12 ----
+$LNG['questions'][1]['icon'] = 'bi-rocket-takeoff';
+$LNG['questions'][1][4]['title'] = '3D görünümü nasıl kullanırım?';
+$LNG['questions'][1][4]['body'] = '<p>Panelini açmak için bir binaya, gemiye veya savunmaya tıkla. Döndürmek için sürükle, yakınlaştırmak için kaydır, sıfırlamak için çift tıkla. 3D arka plan ayarlardan belirlenir.</p>';
+$LNG['questions'][2]['icon'] = 'bi-graph-up-arrow';
+$LNG['questions'][2][5]['title'] = 'Tüm gezegenleri aynı anda nerede görebilirim?';
+$LNG['questions'][2][5]['body'] = '<p>İmparatorluk, tüm gezegenlerin üretimini, binalarını, araştırmalarını, gemilerini ve savunmasını tek bir genel bakışta gösterir.</p>';
+$LNG['questions'][3]['category'] = 'Filo ve savaş';
+$LNG['questions'][3]['icon'] = 'bi-bullseye';
+$LNG['questions'][3][1]['title'] = 'Nasıl filo gönderirim?';
+$LNG['questions'][3][1]['body'] = '<p>Filo menüsünü kullan ya da doğrudan galaksiden gönder. Gemileri, hedefi, görevi ve hızı seç; uçuş süresi ve yakıt önceden gösterilir.</p>';
+$LNG['questions'][3][2]['title'] = '“Kaçırma” ne demek?';
+$LNG['questions'][3][2]['body'] = '<p>Kaçırma, çevrimdışıyken filonu ve hammaddelerini erişilemez bir yere taşımak demektir; örneğin daha sonra geri çağırdığın bir konuşlanma uçuşuyla. Uçuştaki bir filo gezegende saldırıya uğrayamaz.</p>';
+$LNG['questions'][3][3]['title'] = 'Savaşta savunmama ne olur?';
+$LNG['questions'][3][3]['body'] = '<p>Yok edilen savunmanın bir kısmı savaştan sonra kendini yeniden inşa eder. Gezegenler arası roketler savunmayı kalıcı olarak yok eder; yakalayıcı roketler bunlara karşı korur.</p>';
+$LNG['questions'][3][4]['title'] = 'Ay nasıl oluşur?';
+$LNG['questions'][3][4]['body'] = '<p>Bir savaşın enkaz alanı bir ay oluşturabilir. Her 100.000 birim enkaz %1 şans ekler, en fazla %20’ye kadar.</p>';
+$LNG['questions'][3][5]['title'] = 'İttifak saldırısı nedir?';
+$LNG['questions'][3][5]['body'] = '<p>Birkaç oyuncu birlikte saldırır. İlk oyuncu bir saldırı başlatır ve “Birlik” üzerinden başka filoları davet eder; bunlar aynı anda varır.</p>';
+$LNG['questions'][3][6]['title'] = 'Enkaz alanlarını nasıl toplarım?';
+$LNG['questions'][3][6]['body'] = '<p>Geri Dönüşümcüler enkaz alanlarını toplar. Yakınındaki alanlar galakside gösterilir.</p>';
+$LNG['questions'][4]['category'] = 'İttifak ve iletişim';
+$LNG['questions'][4]['icon'] = 'bi-people';
+$LNG['questions'][4][1]['title'] = 'Nasıl ittifak kurarım veya bir ittifaka katılırım?';
+$LNG['questions'][4][1]['body'] = '<p>İttifak bölümünde etiket ve isimle kendi ittifakını kurabilir ya da mevcut ittifakları arayıp başvurabilirsin.</p>';
+$LNG['questions'][4][2]['title'] = 'Sohbet nerede?';
+$LNG['questions'][4][2]['body'] = '<p>Sohbeti sağ alttaki düğmeyle aç. Evrenindeki tüm oyuncular tarafından ortak kullanılır.</p>';
+$LNG['questions'][4][3]['title'] = 'Mesajları nasıl takip ederim?';
+$LNG['questions'][4][3]['body'] = '<p>Mesajlar casusluk, savaş ve oyuncular gibi klasörlere ayrılır. Okunmamış olanlar üst çubukta sayılır ve birkaçını aynı anda silebilirsin.</p>';
+$LNG['questions'][4][4]['title'] = 'Botlar nedir?';
+$LNG['questions'][4][4]['body'] = '<p>Botlar bilgisayar kontrolündeki oyunculardır. Normal oyuncular gibi inşa eder, araştırır ve uçar; evreni canlı tutarlar.</p>';
+$LNG['questions'][5]['category'] = 'Hesap ve güvenlik';
+$LNG['questions'][5]['icon'] = 'bi-shield-lock';
+$LNG['questions'][5][1]['title'] = 'Nasıl giriş yaparım?';
+$LNG['questions'][5][1]['body'] = '<p>Kullanıcı adın veya e-posta adresin ve şifrenle. Tek bir hesap her evrende geçerlidir; sol üstten geçiş yapabilirsin.</p>';
+$LNG['questions'][5][2]['title'] = 'Şifremi unuttum.';
+$LNG['questions'][5][2]['body'] = '<p>Başlangıç sayfasındaki “Şifremi unuttum” sana yeni bir şifre belirlemen için e-postayla bir bağlantı gönderir.</p>';
+$LNG['questions'][5][3]['title'] = 'Hesabımı daha fazla nasıl koruyabilirim?';
+$LNG['questions'][5][3]['body'] = '<p>Ayarlardan iki aşamalı girişi aç. Böylece giriş yaparken e-postayla ek bir kod alırsın.</p>';
+$LNG['questions'][5][4]['title'] = 'Tatil modu nedir?';
+$LNG['questions'][5][4]['body'] = '<p>Tatil modunda kimse sana saldıramaz, ancak üretim ve inşaat durur. Ayarlardan açabilirsin.</p>';
+$LNG['questions'][5][5]['title'] = 'Birden fazla hesabım olabilir mi?';
+$LNG['questions'][5][5]['body'] = '<p>Hayır, kişi başına bir hesap. Ayrıntılar kurallarda yer alıyor.</p>';
+$LNG['questions'][5][6]['title'] = 'Bir hata buldum.';
+$LNG['questions'][5][6]['body'] = '<p>Hata sayfaları bir hata kodu gösterir ve bunu otomatik olarak ekibe bildirir. Ayrıca Yardım ve Destek bölümünden bir destek talebi de yazabilirsin.</p>';

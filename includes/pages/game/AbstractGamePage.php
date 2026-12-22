@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -138,6 +138,40 @@ abstract class AbstractGamePage
         return $fleet_table_obj->renderTable();
     }
 
+    // one card per fleet: the separate events (outward, holding, return) become the steps of a timeline
+    protected function fleetGroups(array $events): array
+    {
+        global $LNG, $USER;
+        $groups = [];
+        foreach ($events as $e)
+        {
+            if (!isset($e['id']) || isset($groups[$e['id']])) { continue; }
+            $hold = $e['t_stay'] > $e['t_arrive'];
+            $now = TIMESTAMP;
+            $clock = function (int $t) use ($USER, $now) {
+                return _date(abs($t - $now) < 20 * 3600 ? 'H:i' : 'd.m. H:i', $t, $USER['timezone'] ?? null);
+            };
+            $from = $e['from']; $to = $e['to'];
+            $steps = [['icon' => 'bi-rocket-takeoff', 'label' => $LNG['fc_step_start'], 'where' => $from, 't' => $e['t_send']]];
+            $steps[] = ['icon' => 'bi-geo-alt', 'label' => $LNG['fc_step_arrive'], 'where' => $to, 't' => $e['t_arrive']];
+            if ($hold && $e['has_return']) { $steps[] = ['icon' => 'bi-hourglass-split', 'label' => $LNG['fc_step_hold'], 'where' => $to, 't' => $e['t_stay']]; }
+            if ($e['has_return']) { $steps[] = ['icon' => 'bi-house', 'label' => $LNG['fc_step_back'], 'where' => $from, 't' => $e['t_back']]; }
+            $rest = [];
+            foreach ($steps as $k => $st)
+            {
+                $steps[$k]['clock'] = $clock($st['t']);
+                $rest[] = $st['t'] - $now;
+            }
+            $phase = $now < $e['t_arrive'] ? 0 : (($hold && $now < $e['t_stay']) ? 2 : 1);
+            $e['steps'] = $steps;
+            $e['rests'] = implode(',', $rest);
+            $e['phase'] = $phase;
+            $e['returnable'] = $e['returnable'] && $phase != 1 && $e['state'] != 1;
+            $groups[$e['id']] = $e;
+        }
+        return array_values($groups);
+    }
+
     protected function initTemplate(): void
     {
         if (isset($this->tpl_obj))
@@ -159,6 +193,30 @@ abstract class AbstractGamePage
     protected function getWindow(): string
     {
         return $this->window;
+    }
+
+    /** the facts of this universe for the footer panel: [icon, label, value] */
+    private function universeInfo($config): array
+    {
+        global $LNG;
+        $x = static fn ($v) => '×'.pretty_number($v);
+        $rows = [
+            'speed' => [
+                ['bi-speedometer2', $LNG['si_t_game'], $x($config->game_speed / 2500)],
+                ['bi-rocket-takeoff', $LNG['si_t_fleet'], $x($config->fleet_speed / 2500)],
+                ['bi-gear-wide-connected', $LNG['si_t_prod'], $x($config->resource_multiplier)],
+                ['bi-box-seam', $LNG['si_t_storage'], $x($config->storage_multiplier)],
+            ],
+            'rules' => [
+                ['bi-grid-3x3-gap', $LNG['si_size'], sprintf($LNG['si_size_val'], (int) $config->max_galaxy, (int) $config->max_system)],
+                ['bi-recycle', $LNG['si_debris'], sprintf($LNG['si_debris_val'], (int) $config->debris_percentage_fleet, (int) $config->debris_percentage_defense)],
+                ['bi-moon-stars', $LNG['si_moon'], sprintf($LNG['si_moon_val'], (int) $config->moon_chance)],
+                ['bi-shield-check', $LNG['si_noob'], (int) $config->noob_protection === 1
+                    ? sprintf($LNG['si_noob_val'], pretty_number((int) $config->noob_protection_max_points), (int) $config->noob_protection_multiplier)
+                    : $LNG['si_off']],
+            ],
+        ];
+        return $rows;
     }
 
     protected function getQueryString(): string
@@ -189,6 +247,66 @@ abstract class AbstractGamePage
         ]);
     }
 
+    /** For the top bar: today's streak, today's and tomorrow's amount (or null when the bonus is off) */
+    private function dailyBonusInfo(): ?array
+    {
+        global $USER;
+
+        $config = Config::get();
+        $base = (int) ($config->daily_bonus_dm ?? 0);
+        if ($base < 1 || empty($USER['id']) || !isset($USER['daily_bonus_day'])) {
+            return null;
+        }
+        $max = max(1, (int) $config->daily_bonus_streak_max);
+        $step = (int) $config->daily_bonus_streak_dm;
+        $streak = max(1, (int) $USER['daily_bonus_streak']);
+
+        // the whole streak ladder: days already collected, today, and the ones still ahead
+        $days = [];
+        for ($d = 1; $d <= $max; $d++) {
+            $days[] = ['day' => $d, 'amount' => pretty_number($base + ($d - 1) * $step), 'state' => $d < $streak ? 'done' : ($d === $streak ? 'today' : 'open')];
+        }
+
+        return ['streak' => $streak, 'max' => $max, 'today' => pretty_number($base + ($streak - 1) * $step),
+            'next' => pretty_number($base + (min($max, $streak + 1) - 1) * $step), 'days' => $days];
+    }
+
+    // dark matter for the first visit of a day; consecutive days raise it up to the streak cap
+    private function grantDailyBonus(): void
+    {
+        global $USER, $config;
+
+        $base = (int) ($config->daily_bonus_dm ?? 0);
+        if ($base < 1 || !empty($USER['is_bot']) || !isset($USER['daily_bonus_day'])) {
+            return;
+        }
+        $today = (int) date('Ymd', TIMESTAMP);
+        if ((int) $USER['daily_bonus_day'] === $today) {
+            return;
+        }
+        $yesterday = (int) date('Ymd', TIMESTAMP - 86400);
+        $max = max(1, (int) $config->daily_bonus_streak_max);
+        $streak = (int) $USER['daily_bonus_day'] === $yesterday ? min($max, (int) $USER['daily_bonus_streak'] + 1) : 1;
+        $amount = $base + ($streak - 1) * (int) $config->daily_bonus_streak_dm;
+
+        // the day check in the WHERE makes a second tab on the same day grant nothing
+        $db = Database::get();
+        $db->update('UPDATE %%USERS%% SET darkmatter = darkmatter + :dm, daily_bonus_day = :day, daily_bonus_streak = :streak
+            WHERE id = :id AND daily_bonus_day <> :day;', [':dm' => $amount, ':day' => $today, ':streak' => $streak, ':id' => $USER['id']]);
+        if ((int) $db->rowCount() < 1) {
+            return;
+        }
+        $USER['darkmatter'] += $amount;
+        $USER['daily_bonus_day'] = $today;
+        $USER['daily_bonus_streak'] = $streak;
+        $this->assign(['ngDailyBonus' => [
+            'amount' => pretty_number($amount),
+            'streak' => $streak,
+            'max'    => $max,
+            'next'   => pretty_number($base + (min($max, $streak + 1) - 1) * (int) $config->daily_bonus_streak_dm),
+        ]]);
+    }
+
     protected function getNavigationData(): void
     {
         global $PLANET, $LNG, $USER, $RESOURCE, $RESLIST, $config;
@@ -205,6 +323,15 @@ abstract class AbstractGamePage
         if (!isset($USER['PLANETS']))
         {
             $USER['PLANETS'] = getPlanets($USER);
+        }
+
+        $this->grantDailyBonus();
+        // premium packages check goals once per full page (achievements, objectives ...)
+        Modules::fire('game.load');
+        // a recruited player who reached the level: the recruiter gets the bonus
+        if ((int) ($USER['ref_bonus'] ?? 0) === 1)
+        {
+            Referral::check($USER);
         }
 
         foreach ($USER['PLANETS'] as $c_planet)
@@ -272,9 +399,16 @@ abstract class AbstractGamePage
             }
         }
 
+        // red alert: hostile attacks on their way to one of the player's planets
+        $ng_alarm = (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_target_owner = :u AND fleet_owner != :u
+            AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':u' => $USER['id'], ':now' => TIMESTAMP], 'n');
+
         $this->assign([
             'planet_select'    => $planet_select,
             'new_message'      => $USER['messages'],
+            'new_reports'      => max(0, (int) ($USER['reports_unread'] ?? 0) - CommandCenter::$marked),
+            'new_attacks'      => max(0, (int) ($USER['attacks_unread'] ?? 0) - CommandCenter::$markedAttacks),
+            'ng_alarm'         => $ng_alarm,
             'commit'           => $commit,
             'commit_short'     => $commit_short,
             'vacation'         => $USER['vacation_mode'] ? _date($LNG['php_tdformat'], $USER['vacation_until'], $USER['timezone']) : false,
@@ -414,19 +548,25 @@ abstract class AbstractGamePage
 
         // ultimateXnova: multi universe support (accounts linked via users.child_of)
         $mu_unis = $this->getMultiUniverseAccounts();
+        $fleet_events = $this->GetFleets();
 
         $this->assign([
             'vmode'                 => $USER['vacation_mode'],
             'authlevel'             => $USER['authlevel'],
             'userID'                => $USER['id'],
             'bodyclass'             => $this->getWindow(),
-            'bg_img'                => !empty($USER['bg_img']) ? $USER['bg_img'] : 'mars',
+            'bg_img'                => (string) ($USER['bg_img'] ?? ''),
+            // no own background picture: the open space with the main planet from the login fly-out, live in 3D
+            'space3d'               => !$this->plainView() && ThemeColor::uses3d(0, $USER),
+            'space_home'            => ThemeColor::uses3d(0, $USER) ? json_encode(PlanetLook::home((int) $USER['id'])) : '',
+            'space_ships'           => is_file(ROOT_PATH.'premium/views3d/models/ship202.lp') ? 'premium/views3d/models/' : '',
             'game_name'             => $config->game_name,
             'uni_name'              => $config->uni_name,
             'game_speed'            => pretty_number($config->game_speed / 2500),
             'fleet_speed'           => pretty_number($config->fleet_speed / 2500),
             'production_speed'      => pretty_number($config->resource_multiplier),
             'storage_multiplier'    => pretty_number($config->storage_multiplier),
+            'uni_info'              => $this->universeInfo($config),
             'ga_active'             => $config->ga_active,
             'ga_key'                => $config->ga_key,
             'debug'                 => $config->debug,
@@ -440,7 +580,8 @@ abstract class AbstractGamePage
             'mode'                  => HTTP::_GP('mode', ''),
             'servertime'            => _date("M D d H:i:s", TIMESTAMP, $USER['timezone']),
             'all_planets'           => $all_planets,
-            'fleets'                => $this->GetFleets(),
+            'fleets'                => $fleet_events,
+            'fleet_groups'          => $this->fleetGroups($fleet_events),
             'show_fleets_active'    => $USER['show_fleets_active'],
             'attack_listen_time'    => ATTACK_LISTEN_TIME,
             'has_multi_universe_accounts' => count($mu_unis) > 0,
@@ -482,6 +623,7 @@ abstract class AbstractGamePage
 
     protected function assign(array $array, bool $not_cache = true): void
     {
+        $this->initTemplate(); // error pages of ajax calls come before the page set it up
         $this->tpl_obj->assign_vars($array, $not_cache);
     }
 
@@ -496,9 +638,40 @@ abstract class AbstractGamePage
             $this->AssignPageData();
         }
 
+        $session = Session::load();
+        $chat_l10n = [];
+        foreach (['room_global', 'room_uni', 'room_ally', 'room_dm', 'placeholder', 'send', 'report', 'report_reason',
+            'reported', 'delete', 'deleted', 'purge', 'purge_sure', 'mute', 'mute_minutes', 'mute_reason', 'muted_done', 'unmute', 'dm_new',
+            'dm_search', 'dm_none', 'back', 'empty', 'block_unverified', 'block_muted', 'block_disabled', 'block_level', 'verify_send',
+            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms'] as $key)
+        {
+            $chat_l10n[$key] = $LNG['chat_'.$key] ?? $key;
+        }
+        $this->assign([
+            'bot_control' => !empty($session->impersonatorId),
+            'chat_l10n'   => json_encode($chat_l10n),
+        ]);
+
         $this->assign([
             'lang'       => $LNG->getLanguage(),
             'dpath'      => './styles/theme/nextgen/',
+            'theme_style' => ThemeColor::style(0, $GLOBALS['USER'] ?? null),
+            // the 3D scenes stay away when the player switched them off; the 2D views take their place
+            'premium_views' => ThemeColor::no3d() || $this->plainView() ? array_diff_key(Modules::views(), ['base_view' => 1, 'hangar' => 1, 'lab' => 1, 'galaxy_system' => 1]) : Modules::views(),
+            'no3d'        => ThemeColor::no3d() || $this->plainView(),
+            // premium modules add styles and scripts to <head> (stealth mode)
+            'head_extra'  => Modules::html('game.head', $GLOBALS['USER'] ?? []),
+            // extra menu entries from premium modules: [page, icon, label, badge]
+            'nav_extra'   => array_merge([], ...array_values(array_filter(Modules::fire('game.nav'), 'is_array'))),
+            'topbar_extra' => Modules::html('game.topbar'),
+            'ngDaily'     => $this->dailyBonusInfo(),
+            // menu entries that need a building on this planet first
+            'nav_locks'   => [
+                'shipyard' => !empty($GLOBALS['PLANET']) && (int) ($GLOBALS['PLANET'][$GLOBALS['RESOURCE'][21]] ?? 0) === 0,
+                'research' => !empty($GLOBALS['PLANET']) && (int) ($GLOBALS['PLANET'][$GLOBALS['RESOURCE'][31]] ?? 0) === 0,
+                'fleet'    => $this->noFleet(),
+            ],
+            'mv_bar'      => !empty($GLOBALS['USER']) && Multiverse::enabled() ? Multiverse::overview($GLOBALS['USER']) : [],
             'scripts'    => $this->tpl_obj->jsscript,
             'execscript' => implode("\n", $this->tpl_obj->script),
             'basepath'   => PROTOCOL.HTTP_HOST.HTTP_BASE,
@@ -524,5 +697,35 @@ abstract class AbstractGamePage
         $this->save();
         HTTP::redirectTo($url);
         exit;
+    }
+
+    /** True when the planet has no ships and no own fleet is under way */
+    private function noFleet(): bool
+    {
+        global $PLANET, $USER;
+        $resource = $GLOBALS['RESOURCE'];
+        $reslist = $GLOBALS['RESLIST'] ?? $GLOBALS['reslist'] ?? [];
+
+        if (empty($PLANET) || empty($USER))
+        {
+            return false;
+        }
+        foreach (($reslist['fleet'] ?? []) as $id)
+        {
+            if (!empty($PLANET[$resource[$id]]))
+            {
+                return false;
+            }
+        }
+
+        return (int) Database::get()->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE fleet_owner = :uid;', [':uid' => $USER['id']], 'c') === 0;
+    }
+
+    /** a module asks for a plain view without the 3D scenes (stealth mode) */
+    protected function plainView(): bool
+    {
+        static $plain = null;
+
+        return $plain ??= in_array(true, Modules::fire('game.plain', $GLOBALS['USER'] ?? []), true);
     }
 }

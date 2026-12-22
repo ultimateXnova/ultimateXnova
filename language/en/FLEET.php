@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -18,7 +18,7 @@
  */
 
 // Translated into English by QwataKayean . All rights reversed (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 
 $LNG['and'] = 'and';
 
@@ -238,3 +238,16 @@ $LNG['type_planet_short_3'] = 'M';
 $LNG['type_planet_1'] = 'Planet';
 $LNG['type_planet_2'] = 'Debris';
 $LNG['type_planet_3'] = 'Moon';
+$LNG['sys_report_support'] = 'support';
+$LNG['sys_report_units'] = 'units';
+$LNG['sys_spy_player'] = 'Player';
+$LNG['sys_spy_level'] = 'Level';
+$LNG['sys_spy_rank'] = 'Rank';
+$LNG['sys_spy_points'] = 'points';
+$LNG['sys_spy_probes'] = 'Your probes';
+$LNG['sys_spy_tech'] = 'Espionage tech';
+$LNG['sys_spy_you'] = 'you';
+$LNG['sys_spy_target'] = 'target';
+$LNG['sys_spy_by'] = 'Spied on by';
+$LNG['sys_spy_probe_count'] = 'probes';
+$LNG['sys_spy_kill_chance'] = 'Shoot-down chance';

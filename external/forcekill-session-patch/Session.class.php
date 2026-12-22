@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova 
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -55,7 +55,7 @@ class Session
 
         session_set_cookie_params(SESSION_LIFETIME, $HTTP_ROOT, null, HTTPS, true);
         session_cache_limiter('nocache');
-        session_name('2Moons');
+        session_name('ultimateXnova');
 
         return true;
     }

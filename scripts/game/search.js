@@ -1,53 +1,21 @@
-function instant(event){
-	if (event.keyCode == $.ui.keyCode.ENTER) {
-		event.preventDefault();
+/* universe search: results come in as you type */
+$(function () {
+	var form = document.getElementById('ng-search-form');
+	if (!form) return;
+	var box = document.getElementById('ng-search-results'), load = document.getElementById('loading'), timer = 0, last = '';
+	function run(force) {
+		var q = $('#searchtext').val().trim(), key = $('#type').val() + '|' + q;
+		if (!force && key === last) return;
+		last = key;
+		if (q === '') { box.innerHTML = ''; return; }
+		load.hidden = false;
+		$.get('game.php?page=search&mode=result&ajax=1', { type: $('#type').val(), search: q }, function (html) {
+			if (key !== last) return;
+			box.innerHTML = html;
+			load.hidden = true;
+		});
 	}
-	
-	if ($.inArray(event.keyCode, [
-		91, // WINDOWS
-		18, // ALT
-		20, // CAPS_LOCK
-		188, // COMMA
-		91, // COMMAND
-		91, // COMMAND_LEFT
-		93, // COMMAND_RIGHT
-		17, // CONTROL
-		40, // DOWN
-		35, // END
-		13, // ENTER
-		27, // ESCAPE
-		36, // HOME
-		45, // INSERT
-		37, // LEFT
-		93, // MENU
-		107, // NUMPAD_ADD
-		110, // NUMPAD_DECIMAL
-		111, // NUMPAD_DIVIDE
-		108, // NUMPAD_ENTER
-		106, // NUMPAD_MULTIPLY
-		109, // NUMPAD_SUBTRACT
-		34, // PAGE_DOWN
-		33, // PAGE_UP
-		190, // PERIOD
-		39, // RIGHT
-		16, // SHIFT
-		32, // SPACE
-		9, // TAB
-		38, // UP
-		91 // WINDOWS
-	]) !== -1) {
-		return;
-	}
-	
-	$('#loading').show();
-	$.get('game.php?page=search&mode=result&type='+$('#type').val()+'&search='+$('#searchtext').val()+'&ajax=1', function(data) {
-		$('#resulttable').remove();
-		$('content > table:not(.hack)').after(data);	
-		$('#loading').hide();
-	});
-}
-
-$(document).ready(function() {
-	$('#searchtext').on('keyup', instant);
-	$('#type').on('change', instant);
+	$('#searchtext').on('input', function () { clearTimeout(timer); timer = setTimeout(run, 300); });
+	$('#type').on('change', function () { run(true); });
+	form.addEventListener('submit', function (e) { e.preventDefault(); run(true); });
 });

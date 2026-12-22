@@ -1,8 +1,21 @@
 <?php
 
+/**
+ *  ultimateXnova
+ *
+ * Status of the shield in the top bar: hostile fleets on the way (attack, spying), friendly
+ * fleets arriving, and the player's own fleets in flight. Polled by scripts/game/attackAlert.js.
+ *
+ * @package ultimateXnova
+ * @licence MIT
+ * @link https://github.com/ultimateXnova/ultimateXnova
+ */
+
 class ShowAttackAlertPage extends AbstractGamePage
 {
     public static int $require_module = MODULE_ATTACK_ALERT;
+
+    private const HOSTILE = [1, 2, 6, 9, 10];
 
     public function __construct()
     {
@@ -11,47 +24,60 @@ class ShowAttackAlertPage extends AbstractGamePage
 
     public function show(): void
     {
-        global $USER;
+        global $USER, $LNG;
 
         $db = Database::get();
-
-        $sql = "SELECT
-        SUM(CASE WHEN fleet_mission IN (1,9) THEN 1 ELSE 0 END) AS attack,
-        SUM(CASE WHEN fleet_mission = 6 THEN 1 ELSE 0 END) AS spy
-        FROM %%FLEETS%%
-        WHERE
-        fleet_owner != :user_id
-        AND fleet_mess = 0
-        AND fleet_universe = :universe
-        AND fleet_target_owner = :user_id
-        AND hasCanceled = 0;";
-
-        $fleets = $db->selectSingle($sql, [
-            ':user_id'  => $USER['id'],
-            ':universe' => Universe::current(),
+        $rows = $db->select('SELECT f.fleet_mission, f.fleet_amount, f.fleet_start_time, f.fleet_end_galaxy, f.fleet_end_system,
+                f.fleet_end_planet, f.fleet_end_type, p.name AS target_name, u.username
+            FROM %%FLEETS%% f
+            LEFT JOIN %%PLANETS%% p ON p.id = f.fleet_end_id
+            LEFT JOIN %%USERS%% u ON u.id = f.fleet_owner
+            WHERE f.fleet_owner <> :me AND f.fleet_target_owner = :me2 AND f.fleet_mess = 0
+              AND f.fleet_universe = :uni AND f.hasCanceled = 0 AND f.fleet_start_time > :now
+            ORDER BY f.fleet_start_time ASC LIMIT 12;', [
+            ':me'  => $USER['id'],
+            ':me2' => $USER['id'],
+            ':uni' => Universe::current(),
+            ':now' => TIMESTAMP,
         ]);
 
-        $data = "noattack";
-        if ($fleets)
+        $attack = $spy = 0;
+        $incoming = [];
+        foreach ($rows as $row)
         {
-            if ($fleets['attack'] > 0
-                && $fleets['spy'] > 0)
+            $mission = (int) $row['fleet_mission'];
+            $hostile = in_array($mission, self::HOSTILE, true);
+            if ($mission === 6)
             {
-                $data = "spy";
+                $spy++;
             }
-            elseif ($fleets['attack'] > 0
-                && $fleets['spy'] == 0)
+            elseif ($hostile)
             {
-                $data = "attack";
+                $attack++;
             }
-            elseif ($fleets['spy'] > 0
-                && $fleets['attack'] == 0)
-            {
-                $data = "spy";
-            }
+            $incoming[] = [
+                'mission' => $LNG['type_mission_'.$mission] ?? (string) $mission,
+                'kind'    => $mission === 6 ? 'spy' : ($hostile ? 'attack' : 'friendly'),
+                'in'      => (int) $row['fleet_start_time'] - TIMESTAMP,
+                'coords'  => '['.$row['fleet_end_galaxy'].':'.$row['fleet_end_system'].':'.$row['fleet_end_planet'].']',
+                'target'  => (string) ($row['target_name'] ?? ''),
+                'moon'    => (int) $row['fleet_end_type'] === 3,
+                'from'    => (string) ($row['username'] ?? ''),
+                'ships'   => (int) $row['fleet_amount'],
+            ];
         }
 
-        $this->sendJSON($data);
-    }
+        $own = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE fleet_owner = :me AND fleet_universe = :uni;', [
+            ':me'  => $USER['id'],
+            ':uni' => Universe::current(),
+        ], 'c');
 
+        $this->sendJSON([
+            'state'    => $attack > 0 ? 'attack' : ($spy > 0 ? 'spy' : 'calm'),
+            'attack'   => $attack,
+            'spy'      => $spy,
+            'incoming' => $incoming,
+            'own'      => $own,
+        ]);
+    }
 }

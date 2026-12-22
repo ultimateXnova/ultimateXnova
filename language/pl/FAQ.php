@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -151,3 +151,49 @@ Pamiętaj, że w nazwach nie możesz używać znaków specjalnych.<br>
 BODY;
 
 // Translated into Polish by Sirgomo . All rights reversed (C) 2012
+
+// ---- translations added 2026-12 ----
+$LNG['questions'][1]['icon'] = 'bi-rocket-takeoff';
+$LNG['questions'][1][4]['title'] = 'Jak korzystać z widoku 3D?';
+$LNG['questions'][1][4]['body'] = '<p>Kliknij budynek, statek lub obronę, aby otworzyć jego panel. Przeciągnij, aby obrócić, przewiń, aby przybliżyć, kliknij dwukrotnie, aby zresetować. Tło 3D ustawisz w opcjach.</p>';
+$LNG['questions'][2]['icon'] = 'bi-graph-up-arrow';
+$LNG['questions'][2][5]['title'] = 'Gdzie zobaczę wszystkie planety naraz?';
+$LNG['questions'][2][5]['body'] = '<p>Imperium pokazuje produkcję, budynki, badania, statki i obronę wszystkich planet w jednym przeglądzie.</p>';
+$LNG['questions'][3]['category'] = 'Flota i walka';
+$LNG['questions'][3]['icon'] = 'bi-bullseye';
+$LNG['questions'][3][1]['title'] = 'Jak wysłać flotę?';
+$LNG['questions'][3][1]['body'] = '<p>Użyj menu Flota lub wyślij ją bezpośrednio z galaktyki. Wybierz statki, cel, misję i prędkość; czas lotu i paliwo zobaczysz wcześniej.</p>';
+$LNG['questions'][3][2]['title'] = 'Co oznacza „safe”?';
+$LNG['questions'][3][2]['body'] = '<p>Safe oznacza wyprowadzenie floty i surowców poza zasięg wroga, gdy jesteś offline, np. lotem stacjonującym, który później zawrócisz. Flota w locie nie może zostać zaatakowana na planecie.</p>';
+$LNG['questions'][3][3]['title'] = 'Co dzieje się z moją obroną w walce?';
+$LNG['questions'][3][3]['body'] = '<p>Część zniszczonej obrony odbudowuje się sama po bitwie. Rakiety międzyplanetarne niszczą obronę na stałe; antyrakiety chronią przed nimi.</p>';
+$LNG['questions'][3][4]['title'] = 'Jak powstaje księżyc?';
+$LNG['questions'][3][4]['body'] = '<p>Pole zniszczeń po bitwie może utworzyć księżyc. Każde 100 000 jednostek szczątków daje 1 % szansy, maksymalnie 20 %.</p>';
+$LNG['questions'][3][5]['title'] = 'Czym jest atak sojuszniczy?';
+$LNG['questions'][3][5]['body'] = '<p>Kilku graczy atakuje razem. Pierwszy wysyła atak i zaprasza kolejne floty przez „Związek”, które docierają w tym samym czasie.</p>';
+$LNG['questions'][3][6]['title'] = 'Jak zbierać pola zniszczeń?';
+$LNG['questions'][3][6]['body'] = '<p>Recyklery zbierają pola zniszczeń. Pola w pobliżu są widoczne w galaktyce.</p>';
+$LNG['questions'][4]['category'] = 'Sojusz i komunikacja';
+$LNG['questions'][4]['icon'] = 'bi-people';
+$LNG['questions'][4][1]['title'] = 'Jak założyć sojusz lub do niego dołączyć?';
+$LNG['questions'][4][1]['body'] = '<p>W zakładce Sojusz możesz założyć własny sojusz z tagiem i nazwą albo wyszukać istniejące sojusze i złożyć podanie.</p>';
+$LNG['questions'][4][2]['title'] = 'Gdzie jest chat?';
+$LNG['questions'][4][2]['body'] = '<p>Otwórz chat przyciskiem w prawym dolnym rogu. Jest wspólny dla wszystkich graczy twojego wszechświata.</p>';
+$LNG['questions'][4][3]['title'] = 'Jak zachować porządek w wiadomościach?';
+$LNG['questions'][4][3]['body'] = '<p>Wiadomości są posortowane w folderach, np. szpiegostwo, walka i gracze. Nieprzeczytane są liczone na górnym pasku, a kilka możesz usunąć naraz.</p>';
+$LNG['questions'][4][4]['title'] = 'Czym są boty?';
+$LNG['questions'][4][4]['body'] = '<p>Boty to gracze sterowani przez komputer. Budują, prowadzą badania i latają jak zwykli gracze, ożywiając wszechświat.</p>';
+$LNG['questions'][5]['category'] = 'Konto i bezpieczeństwo';
+$LNG['questions'][5]['icon'] = 'bi-shield-lock';
+$LNG['questions'][5][1]['title'] = 'Jak się zalogować?';
+$LNG['questions'][5][1]['body'] = '<p>Nazwą użytkownika lub adresem e-mail oraz hasłem. Jedno konto działa w każdym wszechświecie; przełączasz je w lewym górnym rogu.</p>';
+$LNG['questions'][5][2]['title'] = 'Zapomniałem hasła.';
+$LNG['questions'][5][2]['body'] = '<p>„Nie pamiętasz hasła?” na stronie startowej wyśle ci e-mailem link do ustawienia nowego hasła.</p>';
+$LNG['questions'][5][3]['title'] = 'Jak jeszcze lepiej chronić konto?';
+$LNG['questions'][5][3]['body'] = '<p>Włącz logowanie dwuskładnikowe w opcjach. Przy logowaniu otrzymasz wtedy dodatkowy kod e-mailem.</p>';
+$LNG['questions'][5][4]['title'] = 'Czym jest tryb wakacyjny?';
+$LNG['questions'][5][4]['body'] = '<p>W trybie wakacyjnym nikt nie może cię zaatakować, ale produkcja i budowa są wstrzymane. Włączysz go w opcjach.</p>';
+$LNG['questions'][5][5]['title'] = 'Czy mogę mieć kilka kont?';
+$LNG['questions'][5][5]['body'] = '<p>Nie, jedno konto na osobę. Szczegóły znajdziesz w regulaminie.</p>';
+$LNG['questions'][5][6]['title'] = 'Znalazłem błąd.';
+$LNG['questions'][5][6]['body'] = '<p>Strony błędów pokazują kod błędu i automatycznie zgłaszają go zespołowi. Możesz też napisać zgłoszenie w Pomocy technicznej.</p>';

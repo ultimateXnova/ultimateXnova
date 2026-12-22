@@ -21,9 +21,14 @@
 					secretQuestionAnswer: $('#secretQuestionAnswer').val(),
 					language: $('#language option:selected').val(),
 					rules: $('#rules').is(':checked') ? 1 : 0,
+					privacy: $('#privacy').is(':checked') ? 1 : 0,
 					referralID : $('#referralID').val(),
 					universe: $('#universe').val(),
 					g_recaptcha_response: recaptchaResponse,
+					// fields added by premium packages
+					extra: $('[data-register-extra]').map(function () {
+						return this.name + '=' + (this.type === 'checkbox' ? (this.checked ? 1 : 0) : encodeURIComponent(this.value));
+					}).get().join('&'),
 				},
 				success: function(data) {
 					var dataParsed = jQuery.parseJSON(data);
@@ -146,9 +151,14 @@
 			</div>
 		{/if}
 
+		{$register_extra nofilter}
 		<label class="ng-check ng-check-rules" for="rules">
 			<input type="checkbox" name="rules" id="rules" value="">
 			<span>{$register_rules_desc}</span>
+		</label>
+		<label class="ng-check ng-check-privacy" for="privacy">
+			<input type="checkbox" name="privacy" id="privacy" value="">
+			<span>{$register_privacy_desc}</span>
 		</label>
 
 		<button id="registerButton" type="submit" class="ng-btn ng-btn-primary w-100">{$LNG.buttonRegister}</button>

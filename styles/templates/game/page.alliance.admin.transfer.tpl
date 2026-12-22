@@ -1,18 +1,21 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<form action="game.php?page=alliance&amp;mode=admin&amp;action=transfer" method="post">
-<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="3">{$LNG.al_transfer_alliance}</th>
-	</tr>
-	<tr>
-		<td>{$LNG.al_transfer_to}:</td>
-		<td>{html_options name=newleader options=$transferUserList}</td>
-		<td><input type="submit" value="{$LNG.al_transfer_submit}"></td>
-	</tr>
-	<tr>
-		<th colspan="3"><a href="game.php?page=alliance&amp;mode=admin">{$LNG.al_back}</a></th>
-	</tr>
-</table>
-</form>
+<div class="ng-aa">
+{include file="page.alliance.admin.nav.tpl"}
+
+<section class="ng-ally-card ng-aa-danger">
+	<h2><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{$LNG.al_transfer_alliance}</h2>
+	{if $transferUserList}
+	<form action="game.php?page=alliance&amp;mode=admin&amp;action=transfer" method="post" class="ng-aa-grid">
+		<label class="is-wide"><span>{$LNG.al_transfer_to}</span>{html_options name=newleader options=$transferUserList}</label>
+		<div class="ng-aa-save is-wide">
+			<a class="ng-aa-btn is-ghost" href="game.php?page=alliance&amp;mode=admin">{$LNG.al_back}</a>
+			<button type="submit" class="ng-aa-btn is-danger" onclick="return confirm('{$LNG.al_transfer_submit|escape:'javascript'}?');"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{$LNG.al_transfer_submit}</button>
+		</div>
+	</form>
+	{else}
+	<p class="ng-aa-empty">{$LNG.aa_no_transfer}</p>
+	{/if}
+</section>
+</div>
 {/block}

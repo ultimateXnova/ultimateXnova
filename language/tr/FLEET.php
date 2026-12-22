@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -18,9 +18,9 @@
  */
 
 // Turkce'ye Ibrahim Senyer tarafindan cevirilmistir. Butun Haklari saklidir (C) 2013
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 // Translated into Turkish by Ibraihm Senyer . All rights reversed (C) 2013
-// 2Moons - Copyright (C) 2010-2012 Slaver
+// Copyright (C) 2010-2012 Slaver
 
 $LNG['and'] = 've';
 
@@ -220,3 +220,39 @@ $LNG['type_planet_3'] = 'Ay';
 
 $LNG['sys_transfer_mess_owner'] = $LNG['sys_tran_mess_owner'];
 $LNG['sys_transfer_mess_user'] = $LNG['sys_tran_mess_user'];
+
+// ---- translations added 2026-12 ----
+$LNG['sys_expe_found_ress_logbook_1'] = 'Birinci subayın seyir defterinden: Tüm boş alanı kullandık, ama bulduğumuz hammaddelerin hepsini yine de yanımıza alamadık.';
+$LNG['sys_expe_found_ress_logbook_2'] = 'Birinci subayın seyir defterinden: Keşke birkaç nakliye gemimiz daha olsaydı! Şimdi bir sürü hammaddeyi geride bırakmak zorundayız.';
+$LNG['sys_expe_found_ress_logbook_3'] = 'Birinci subayın seyir defterinden: Gerçekten ihtiyacımız olmayan her şeyi attık, ama bulunan tüm hammaddeler için yine de yeterli yer açamıyoruz.';
+$LNG['sys_expe_found_ress_logbook_4'] = 'Birinci subayın seyir defterinden: Kafeteryayı ve tüm dinlenme salonlarını depoya çevirdik, yine de bulduğumuz tüm hammaddeleri taşıyamıyoruz.';
+$LNG['sys_expe_found_ships_logbook_1'] = 'Makine subayının seyir defterinden: Yanımızda birkaç gemi daha getirseydik, bu güzelliklerden bazılarını almak kolay olurdu!';
+$LNG['sys_expe_found_ships_logbook_2'] = 'Makine subayının seyir defterinden: Ne yazık ki görevimizde keşfettiğimiz tüm gemileri geri getirecek kapasitemiz yoktu.';
+$LNG['sys_expe_found_ships_logbook_3'] = 'Makine subayının seyir defterinden: Maalesef bulunan tüm gemileri geri getirmek için yeterli kapasitemiz yok.';
+$LNG['sys_expe_depleted_not_1'] = 'İletişim subayının seyir defterinden: Evrenin bu bölümü henüz keşfedilmemiş gibi görünüyor.';
+$LNG['sys_expe_depleted_not_2'] = 'İletişim subayının seyir defterinden: Keşfedilmemiş bir sektörde seyahat eden ilk kişiler olmak harika bir duygu.';
+$LNG['sys_expe_depleted_min_1'] = 'İletişim subayının seyir defterinden: Galaksinin bu bölümüne daha önce hiçbir insan gelmemiş gibi görünüyor.';
+$LNG['sys_expe_depleted_min_2'] = 'İletişim subayının seyir defterinden: Eski uzay gemilerinin enkazını bulduk. Buraya ilk gelen biz değiliz.';
+$LNG['sys_expe_depleted_min_3'] = 'İletişim subayının seyir defterine ek: Başka bir keşif filosuyla neredeyse çarpışıyorduk. Burada başkalarının da olabileceğine inanmazdım.';
+$LNG['sys_expe_depleted_med_1'] = 'İletişim subayının seyir defterinden: Bölgede birden fazla keşif filosunun bulunduğuna dair kanıtlar bulduk. Eve dönüyoruz.';
+$LNG['sys_expe_depleted_med_2'] = 'İletişim subayının seyir defterinden: Bu sektördeki diğer bazı keşif filolarıyla dostane telsiz teması kurduk.';
+$LNG['sys_expe_depleted_med_3'] = 'İletişim subayının seyir defterinden: Görevin tamamlanmasını, aynı sektörde yol alan başka bir keşif filosunun mürettebatıyla kutladık. Onların da bildirecek yeni bir şeyi yok.';
+$LNG['sys_expe_depleted_max_1'] = 'İletişim subayının seyir defterinden: Tehlike hissetseydik, burada uçan diğer tüm keşif filolarıyla birlikte geri dönebilirdik.';
+$LNG['sys_expe_depleted_max_2'] = 'İletişim subayının seyir defterinden: Böyle devam ederse, bu trafiği yönetmek için seyir şamandıraları yerleştirmemiz gerekecek.';
+$LNG['sys_expe_depleted_max_3'] = 'İletişim subayının seyir defteri kaydı: Belki de bir keşif filosu daha göndermek yerine burada bir hediyelik eşya dükkânı açmak daha faydalı olurdu.';
+$LNG['sys_trade_mess_back'] = 'Ticaret filolarından biri başarısız olarak %s %s gezegenine geri dönüyor.';
+$LNG['type_mission_16'] = 'Ticaret';
+$LNG['type_mission_17'] = 'Transfer';
+$LNG['sys_report_support'] = 'destek';
+$LNG['sys_report_units'] = 'birim';
+$LNG['sys_spy_player'] = 'Oyuncu';
+$LNG['sys_spy_level'] = 'Seviye';
+$LNG['sys_spy_rank'] = 'Sıralama';
+$LNG['sys_spy_points'] = 'puan';
+$LNG['sys_spy_probes'] = 'Sondaların';
+$LNG['sys_spy_tech'] = 'Casusluk tekniği';
+$LNG['sys_spy_you'] = 'sen';
+$LNG['sys_spy_target'] = 'hedef';
+$LNG['sys_spy_by'] = 'Casusluk yapan';
+$LNG['sys_spy_probe_count'] = 'sonda';
+$LNG['sys_spy_kill_chance'] = 'Düşürülme şansı';

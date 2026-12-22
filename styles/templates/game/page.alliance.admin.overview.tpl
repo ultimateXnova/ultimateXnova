@@ -1,191 +1,127 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<table class="table table-gow table-sm fs-12 my-1">
-	<tr>
-		<th>{$LNG.al_manage_alliance}</th>
-	</tr>
-	<tr>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;action=permissions">{$LNG.al_manage_ranks}</a>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;action=members">{$LNG.al_manage_members}</a>
-		</td>
-	</tr>
-		{if $rights.diplomatic}
-	<tr>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacy">{$LNG.al_manage_diplo}</a>
-		</td>
-	</tr>
-	{/if}
-</table>
-<form action="game.php?page=alliance&mode=admin" method="post">
+<div class="ng-aa">
+{include file="page.alliance.admin.nav.tpl"}
+{if $aa_saved}<div class="ng-aa-flash" role="status"><i class="bi bi-check2-circle" aria-hidden="true"></i>{$LNG.aa_saved}</div>{/if}
+
+<form action="game.php?page=alliance&amp;mode=admin" method="post" class="ng-aa-form">
 <input type="hidden" name="textMode" value="{$textMode}">
 <input type="hidden" name="send" value="1">
-<table class="table table-gow table-sm fs-12 my-1">
-	<tr>
-		<th colspan="3">{$LNG.al_texts}</th>
-	</tr>
-	<tr>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;textMode=external">{$LNG.al_outside_text}</a></td>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;textMode=internal">{$LNG.al_inside_text}</a></td>
-		<td>
-			<a class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow w-100" href="game.php?page=alliance&amp;mode=admin&amp;textMode=apply">{$LNG.al_request_text}</a></td>
-	</tr>
-	<tr>
-		<td colspan="3">
-			<textarea class="tinymce bg-dark text-white w-100" name="text" id="text" cols="70" rows="15">{$text}</textarea>
-		</td>
-	</tr>
-	<tr>
-		<td colspan="3">
-			<input type="reset" value="{$LNG.al_circular_reset}">
-			<input type="submit" value="{$LNG.al_save}">
-		</td>
-	</tr>
-</table>
-<table class="table table-gow table-sm fs-12 my-1">
-	<tr>
-		<th colspan="2">{$LNG.al_manage_options}</th>
-	</tr>
-	<tr>
-		<td>{$LNG.al_tag}</td>
-		<td>
-			<input class="form-control bg-dark text-white p-1" type="text" name="ally_tag" value="{$ally_tag}" size="8" maxlength="8" required>
-		</td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_name}</td>
-		<td><input class="form-control bg-dark text-white p-1" type="text" name="ally_name" value="{$ally_name}" size="20" maxlength="30" required></td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_manage_founder_rank}</td>
-		<td><input class="form-control bg-dark text-white p-1" type="text" name="owner_range" value="{$ally_owner_range}" size="30"></td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_web_site}</td>
-		<td><input class="form-control bg-dark text-white p-1" type="text" name="web" value="{$ally_web}" size="70"></td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_manage_image}</td>
-		<td><input class="form-control bg-dark text-white p-1" type="text" name="image" value="{$ally_image}" size="70"></td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_view_stats}</td>
-		<td>{html_options name=stats options=$YesNoSelector selected=$ally_stats_data}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_view_diplo}</td>
-		<td>{html_options name=diplo options=$YesNoSelector selected=$ally_diplo_data}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_view_events}</td>
-		<td>
-			<select name="events[]" size="{$available_events|@count}" multiple>
-				{foreach $available_events as $id => $mission}
-					{foreach $ally_events as $selected_events}
-						{if $selected_events == $id}
-							{assign var=selected value=selected}
-							{break}
-						{else}
-							{assign var=selected value=''}
-						{/if}
-					{/foreach}
-					<option value="{$id}" {$selected}>{$mission}</option>
-				{/foreach}
-			</select>
-		</td>
-	</tr>
-	<tr>
-		<th colspan="2">{$LNG.al_manage_requests}</th>
-	</tr>
-	<tr>
-		<td>{$LNG.al_manage_requests}</td>
-		<td>{html_options name=request_notallow options=$RequestSelector selected=$ally_request_notallow}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.al_set_max_members}</th>
-				<td>{$ally_members} / <input type="number" min="1" name="ally_max_members" value="{$ally_max_members}"
-						size="8"></th>
-    </tr>
-	<tr>
-		<td>{$LNG.al_manage_request_min_points}</td>
-				<td><input type="number" min="0" name="request_min_points" value="{$ally_request_min_points}" size="30">
-				</td>
-	</tr>
-	<tr>
-		<td colspan="3">
-			<input type="reset" value="{$LNG.al_circular_reset}">
-			<input type="submit" value="{$LNG.al_save}">
-		</td>
-	</tr>
-</table>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-file-text" aria-hidden="true"></i>{$LNG.al_texts}</h2>
+	<div class="ng-aa-seg" role="tablist">
+		{foreach $aa_text_modes as $mk => $ml}
+		<a role="tab" href="game.php?page=alliance&amp;mode=admin&amp;textMode={$mk}"{if $textMode == $mk} class="is-active" aria-selected="true"{else} aria-selected="false"{/if}>{$ml}</a>
+		{/foreach}
+	</div>
+	<div class="ng-bb" data-bb>
+		<div class="ng-bb-bar" role="toolbar" aria-label="{$LNG.al_texts}">
+			<button type="button" data-bb-tag="b" title="{$LNG.aa_ed_b}" aria-label="{$LNG.aa_ed_b}"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="i" title="{$LNG.aa_ed_i}" aria-label="{$LNG.aa_ed_i}"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="u" title="{$LNG.aa_ed_u}" aria-label="{$LNG.aa_ed_u}"><i class="bi bi-type-underline" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="s" title="{$LNG.aa_ed_s}" aria-label="{$LNG.aa_ed_s}"><i class="bi bi-type-strikethrough" aria-hidden="true"></i></button>
+			<span class="ng-bb-sep"></span>
+			<button type="button" data-bb-tag="color" data-bb-ask="#c4b5fd" title="{$LNG.aa_ed_color}" aria-label="{$LNG.aa_ed_color}"><i class="bi bi-palette" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="quote" title="{$LNG.aa_ed_quote}" aria-label="{$LNG.aa_ed_quote}"><i class="bi bi-quote" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="list" data-bb-list title="{$LNG.aa_ed_list}" aria-label="{$LNG.aa_ed_list}"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+			<span class="ng-bb-sep"></span>
+			<button type="button" data-bb-tag="url" data-bb-ask="https://" title="{$LNG.aa_ed_url}" aria-label="{$LNG.aa_ed_url}"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+			<button type="button" data-bb-tag="img" data-bb-wrapask="https://" title="{$LNG.aa_ed_img}" aria-label="{$LNG.aa_ed_img}"><i class="bi bi-image" aria-hidden="true"></i></button>
+		</div>
+		<textarea name="text" id="text" rows="12" aria-label="{$aa_text_modes[$textMode]}">{$text nofilter}</textarea>
+	</div>
+</section>
+
+<section class="ng-ally-card">
+	<h2><i class="bi bi-gear" aria-hidden="true"></i>{$LNG.al_manage_options}</h2>
+	<div class="ng-aa-grid">
+		<label><span>{$LNG.al_tag}</span><input type="text" name="ally_tag" value="{$ally_tag}" maxlength="8" required></label>
+		<label><span>{$LNG.al_name}</span><input type="text" name="ally_name" value="{$ally_name}" maxlength="30" required></label>
+		<label><span>{$LNG.al_manage_founder_rank}</span><input type="text" name="owner_range" value="{$ally_owner_range}" maxlength="32"></label>
+		<label class="is-half"><span>{$LNG.al_web_site}</span><input type="url" name="web" value="{$ally_web}" placeholder="https://"></label>
+		<label class="is-half"><span>{$LNG.al_manage_image}</span><input type="url" name="image" value="{$ally_image}" placeholder="https://"></label>
+	</div>
+
+	<h3><i class="bi bi-shield" aria-hidden="true"></i>{$LNG.al_emblem}</h3>
+	<div class="ng-emblem-field" style="--emblem:{$emblem_colors[$emblem_now.1]}">
+		<div class="ng-emblem-pick">
+			<label class="is-none"><input type="radio" name="emblem" value=""{if $emblem_now.0 == ''} checked{/if}><span><i class="bi bi-slash-circle" aria-hidden="true"></i></span></label>
+			{foreach $emblem_motifs as $ek => $esvg}<label title="{$ek}"><input type="radio" name="emblem" value="{$ek}"{if $emblem_now.0 == $ek} checked{/if}><span>{$esvg nofilter}</span></label>{/foreach}
+		</div>
+		<div class="ng-emblem-colors">
+			{foreach $emblem_colors as $ck => $chex}<label style="--c:{$chex}" title="{$ck}"><input type="radio" name="emblem_color" value="{$ck}"{if $emblem_now.1 == $ck} checked{/if} onchange="this.closest('.ng-emblem-field').style.setProperty('--emblem', '{$chex}')"><span></span></label>{/foreach}
+		</div>
+	</div>
+
+	<h3><i class="bi bi-person-plus" aria-hidden="true"></i>{$LNG.al_manage_requests}</h3>
+	<div class="ng-aa-grid">
+		<label><span>{$LNG.al_manage_requests}</span>{html_options name=request_notallow options=$RequestSelector selected=$ally_request_notallow}</label>
+		<label><span>{$LNG.al_set_max_members}</span><span class="ng-aa-inline"><em>{$ally_members} /</em><input type="number" min="{$ally_members}" name="ally_max_members" value="{$ally_max_members}"></span></label>
+		<label><span>{$LNG.al_manage_request_min_points}</span><input type="number" min="0" name="request_min_points" value="{$ally_request_min_points}"></label>
+	</div>
+
+	<h3><i class="bi bi-eye" aria-hidden="true"></i>{$LNG.aa_visibility}</h3>
+	<div class="ng-aa-grid">
+		<label class="is-half"><span>{$LNG.al_view_stats}</span>{html_options name=stats options=$YesNoSelector selected=$ally_stats_data}</label>
+		<label class="is-half"><span>{$LNG.al_view_diplo}</span>{html_options name=diplo options=$YesNoSelector selected=$ally_diplo_data}</label>
+	</div>
+	<fieldset class="ng-aa-events">
+		<legend>{$LNG.al_view_events}</legend>
+		{foreach $available_events as $eid => $mission}
+		<label><input type="checkbox" name="events[]" value="{$eid}"{if isset($aa_events_sel[$eid])} checked{/if}><span>{$mission}</span></label>
+		{/foreach}
+	</fieldset>
+</section>
+
+<div class="ng-aa-save">
+	<button type="reset" class="ng-aa-btn is-ghost"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{$LNG.al_circular_reset}</button>
+	<button type="submit" class="ng-aa-btn"><i class="bi bi-check2" aria-hidden="true"></i>{$LNG.al_save}</button>
+</div>
 </form>
+
 {if $AllianceOwner}
-<table class="table table-gow table-sm fs-12 my-1">
-	<tr>
-		<th>{$LNG.al_disolve_alliance}</th>
-	</tr>
-	<tr>
-		<td>
-			<form action="game.php?page=alliance&amp;mode=admin&amp;action=close" method="post">
-				<input class="btn btn-block btn-danger text-white fs-12 p-1 fw-bold w-100" type="submit" value="{$LNG.al_continue}" onclick="return confirm('{$LNG.al_close_ally}');">
-			</form>
-	</td>
-	</tr>
-</table>
-<table class="table table-gow table-sm fs-12 my-1">
-	<tr>
-		<th>{$LNG.al_transfer_alliance}</th>
-	</tr>
-	<tr>
-		<td>
-			<form action="game.php?page=alliance&amp;mode=admin&amp;action=transfer" method="post">
-				<input class="btn btn-block btn-primary text-white fs-12 p-1 fw-bold w-100" type="submit" value="{$LNG.al_continue}">
-			</form>
-		</td>
-	</tr>
-</table>
+<section class="ng-ally-card ng-aa-danger">
+	<h2><i class="bi bi-exclamation-octagon" aria-hidden="true"></i>{$LNG.aa_danger}</h2>
+	<div class="ng-aa-danger-row">
+		<div><b>{$LNG.al_transfer_alliance}</b></div>
+		<a class="ng-aa-btn is-ghost" href="game.php?page=alliance&amp;mode=admin&amp;action=transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{$LNG.al_continue}</a>
+	</div>
+	<div class="ng-aa-danger-row">
+		<div><b>{$LNG.al_disolve_alliance}</b></div>
+		<form action="game.php?page=alliance&amp;mode=admin&amp;action=close" method="post">
+			<button type="submit" class="ng-aa-btn is-danger" onclick="return confirm('{$LNG.al_close_ally|escape:'javascript'}');"><i class="bi bi-trash3" aria-hidden="true"></i>{$LNG.al_continue}</button>
+		</form>
+	</div>
+</section>
 {/if}
-{/block}
-{block name="script" append}
-<script type="text/javascript" src="scripts/base/tinymce/tiny_mce_gzip.js"></script>
-<script type="text/javascript">
-$(function() {
-	tinyMCE_GZ.init({
-		plugins : 'bbcode,fullscreen',
-		themes : 'advanced',
-		languages : '{$lang}',
-		disk_cache : true,
-		debug : false
-	}, function() {
-		tinyMCE.init({
-			language : '{$lang}',
-			script_url : 'scripts/base/tinymce/tiny_mce.js',
-			theme : "advanced",
-			mode : "textareas",
-			plugins : "bbcode,fullscreen",
-			theme_advanced_buttons1 : "bold,italic,underline,undo,redo,link,unlink,image,forecolor,styleselect,removeformat,cleanup,code,fullscreen",
-			theme_advanced_buttons2 : "",
-			theme_advanced_buttons3 : "",
-			theme_advanced_toolbar_location : "bottom",
-			theme_advanced_toolbar_align : "center",
-			theme_advanced_styles : "Code=codeStyle;Quote=quoteStyle",
-			content_css : "{$dpath}formate.css",
-			entity_encoding : "raw",
-			add_unload_trigger : false,
-			remove_linebreaks : false,
-			fullscreen_new_window : false,
-			fullscreen_settings : {
-				theme_advanced_path_location : "top"
-			}
+</div>
+<script>
+// small BBCode helper of our own: wraps the selection in the tag of the button
+(function () {
+	document.querySelectorAll('[data-bb]').forEach(function (box) {
+		var area = box.querySelector('textarea');
+		box.querySelectorAll('[data-bb-tag]').forEach(function (b) {
+			b.addEventListener('click', function () {
+				var tag = b.dataset.bbTag, s = area.selectionStart, e = area.selectionEnd, sel = area.value.slice(s, e), open = '[' + tag + ']', close = '[/' + tag + ']';
+				if (b.hasAttribute('data-bb-ask')) {
+					var v = window.prompt(b.title, b.dataset.bbAsk);
+					if (v === null || v === '' || v === b.dataset.bbAsk) return;
+					open = '[' + tag + '=' + v.replace(/[\[\]]/g, '') + ']';
+					if (!sel) sel = v;
+				} else if (b.hasAttribute('data-bb-wrapask') && !sel) {
+					var u = window.prompt(b.title, b.dataset.bbWrapask);
+					if (!u || u === b.dataset.bbWrapask) return;
+					sel = u.replace(/[\[\]]/g, '');
+				} else if (b.hasAttribute('data-bb-list')) {
+					sel = (sel || ' ').split('\n').map(function (l) { return '[*]' + l; }).join('\n');
+					open = '[list]\n'; close = '\n[/list]';
+				}
+				area.setRangeText(open + sel + close, s, e, 'end');
+				area.focus();
+			});
 		});
 	});
-});
+})();
 </script>
 {/block}

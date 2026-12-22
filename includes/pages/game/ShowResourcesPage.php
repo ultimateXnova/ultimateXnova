@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -68,12 +68,18 @@ class ShowResourcesPage extends AbstractGamePage
         }
 
         $this->save();
-        $this->redirectTo('game.php?page=resources');
+        $this->redirectTo('game.php?page=resources&embed=1');
     }
 
     public function show(): void
     {
         global $LNG, $PRODGRID, $RESOURCE, $RESLIST, $USER, $PLANET;
+
+        // the settings live in a tab of the buildings page now
+        if (!HTTP::_GP('embed', 0))
+        {
+            $this->redirectTo('game.php?page=buildings#res');
+        }
 
         $config = Config::get();
 
@@ -245,6 +251,7 @@ class ShowResourcesPage extends AbstractGamePage
             'dailyProduction'  => $daily_production,
             'weeklyProduction' => $weekly_production,
             'storage'          => $storage,
+            'ngRes'            => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy'],
         ]);
 
         $this->display('page.resources.default.tpl');

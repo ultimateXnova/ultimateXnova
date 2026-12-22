@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -19,6 +19,51 @@
 
 class PlayerUtil
 {
+    /** Names the game gave a planet on its own, in every language; such a planet was never renamed. */
+    public const DEFAULT_PLANET_NAMES = [
+        'Hauptplanet', 'Main Planet', 'Principal', 'Planeta inicial', 'Planeta principal', 'Planète mère', 'Pianeta principale',
+        'Planeta domowa', 'Ana Gezegen', 'Главная планета', 'Планета', '主星球', 'الكوكب الرئيسي', 'Planet',
+        'Kolonie', 'Colony', 'Colonia', 'Colonie', 'Colónia', 'Kolonia', 'Koloni', 'Колония', '殖民地', 'مستعمرة',
+    ];
+
+    private const NAME_START = ['Ka', 'Ve', 'Zor', 'Tha', 'Ny', 'Or', 'Qua', 'Sel', 'Dra', 'Ix', 'Lu', 'Mor', 'Cy', 'Ae', 'Bri',
+        'Eri', 'Ty', 'Vor', 'Xa', 'Ul', 'Kes', 'Pha', 'Ri', 'So', 'Te', 'Ga', 'Hy', 'Ja', 'No', 'Ze', 'Al', 'Ar', 'Ce', 'Di', 'Fe', 'Il', 'Ma', 'Pe', 'Sy', 'Va'];
+    private const NAME_MID = ['', '', 'ra', 'no', 'li', 'te', 'va', 'ri', 'do', 'sa', 'ku', 'me', 'ly', 'ta', 'vi', 'ne', 'ro', 'ga', 'phi', 'to'];
+    private const NAME_END = ['n', 'x', 'th', 'ra', 'on', 'is', 'ar', 'ea', 'um', 'os', 'ia', 'ex', 'or', 'ys', 'an', 'el', 'ix', 'us', 'ae', 'ion', 'eth', 'ara', 'ond', 'ira'];
+    private const NAME_ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    private const NAME_TAG = ['Prime', 'Minor', 'Major', 'Nova', 'Alpha', 'Beta', 'Gamma', 'Secundus'];
+
+    public static function isDefaultPlanetName(string $name): bool
+    {
+        return in_array(trim($name), self::DEFAULT_PLANET_NAMES, true);
+    }
+
+    /** A made-up planet name, always the same for the same seed and at most 20 characters long. */
+    public static function randomPlanetName(?int $seed = null): string
+    {
+        $state = crc32((string) ($seed ?? random_int(1, PHP_INT_MAX))) & 0x7fffffff;
+        $pick = static function (array $list) use (&$state) {
+            $state = ($state * 1103515245 + 12345) & 0x7fffffff;
+            return $list[($state >> 8) % count($list)];
+        };
+
+        $head = $pick(self::NAME_START).$pick(self::NAME_MID);
+        $tail = $pick(self::NAME_END);
+        if (strlen($tail) > 1 && strpbrk(substr($head, -1), 'aeiouy') !== false && strpbrk($tail[0], 'aeiouy') !== false) {
+            $tail = substr($tail, 1);
+        }
+        $base = strlen($head.$tail) < 5 ? $head.$pick(self::NAME_MID).$pick(['n', 'ra', 'x', 'th', 'on']) : $head.$tail;
+        $base = ucfirst(strtolower($base));
+        $style = $pick([0, 0, 0, 0, 0, 1, 1, 2, 2, 3]);
+        $name = match ($style) {
+            1 => $base.' '.$pick(self::NAME_ROMAN),
+            2 => $base.' '.$pick(self::NAME_TAG),
+            3 => $base.'-'.$pick([2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 17, 23, 42]),
+            default => $base,
+        };
+
+        return mb_substr($name, 0, 20);
+    }
     public static function cryptPassword(string $password): string
     {
         $result = password_hash($password, PASSWORD_BCRYPT, ['cost' => 13]);
@@ -236,6 +281,7 @@ class PlayerUtil
         $db->insert($sql, $params);
 
         $user_id = $db->lastInsertId();
+        Accounts::link((int) $user_id);
         $planet_id = self::createPlanet($galaxy, $system, $position, $universe, $user_id, $name, true, $authlevel);
 
         $currentUserAmount = $config->users_amount + 1;
@@ -333,6 +379,9 @@ class PlayerUtil
             $parent['user_secret_question_answer'],
             (int) $parent_id
         );
+        $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [
+            ':v' => (int) ($parent['email_verified'] ?? 0), ':id' => $user_id,
+        ]);
 
         return (int) $user_id;
     }
@@ -613,7 +662,7 @@ class PlayerUtil
 
         if (empty($name))
         {
-            $name = $isHome ? $LNG['fcm_mainplanet'] : $LNG['fcp_colony'];
+            $name = self::randomPlanetName(crc32($universe.':'.$galaxy.':'.$system.':'.$position.':'.microtime()));
         }
 
         $params = [
@@ -765,6 +814,28 @@ class PlayerUtil
         return $id_moon;
     }
 
+    /** Ends a ban and removes its public entry */
+    public static function liftBan(int $user_id): void
+    {
+        $db = Database::get();
+        $db->delete('DELETE b FROM %%BANNED%% b INNER JOIN %%USERS%% u ON u.username = b.who AND u.universe = b.universe WHERE u.id = :id;', [':id' => $user_id]);
+        $db->update('UPDATE %%USERS%% SET bana = 0, banaday = 0 WHERE id = :id;', [':id' => $user_id]);
+    }
+
+    /** Vacation mode with everything that belongs to it: stopped production, and full production afterwards */
+    public static function setVacation(int $user_id, bool $on, int $until = 0): void
+    {
+        $db = Database::get();
+        $db->update('UPDATE %%USERS%% SET vacation_mode = :v, vacation_until = :t WHERE id = :id;', [
+            ':v' => $on ? 1 : 0, ':t' => $on ? $until : 0, ':id' => $user_id,
+        ]);
+        $level = $on ? 0 : 10;
+        $sql = 'UPDATE %%PLANETS%% SET metal_mine_percent = :l, crystal_mine_percent = :l, deuterium_synthesizer_percent = :l,
+            solar_plant_percent = :l, fusion_plant_percent = :l, solar_satellite_percent = :l, energy_used = :l, energy = :l, eco_hash = \'\'';
+        $sql .= $on ? ', metal_perhour = 0, crystal_perhour = 0, deuterium_perhour = 0' : ', last_update = '.TIMESTAMP;
+        $db->update($sql.' WHERE id_owner = :id;', [':l' => (string) $level, ':id' => $user_id]);
+    }
+
     public static function deletePlayer(int $user_id): bool
     {
         if (ROOT_USER == $user_id)
@@ -805,11 +876,11 @@ class PlayerUtil
                 $db->delete($sql, [
                     ':alliance_id' => $user_data['ally_id'],
                 ]);
+                Modules::fire('alliance.deleted', (int) $user_data['ally_id']);
 
                 $sql = 'DELETE FROM %%ALLIANCE_POINTS%% WHERE id_owner = :alliance_id;';
                 $db->delete($sql, [
                     ':alliance_id' => $user_data['ally_id'],
-                    ':type'        => 2,
                 ]);
 
                 $sql = 'UPDATE %%USER_POINTS%% SET id_ally = :resetId WHERE id_ally = :alliance_id;';

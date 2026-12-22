@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -97,7 +97,30 @@ class ShowFleetDealerPage extends AbstractGamePage
             ]]);
         }
 
+        // one card per tradeable ship: what the player owns and what one ship pays out after the fee
+        $keep = 1 - Config::get()->trade_charge / 100;
+        $ships = [];
+        foreach ($cost as $c_ship_id => $info)
+        {
+            $pay = [];
+            foreach ([901, 902, 903, 921] as $res_id)
+            {
+                $value = (float) ($info[2][$res_id] ?? 0) * $keep;
+                if ($value > 0) { $pay[$res_id] = $value; }
+            }
+            if ((int) $info[0] < 1) { continue; } // only ships the player actually has
+            $ships[] = [
+                'id'   => (int) $c_ship_id,
+                'name' => $info[1],
+                'have' => (int) $info[0],
+                'img'  => template::elementImage($c_ship_id),
+                'pay'  => $pay,
+            ];
+        }
+
         $this->assign([
+            'ft_ships'   => $ships,
+            'ft_res'     => [901 => ['metal', $LNG['tech'][901]], 902 => ['crystal', $LNG['tech'][902]], 903 => ['deuterium', $LNG['tech'][903]], 921 => ['darkmatter', $LNG['tech'][921]]],
             'ship_ids'   => $allowed_ship_ids,
             'cost_infos' => $cost,
             'charge'     => Config::get()->trade_charge,

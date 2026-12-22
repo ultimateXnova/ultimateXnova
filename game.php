@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -31,7 +31,7 @@ $mode = HTTP::_GP('mode', 'show');
 $page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
 $page_class = 'Show'.ucwords($page).'Page';
 
-$path = 'includes/pages/game/'.$page_class.'.php';
+$path = Modules::pagePath('game', $page_class) ?? 'includes/pages/game/'.$page_class.'.php';
 
 if (!file_exists($path))
 {
@@ -62,5 +62,27 @@ if (!is_callable([$page_obj, $mode]))
     }
     $mode = $page_props['default_controller'];
 }
+
+// Bots play on ordinary page views too (no cronjob needed); runs after the page is sent
+register_shutdown_function(function () {
+    if (!AJAX_REQUEST)
+    {
+        // player activity for the admin statistics (bots are left out)
+        global $USER;
+        if (!empty($USER['id']) && empty($USER['is_bot']))
+        {
+            require_once 'includes/classes/AnalyticsService.php';
+            AnalyticsService::trackActive((int) $USER['id'], (int) $USER['universe']);
+        }
+        // scheduled database backup, if due (no cronjob needed)
+        require_once 'includes/classes/BackupService.php';
+        BackupService::maybeRun();
+        // push notifications (attacks, messages, finished jobs), at most once a minute
+        require_once 'includes/classes/PushService.php';
+        PushService::maybeScan();
+        // background work of premium packages (bots, newsletter, …)
+        Modules::fire('tick');
+    }
+});
 
 $page_obj->{$mode}();

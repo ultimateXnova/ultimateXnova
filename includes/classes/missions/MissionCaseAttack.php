@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -191,6 +191,9 @@ class MissionCaseAttack extends MissionFunctions implements Mission
 
         $fleet_into_debris = $config->debris_percentage_fleet;
         $def_into_debris = $config->debris_percentage_defense;
+
+        require_once 'includes/classes/missions/functions/reportParties.php';
+        $parties = reportParties($fleet_attack, $fleet_defend, $target_planet);
 
         $combat_result = calculateAttack($fleet_attack, $fleet_defend, $fleet_into_debris, $def_into_debris);
 
@@ -496,6 +499,23 @@ class MissionCaseAttack extends MissionFunctions implements Mission
                     $LNG['tech'][902],
                     pretty_number($debris[902])
                 );
+                // who fought, right under the title
+                $message = preg_replace('~</tr>~', '</tr>'.reportPartiesRows($parties, $LNG), $message, 1);
+
+                $message .= CommandCenter::payload([
+                    'k'      => 'battle',
+                    'role'   => $i === 0 ? 'att' : 'def',
+                    'won'    => (string) $combat_result['won'],
+                    'rid'    => $report_id,
+                    'g'      => (int) $this->_fleet['fleet_end_galaxy'], 's' => (int) $this->_fleet['fleet_end_system'], 'p' => (int) $this->_fleet['fleet_end_planet'], 't' => (int) $this->_fleet['fleet_end_type'],
+                    'lost'   => ['a' => (int) $combat_result['unitLost']['attacker'], 'd' => (int) $combat_result['unitLost']['defender']],
+                    'loot'   => [901 => (int) $steal_resource[901], 902 => (int) $steal_resource[902], 903 => (int) $steal_resource[903]],
+                    'debris' => [901 => (int) $debris[901], 902 => (int) $debris[902]],
+                    'fg'     => (int) $this->_fleet['fleet_start_galaxy'], 'fs' => (int) $this->_fleet['fleet_start_system'], 'fp' => (int) $this->_fleet['fleet_start_planet'],
+                    'att'    => array_values($user_attack),
+                    'def'    => array_values($user_defend),
+                    'who'    => $parties,
+                ]);
 
                 PlayerUtil::sendMessage(
                     $userID,
@@ -604,6 +624,17 @@ class MissionCaseAttack extends MissionFunctions implements Mission
             ':lostUnits'      => $combat_result['unitLost']['defender'],
             ':destroyedUnits' => $combat_result['unitLost']['attacker'],
         ]);
+
+        // packages may react to the fight (bots write a few words)
+        Modules::fire('battle.after',
+            $user_attack,
+            $user_defend,
+            (string) $combat_result['won'],
+            (float) array_sum($steal_resource),
+            '['.$this->_fleet['fleet_end_galaxy'].':'.$this->_fleet['fleet_end_system'].':'.$this->_fleet['fleet_end_planet'].']',
+            (int) $this->_fleet['fleet_start_time'],
+            (int) $this->_fleet['fleet_universe']
+        );
 
         $this->setState(FLEET_RETURN);
         $this->SaveFleet();

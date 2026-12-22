@@ -1,52 +1,27 @@
 {block name="title" prepend}{$LNG.ti_read} - {$LNG.lm_support}{/block}
 {block name="content"}
-<form action="game.php?page=ticket&mode=send" method="post" id="form">
-<input type="hidden" name="id" value="{$ticket_id}">
-<table class="table table-gow">
-	{foreach $answer_list as $answer_id => $answer_row}
-	{if $answer_row@first}
-	<tr>
-		<th colspan="2">
-			<span class="color-blue fs-14">{$LNG.ti_read}:{$answer_row.subject}</span>
-		</th>
-	</tr>
-	{/if}
-	<tr>
-		<td colspan="2">
-			<span class="fs-14 color-blue fw-bold">
-				{$LNG.ti_msgtime} {$answer_row.time} {$LNG.ti_from} {$answer_row.owner_name}
-			</span>
-			<br>
-			{if $answer_row@first}
-			<span class="fs-14 color-blue fw-bold">
-				{$LNG.ti_category}: {$category_list[$answer_row.category_id]}
-			</span>
-			<br>
-			{/if}
-			<hr>
-			<p class="fs-14 text-white" style="word-break: break-word;overflow-wrap: break-word;white-space: normal;">
-				{$answer_row.message}
-			</p>
-		</td>
-	</tr>
-	{/foreach}
+<div class="ng-aa">
+	<header class="ng-aa-head">
+		<a class="ng-aa-back" href="game.php?page=ticket"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>{$LNG.lm_support}</span></a>
+		{foreach $answer_list as $a}{if $a@first}<h1><i class="bi bi-life-preserver" aria-hidden="true"></i>{$a.subject}</h1><span class="ng-aa-chip">{$category_list[$a.category_id]}</span>{/if}{/foreach}
+	</header>
+	<section class="ng-ally-card">
+		<ol class="ng-ti-thread">
+			{foreach $answer_list as $answer_id => $a}
+			<li>
+				<header><b>{$a.owner_name}</b><time>{$a.time}</time></header>
+				<div class="ng-ti-msg">{$a.message}</div>
+			</li>
+			{/foreach}
+		</ol>
+	</section>
 	{if $status < 2}
-	<tr>
-		<th colspan="2">{$LNG.ti_answer}</th>
-	</tr>
-	<tr>
-		<td style="width:30%"><label for="message">{$LNG.ti_message}</label></td>
-		<td style="width:70%"><textarea class="validate[required] form-control bg-dark text-white" id="message" name="message" rows="60" cols="8" style="height:100px;resize:none;"></textarea></td>
-	</tr>
-	<tr>
-		<td colspan="2"><input class="btn btn-primary text-white btn-block w-100 p-0 m-0" type="submit" value="{$LNG.ti_submit}"></td>
-	</tr>
+	<form action="game.php?page=ticket&amp;mode=send" method="post" id="form" class="ng-ally-card">
+		<input type="hidden" name="id" value="{$ticket_id}">
+		<h2><i class="bi bi-reply" aria-hidden="true"></i>{$LNG.ti_answer}</h2>
+		<textarea id="message" name="message" rows="5" required aria-label="{$LNG.ti_message}"></textarea>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-send" aria-hidden="true"></i>{$LNG.ti_submit}</button></div>
+	</form>
 	{/if}
-</table>
-</form>
-<script>
-$(document).ready(function() {
-	$("#form").validationEngine('attach');
-});
-</script>
+</div>
 {/block}

@@ -1,105 +1,50 @@
 {block name="title" prepend}{$LNG.lm_playercard}{/block}
 {block name="content"}
-<table style="width:95%" class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="3">{$LNG.pl_overview}</th>
-		</tr>
-	<tr>
-		<td style="width:40%">{$LNG.pl_name}</td>
-		<td colspan="2">{$name}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_homeplanet}</td>
-		<td colspan="2">{$homeplanet} <a href="#" onclick="parent.location = 'game.php?page=galaxy&amp;galaxy={$galaxy}&amp;system={$system}';return false;">[{$galaxy}:{$system}:{$planet}]</a></td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_ally}</td>
-		<td colspan="2">{if $allyname}<a href="#" onclick="parent.location = 'game.php?page=alliance&amp;mode=info&amp;id={$allyid}';return false;">{$allyname}</a>{else}-{/if}</td>
-	</tr>
-	<tr>
-		<th>&nbsp;</th>
-		<th>{$LNG.pl_points}</th>
-		<th>{$LNG.pl_range}</th>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_builds}</td>
-		<td>{$build_points}</td>
-		<td>{$build_rank}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_tech}</td>
-		<td>{$tech_points}</td>
-		<td>{$tech_rank}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_fleet}</td>
-		<td>{$fleet_points}</td>
-		<td>{$fleet_rank}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_def}</td>
-		<td>{$defs_points}</td>
-		<td>{$defs_rank}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_total}</td>
-		<td>{$total_points}</td>
-		<td>{$total_rank}</td>
-	</tr>
-	<tr>
-		<th colspan="3">{$LNG.pl_fightstats}</th>
-	</tr>
-	<tr>
-		<td>&nbsp;</td>
-		<td>{$LNG.pl_fights}</td>
-		<td>{$LNG.pl_fprocent}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_fightwon}</td>
-		<td>{$wons}</td>
-		<td>{$siegprozent} %</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_fightdraw}</td>
-		<td>{$draws}</td>
-		<td>{$drawsprozent} %</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_fightlose}</td>
-		<td>{$loos}</td>
-		<td>{$loosprozent} %</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_totalfight}</td>
-		<td>{$totalfights}</td>
-		<td>100 %</td>
-	</tr>
-	<tr>
-		<th colspan="3">{$playerdestory}:</th>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_unitsshot}</td>
-		<td colspan="2">{$desunits}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_unitslose}</td>
-		<td colspan="2">{$lostunits}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_dermetal}</td>
-		<td colspan="2">{$kbmetal}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.pl_dercrystal}</td>
-		<td colspan="2">{$kbcrystal}</td>
-	</tr>
-{if $id != $yourid}
-	<tr>
-		<th colspan="3">{$LNG.pl_etc}</th>
-	</tr>
-	<tr>
-		<td><a href="#" onclick="return Dialog.Buddy({$id})">{$LNG.pl_buddy}</a></td><td colspan="2"><a href="#" onclick="return Dialog.PM({$id});" title="{$LNG.pl_message}">{$LNG.pl_message}</a></td>
-	</tr>
-{/if}
-</table>
+<div class="ng-aa ng-pc">
+	<header class="ng-pc-hero">
+		<div class="ng-pc-avatar" aria-hidden="true">{$name|truncate:1:''|upper}</div>
+		<div class="ng-pc-who">
+			<h1>{$name}</h1>
+			<p>
+				<span><i class="bi bi-globe2" aria-hidden="true"></i>{$homeplanet} <a href="#" onclick="parent.location = 'game.php?page=galaxy&amp;galaxy={$galaxy}&amp;system={$system}';return false;">[{$galaxy}:{$system}:{$planet}]</a></span>
+				<span><i class="bi bi-shield" aria-hidden="true"></i>{if $allyname}<a href="#" onclick="parent.location = 'game.php?page=alliance&amp;mode=info&amp;id={$allyid}';return false;">{$allyname}</a>{else}–{/if}</span>
+			</p>
+		</div>
+		{if $id != $yourid}
+		<div class="ng-pc-acts">
+			<a class="ng-aa-btn" href="#" onclick="return Dialog.PM({$id}, '', '', '{$name|escape:'javascript'}');"><i class="bi bi-chat-dots" aria-hidden="true"></i>{$LNG.pl_message}</a>
+			<a class="ng-aa-btn is-ghost" href="#" onclick="return Dialog.Buddy({$id})"><i class="bi bi-person-plus" aria-hidden="true"></i>{$LNG.pl_buddy}</a>
+		</div>
+		{/if}
+	</header>
+
+	<section class="ng-ally-card">
+		<h2><i class="bi bi-bar-chart" aria-hidden="true"></i>{$LNG.pl_points}</h2>
+		<div class="ng-pc-tiles">
+			<div><span>{$LNG.pl_builds}</span><b>{$build_points}</b><em>#{$build_rank}</em></div>
+			<div><span>{$LNG.pl_tech}</span><b>{$tech_points}</b><em>#{$tech_rank}</em></div>
+			<div><span>{$LNG.pl_fleet}</span><b>{$fleet_points}</b><em>#{$fleet_rank}</em></div>
+			<div><span>{$LNG.pl_def}</span><b>{$defs_points}</b><em>#{$defs_rank}</em></div>
+			<div class="is-total"><span>{$LNG.pl_total}</span><b>{$total_points}</b><em>#{$total_rank}</em></div>
+		</div>
+	</section>
+
+	<section class="ng-ally-card">
+		<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$totalfights} {$LNG.pl_fights}</small></h2>
+		<div class="ng-pc-bar" role="img" aria-label="{$LNG.pl_fightwon} {$siegprozent} %, {$LNG.pl_fightdraw} {$drawsprozent} %, {$LNG.pl_fightlose} {$loosprozent} %">
+			<i class="is-won" style="width:{$siegprozent}%"></i><i class="is-draw" style="width:{$drawsprozent}%"></i><i class="is-lost" style="width:{$loosprozent}%"></i>
+		</div>
+		<div class="ng-pc-legend">
+			<span class="is-won"><b>{$wons}</b> {$LNG.pl_fightwon} · {$siegprozent} %</span>
+			<span class="is-draw"><b>{$draws}</b> {$LNG.pl_fightdraw} · {$drawsprozent} %</span>
+			<span class="is-lost"><b>{$loos}</b> {$LNG.pl_fightlose} · {$loosprozent} %</span>
+		</div>
+		<div class="ng-aa-facts ng-pc-facts">
+			<div><span>{$LNG.pl_unitsshot}</span><b>{$desunits}</b></div>
+			<div><span>{$LNG.pl_unitslose}</span><b>{$lostunits}</b></div>
+			<div><span>{$LNG.pl_dermetal}</span><b>{$kbmetal}</b></div>
+			<div><span>{$LNG.pl_dercrystal}</span><b>{$kbcrystal}</b></div>
+		</div>
+	</section>
+</div>
 {/block}

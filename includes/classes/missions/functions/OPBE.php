@@ -240,7 +240,7 @@ function roundInfo(BattleReport $report, $attackers, $defenders, PlayerGroup $at
 
 /**
  * updatePlayers()
- * Update players array as default 2moons require.
+ * Update players array as the default requires.
  * OPBE keep the internal array data full to decrease memory size, so a PlayerGroup object don't have data about
  * empty users(an user is empty when fleets are empty and fleet is empty when the ships count is zero)
  * Instead, the old system require to have also array of zero: to update the array of users, after a round, we must iterate them

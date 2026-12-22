@@ -1,11 +1,15 @@
 //topnav.js
-//RealTimeRessisanzeige for 2Moons
+//RealTimeRessisanzeige for ultimateXnova
 // @version 1.0
 // @copyright 2010 by ShadoX
 
+// one running ticker per resource: a page swapped by ajaxnav starts it again with fresh values
+var ngResTicks = window.ngResTicks || (window.ngResTicks = {});
 function resourceTicker(config, init) {
-	if(typeof init !== "undefined" && init === true)
-		window.setInterval(function(){resourceTicker(config)}, 1000);
+	if(typeof init !== "undefined" && init === true) {
+		if (ngResTicks[config.valueElem]) window.clearInterval(ngResTicks[config.valueElem]);
+		ngResTicks[config.valueElem] = window.setInterval(function(){resourceTicker(config)}, 1000);
+	}
 
 	var element	= $('#'+config.valueElem);
 	var element_tooltip = $('#' + config.valueTooltip);

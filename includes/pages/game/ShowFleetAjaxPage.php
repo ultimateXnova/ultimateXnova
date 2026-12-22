@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -205,6 +205,12 @@ class ShowFleetAjaxPage extends AbstractGamePage
             $this->sendData(601, $LNG['fa_planet_not_exist']);
         }
 
+        $blocked = fleetBlocked($USER, (int) $target_data['id_owner'], (int) $target_mission);
+        if ($blocked !== '')
+        {
+            $this->sendData(619, $blocked);
+        }
+
         if ($target_mission == 6)
         {
             if (Config::get()->adm_attack == 1
@@ -228,12 +234,13 @@ class ShowFleetAjaxPage extends AbstractGamePage
 
             $is_noob_protect = CheckNoobProtec($USER, $target_data, $target_data);
 
-            if ($is_noob_protect['NoobPlayer'])
+            // spying from the galaxy: only the point protection applies, the level protection stops attacks
+            if ($is_noob_protect['PointsNoob'])
             {
                 $this->sendData(603, $LNG['fa_week_player']);
             }
 
-            if ($is_noob_protect['StrongPlayer'])
+            if ($is_noob_protect['PointsStrong'])
             {
                 $this->sendData(604, $LNG['fa_strong_player']);
             }

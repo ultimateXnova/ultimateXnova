@@ -8,6 +8,8 @@
 		<span class="footer-sep" aria-hidden="true">·</span>
 		<a href="index.php?page=disclaimer">{$LNG.siteTitleDisclaimer}</a>
 	{/if}
+	<span class="footer-sep" aria-hidden="true">·</span>
+	<a href="index.php?page=privacy">{$LNG.siteTitlePrivacy}</a>
 </footer>
 </div>
 <div id="dialog" style="display:none;"></div>
@@ -19,13 +21,41 @@ var LoginConfig = {
 	'basePath' : {$basepath|json}
 };
 </script>
-{if $analyticsEnable}
-<script type="text/javascript" src="http://www.google-analytics.com/ga.js"></script>
-<script type="text/javascript">
-try{
-var pageTracker = _gat._getTracker("{$analyticsUID}");
-pageTracker._trackPageview();
-} catch(err) {}</script>
-{/if}
+<div class="ng-consent" id="ngConsent" role="dialog" aria-live="polite" aria-label="{$LNG.consentTitle}" hidden>
+	<div class="ng-consent-text">
+		<strong><i class="bi bi-cookie" aria-hidden="true"></i>{$LNG.consentTitle}</strong>
+		<p>{if $analyticsEnable}{$LNG.consentTextStats}{else}{$LNG.consentText}{/if} <a href="index.php?page=privacy#privacy-cookies">{$LNG.consentMore}</a></p>
+	</div>
+	<div class="ng-consent-actions">
+		{if $analyticsEnable}<button type="button" class="ng-btn ng-btn-secondary" data-consent="essential">{$LNG.consentEssential}</button>{/if}
+		<button type="button" class="ng-btn ng-btn-primary" data-consent="all">{if $analyticsEnable}{$LNG.consentAll}{else}{$LNG.consentOk}{/if}</button>
+	</div>
+</div>
+<script>
+(function () {
+	// the choice is kept in localStorage, not in a cookie; statistics scripts load only after consent
+	var KEY = 'ngConsent', box = document.getElementById('ngConsent'), stats = {$analyticsEnable|json};
+	function loadStats() {
+		if (!stats) return;
+		var s = document.createElement('script');
+		s.src = 'https://www.google-analytics.com/ga.js';
+		s.onload = function () { try { _gat._getTracker({$analyticsUID|json})._trackPageview(); } catch (e) {} };
+		document.head.appendChild(s);
+	}
+	var choice = null;
+	try { choice = localStorage.getItem(KEY); } catch (e) {}
+	if (choice === 'all') { loadStats(); return; }
+	if (choice === 'essential') return;
+	box.hidden = false;
+	box.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-consent]');
+		if (!b) return;
+		try { localStorage.setItem(KEY, b.dataset.consent); } catch (err) {}
+		box.classList.add('is-leaving');
+		setTimeout(function () { box.hidden = true; }, 250);
+		if (b.dataset.consent === 'all') loadStats();
+	});
+})();
+</script>
 </body>
 </html>

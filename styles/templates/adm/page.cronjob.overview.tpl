@@ -1,42 +1,17 @@
 {block name="content"}
-
-<table class="table table-dark table-striped table-sm fs-12 w-50 my-5 mx-auto">
-<tr>
-	<th>{$LNG.cronjob_id}</th>
-	<th>{$LNG.cronjob_name}</th>
-	<th>{$LNG.cronjob_min}</th>
-	<th>{$LNG.cronjob_hours}</th>
-	<th>{$LNG.cronjob_dom}</th>
-	<th>{$LNG.cronjob_month}</th>
-	<th>{$LNG.cronjob_dow}</th>
-	<th>{$LNG.cronjob_class}</th>
-	<th>{$LNG.cronjob_nextTime}</th>
-	<th>{$LNG.cronjob_inActive}</th>
-	<th>{$LNG.cronjob_lock}</th>
-	<th>{$LNG.cronjob_edit}</th>
-	<th>{$LNG.cronjob_delete}</th>
-</tr>
-{foreach item=CronjobInfo from=$CronjobArray}
-<tr>
-	<td>{$CronjobInfo.id}</td>
-	<td>{$LNG["cronName_{$CronjobInfo.name}"]}</td>
-	<td>{$CronjobInfo.min}</td>
-	<td>{$CronjobInfo.hours}</td>
-	<td>{$CronjobInfo.dom}</td>
-	<td>{if $CronjobInfo.month == '*'}{$CronjobInfo.month}{else}{foreach item=month from=$CronjobInfo.month}{$LNG.months.{$month-1}}{/foreach}{/if}</td>
-	<td>{if $CronjobInfo.dow == '*'}{$CronjobInfo.dow}{else}{foreach item=d from=$CronjobInfo.dow}{$LNG.week_day.{$d}} {/foreach}{/if}</td>
-	<td>{$CronjobInfo.class}</td>
-	<td>{if $CronjobInfo.isActive}{date($LNG.php_tdformat, $CronjobInfo.nextTime)}{else}-{/if}</td>
-	<td><a href="admin.php?page=cronjob&amp;mode=enable&amp;id={$CronjobInfo.id}&amp;enable={if $CronjobInfo.isActive}0" style="color:lime">{$LNG.cronjob_inactive}{else}1" style="color:red">{$LNG.cronjob_active}{/if}</a></td>
-	<td><a href="admin.php?page=cronjob&amp;id={$CronjobInfo.id}&amp;mode={if $CronjobInfo.lock}unlock" style="color:red">{$LNG.cronjob_is_lock}{else}lock" style="color:lime">{$LNG.cronjob_is_unlock}{/if}</a></td>
-	<td><a href="admin.php?page=cronjob&amp;mode=showCronjobDetail&amp;id={$CronjobInfo.id}"><img src="./styles/resource/images/admin/GO.png"></a></td>
-	<td><a href="admin.php?page=cronjob&amp;mode=delete&amp;id={$CronjobInfo.id}"><img src="./styles/resource/images/false.png" width="16" height="16"></a></td>
-</tr>
-{/foreach}
-<tr>
-<td colspan="13"><a href="admin.php?page=cronjob&amp;mode=showCronjobCreate">{$LNG.cronjob_new}</a></td>
-</tr>
-</table>
-</body>
-
+<div class="adm-page">
+<div class="pa-scroll"><table class="pa-table pa-log"><thead><tr><th>{$LNG.cronjob_name}</th><th>{$LNG.pa_c_times}</th><th>{$LNG.pa_c_next}</th><th>{$LNG.pa_c_last}</th><th></th></tr></thead><tbody>
+{foreach $jobs as $job}<tr{if !$job.on} class="is-dim"{/if}>
+	<td><details class="pa-more"><summary><b>{$job.name}</b></summary>{include file="part.cronform.tpl" job=$job times=$job.times}</details><small>{$job.class}</small></td>
+	<td><code title="{foreach $job.times as $t}{$t.label} {/foreach}">{foreach $job.times as $t}{$t.value} {/foreach}</code></td>
+	<td>{if $job.on}{$job.next}{if $job.late} <span class="pa-tag is-alert">{$LNG.pa_c_late}</span>{/if}{else}–{/if}{if $job.locked} <span class="pa-tag is-warn">{$LNG.pa_c_running}</span>{/if}</td>
+	<td title="{$job.last}">{$job.ago}</td>
+	<td class="is-end"><form method="post" action="admin.php?page=cronjob&amp;mode=change"><input type="hidden" name="token" value="{$adm_token}"><input type="hidden" name="id" value="{$job.id}">
+		{if $job.locked}<button class="pa-mini" name="do" value="release" title="{$LNG.pa_c_release}" aria-label="{$LNG.pa_c_release}"><i class="bi bi-unlock" aria-hidden="true"></i></button>{/if}
+		<button class="pa-mini{if $job.on} is-on{/if}" name="do" value="switch" title="{if $job.on}{$LNG.pa_c_off}{else}{$LNG.pa_c_on}{/if}" aria-label="{if $job.on}{$LNG.pa_c_off}{else}{$LNG.pa_c_on}{/if}"><i class="bi bi-power" aria-hidden="true"></i></button>
+		<button class="pa-mini is-danger" name="do" value="delete" data-confirm="{$LNG.pa_sure}" title="{$LNG.pa_delete}" aria-label="{$LNG.pa_delete}"><i class="bi bi-trash3" aria-hidden="true"></i></button></form></td>
+</tr>{/foreach}
+</tbody></table></div>
+<details class="adm-panel pa-more"><summary><b><i class="bi bi-plus-lg" aria-hidden="true"></i> {$LNG.cronjob_new}</b></summary>{include file="part.cronform.tpl" job=null times=$empty}</details>
+</div>
 {/block}

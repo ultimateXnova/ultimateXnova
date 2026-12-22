@@ -1,4 +1,4 @@
--- ultimateXnova -> steemnova-1.8-x merge: converts an ultimateXnova database (dbVersion 9)
+-- converts an ultimateXnova database (dbVersion 9)
 -- to the merged schema (dbVersion 10). Make a full backup first.
 -- Statements are separated by ';' + newline (see ShowDoUpgradePage).
 RENAME TABLE `%PREFIX%aks` TO `%PREFIX%acs`;
@@ -94,6 +94,9 @@ ALTER TABLE `%PREFIX%colony_settings`
   CHANGE `ionic_canyon_start` `ion_cannon_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   CHANGE `buster_canyon_start` `plasma_turret_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   CHANGE `graviton_canyon_start` `graviton_cannon_start` SMALLINT UNSIGNED NOT NULL DEFAULT 0;
+-- older versions stored game_disable = 1 for an open game; from here on 1 means closed
+UPDATE `%PREFIX%config` SET `game_disable` = IF(`game_disable` = 1, 0, 1);
+
 ALTER TABLE `%PREFIX%config`
   CHANGE `VERSION` `version` VARCHAR(8) NOT NULL DEFAULT '1.8.git',
   CHANGE `halt_speed` `expedition_speed` SMALLINT UNSIGNED NOT NULL DEFAULT 1,

@@ -1,18 +1,18 @@
 <?php
 
 /**
- *  2Moons
+ *  ultimateXnova
  *   by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
- * @package 2Moons
+ * @package ultimateXnova
  * @author Jan-Otto Kröpke <slaver7@gmail.com>
  * @copyright 2009 Lucky
  * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
  * @licence MIT
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/2Moons
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 // Create google API console
@@ -22,7 +22,7 @@ require_once('./includes/enums/Login.class.php');
 
 class ShowDiscordAuthPage extends AbstractLoginPage
 {
-    public static int $require_module = MODULE_AUTH_GOOGLE;
+    public static int $require_module = MODULE_AUTH_DISCORD;
 
     public function __construct()
     {
@@ -32,6 +32,13 @@ class ShowDiscordAuthPage extends AbstractLoginPage
     public function callBack(): void
     {
         global $LNG;
+
+        // the premium package "oauth" handles every service in one place (linking, missing details)
+        if (class_exists('OAuthLogin', false))
+        {
+            require_once Modules::pagePath('login', 'ShowOauthPage');
+            (new ShowOauthPage())->callback('discord');
+        }
 
         $code = HTTP::_GP('code', '');
 
@@ -134,6 +141,7 @@ class ShowDiscordAuthPage extends AbstractLoginPage
             }
             // Register
             $service_obj = new LoginService();
+            $service_obj->external_method = 'discord';
 
             $result = $service_obj->register(
                 null,
@@ -180,11 +188,8 @@ class ShowDiscordAuthPage extends AbstractLoginPage
 
             if ($result == Login::success)
             {
-                $session = Session::create();
-                $session->userId = (int) $service_obj->login_id;
-                $session->adminAccess = 0;
-                $session->save();
-                HTTP::redirectTo('game.php');
+                require_once 'includes/classes/SecureLogin.php';
+                HTTP::redirectTo(SecureLogin::finish((int) $service_obj->login_id));
             }
 
         }
@@ -192,6 +197,13 @@ class ShowDiscordAuthPage extends AbstractLoginPage
 
     public function show(): void
     {
+        // the premium package "oauth" handles every service in one place (linking, missing details)
+        if (class_exists('OAuthLogin', false))
+        {
+            require_once Modules::pagePath('login', 'ShowOauthPage');
+            (new ShowOauthPage())->show('discord');
+        }
+
         $sql = "SELECT client_id, client_secret, redirect_url, callback_url 
         FROM %%DISCORD_AUTH%%
         LIMIT 1";

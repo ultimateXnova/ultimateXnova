@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -26,9 +26,10 @@ class ShowRecordsPage extends AbstractGamePage
         parent::__construct();
     }
 
-    public function show(): void
+    /** Records per category: [category id => [element id => [rows]]] */
+    public static function collect(): array
     {
-        global $USER, $LNG, $RESLIST;
+        global $RESLIST;
 
         $db = Database::get();
 
@@ -75,21 +76,18 @@ class ShowRecordsPage extends AbstractGamePage
             }
         }
 
-        require_once 'includes/classes/Cronjob.php';
+        return [
+            0   => $build_list,
+            100 => $research_list,
+            200 => $fleet_list,
+            400 => $defense_list,
+            600 => $officer_list,
+        ];
+    }
 
-        $this->assign([
-            'defenseList'  => $defense_list,
-            'fleetList'    => $fleet_list,
-            'researchList' => $research_list,
-            'buildList'    => $build_list,
-            'officerList'  => $officer_list,
-            'update'       => _date(
-                $LNG['php_tdformat'],
-                Cronjob::getLastExecutionTime('statistic'),
-                $USER['timezone']
-            ),
-        ]);
-
-        $this->display('page.records.default.tpl');
+    public function show(): void
+    {
+        // records are a view of the statistics page now
+        $this->redirectTo('game.php?page=statistics&who=3');
     }
 }

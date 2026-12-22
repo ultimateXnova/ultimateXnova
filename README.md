@@ -20,7 +20,7 @@ Make sure the file "ENABLE_INSTALL_TOOL" (without any extension) exists in the "
 Afterwards you can open https://*yourserver.tld*/install and follow the install wizard step by step. After you are finished, make sure to remove the file "ENABLE_INSTALL_TOOL" from the "/includes/" folder via FTP.
 
 #### Upgrading an existing ultimateXnova installation
-This version is based on [steemnova-1.8-x](https://github.com/koraykarakus/steemnova-1.8-x), which renamed many tables and columns. `install/migrations/migration_10.sql` converts an existing ultimateXnova database (dbVersion 8 or 9) to the new schema:
+This version renamed many tables and columns. `install/migrations/migration_10.sql` converts an existing ultimateXnova database (dbVersion 8 or 9) to the new schema:
 1. Make a full backup of the database (e.g. with phpMyAdmin) and of the old files.
 2. Upload the new files (keep your `includes/config.php`).
 3. Create the file `includes/ENABLE_INSTALL_TOOL` and open https://*yourserver.tld*/install/index.php?page=upgrade.
@@ -92,14 +92,3 @@ One of the target goals is to get rid of the tables and rewrite the templates wi
 * Adding new pictures for planets, buildings, fleet etc.
 * Discord-Bot
 
-
-## Contributions
-
-This game is based on SteemNova 1.8-x by Koray Karakuş, a cleaned up and bug-fixed version of SteemNova (PHP 8.2, Smarty 4).
-
-For more information about SteemNova 1.8, you can visit the official repository on GitHub: [SteemNova 1.8 Repository](https://github.com/koraykarakus/steemnova-1.8-x)
-
-## References
-
-- Original SteemNova project: [https://github.com/steemnova/steemnova](https://github.com/steemnova/steemnova)
-- 2Moons Forum: [https://2moons.de/](https://2moons.de/)

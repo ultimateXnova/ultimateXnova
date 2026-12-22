@@ -1,64 +1,111 @@
-<ul id="rules">
-	<li>
-		<h1>1. Accounts</h1>
-		<p>Each player is allowed to control a single account. Each account is entitled to be played by a single player at a time, account sitting being the only exception.
-Account sitting entitles a given player to have his account watched over under the following regulations:
-<br />
-<br />- Support must be informed before the sitting takes place, by opening a ticket.
-<br />- No Fleet movements are allowed while the account is being sat unless an attack that may raid or crash the account is incoming, in which case you may save your fleet(s) by deploying or transporting to a planet or to a moon owned by the account being sat. You may not ninja an incoming attack in cases where you would need to move a fleet for it.
-<br />- An account may only be sat for a maximum period of 48 continuous hours (admin permission needs to be obtained in cases where a time extension is needed).
-<br /><br />The sitter may, on the account being sat and while the sitting period lasts:
-
-<br />- Spend Resources on buildings or researches.
-<br />- Fleetsave any ship that imminently endangered by an incoming attacking fleet, only with a deployment or transport mission to one of the accounts own planets.
-<br />- Place an account into vacation mode.
-
-<br /><br />The sitter may not:
-
-<br />- Transport resources, neither between planets/moons of the account being sat, nor to any other planet/moon.
-<br />- Spend Resources on defensive structures or ships.
-<br />- Sit an account if he sat another one within the previous 7 days.
-<br />- Sit an account that was sat within the previous 7 days.
-<br />- Remove an account from vacation mode.</p>
-	</li>
-	<li>
-		<h1>2. Pushing</h1>
-		<p>It is not allowed for any account to obtain unfair profit out of a lower ranked account in a matter of resources.
-This includes but is not limited to:
-
-<br />- Resources sent from a lower ranked account to a higher ranked one with nothing tangible in return.
-<br />- A player crashing his fleet into a higher ranked one for the higher ranked one to keep the Debris Field, and thus profiting from it.
-<br />- Loans that are not returned within 48 hours.
-<br />- Trades in which the higher ranked player does not return the resources within 48 hours.
-<br />- Players answering to a higher ranked player extortion by paying resources.
-<br />- Trades that mean an unfair profit to the higher ranked player by falling outside the following range of ratios:
-<br />
-<br />3:2:1 Where each unit of deuterium is worth 2 units of crystal or 3 units of metal.
-<br />2:1:1 Where each unit of deuterium is worth 1 unit of crystal or 2 units of metal.</p>
-	</li>
-	<li>
-		<h1>3. Bashing</h1>
-		<p>It is not allowed to attack any given planet or moon owned by a player over 6 times in a single 24 hours period.
-Bashing is only allowed when your Alliance is at war with another Alliance. The war must be announced in the forum and both leaders must agree to the terms.
-The bashing rule only applies for active users and excludes misile attacks and espionage missions.</p>
-	</li>
-	<li>
-		<h1>4. Bugusing</h1>
-		<p>Using a bug for anyones profit intentionally or not reporting a bug intentionally is strictly forbidden.</p>
-	</li>
-	<li>
-		<h1>5. Forbidden content</h1>
-		<p>Implying that you are going to locate and harm another player, is forbidden.
-<br />Also spam, mass sending messages, and advertisements of foreign games/products arent allowed.</p>
-	</li>
-	<li>
-		<h1>6. Wars</h1>
-		<p>After the Leaders of the alliances both agree to the war, it is officially on. And will continue until one of the alliances cancels it. To officially cancel the war they need to cancel the war pact from in-game, and announce it in the thread they started initially.
-While the war is on, the bashing rule between the alliances involved does not count. Meaning any members belonging to the alliances in said war can be attack an infinite amount of times with out punishment.
-If either alliance gives up and cancels the war, the bashing rule will take effect again, and any members breaking it after the war has ended with be punished with a 1 day ban, More if the degree of attack is extremely high.
-<br />
-If the opposing alliance has a fleet in flight. And the war is canceled before they arrive. They will NOT be punished for that attack. But any fleet sent after the war cancellation will count toward the bashing rule.
-<br /><br />For New Wars one of the leaders need to create a new thread in the war/diplomacy section.
-There they can set any specific rules or terms, they want for the war. Any rules set in place, and are agreed to by the opposing alliance must be fallowed, and must not contradict any rules set here.</p>
-	</li>
+<div class="ng-rulebook">
+	<nav class="ng-rule-nav">
+		<a href="#rule-1" onclick="var r=document.getElementById('rule-1');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>01</b>Fair play</a>
+		<a href="#rule-2" onclick="var r=document.getElementById('rule-2');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>02</b>Your account</a>
+		<a href="#rule-3" onclick="var r=document.getElementById('rule-3');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>03</b>Shared internet connection</a>
+		<a href="#rule-4" onclick="var r=document.getElementById('rule-4');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>04</b>Holidays and sitting</a>
+		<a href="#rule-5" onclick="var r=document.getElementById('rule-5');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>05</b>Pushing</a>
+		<a href="#rule-6" onclick="var r=document.getElementById('rule-6');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>06</b>Bashing</a>
+		<a href="#rule-7" onclick="var r=document.getElementById('rule-7');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>07</b>Bugs, scripts and cheats</a>
+		<a href="#rule-8" onclick="var r=document.getElementById('rule-8');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>08</b>Respect</a>
+		<a href="#rule-9" onclick="var r=document.getElementById('rule-9');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>09</b>Names</a>
+		<a href="#rule-10" onclick="var r=document.getElementById('rule-10');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>10</b>Real money</a>
+		<a href="#rule-11" onclick="var r=document.getElementById('rule-11');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>11</b>Team and sanctions</a>
+		<a href="#rule-12" onclick="var r=document.getElementById('rule-12');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>12</b>Changes</a>
+	</nav>
+	<div class="ng-rule-grid">
+		<section class="ng-rule" id="rule-1">
+			<header><span class="ng-rule-no">01</span><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><h2>Fair play</h2></header>
+			<div class="ng-rule-body">
+<p>ultimateXnova thrives on fair play. Play the way you would like others to play. In borderline cases the team decides according to the spirit of these rules.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-2">
+			<header><span class="ng-rule-no">02</span><i class="bi bi-person-badge" aria-hidden="true"></i><h2>Your account</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Each person may have <b>one account per universe</b>.</li>
+<li>An account belongs to the owner of its email address. <b>Never share your login details</b>, not even with the team.</li>
+<li>Accounts must not be sold or given away for anything in return. Handing one over for free is only allowed after agreeing it with the team.</li>
 </ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-3">
+			<header><span class="ng-rule-no">03</span><i class="bi bi-wifi" aria-hidden="true"></i><h2>Shared internet connection</h2></header>
+			<div class="ng-rule-body">
+<p>If several people play from the same connection (family, flat share, school), please report it <b>by ticket beforehand</b>. These accounts must not interact: no attacks, transports, trades or fleet deployments between them.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-4">
+			<header><span class="ng-rule-no">04</span><i class="bi bi-airplane" aria-hidden="true"></i><h2>Holidays and sitting</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>If you are away for longer, use vacation mode.</li>
+<li>Account sitting is allowed for <b>at most 48 hours</b> in a row and must be reported <b>by ticket</b> beforehand.</li>
+<li>The sitter may only build, research and save the fleet. Attacks, transports to other players and trades are not allowed.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-5">
+			<header><span class="ng-rule-no">05</span><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h2>Pushing</h2></header>
+			<div class="ng-rule-body">
+<p>Giving resources, ships or other advantages to a stronger player <b>without fair compensation</b> is forbidden. Trades are allowed if they are fair and completed <b>within 24 hours</b>. Use the market rates as a guide. Report unusual deals by ticket beforehand.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-6">
+			<header><span class="ng-rule-no">06</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i><h2>Bashing</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>A target may be attacked <b>at most five times</b> within 24 hours. Planet and moon count as separate targets.</li>
+<li>Espionage, missile attacks and expeditions do not count.</li>
+<li>Exception: the limit does not apply between alliances in a declared war. The war must be announced publicly <b>at least 24 hours in advance</b>. Wars that only serve to get around this rule <b>are forbidden</b>.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-7">
+			<header><span class="ng-rule-no">07</span><i class="bi bi-bug" aria-hidden="true"></i><h2>Bugs, scripts and cheats</h2></header>
+			<div class="ng-rule-body">
+<p>Report bugs by ticket and <b>do not exploit them</b>. Programs, scripts or browser extensions that play the game automatically or give you an unfair advantage are forbidden.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-8">
+			<header><span class="ng-rule-no">08</span><i class="bi bi-chat-heart" aria-hidden="true"></i><h2>Respect</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Stay <b>respectful</b> – in chat, messages, alliance pages and on Discord.</li>
+<li>Insults, threats, harassment, discrimination and extremist or pornographic content are forbidden.</li>
+<li>No advertising for other games or sites and no spam.</li>
+<li>Do not publish other people's personal data.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-9">
+			<header><span class="ng-rule-no">09</span><i class="bi bi-tag" aria-hidden="true"></i><h2>Names</h2></header>
+			<div class="ng-rule-body">
+<p>Player, planet and alliance names must not be offensive and must not suggest that you belong to the team. The team may change unsuitable names.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-10">
+			<header><span class="ng-rule-no">10</span><i class="bi bi-currency-euro" aria-hidden="true"></i><h2>Real money</h2></header>
+			<div class="ng-rule-body">
+<p>Game content such as resources, dark matter or accounts must not be traded for real money outside the game. Shop purchases are for your own account only.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-11">
+			<header><span class="ng-rule-no">11</span><i class="bi bi-people" aria-hidden="true"></i><h2>Team and sanctions</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>The team consists of administrators and moderators. They will <b>never ask for your password</b>.</li>
+<li>Depending on the severity, the team may warn, remove advantages, suspend or delete an account.</li>
+<li>Appeal by ticket, not publicly in the chat.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-12">
+			<header><span class="ng-rule-no">12</span><i class="bi bi-pencil-square" aria-hidden="true"></i><h2>Changes</h2></header>
+			<div class="ng-rule-body">
+<p>These rules may change. We announce important changes in the news.</p>
+			</div>
+		</section>
+	</div>
+</div>

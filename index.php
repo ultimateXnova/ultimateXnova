@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -34,6 +34,7 @@ $page_class = 'Show'.ucfirst($page).'Page';
 
 $path = 'includes/pages/login/'.$page_class.'.php';
 
+$path = Modules::pagePath('login', $page_class) ?? $path;
 if (!file_exists($path))
 {
     ShowErrorPage::printError($LNG['page_doesnt_exist']);
@@ -62,6 +63,13 @@ if (!is_callable([$page_obj, $mode]))
         ShowErrorPage::printError($LNG['page_doesnt_exist']);
     }
     $mode = $page_props['default_controller'];
+}
+
+// anonymous visitor count of the public pages (no cookies, no IP stored)
+if ($mode === 'show' && in_array($page, ['index', 'register', 'news', 'rules', 'battleHall', 'disclaimer', 'privacy'], true))
+{
+    require_once 'includes/classes/AnalyticsService.php';
+    AnalyticsService::trackVisit($page);
 }
 
 $page_obj->{$mode}();

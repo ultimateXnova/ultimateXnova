@@ -1,0 +1,6 @@
+<h2>Upgrade vo da Datnbank notwendig!</h2>
+<p>D Datnbank braucht a Update – so wia da Maibaum ab und zua an neia Anstrich.</p>
+<p>Um an Updateprozess z aktiviern, muass d Datei ENABLE_INSTALL_TOOL ogleg werdn.</p>
+<ul>
+    <li>Im Ordner includes/ legst a Datei ENABLE_INSTALL_TOOL o. Da Dateinam muass in Großbuchstabn sei. D Datei selba derf leer sei.</li>
+</ul>

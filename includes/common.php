@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -41,7 +41,8 @@ error_reporting(E_ALL);
 // If date.timezone is invalid
 date_default_timezone_set(@date_default_timezone_get());
 
-ini_set('display_errors', 1);
+// errors are shown as a neutral page with a code; the details go to the log and a support ticket
+ini_set('display_errors', 0);
 header('Content-Type: text/html; charset=UTF-8');
 define('TIMESTAMP', time());
 
@@ -53,6 +54,7 @@ ini_set('error_log', 'includes/error.log');
 require 'includes/GeneralFunctions.php';
 set_exception_handler('exceptionHandler');
 set_error_handler('errorHandler');
+register_shutdown_function('fatalErrorHandler');
 
 require 'includes/classes/ArrayUtil.php';
 require 'includes/classes/Cache.php';
@@ -62,11 +64,19 @@ require 'includes/classes/FleetFunctions.php';
 require 'includes/classes/HTTP.php';
 require 'includes/classes/Language.php';
 require 'includes/classes/PlayerUtil.php';
+require 'includes/classes/CommandCenter.php';
+require 'includes/classes/News.php';
+require 'includes/classes/Referral.php';
+require 'includes/classes/PlanetLook.php';
 require 'includes/classes/Session.php';
 require 'includes/classes/Universe.php';
 
 require 'includes/classes/template.php';
 require 'includes/classes/BBCode.php';
+require 'includes/classes/ThemeColor.php';
+require 'includes/classes/Modules.php';
+require 'includes/classes/Accounts.php';
+require 'includes/classes/Multiverse.php';
 
 /* safe cookie support for old browsers like IE 6 - 9
 // Say Browsers to Allow ThirdParty Cookies (Thanks to morktadela)
@@ -122,10 +132,13 @@ if(isset($config->timezone) && $config->timezone != '') {
 	date_default_timezone_set($config->timezone);
 }
 
+// premium packages (premium/<name>/) register what they add
+Modules::bootPremium();
+
 
 if (MODE === 'INGAME'
     || MODE === 'ADMIN'
-    || MODE === 'CRON')
+    || (MODE === 'CRON' && !isset($_GET['key']))) // server cron with a key runs without a player session
 {
     $session = Session::load();
 
@@ -133,6 +146,17 @@ if (MODE === 'INGAME'
     {
         $session->delete();
         HTTP::redirectTo('index.php?code=3');
+    }
+
+    // Staff controlling a bot (admin centre "Bot steuern"): back to their own account
+    if (MODE === 'INGAME' && !empty($session->impersonatorId) && HTTP::_GP('bot_control_end', 0) === 1)
+    {
+        $session->userId = (int) $session->impersonatorId;
+        $session->impersonatorId = 0;
+        $session->planetId = 0;
+        $session->adminAccess = 1;
+        $session->save();
+        HTTP::redirectTo('admin.php?page=bots');
     }
 
     require 'includes/vars.php';
@@ -151,7 +175,9 @@ if (MODE === 'INGAME'
 
     $sql = "SELECT
 	userpoints.*, user.*, 
-	COUNT(message.message_id) as messages
+	0 as messages,
+	COUNT(message.message_id) as reports_unread,
+	COALESCE(SUM(message.message_type = 3 AND message.message_text LIKE :defrole), 0) as attacks_unread
 	FROM %%USERS%% as user
 	LEFT JOIN %%MESSAGES%% as message ON message.message_owner = user.id AND message.message_unread = :unread
 	LEFT JOIN %%USER_POINTS%% as userpoints ON userpoints.id_owner = user.id
@@ -160,12 +186,19 @@ if (MODE === 'INGAME'
 
     $USER = $db->selectSingle($sql, [
         ':unread'  => 1,
+        ':defrole' => '%&quot;role&quot;:&quot;def&quot;%',
         ':user_id' => $session->userId,
     ]);
 
     if (empty($USER))
     {
         HTTP::redirectTo('index.php?code=3');
+    }
+
+    // old addresses with uniN/ lead to the short one
+    if (MODE === 'INGAME' && !UNIS_WILDCAST && !AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && preg_match('!/uni\d+/$!', HTTP_ROOT))
+    {
+        HTTP::redirectTo(Multiverse::gameUrl((int) $USER['universe'], (string) ($_SERVER['QUERY_STRING'] ?? '')), true);
     }
 
     $LNG = new Language($USER['lang']);
@@ -177,6 +210,13 @@ if (MODE === 'INGAME'
         ShowErrorPage::printError($LNG['sys_closed_game'].'<br><br>'.$config->close_reason, false);
     }
 
+    // a ban with an end date is over once that date has passed
+    if ($USER['bana'] == 1 && (int) $USER['banaday'] <= TIMESTAMP)
+    {
+        PlayerUtil::liftBan((int) $USER['id']);
+        $USER['bana'] = $USER['banaday'] = 0;
+    }
+
     if ($USER['bana'] == 1)
     {
         ShowErrorPage::printError("<font size=\"6px\">".$LNG['css_account_banned_message']."</font><br><br>".sprintf($LNG['css_account_banned_expire'], _date($LNG['php_tdformat'], $USER['banaday'], $USER['timezone']))."<br><br>".$LNG['css_goto_homeside'], false);
@@ -185,7 +225,7 @@ if (MODE === 'INGAME'
     if (MODE === 'INGAME')
     {
         $universeAmount = count(Universe::getAvailableUniverses());
-        if (Universe::current() != $USER['universe'] && $universeAmount > 1)
+        if (UNIS_WILDCAST && Universe::current() != $USER['universe'] && $universeAmount > 1)
         {
             HTTP::redirectToUniverse($USER['universe']);
         }
@@ -221,10 +261,20 @@ if (MODE === 'INGAME'
     {
         error_reporting(E_ERROR | E_WARNING | E_PARSE);
 
-        $USER['rights'] = unserialize($USER['rights']);
+        $USER['rights'] = unserialize((string) $USER['rights'], ['allowed_classes' => false]) ?: [];
         $LNG->includeData(['ADMIN', 'CUSTOM']);
     }
 
+}
+elseif (MODE === 'CRON')
+{
+    // server cron with a key (see cronjob.php): game data without a player session
+    $LNG = new Language(Config::get(ROOT_UNI)->lang ?: 'de');
+    $LNG->includeData(['L18N', 'INGAME', 'TECH', 'CUSTOM']);
+    require 'includes/vars.php';
+    require 'includes/classes/BuildFunctions.php';
+    require 'includes/classes/PlanetRessUpdate.php';
+    require 'includes/classes/Buildings.php';
 }
 elseif (MODE === 'LOGIN')
 {
