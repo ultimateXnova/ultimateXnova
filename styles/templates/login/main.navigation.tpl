@@ -25,9 +25,10 @@
 					</li>
 				</ul>
 
-				{if count($languages) > 1}
 				<i class="bi bi-list d-flex d-md-none px-3 fs-2 menu_icon" data-bs-toggle="offcanvas"
 					data-bs-target="#phoneMenu"></i>
+
+				{if count($languages) > 1}
 
 				<div class="dropdown ng-lang">
 				<button class="ng-lang-btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{$LNG.registerLanguage}">
@@ -55,36 +56,22 @@
 		</div>
 	</div>
 
-	<div class="offcanvas offcanvas-start dark-blur-bg box-shadow" id="phoneMenu">
-	  <div class="offcanvas-header">
-	    <span class="offcanvas-title fs-2">{$gameName}</span>
-			<button type="button" class="btn-close btn-close-white" aria-label="Close"
-				data-bs-dismiss="offcanvas"></button>
-	  </div>
-	  <div class="offcanvas-body p-0">
-
-	    <ul style="list-style:none;" class="main-menu p-0 m-0">
-				<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'index'}active{/if}" href="index.php?page=index">{$LNG.siteTitleIndex}</a>
-	  			</li>
-				<li class="menu-item">
-					<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'register'}active{/if}" href="index.php?page=register">{$LNG.siteTitleRegister}</a>
-				</li>
-				{if isModuleAvailable(MODULE_LOGIN_NEWS)}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'news'}active{/if}" href="index.php?page=news">{$LNG.siteTitleNews}</a>
-	  			</li>
-				{/if}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'rules'}active{/if}" href="index.php?page=rules">{$LNG.siteTitleRules}</a>
-	  			</li>
-				{if isModuleAvailable(MODULE_LOGIN_DISCLAIMER)}
-	  			<li class="menu-item">
-	  				<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'disclaimer'}active{/if}" href="index.php?page=disclaimer">{$LNG.siteTitleDisclaimer}</a>
-	  			</li>
-				{/if}
-	      </ul>
-	  </div>
+	<div class="offcanvas offcanvas-start ng-phone-menu" id="phoneMenu" tabindex="-1" aria-label="{$gameName}">
+		<div class="offcanvas-header">
+			<img class="logo" src="styles/resource/images/ultimatexnova.svg" alt="{$gameName}">
+			<button type="button" class="ng-phone-close" aria-label="Close" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+		</div>
+		<ul class="offcanvas-body">
+		<li class="menu-item"><a class="ng-btn {if $page == 'index' || $page == ''}active{/if}" href="index.php?page=index"><i class="bi bi-house" aria-hidden="true"></i><span>{$LNG.siteTitleIndex}</span></a></li>
+		<li class="menu-item"><a class="ng-btn {if $page == 'register'}active{/if}" href="index.php?page=register"><i class="bi bi-person-plus" aria-hidden="true"></i><span>{$LNG.siteTitleRegister}</span></a></li>
+		{if isModuleAvailable(MODULE_LOGIN_NEWS)}
+		<li class="menu-item"><a class="ng-btn {if $page == 'news'}active{/if}" href="index.php?page=news"><i class="bi bi-newspaper" aria-hidden="true"></i><span>{$LNG.siteTitleNews}</span></a></li>
+		{/if}
+		<li class="menu-item"><a class="ng-btn {if $page == 'rules'}active{/if}" href="index.php?page=rules"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{$LNG.siteTitleRules}</span></a></li>
+		{if isModuleAvailable(MODULE_LOGIN_DISCLAIMER)}
+		<li class="menu-item"><a class="ng-btn {if $page == 'disclaimer'}active{/if}" href="index.php?page=disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i><span>{$LNG.siteTitleDisclaimer}</span></a></li>
+		{/if}
+		</ul>
 	</div>
 
 </header>

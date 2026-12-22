@@ -1186,3 +1186,16 @@ html.ng-return-in footer { animation: ngRetBottom .9s .2s cubic-bezier(.16, 1, .
 html[lang="ar"] :is(p, li, td, th, dd, dt, label, h1, h2, h3, h4, h5, h6, span, a, b, strong, small, em, button, legend, summary, textarea, input) { unicode-bidi: plaintext; }
 html[lang="ar"] body { font-family: var(--primary-font-family, Rajdhani), "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
 html[lang="zh"] body { font-family: var(--primary-font-family, Rajdhani), "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+
+/* ---------- menu on phones ---------- */
+.offcanvas.ng-phone-menu { width: 100%; border: 0; outline: 0; background: linear-gradient(180deg, rgba(var(--ng-a), .1), transparent 30%), rgba(5, 7, 12, .96); }
+.ng-phone-menu .offcanvas-header { padding: calc(14px + env(safe-area-inset-top)) 20px 14px; border-bottom: 1px solid rgba(var(--ng-a), .35); }
+.ng-phone-menu .logo { width: auto; height: 46px; }
+.ng-phone-close { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); background: rgba(30, 32, 37, .9); color: #fff; font-size: 1.1rem; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.ng-phone-close:focus-visible { background: rgb(var(--ng-a-d)); outline: 0; }
+#phoneMenu .offcanvas-body { display: grid; align-content: start; gap: 10px; margin: 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); list-style: none; }
+#phoneMenu .menu-item { margin: 0; padding: 0; }
+.ng-phone-menu .ng-btn { display: flex; justify-content: flex-start; gap: 16px; width: 100%; min-height: 56px; padding: 12px 20px; }
+.ng-phone-menu .ng-btn .bi { font-size: 1.3rem; color: rgb(var(--ng-a-l)); }
+.ng-phone-menu .ng-btn.active { --edge: rgb(var(--ng-a-s)); --line: rgba(var(--ng-a), .7); --fill-top: rgba(var(--ng-a), .6); --fill-mid: rgba(var(--ng-a-d), .7); --fill-bottom: rgba(var(--ng-a-dd), .95); }
+.ng-phone-menu .ng-btn.active .bi { color: #fff; }
