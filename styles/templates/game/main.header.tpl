@@ -31,7 +31,7 @@
 	{if !empty($goto)}
 	<meta http-equiv="refresh" content="{$gotoinsec};URL={$goto}">
 	{/if}
-	{assign var="REV" value="1.0.0.466" nocache}
+	{assign var="REV" value="1.0.0.470" nocache}
 
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
@@ -187,7 +187,7 @@
 	});
 	</script>
 	{/if}
-	{if $space3d && !$no3d && $bodyclass == 'full'}
+	{if $space3d && !$no3d && ($bodyclass == 'full' || $bodyclass == 'onboard')}
 	{* live open space with the main planet behind the interface; the rendered picture stays below it
 	   for devices without WebGL, with reduced motion or with little power *}
 	<script data-ng-keep>

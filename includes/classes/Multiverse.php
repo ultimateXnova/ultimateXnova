@@ -81,19 +81,8 @@ class Multiverse
             return 0;
         }
 
-        // same name if it is free there, otherwise the name with a number
         $db = Database::get();
-        $name = (string) $user['username'];
-        for ($i = 2; $i < 100; $i++)
-        {
-            $taken = $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c')
-                + $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_VALID%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c');
-            if ((int) $taken === 0)
-            {
-                break;
-            }
-            $name = mb_substr((string) $user['username'], 0, 28).$i;
-        }
+        $name = self::freeName((string) $user['username'], $universe);
 
         [$user_id] = PlayerUtil::createPlayer($universe, $name, (string) $user['password'], (string) $user['email'], (string) $user['lang']);
         // the look of the account comes along
@@ -104,6 +93,25 @@ class Multiverse
         ]);
 
         return (int) $user_id;
+    }
+
+    /** The same name if it is free in $universe, otherwise the name with a number */
+    public static function freeName(string $username, int $universe): string
+    {
+        $db = Database::get();
+        $name = $username;
+        for ($i = 2; $i < 100; $i++)
+        {
+            $taken = $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c')
+                + $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_VALID%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c');
+            if ((int) $taken === 0)
+            {
+                break;
+            }
+            $name = mb_substr($username, 0, 28).$i;
+        }
+
+        return $name;
     }
 
     /** One password for the whole account */

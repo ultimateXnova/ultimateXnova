@@ -665,6 +665,7 @@ abstract class AbstractGamePage
             'nav_extra'   => array_merge([], ...array_values(array_filter(Modules::fire('game.nav'), 'is_array'))),
             'topbar_extra' => Modules::html('game.topbar'),
             'ngDaily'     => $this->dailyBonusInfo(),
+            'ng_tour'     => $this->getWindow() === 'full' && Onboarding::state($GLOBALS['USER'] ?? []) === Onboarding::TOUR ? Onboarding::tour($GLOBALS['USER']) : null,
             // menu entries that need a building on this planet first
             'nav_locks'   => [
                 'shipyard' => !empty($GLOBALS['PLANET']) && (int) ($GLOBALS['PLANET'][$GLOBALS['RESOURCE'][21]] ?? 0) === 0,

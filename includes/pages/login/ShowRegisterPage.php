@@ -51,7 +51,11 @@ class ShowRegisterPage extends AbstractLoginPage
             }
         }
 
+        // with the multiverse the universe is picked on the first visit; sign up in the current or the first open one
+        $open = array_values(array_filter(Universe::getAvailableUniverses(), static fn ($uni) => (int) Config::get($uni)->reg_closed === 0));
         $this->assign([
+            'uni_later'                 => Multiverse::enabled(),
+            'register_uni'              => in_array(Universe::current(), $open) || $open === [] ? Universe::current() : $open[0],
             'use_recaptcha_on_register' => $config->use_recaptcha_on_register,
             'referral_data'             => $referral_data,
             'account_name'              => $account_name,

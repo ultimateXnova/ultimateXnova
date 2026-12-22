@@ -155,6 +155,61 @@ class PlayerUtil
             || $config->max_planets < $position);
     }
 
+    /** The next free home position [galaxy, system, planet] of a universe; the caller saves the config */
+    public static function homePosition(int $universe): array
+    {
+        $config = Config::get($universe);
+        $galaxy = $config->last_settled_galaxy_pos;
+        $system = $config->last_settled_system_pos;
+        $planet = $config->last_settled_planet_pos;
+
+        if ($galaxy > $config->max_galaxy)
+        {
+            $galaxy = 1;
+        }
+
+        if ($system > $config->max_system)
+        {
+            $system = 1;
+        }
+
+        do
+        {
+            $position = mt_rand(round($config->max_planets * 0.2), round($config->max_planets * 0.8));
+            if ($planet < 3)
+            {
+                $planet += 1;
+            }
+            else
+            {
+                if ($system >= $config->max_system)
+                {
+                    $system = 1;
+                    if ($galaxy >= $config->max_galaxy)
+                    {
+                        $galaxy = 1;
+                    }
+                    else
+                    {
+                        $galaxy += 1;
+                    }
+                }
+                else
+                {
+                    $system += 1;
+                }
+            }
+        }
+        while (self::isPositionFree($universe, $galaxy, $system, $position) === false);
+
+        // Update last coordinates to config table
+        $config->last_settled_galaxy_pos = $galaxy;
+        $config->last_settled_system_pos = $system;
+        $config->last_settled_planet_pos = $planet;
+
+        return [(int) $galaxy, (int) $system, (int) $position];
+    }
+
     public static function createPlayer(
         int $universe,
         string $user_name,
@@ -190,53 +245,7 @@ class PlayerUtil
         }
         else
         {
-            $galaxy = $config->last_settled_galaxy_pos;
-            $system = $config->last_settled_system_pos;
-            $planet = $config->last_settled_planet_pos;
-
-            if ($galaxy > $config->max_galaxy)
-            {
-                $galaxy = 1;
-            }
-
-            if ($system > $config->max_system)
-            {
-                $system = 1;
-            }
-
-            do
-            {
-                $position = mt_rand(round($config->max_planets * 0.2), round($config->max_planets * 0.8));
-                if ($planet < 3)
-                {
-                    $planet += 1;
-                }
-                else
-                {
-                    if ($system >= $config->max_system)
-                    {
-                        $system = 1;
-                        if ($galaxy >= $config->max_galaxy)
-                        {
-                            $galaxy = 1;
-                        }
-                        else
-                        {
-                            $galaxy += 1;
-                        }
-                    }
-                    else
-                    {
-                        $system += 1;
-                    }
-                }
-            }
-            while (self::isPositionFree($universe, $galaxy, $system, $position) === false);
-
-            // Update last coordinates to config table
-            $config->last_settled_galaxy_pos = $galaxy;
-            $config->last_settled_system_pos = $system;
-            $config->last_settled_planet_pos = $planet;
+            [$galaxy, $system, $position] = self::homePosition($universe);
         }
 
         $params = [

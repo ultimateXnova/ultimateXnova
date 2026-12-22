@@ -77,6 +77,7 @@ require 'includes/classes/ThemeColor.php';
 require 'includes/classes/Modules.php';
 require 'includes/classes/Accounts.php';
 require 'includes/classes/Multiverse.php';
+require 'includes/classes/Onboarding.php';
 
 /* safe cookie support for old browsers like IE 6 - 9
 // Say Browsers to Allow ThirdParty Cookies (Thanks to morktadela)

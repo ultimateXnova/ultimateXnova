@@ -79,6 +79,7 @@ class ShowVerifyPage extends AbstractLoginPage
             ':v' => $mail_confirmed ? 1 : 0, ':id' => $user_id,
         ]);
         Modules::fire('register.verified', (int) $user_id, $user_data);
+        Onboarding::begin((int) $user_id);
 
         if ($config->mail_active == 1)
         {

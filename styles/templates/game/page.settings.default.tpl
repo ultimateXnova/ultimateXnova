@@ -96,6 +96,7 @@
 					{/foreach}
 				</div>
 			</div>
+			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.tour_name}</b></div><div class="ng-set-ctl"><a class="ng-mv-btn" data-noajax href="game.php?page=onboarding&amp;mode=again"><i class="bi bi-signpost-split" aria-hidden="true"></i>{$LNG.tour_again}</a></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_no3d}</b><small>{$LNG.op_no3d_hint}</small></div><div class="ng-set-ctl"><label class="ng-switch"><input name="no3d" type="checkbox" value="1" {if $no3d}checked{/if}><i></i></label></div></div>
 		</section>
 

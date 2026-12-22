@@ -31,6 +31,13 @@ $mode = HTTP::_GP('mode', 'show');
 $page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
 $page_class = 'Show'.ucwords($page).'Page';
 
+// a new player first picks universe, view and colour
+if (!AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && Onboarding::state($USER) === Onboarding::CHOOSE
+    && !in_array(strtolower($page), ['onboarding', 'logout'], true))
+{
+    HTTP::redirectTo('game.php?page=onboarding');
+}
+
 $path = Modules::pagePath('game', $page_class) ?? 'includes/pages/game/'.$page_class.'.php';
 
 if (!file_exists($path))

@@ -64,7 +64,7 @@
 		<input type="hidden" value="send" name="mode">
 		<input id="referralID" type="hidden" value="{$referral_data.id}" name="referralID">
 
-		{if $isMultiUniverse}
+		{if $isMultiUniverse && !$uni_later}
 			<div class="ng-form-row">
 				<label class="ng-label" for="universe">{$LNG.universe}</label>
 				<select class="ng-input" name="universe" id="universe">
@@ -72,7 +72,7 @@
 				</select>
 			</div>
 		{else}
-			<input type="hidden" name="universe" id="universe" value="{$UNI}">
+			<input type="hidden" name="universe" id="universe" value="{$register_uni}">
 		{/if}
 
 		<fieldset class="ng-fieldset">

@@ -538,6 +538,10 @@ class ShowPlayersPage extends AbstractAdminPage
         $rank = $rank > 0 && $rank <= AUTH_ADM && $this->mayGrant($rank) ? $rank : AUTH_USR;
         [$id] = PlayerUtil::createPlayer($uni, $name, PlayerUtil::cryptPassword($password), $mail, $lang, $galaxy, $system, $position, null, $rank);
         $db->update('UPDATE %%USERS%% SET email_verified = 1 WHERE id = :id;', [':id' => $id]);
+        if ($rank === AUTH_USR)
+        {
+            Onboarding::begin((int) $id);
+        }
         PlayerAdmin::log(1, (int) $id, [], ['username' => $name, 'authlevel' => $rank]);
         $this->done($LNG['pa_created'], self::LIST_URL.'&mode=view&id='.$id);
     }

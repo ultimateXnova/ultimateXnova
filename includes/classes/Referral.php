@@ -101,7 +101,12 @@ class Referral
             return false;
         }
         $ref_id = (int) $user['ref_id'];
-        $universe = (int) $user['universe'];
+        // a new player may have started in another universe than the recruiter
+        $universe = (int) $db->selectSingle('SELECT universe FROM %%USERS%% WHERE id = :id;', [':id' => $ref_id], 'universe');
+        if ($universe === 0)
+        {
+            return false;
+        }
         $bonus = self::bonus($universe);
         $db->update('UPDATE %%USERS%% SET darkmatter = darkmatter + :b WHERE id = :id AND universe = :u;', [':b' => $bonus, ':id' => $ref_id, ':u' => $universe]);
 
