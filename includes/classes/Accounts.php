@@ -99,6 +99,33 @@ class Accounts
         return $out;
     }
 
+    /**
+     * A name belongs to one account on the whole server, whatever the universe. True if another
+     * account, a bot or an unconfirmed sign-up has it; the own players of the account do not count.
+     */
+    public static function nameTaken(string $name, int $account_id = 0, int $user_id = 0): bool
+    {
+        return (int) Database::get()->selectSingle('SELECT (SELECT COUNT(*) FROM %%USERS%% WHERE username = :n AND id <> :id AND (account_id = 0 OR account_id <> :a))
+            + (SELECT COUNT(*) FROM %%USERS_VALID%% WHERE username = :n2) AS c;', [
+            ':n' => $name, ':id' => $user_id, ':a' => $account_id, ':n2' => $name,
+        ], 'c') > 0;
+    }
+
+    /** New name for the player and all other players of the account; check nameTaken() before */
+    public static function rename(array $user, string $name): void
+    {
+        $db = Database::get();
+        $account_id = self::ofUser($user);
+        $players = $account_id > 0 ? self::players($account_id) : [$user];
+        foreach ($players as $player)
+        {
+            $db->update('UPDATE %%USERS%% SET username = :n WHERE id = :id;', [':n' => $name, ':id' => (int) $player['id']]);
+            // bans are stored with the player's name
+            $db->update('UPDATE %%BANNED%% SET who = :n WHERE who = :o AND universe = :u;', [':n' => $name, ':o' => $player['username'], ':u' => (int) $player['universe']]);
+        }
+        $db->update('UPDATE %%ACCOUNTS%% SET username = :n WHERE id = :a;', [':n' => $name, ':a' => $account_id]);
+    }
+
     /** One password for the account and all its players */
     public static function setPassword(int $account_id, string $hash): void
     {

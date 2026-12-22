@@ -6,7 +6,7 @@
  * Multiverse: one account, several universes. An account is every (non-bot) player with the
  * same e-mail address; each universe keeps its own player row, so the game logic stays per
  * universe. Players switch between their universes without signing in again and can join
- * universes they are not in yet (same name if free, same password).
+ * universes they are not in yet (same name, same password).
  *
  * @package ultimateXnova
  * @licence MIT
@@ -82,7 +82,7 @@ class Multiverse
         }
 
         $db = Database::get();
-        $name = self::freeName((string) $user['username'], $universe);
+        $name = self::freeName($user);
 
         [$user_id] = PlayerUtil::createPlayer($universe, $name, (string) $user['password'], (string) $user['email'], (string) $user['lang']);
         // the look of the account comes along
@@ -95,19 +95,13 @@ class Multiverse
         return (int) $user_id;
     }
 
-    /** The same name if it is free in $universe, otherwise the name with a number */
-    public static function freeName(string $username, int $universe): string
+    /** The name of the account; with a number only where another account had it before names were unique */
+    private static function freeName(array $user): string
     {
-        $db = Database::get();
-        $name = $username;
-        for ($i = 2; $i < 100; $i++)
+        $username = $name = (string) $user['username'];
+        $account_id = Accounts::ofUser($user);
+        for ($i = 2; $i < 100 && Accounts::nameTaken($name, $account_id, (int) $user['id']); $i++)
         {
-            $taken = $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c')
-                + $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_VALID%% WHERE universe = :u AND username = :n;', [':u' => $universe, ':n' => $name], 'c');
-            if ((int) $taken === 0)
-            {
-                break;
-            }
             $name = mb_substr($username, 0, 28).$i;
         }
 

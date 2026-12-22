@@ -39,10 +39,9 @@ class ShowRegisterPage extends AbstractLoginPage
         {
             $db = Database::get();
 
-            $sql = "SELECT username FROM %%USERS%% WHERE id = :referralID AND universe = :universe;";
+            $sql = "SELECT username FROM %%USERS%% WHERE id = :referralID;";
             $referral_account_name = $db->selectSingle($sql, [
                 ':referralID' => $referral_id,
-                ':universe'   => Universe::current(),
             ], 'username');
 
             if (!empty($referral_account_name))

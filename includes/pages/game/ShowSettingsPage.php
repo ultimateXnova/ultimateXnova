@@ -428,16 +428,7 @@ class ShowSettingsPage extends AbstractGamePage
             }
             else
             {
-                $sql = "SELECT
-					(SELECT COUNT(*) FROM %%USERS%% WHERE universe = :universe AND username = :username) +
-					(SELECT COUNT(*) FROM %%USERS_VALID%% WHERE universe = :universe AND username = :username)
-				AS count";
-                $Count = $db->selectSingle($sql, [
-                    ':universe' => Universe::current(),
-                    ':username' => $username,
-                ], 'count');
-
-                if (!empty($Count))
+                if (Accounts::nameTaken($username, Accounts::ofUser($USER), (int) $USER['id']))
                 {
                     $this->printMessage(sprintf($LNG['op_change_name_exist'], $username), [[
                         'label' => $LNG['sys_back'],
@@ -446,11 +437,10 @@ class ShowSettingsPage extends AbstractGamePage
                 }
                 else
                 {
-                    $sql = "UPDATE %%USERS%% SET username = :username, uctime = :timestamp WHERE id = :userID;";
-                    $db->update($sql, [
-                        ':username'  => $username,
-                        ':userID'    => $USER['id'],
-                        ':timestamp' => TIMESTAMP,
+                    // the name counts for the whole account, so does the waiting time
+                    Accounts::rename($USER, $username);
+                    $db->update('UPDATE %%USERS%% SET uctime = :t WHERE id = :id OR (account_id = :a AND account_id > 0);', [
+                        ':t' => TIMESTAMP, ':id' => $USER['id'], ':a' => Accounts::ofUser($USER),
                     ]);
 
                     Session::load()->delete();

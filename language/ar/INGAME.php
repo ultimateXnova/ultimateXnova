@@ -1693,7 +1693,6 @@ $LNG['ob_back'] = 'رجوع';
 $LNG['ob_start'] = 'ابدأ اللعب';
 $LNG['ob_classic'] = 'كلاسيكي';
 $LNG['ob_classic_hint'] = 'صفحات واضحة مع قائمة';
-$LNG['ob_as'] = 'اسمك هناك: %s';
 $LNG['tour_name'] = 'جولة تعريفية';
 $LNG['tour_again'] = 'بدء الجولة';
 $LNG['tour_skip'] = 'تخطي الجولة';

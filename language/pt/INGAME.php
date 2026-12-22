@@ -1870,7 +1870,6 @@ $LNG['ob_back'] = 'Voltar';
 $LNG['ob_start'] = 'Começar a jogar';
 $LNG['ob_classic'] = 'Clássica';
 $LNG['ob_classic_hint'] = 'Páginas claras com menu';
-$LNG['ob_as'] = 'O teu nome lá: %s';
 $LNG['tour_name'] = 'Introdução';
 $LNG['tour_again'] = 'Iniciar introdução';
 $LNG['tour_skip'] = 'Saltar introdução';

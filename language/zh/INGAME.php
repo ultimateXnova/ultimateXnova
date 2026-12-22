@@ -1693,7 +1693,6 @@ $LNG['ob_back'] = '返回';
 $LNG['ob_start'] = '开始游戏';
 $LNG['ob_classic'] = '经典';
 $LNG['ob_classic_hint'] = '带菜单的清晰页面';
-$LNG['ob_as'] = '你在那里的名字：%s';
 $LNG['tour_name'] = '新手引导';
 $LNG['tour_again'] = '开始引导';
 $LNG['tour_skip'] = '跳过引导';

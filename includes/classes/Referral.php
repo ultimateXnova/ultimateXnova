@@ -25,7 +25,7 @@ class Referral
         return HTTP_PATH.'index.php?ref='.rawurlencode($username);
     }
 
-    /** the player behind a ref value: a name (new links) or an id (links shared before) */
+    /** the player behind a ref value: a name (new links) or an id (links shared before); the own universe first */
     public static function resolve(string $ref, int $universe): int
     {
         $ref = trim($ref);
@@ -34,23 +34,23 @@ class Referral
             return 0;
         }
         $db = Database::get();
-        $id = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE username = :n AND universe = :u LIMIT 1;', [':n' => $ref, ':u' => $universe], 'id');
+        $id = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE username = :n ORDER BY universe = :u DESC, onlinetime DESC LIMIT 1;', [':n' => $ref, ':u' => $universe], 'id');
         if ($id === 0 && ctype_digit($ref))
         {
-            $id = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE id = :id AND universe = :u;', [':id' => (int) $ref, ':u' => $universe], 'id');
+            $id = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE id = :id;', [':id' => (int) $ref], 'id');
         }
         return $id;
     }
 
-    /** a recruiter that may be credited: same universe, not banned, a different address */
+    /** a recruiter that may be credited: from any universe with the referral system, not banned, a different address */
     public static function recruiter(int $ref_id, int $universe, string $ip): ?array
     {
         if ($ref_id <= 0 || !self::active($universe))
         {
             return null;
         }
-        $ref = Database::get()->selectSingle('SELECT id, ip_at_reg, user_lastip, bana FROM %%USERS%% WHERE id = :id AND universe = :u;', [':id' => $ref_id, ':u' => $universe]);
-        if (empty($ref) || (int) $ref['bana'] === 1)
+        $ref = Database::get()->selectSingle('SELECT id, universe, ip_at_reg, user_lastip, bana FROM %%USERS%% WHERE id = :id;', [':id' => $ref_id]);
+        if (empty($ref) || (int) $ref['bana'] === 1 || !self::active((int) $ref['universe']))
         {
             return null;
         }

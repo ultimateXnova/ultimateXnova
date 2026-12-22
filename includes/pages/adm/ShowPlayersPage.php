@@ -511,7 +511,7 @@ class ShowPlayersPage extends AbstractAdminPage
         {
             $error = 'pa_err_mail';
         }
-        elseif ($taken('SELECT (SELECT COUNT(*) FROM %%USERS%% WHERE universe = :u AND username = :v) + (SELECT COUNT(*) FROM %%USERS_VALID%% WHERE universe = :u2 AND username = :v2) AS c;', $name))
+        elseif (Accounts::nameTaken($name))
         {
             $error = 'pa_err_name_taken';
         }

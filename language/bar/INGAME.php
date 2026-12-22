@@ -1696,7 +1696,6 @@ $LNG['ob_back'] = 'Zruck';
 $LNG['ob_start'] = 'Spui startn';
 $LNG['ob_classic'] = 'Klassisch';
 $LNG['ob_classic_hint'] = 'Übersichtliche Seitn mit Menü';
-$LNG['ob_as'] = 'Dei Nam durt: %s';
 $LNG['tour_name'] = 'Eiführung';
 $LNG['tour_again'] = 'Eiführung startn';
 $LNG['tour_skip'] = 'Eiführung auslassn';

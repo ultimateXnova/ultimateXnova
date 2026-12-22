@@ -251,11 +251,7 @@ class PlayerAdmin
             {
                 return 'pa_err_name';
             }
-            $taken = (int) $db->selectSingle('SELECT (SELECT COUNT(*) FROM %%USERS%% WHERE universe = :u AND username = :n AND id <> :id)
-                + (SELECT COUNT(*) FROM %%USERS_VALID%% WHERE universe = :u2 AND username = :n2) AS c;', [
-                ':u' => $player['universe'], ':n' => $name, ':id' => $id, ':u2' => $player['universe'], ':n2' => $name,
-            ], 'c');
-            if ($taken > 0)
+            if (Accounts::nameTaken($name, Accounts::ofUser($player), $id))
             {
                 return 'pa_err_name_taken';
             }
@@ -275,12 +271,10 @@ class PlayerAdmin
         {
             $lang = $player['lang'];
         }
-        $db->update('UPDATE %%USERS%% SET username = :n, email_2 = :m, lang = :l WHERE id = :id;', [':n' => $name, ':m' => $mail_2, ':l' => $lang, ':id' => $id]);
+        $db->update('UPDATE %%USERS%% SET email_2 = :m, lang = :l WHERE id = :id;', [':m' => $mail_2, ':l' => $lang, ':id' => $id]);
         if ($name !== $player['username'])
         {
-            // bans and the sign-in by name are stored with the player's name
-            $db->update('UPDATE %%BANNED%% SET who = :n WHERE who = :o AND universe = :u;', [':n' => $name, ':o' => $player['username'], ':u' => $player['universe']]);
-            $db->update('UPDATE %%ACCOUNTS%% SET username = :n WHERE id = :a AND username = :o;', [':n' => $name, ':a' => (int) $player['account_id'], ':o' => $player['username']]);
+            Accounts::rename($player, $name);
         }
         self::log(1, $id, $player, ['username' => $name, 'email' => $mail, 'email_2' => $mail_2, 'lang' => $lang]);
 

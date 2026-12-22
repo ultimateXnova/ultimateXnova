@@ -170,32 +170,9 @@ class LoginService
         $rules_checked = 1;
     }
 
-    private function existsUserNameInDB($user_name, $universe): bool
+    private function existsUserNameInDB($user_name): bool
     {
-
-        $sql = "SELECT (
-				SELECT COUNT(*)
-				FROM %%USERS%%
-				WHERE universe = :universe
-				AND username = :userName
-			) + (
-				SELECT COUNT(*)
-				FROM %%USERS_VALID%%
-				WHERE universe = :universe
-				AND username = :userName
-			) as count;";
-
-        $count = Database::get()->selectSingle($sql, [
-            ':universe' => $universe,
-            ':userName' => $user_name,
-        ]);
-
-        if ($count === false)
-        {
-            throw new Exception('db error');
-        }
-
-        return (((int) $count['count']) ?? 0) > 0;
+        return Accounts::nameTaken((string) $user_name);
     }
 
     /**
@@ -274,7 +251,7 @@ class LoginService
         return true;
     }
 
-    private function setReferralID($id, $universe): void
+    private function setReferralID($id): void
     {
         if (Config::get()->ref_active != 1
             || $id === 0)
@@ -283,12 +260,11 @@ class LoginService
             return;
         }
 
-        $sql = "SELECT COUNT(*) as state FROM %%USERS%% 
-        WHERE id = :referral_id AND universe = :universe;";
+        $sql = "SELECT COUNT(*) as state FROM %%USERS%%
+        WHERE id = :referral_id;";
 
         $count = Database::get()->selectSingle($sql, [
             ':referral_id' => $id,
-            ':universe'    => $universe,
         ]);
 
         if ($count === false)
@@ -459,7 +435,7 @@ class LoginService
             );
 
             // the form for new external players sends the chosen name along
-            while ((string) $user_name === '' || str_starts_with((string) $user_name, 'userext_') && $this->existsUserNameInDB($user_name, $universe))
+            while ((string) $user_name === '' || str_starts_with((string) $user_name, 'userext_') && $this->existsUserNameInDB($user_name))
             {
                 $this->createUserName($user_name);
             }
@@ -485,7 +461,7 @@ class LoginService
             return $result;
         }
 
-        if ($this->existsUserNameInDB($user_name, $universe))
+        if ($this->existsUserNameInDB($user_name))
         {
             return Register::username_exists_in_db;
         }
@@ -506,7 +482,7 @@ class LoginService
             return Register::recaptcha_error;
         }
 
-        $this->setReferralID($referral_id, $universe);
+        $this->setReferralID($referral_id);
 
         $this->saveToValidationTable(
             $user_name,

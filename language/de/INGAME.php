@@ -2008,7 +2008,6 @@ $LNG['ob_back'] = 'Zurück';
 $LNG['ob_start'] = 'Spiel starten';
 $LNG['ob_classic'] = 'Klassisch';
 $LNG['ob_classic_hint'] = 'Übersichtliche Seiten mit Menü';
-$LNG['ob_as'] = 'Dein Name dort: %s';
 $LNG['tour_name'] = 'Einführung';
 $LNG['tour_again'] = 'Einführung starten';
 $LNG['tour_skip'] = 'Einführung überspringen';

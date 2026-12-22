@@ -1866,7 +1866,6 @@ $LNG['ob_back'] = 'Wstecz';
 $LNG['ob_start'] = 'Rozpocznij grę';
 $LNG['ob_classic'] = 'Klasyczny';
 $LNG['ob_classic_hint'] = 'Przejrzyste strony z menu';
-$LNG['ob_as'] = 'Twoja nazwa tam: %s';
 $LNG['tour_name'] = 'Wprowadzenie';
 $LNG['tour_again'] = 'Uruchom wprowadzenie';
 $LNG['tour_skip'] = 'Pomiń wprowadzenie';

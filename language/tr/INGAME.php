@@ -1871,7 +1871,6 @@ $LNG['ob_back'] = 'Geri';
 $LNG['ob_start'] = 'Oyuna başla';
 $LNG['ob_classic'] = 'Klasik';
 $LNG['ob_classic_hint'] = 'Menülü, sade sayfalar';
-$LNG['ob_as'] = 'Oradaki adın: %s';
 $LNG['tour_name'] = 'Tanıtım';
 $LNG['tour_again'] = 'Tanıtımı başlat';
 $LNG['tour_skip'] = 'Tanıtımı atla';

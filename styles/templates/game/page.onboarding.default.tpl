@@ -29,7 +29,6 @@
 								<span><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.si_t_fleet} ×{$u.fleet}</span>
 								<span><i class="bi bi-gear-wide-connected" aria-hidden="true"></i>{$LNG.si_t_prod} ×{$u.prod}</span>
 							</span>
-							{if $u.as != ''}<small>{$LNG.ob_as|sprintf:$u.as}</small>{/if}
 						</span>
 					</label>
 				{/foreach}

@@ -64,13 +64,11 @@ class Onboarding
                 continue;
             }
             $config = Config::get($uni['id']);
-            $name = $uni['current'] ? (string) $user['username'] : Multiverse::freeName((string) $user['username'], $uni['id']);
             $list[] = $uni + [
                 'fleet' => round((float) $config->fleet_speed / 2500, 1),
                 'prod'  => round((float) $config->resource_multiplier, 1),
                 'color' => ThemeColor::resolve($uni['id']),
                 'own'   => self::colorAllowed($uni['id']),
-                'as'    => $name === (string) $user['username'] ? '' : $name,
             ];
         }
 
@@ -117,13 +115,12 @@ class Onboarding
         $db = Database::get();
         $old = Config::get($from);
         $new = Config::get($universe);
-        $name = Multiverse::freeName((string) $user['username'], $universe);
         [$galaxy, $system, $position] = PlayerUtil::homePosition($universe);
         $planet_id = PlayerUtil::createPlanet($galaxy, $system, $position, $universe, $id, null, true, (int) $user['authlevel']);
 
-        $db->update('UPDATE %%USERS%% SET universe = :u, username = :n, galaxy = :g, `system` = :s, planet = :p, id_planet = :pid,
+        $db->update('UPDATE %%USERS%% SET universe = :u, galaxy = :g, `system` = :s, planet = :p, id_planet = :pid,
             timezone = :tz, darkmatter = GREATEST(0, darkmatter + :dm) WHERE id = :id;', [
-            ':u' => $universe, ':n' => $name, ':g' => $galaxy, ':s' => $system, ':p' => $position, ':pid' => $planet_id,
+            ':u' => $universe, ':g' => $galaxy, ':s' => $system, ':p' => $position, ':pid' => $planet_id,
             ':tz' => $new->timezone, ':dm' => (int) $new->darkmatter_start - (int) $old->darkmatter_start, ':id' => $id,
         ]);
         $db->delete('DELETE FROM %%PLANETS%% WHERE id_owner = :id AND id <> :pid;', [':id' => $id, ':pid' => $planet_id]);
