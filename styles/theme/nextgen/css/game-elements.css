@@ -534,7 +534,7 @@
 }
 
 .itemShow {
-	height: 200px;
+	min-height: clamp(200px, 27vw, 430px);
 	margin-bottom: 5px;
 }
 

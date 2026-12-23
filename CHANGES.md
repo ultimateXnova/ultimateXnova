@@ -25,9 +25,14 @@
 - Fehlende Texte in allen Sprachen ergänzt
 - Neue Sprache: Bairisch
 
+### Installation
+- Neues Setup in sechs Schritten, in allen Sprachen
+- Eigene Fehlerseiten, zum Beispiel für 403 und 404
+
 ### Oberfläche
 - Universumswechsel auf dem Smartphone unter „Mehr“
 - Kürzere Adressen ohne Universumsnummer
+- Neue, hochauflösende Kopfbilder für Gebäude, Einrichtungen, Forschung, Werft und Verteidigung
 
 ### Administration
 - Admin-Center neu aufgebaut: Spieler, Planeten, Allianzen, Team und Protokoll mit Suche, Filtern und Detailansichten

@@ -744,7 +744,7 @@ function reportError(Throwable $exception, string $context = '', bool $throttle 
 
     $clean = static fn (string $text): string => str_replace([ROOT_PATH, '\\'], ['/', '/'], $text);
     $message = strip_tags($exception->getMessage());
-    $url = PHP_SAPI === 'cli' ? 'CLI ' . implode(' ', $_SERVER['argv'] ?? []) : PROTOCOL . HTTP_HOST . ($_SERVER['REQUEST_URI'] ?? '');
+    $url = PHP_SAPI === 'cli' ? 'CLI ' . implode(' ', $_SERVER['argv'] ?? []) : PROTOCOL . HTTP_HOST . preg_replace('/([?&](?:key|k|token|code|state)=)[^&]*/', '$1…', $_SERVER['REQUEST_URI'] ?? '');
 
     $errorText = date('[d-M-Y H:i:s]') . ' ' . $ref . ' ' . $type . ($context !== '' ? ' [' . $context . ']' : '') . ': "' . $message . "\"\r\n";
     $errorText .= 'File: ' . $clean($exception->getFile()) . ' | Line: ' . $exception->getLine() . "\r\n";

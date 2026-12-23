@@ -46,7 +46,7 @@ if (!file_exists($path))
 }
 
 // Added Autoload in feature Versions
-require $path;
+require_once $path;
 
 $page_obj = new $page_class();
 // PHP 5.2 FIX

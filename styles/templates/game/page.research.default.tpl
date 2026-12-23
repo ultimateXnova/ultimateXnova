@@ -16,7 +16,7 @@
 {/if}
 
 <div class="items_wrapper ng-rs">
-  <div class="top ng-rs-top{if isset($premium_views.lab)} top-base top-hangar{/if}"{if !isset($premium_views.lab)} style="background:url('{$dpath}images/research.webp');"{/if}>
+  <div class="top ng-rs-top{if isset($premium_views.lab)} top-base top-hangar{/if}"{if !isset($premium_views.lab)} style="background:url('{$dpath}images/research.webp?v={$REV|default:'1'}');"{/if}>
     {if isset($premium_views.lab)}<div class="ng-stage">{include file=$premium_views.lab}</div>{/if}
     {foreach $ResearchList as $ID => $Element}
     <div class="item_big hidden ng-bi" id="item_big_{$ID}">

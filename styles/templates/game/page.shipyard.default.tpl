@@ -32,7 +32,7 @@
 {/if}
 
 <div class="items_wrapper ng-sy">
-  <div class="top{if isset($premium_views.hangar)} top-base top-hangar{/if}"{if !isset($premium_views.hangar)} style="background:url('{$dpath}images/{if $mode == "defense"}defense{else}hangar{/if}.webp');"{/if}>
+  <div class="top{if isset($premium_views.hangar)} top-base top-hangar{/if}"{if !isset($premium_views.hangar)} style="background:url('{$dpath}images/{if $mode == "defense"}defense{else}hangar{/if}.webp?v={$REV|default:'1'}');"{/if}>
     {if isset($premium_views.hangar)}<div class="ng-stage">{include file=$premium_views.hangar}</div>{/if}
     {foreach $elementList as $ID => $Element}
     <div class="item_big hidden ng-bi" id="item_big_{$ID}">

@@ -28,7 +28,7 @@
   </script>
 
   <div class="items_wrapper">
-    <div class="top{if isset($premium_views.base_view)} top-base{/if}"{if !isset($premium_views.base_view)} style="background:url('{$dpath}images/buildings.webp');"{/if}>
+    <div class="top{if isset($premium_views.base_view)} top-base{/if}"{if !isset($premium_views.base_view)} style="background:url('{$dpath}images/buildings.webp?v={$REV|default:'1'}');"{/if}>
       {if isset($premium_views.base_view)}{include file=$premium_views.base_view}{/if}
       {foreach $build_info_list as $id => $element}
         <div class="item_big hidden ng-bi" id="item_big_{$id}">
@@ -284,6 +284,7 @@ function ngQueueFocus(id) {
           if (g === 'res') { var p = document.querySelector('.ng-rs-panel'); if (p && !p.dataset.loaded) { p.innerHTML = '<div class="ng-modal-load"><i class="bi bi-arrow-repeat"></i></div>'; fetch('game.php?page=resources&embed=1', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(ngLoadRes); } }
           document.querySelectorAll('.ng-btab').forEach(function (b) { var on = b.dataset.group == g; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
           document.querySelectorAll('.items_wrapper .bottom > .list[data-group]').forEach(function (l) { l.hidden = l.dataset.group != g; });
+          var hd = document.querySelector('.items_wrapper > .top:not(.top-base)'); if (hd) hd.style.backgroundImage = "url('{$dpath}images/" + (g == 2 ? 'facilities' : 'buildings') + ".webp?v={$REV|default:'1'}')";
           try { localStorage.setItem('ngBuildTab', g); } catch (e) {}
         }
         (function () {

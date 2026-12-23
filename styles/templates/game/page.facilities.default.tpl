@@ -24,7 +24,7 @@
 <div class="ItemsWrapper">
 
 
-<div style="background:url('{$dpath}images/facilities.webp');" class="itemShow d-flex justify-content-center align-items-center w-100 bg-black position-relative border-orange">
+<div style="background:url('{$dpath}images/facilities.webp?v={$REV|default:'1'}');" class="itemShow d-flex justify-content-center align-items-center w-100 bg-black position-relative border-orange">
 
 {foreach $build_info_list as $id => $element}
 <div id="item_big_{$id}" class="buildItemBig position-absolute top-0 left-0 d-flex flex-column d-none rounded border border-1 border-dark p-0 m-0 w-100">

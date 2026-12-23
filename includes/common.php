@@ -43,6 +43,8 @@ date_default_timezone_set(@date_default_timezone_get());
 
 // errors are shown as a neutral page with a code; the details go to the log and a support ticket
 ini_set('display_errors', 0);
+// the values of function calls stay out of the log, a password may be among them
+ini_set('zend.exception_ignore_args', '1');
 header('Content-Type: text/html; charset=UTF-8');
 define('TIMESTAMP', time());
 

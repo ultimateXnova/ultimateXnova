@@ -133,7 +133,7 @@ class ShowFleetMissilePage extends AbstractGamePage
 
         $user2points = $db->selectSingle($sql, [
             ':ownerId' => $target['id_owner'],
-        ]);
+        ]) ?: ['total_points' => 0];
 
         $sql = 'SELECT total_points
 		FROM %%USER_POINTS%%

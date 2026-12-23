@@ -1,6 +1,0 @@
-<h2>Da Installer is zuagsperrt!</h2>
-<p>Um an Installer z aktiviern, muass d Datei ENABLE_INSTALL_TOOL ogleg werdn.</p>
-<ul>
-    <li>Im Ordner includes/ legst a Datei ENABLE_INSTALL_TOOL o. Da Dateinam muass in Großbuchstabn sei. D Datei selba derf leer sei – wia a Maßkruag nach da Sperrstund.</li>
-</ul>
-<p>Aus Sicherheitsgründ is s recht empfehlenswert, d Datei umzbenenna oder z löschn, sobald d Installation fertig is.</p>

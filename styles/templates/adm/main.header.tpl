@@ -18,7 +18,6 @@
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/admin/main.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/jquery.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/jquery.fancybox.css?v={$REV}">
-	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/validationEngine.jquery.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="styles/resource/css/login/icon-font/style.css?v={$REV}">
 		<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
 		<link rel="apple-touch-icon" href="/styles/resource/pwa/apple-touch-icon.png">
@@ -39,8 +38,6 @@
 	<script type="text/javascript" src="./scripts/base/jquery.ui.js?v={$REV}"></script>
 	<script type="text/javascript" src="./scripts/base/jquery.cookie.js?v={$REV}"></script>
 	<script type="text/javascript" src="./scripts/base/jquery.fancybox.js?v={$REV}"></script>
-	<script type="text/javascript" src="./scripts/base/jquery.validationEngine.js?v={$REV}"></script>
-	<script type="text/javascript" src="./scripts/l18n/validationEngine/jquery.validationEngine-{$lang}.js?v={$REV}"></script>
 
 	{foreach item=scriptname from=$scripts}
 	<script type="text/javascript" src="{$scriptname}.js?v={$REV}"></script>

@@ -1,122 +1,108 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on work by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * For the full copyright and license information, please view the LICENSE
+ * Texts of the setup.
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-// Translation into Russian - Copyright © 2010-2013 InquisitorEA <support@moon-hunt.ru>
-
-$LNG['back'] = 'Назад';
-$LNG['continue'] = 'Дальше';
-$LNG['continueUpgrade'] = 'Обновить';
-$LNG['login'] = 'Войти в панель администратора';
-
-$LNG['menu_intro'] = 'Описание';
-$LNG['menu_install'] = 'Установка';
-$LNG['menu_license'] = 'Лицензия';
-$LNG['menu_upgrade'] = 'Обновление';
-
-$LNG['title_install'] = 'Установщик';
-
-$LNG['intro_lang'] = 'Язык';
-$LNG['intro_install'] = 'Установить';
-$LNG['intro_welcome'] = 'Добро пожаловать в ultimateXnova!';
-$LNG['intro_text'] = 'ultimateXnova является самым стабильным и развивающимся движком из всех подобных XNova на данный момент. Мы надеемся, что ultimateXnova будет лучше, чем Вы ожидаете.<br><br>Если у Вас будут вопросы, консультируйтесь с нами.<br><br>ultimateXnova является проектом с открытым кодом и распространяется под лицензией GNU GPL v3, ознакомиться с которой Вы можете в разделе Лицензия.<br><br>Перед установкой будет запущен небольшой тест на соответствие минимальным требованиям.';
-$LNG['intro_upgrade_head'] = 'ultimateXnova уже установлена';
-$LNG['intro_upgrade_text'] = '<p>Вы уже установили ultimateXnova и просто хотите её обновить?</p><p>Здесь вы можете обновить старую базу данных с помощью нескольких кликов.</p>';
-
-$LNG['upgrade_success'] = 'База данных успешно обновлена до ревизии %s.';
-$LNG['upgrade_nothingtodo'] = 'Никаких действий не требуется, база данных имеет состояние ревизии %s.';
-$LNG['upgrade_back'] = 'Назад';
-$LNG['upgrade_intro_welcome'] = 'Мастер обновления базы данных';
-$LNG['upgrade_available'] = 'Обновление доступно. База данных может быть обновлена с текущей ревизии %s до ревизии %s.';
-$LNG['upgrade_notavailable'] = 'Используется самая последняя ревизия %s для базы данных.';
-$LNG['upgrade_required_rev'] = 'Мастер обновления базы данных доступен с ревизии r2579 (ultimateXnova v1.7).';
-
-$LNG['licence_head'] = 'Лицензионное соглашение';
-$LNG['licence_desc'] = 'Пожалуйста, прочитайте лицензионное соглашение. Используйте полосу прокрутки для просмотра всего документа.';
-$LNG['licence_accept'] = 'Вы согласны со всеми условиями лицензионного соглашения? Вы можете установить программное обеспечение, только если Вы принимаете условия лицензионного соглашения.';
-$LNG['licence_need_accept'] = 'Для того, чтобы приступить к установке, Вы должны принять условия лицензионного соглашения.';
-
-$LNG['req_head'] = 'Необходимые модули';
-$LNG['req_desc'] = 'Перед продолжением установки ultimateXnova выполнит проверку файлов конфигурации Вашего сервера на соответствие необходимым требованиям использования ultimateXnova. Пожалуйста, прочитайте внимательно результаты и не продолжайте установку, пока проверка не будет пройдена по всем пунктам. Если Вы хотите использовать любую из функций перечисленных ниже модулей, Вы должны убедиться, что проверка пройдена.';
-$LNG['reg_yes'] = 'Да';
-$LNG['reg_no'] = 'Нет';
-$LNG['reg_found'] = 'Да';
-$LNG['reg_not_found'] = 'Нет';
-$LNG['reg_writable'] = '(CHMOD 777)';
-$LNG['reg_not_writable'] = 'Не установлены права на запись';
-$LNG['reg_file'] = 'Файл &raquo;%s&laquo; доступен для записи?';
-$LNG['reg_dir'] = 'Папка &raquo;%s&laquo; доступна для записи?';
-$LNG['req_php_need'] = 'Установленная версия &raquo;PHP&laquo;';
-$LNG['req_php_need_desc'] = '<strong>Требование</strong> — PHP является серверным языком, на котором написана игра. ultimateXnova работает без ограничений, используя версию PHP 5.2.5 и выше.';
-$LNG['reg_gd_need'] = 'Установленная версия графической библиотеки &raquo;gdlib&laquo;';
-$LNG['reg_gd_desc'] = '<strong>Рекомендуемо</strong> — Графическая библиотека &raquo;gdlib&laquo; отвечает за динамическую генерацию изображений. Без этой библиотеки не будет возможна работа некоторых функциональных возможностей программного обеспечения.';
-$LNG['reg_pdo_active'] = 'Поддержка расширения &raquo;PDO&laquo;';
-$LNG['reg_pdo_desc'] = '<strong>Требование</strong> — Вы должны предоставить поддержку PDO в PHP.';
-$LNG['reg_json_need'] = 'Расширение &raquo;JSON&laquo; доступно?';
-$LNG['reg_iniset_need'] = 'Функция PHP &raquo;ini_set&laquo; активна?';
-$LNG['reg_global_need'] = 'Параметр &raquo;register_globals&laquo; отключён?';
-$LNG['reg_global_desc'] = 'ultimateXnova будет корректно работать, если этот параметр включён. Тем не менее, рекомендуется по соображениям безопасности, отключить register_globals в настройках PHP.';
-$LNG['req_ftp_head'] = 'FTP';
-$LNG['req_ftp_desc'] = 'Пожалуйста, введите Ваши данные FTP, чтобы установщик автоматически исправил ошибки. Кроме того, можно также вручную назначить разрешения на запись.';
-$LNG['req_ftp_host'] = 'FTP хост';
-$LNG['req_ftp_username'] = 'FTP логин';
-$LNG['req_ftp_password'] = 'FTP пароль';
-$LNG['req_ftp_dir'] = 'FTP путь к ultimateXnova';
-$LNG['req_ftp_send'] = 'Установить права CHMOD 777';
-$LNG['req_ftp_error_data'] = 'С предоставленными учетными данными не удалось подключиться к серверу FTP.';
-$LNG['req_ftp_error_dir'] = 'Папка указана неверно.';
-
-$LNG['step1_head'] = 'Настройка доступа к базе данных';
-$LNG['step1_desc'] = 'ultimateXnova может быть установлена на Вашем сервере, но Вы должны указать настройки доступа к базе данных. Если Вы не знаете настройки доступа для подключения к базе данных, узнайте их у Вашего хостинг-провайдера или связитесь с технической поддержкой ultimateXnova для консультации. При вводе данных, пожалуйста, проверьте их внимательно, прежде чем продолжить.';
-$LNG['step1_mysql_server'] = 'Имя сервера базы данных';
-$LNG['step1_mysql_port'] = 'Порт сервера базы данных';
-$LNG['step1_mysql_dbuser'] = 'Логин пользователя базы данных';
-$LNG['step1_mysql_dbpass'] = 'Пароль пользователя базы данных';
-$LNG['step1_mysql_dbname'] = 'Название базы данных';
-$LNG['step1_mysql_prefix'] = 'Префикс таблиц';
-
-$LNG['step2_prefix_invalid'] = 'Префикс базы данных должен содержать только алфавитно-цифровые символы и знак подчеркивания.';
-$LNG['step2_db_no_dbname'] = 'Имя базы данных не указано.';
-$LNG['step2_db_too_long'] = 'Указанный префикс таблиц слишком длинный. Максимальная длина составляет 36 символов.';
-$LNG['step2_db_con_fail'] = 'Нет соединения с базой данных. Подробная информация указана ниже.';
-$LNG['step2_config_exists'] = 'config.php уже существует.';
-$LNG['step2_conf_op_fail'] = 'Для config.php не были установлены права на запись.';
-$LNG['step2_conf_create'] = 'config.php создан.';
-$LNG['step2_db_done'] = 'Подключение к базе данных установлено.';
-
-$LNG['step3_head'] = 'Создание таблиц базы данных';
-$LNG['step3_desc'] = 'Таблицы базы данных созданы и заполнены. Переходите к следующему шагу, чтобы завершить установку ultimateXnova.';
-$LNG['step3_db_error'] = 'Не удалось создать следующие таблицы в базе данных:';
-
-$LNG['step4_head'] = 'Создание учётной записи администратора';
-$LNG['step4_desc'] = 'Для создания учетной записи администратора введите логин, пароль и адрес электронной почты.';
-$LNG['step4_admin_name'] = 'Логин:';
-$LNG['step4_admin_name_desc'] = 'От 3 до 20 символов.';
-$LNG['step4_admin_pass'] = 'Пароль:';
-$LNG['step4_admin_pass_desc'] = 'От 6 до 30 символов.';
-$LNG['step4_admin_mail'] = 'Адрес электронной почты:';
-
-$LNG['step6_head'] = 'Поздравляем!';
-$LNG['step6_desc'] = 'Вы установили ultimateXnova.';
-$LNG['step6_info_head'] = 'Начните использовать ultimateXnova.';
-$LNG['step6_info_additional'] = 'Если Вы нажмёте на кнопку ниже, Вы будете перенаправлены в панель администратора. Потратьте некоторое время на ознакомление с доступными настройками.<br/><br/><strong>Пожалуйста, удалите файл &raquo;includes/ENABLE_INSTALL_TOOL&laquo; или переименуйте его, прежде чем использовать игру. Пока этот файл существует, Ваша игра подвергается потенциальному риску взлома!</strong>';
-
-$LNG['step8_need_fields'] = 'Вы должны заполнить все поля.';
-
-$LNG['sql_close_reason'] = 'Сервер в данный момент недоступен';
-$LNG['sql_welcome'] = 'Добро пожаловать в ultimateXnova v';
+$LNG['ins_title'] = 'Установка';
+$LNG['ins_language'] = 'Язык';
+$LNG['ins_step_start'] = 'Начало';
+$LNG['ins_step_server'] = 'Сервер';
+$LNG['ins_step_database'] = 'База данных';
+$LNG['ins_step_features'] = 'Функции';
+$LNG['ins_step_admin'] = 'Администратор';
+$LNG['ins_step_done'] = 'Готово';
+$LNG['ins_step_of'] = 'Шаг %1$d из %2$d';
+$LNG['ins_left'] = 'осталось: %d';
+$LNG['ins_left_last'] = 'последний';
+$LNG['ins_next'] = 'Далее';
+$LNG['ins_back'] = 'Назад';
+$LNG['ins_retry'] = 'Проверить снова';
+$LNG['ins_welcome'] = 'Добро пожаловать';
+$LNG['ins_version'] = 'Версия %s';
+$LNG['ins_begin'] = 'Начать установку';
+$LNG['ins_licence'] = 'Свободное ПО под лицензией %s';
+$LNG['ins_server_ok'] = 'Всё готово';
+$LNG['ins_server_bad'] = 'Исправь пункты, отмеченные красным.';
+$LNG['ins_min'] = 'не ниже %s';
+$LNG['ins_missing'] = 'отсутствует';
+$LNG['ins_missing_optional'] = 'отсутствует, но необязательно';
+$LNG['ins_writable'] = 'доступна запись';
+$LNG['ins_not_writable'] = 'нет доступа на запись';
+$LNG['ins_ext_pdo_mysql'] = 'База данных';
+$LNG['ins_ext_mbstring'] = 'Специальные символы';
+$LNG['ins_ext_gd'] = 'Изображения';
+$LNG['ins_ext_curl'] = 'Внешние сервисы';
+$LNG['ins_ext_openssl'] = 'Шифрование';
+$LNG['ins_db_host'] = 'Сервер';
+$LNG['ins_db_port'] = 'Порт';
+$LNG['ins_db_user'] = 'Пользователь';
+$LNG['ins_db_password'] = 'Пароль';
+$LNG['ins_db_name'] = 'Имя базы данных';
+$LNG['ins_db_prefix'] = 'Префикс таблиц';
+$LNG['ins_db_go'] = 'Создать таблицы';
+$LNG['ins_busy'] = 'Секунду…';
+$LNG['ins_show'] = 'Показать пароль';
+$LNG['ins_err_fields'] = 'Заполни все поля.';
+$LNG['ins_err_prefix'] = 'Префикс может содержать только буквы, цифры и _ и должен начинаться с буквы.';
+$LNG['ins_err_connect'] = 'Нет соединения с базой данных';
+$LNG['ins_err_used'] = 'В этой базе уже есть таблицы с таким префиксом.';
+$LNG['ins_err_config'] = 'Не удаётся записать includes/config.php.';
+$LNG['ins_err_tables'] = 'Не удалось создать таблицы';
+$LNG['ins_err_name'] = 'Имя пользователя: от 3 до 20 символов, без специальных знаков.';
+$LNG['ins_err_mail'] = 'Введи действительный адрес эл. почты.';
+$LNG['ins_base'] = 'В базовой версии';
+$LNG['ins_base_build'] = 'Постройки, исследования, верфь и оборона';
+$LNG['ins_base_fleet'] = 'Флоты, бои и экспедиции';
+$LNG['ins_base_galaxy'] = 'Галактика, колонии и луны';
+$LNG['ins_base_alliance'] = 'Альянсы и друзья';
+$LNG['ins_base_command'] = 'Командный центр';
+$LNG['ins_base_simulator'] = 'Симулятор боя';
+$LNG['ins_base_trade'] = 'Торговец и офицеры';
+$LNG['ins_base_multiverse'] = 'Несколько вселенных с одним аккаунтом';
+$LNG['ins_base_mobile'] = 'Мобильный вид и push-уведомления';
+$LNG['ins_base_login'] = 'Вход с двухфакторным кодом';
+$LNG['ins_base_admin'] = 'Админ-центр со статистикой и резервными копиями';
+$LNG['ins_base_languages'] = '12 языков';
+$LNG['ins_premium'] = 'Премиум-модули';
+$LNG['ins_premium_there'] = 'установлен';
+$LNG['ins_premium_more'] = 'Подробнее на ultimatexnova.de';
+$LNG['ins_admin_name'] = 'Имя пользователя';
+$LNG['ins_admin_mail'] = 'Эл. почта';
+$LNG['ins_admin_go'] = 'Создать аккаунт';
+$LNG['ins_done_head'] = 'Твоя вселенная готова';
+$LNG['ins_done_admin'] = 'Админ-центр';
+$LNG['ins_done_game'] = 'К игре';
+$LNG['ins_key_gone'] = 'Установщик теперь заблокирован.';
+$LNG['ins_key_left'] = 'Теперь удали файл %s.';
+$LNG['ins_locked'] = 'Установщик заблокирован';
+$LNG['ins_locked_other'] = 'Сейчас он открыт в другом браузере. Удали этот файл и создай его снова пустым:';
+$LNG['ins_err_admin'] = 'Не удалось создать аккаунт';
+$LNG['ins_err_login'] = 'Неверное имя или пароль, либо это не администратор.';
+$LNG['ins_locked_how'] = 'Создай этот пустой файл, чтобы открыть его:';
+$LNG['ins_update'] = 'Обновление базы данных';
+$LNG['ins_update_none'] = 'База данных актуальна';
+$LNG['ins_update_done'] = 'База данных обновлена';
+$LNG['ins_update_backup'] = 'Сначала создаётся резервная копия.';
+$LNG['ins_update_go'] = 'Обновить сейчас';
+$LNG['ins_update_skipped'] = 'Пропущено команд: %d, подробности в includes/error.log.';
+$LNG['ins_update_failed'] = 'Обновление не удалось';
+$LNG['ins_announcement'] = 'Добро пожаловать в ultimateXnova v';
+$LNG['ins_closed'] = 'Игра сейчас закрыта';
+$LNG['ins_mod_views3d'] = '3D-виды';
+$LNG['ins_mod_immersive'] = 'Режим погружения';
+$LNG['ins_mod_achievements'] = 'Уровни и достижения';
+$LNG['ins_mod_chat'] = 'Чат';
+$LNG['ins_mod_discord'] = 'Интеграция с Discord';
+$LNG['ins_mod_bots'] = 'Боты';
+$LNG['ins_mod_booster'] = 'Бустеры';
+$LNG['ins_mod_coupons'] = 'Купоны';
+$LNG['ins_mod_newsletter'] = 'Рассылка';
+$LNG['ins_mod_oauth'] = 'Вход через соцсети';
+$LNG['ins_mod_stealth'] = 'Скрытый режим';

@@ -2297,7 +2297,7 @@ content .ng-alert { display: flex; align-items: center; gap: 10px; margin-bottom
 body.full .uk-container { max-width: 1520px; }
 .items_wrapper { align-items: stretch; }
 .items_wrapper > .top, .items_wrapper > .bottom { width: 100%; }
-.items_wrapper > .top:not(.top-base) { height: auto; min-height: 300px; }
+.items_wrapper > .top:not(.top-base) { height: auto; min-height: clamp(300px, 27vw, 430px); }
 .items_wrapper > .bottom > .list:has(img[src*="gebaeude3d"]) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .items_wrapper > .top.top-base > .ng-base { flex: 1 1 52%; min-width: 0; aspect-ratio: auto; min-height: 340px; }
 .items_wrapper > .top.top-base > .item_big:not(.hidden) { flex: 0 0 48%; width: auto; }

@@ -89,7 +89,7 @@ class ShowInfosPage extends AbstractAdminPage
             'json'                 => function_exists('json_encode') ? $LNG['ad_infos_yes'] : $LNG['ad_infos_no'],
             'bcmath'               => extension_loaded('bcmath') ? $LNG['ad_infos_yes'] : $LNG['ad_infos_no'],
             'curl'                 => extension_loaded('curl') ? $LNG['ad_infos_yes'] : $LNG['ad_infos_no'],
-            'browser'              => $_SERVER['HTTP_USER_AGENT'],
+            'browser'              => $_SERVER['HTTP_USER_AGENT'] ?? '',
             'safemode'             => ini_get('safe_mode') ? $LNG['ad_infos_yes'] : $LNG['ad_infos_no'],
             'memory'               => ini_get('memory_limit'),
             'suhosin'              => ini_get('suhosin.request.max_value_length') ? $LNG['ad_infos_yes'] : $LNG['ad_infos_no'],

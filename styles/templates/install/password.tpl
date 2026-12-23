@@ -1,0 +1,1 @@
+<span class="su-pass"><input type="password" name="password" id="f-password" autocomplete="{$fill|default:'new-password'}" {$required}><button type="button" data-eye title="{$LNG.ins_show}" aria-label="{$LNG.ins_show}"><svg><use href="#i-eye"/></svg></button></span>

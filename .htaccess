@@ -45,10 +45,25 @@ AddCharset utf-8 .css .js .xml .json .rss .atom
   Options -Indexes
 </IfModule>
 
+# Own pages for errors. If the game lives in a folder, put it in front: /folder/error.php
+ErrorDocument 400 /error.php?c=400
+ErrorDocument 401 /error.php?c=401
+ErrorDocument 403 /error.php?c=403
+ErrorDocument 404 /error.php?c=404
+ErrorDocument 405 /error.php?c=405
+ErrorDocument 410 /error.php?c=410
+ErrorDocument 429 /error.php?c=429
+ErrorDocument 500 /error.php?c=500
+ErrorDocument 502 /error.php?c=502
+ErrorDocument 503 /error.php?c=503
+ErrorDocument 504 /error.php?c=504
+
+# Nothing in here is meant for visitors: hidden files (.git), caches, sessions, sources, templates, notes for developers
 <IfModule mod_rewrite.c>
-  RewriteCond %{SCRIPT_FILENAME} -d
-  RewriteCond %{SCRIPT_FILENAME} -f
-  RewriteRule "(^|/)\." - [F]
+  RewriteEngine on
+  RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
+  RewriteRule "^(cache|includes|language|tests|vendor|install/migrations|styles/templates)(/|$)" - [F]
+  RewriteRule "^(install/VERSION|Dockerfile|docker-compose[^/]*|composer\.[a-z]+|test\.txt|[A-Za-z]+\.md)$" - [F,NC]
 </IfModule>
 
 <FilesMatch "(\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)|~)$">

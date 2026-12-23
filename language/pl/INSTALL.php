@@ -1,123 +1,108 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on work by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * For the full copyright and license information, please view the LICENSE
+ * Texts of the setup.
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-$LNG['back'] = 'Wróć';
-$LNG['continue'] = 'Dalej';
-$LNG['continueUpgrade'] = 'Aktualizuj!';
-$LNG['login'] = 'Login';
-
-$LNG['menu_intro'] = 'Intro';
-$LNG['menu_install'] = 'Instalacja';
-$LNG['menu_license'] = 'Licencja';
-$LNG['menu_upgrade'] = 'Aktualizacja';
-
-$LNG['title_install'] = 'Instalator';
-
-$LNG['intro_lang'] = 'Język';
-$LNG['intro_install'] = 'Przejdź do instalacji';
-$LNG['intro_welcome'] = 'Serdecznie witamy w ultimateXnova!';
-$LNG['intro_text'] = 'ultimateXnova to najnowsza i najbardziej stabilna wersja Xnova, jaka kiedykolwiek powstała. Cechuje ją przyjazność, elastyczność i dynamiczność, jak również najwyższa jakość obsługi. System przeprowadzi Cię przez proces instalacji lub też aktualizacji aktualnej wersji do najnowszej. Jeśli masz jakiekolwiek problemy nie wahaj się zadać pytania na naszym forum poświęconemu rozwojowi i wsparciu.<br><br>ultimateXnova podlega licencji GNU GPL v3. Licencje przeczytasz po kliknięciu odpowiedniego linku w menu.<br><br>Przed instalacją skrypt sprawdzi, czy twój serwer spełnia minimalne wymagania.';
-$LNG['intro_upgrade_head'] = 'Zainstalować ultimateXnova?';
-$LNG['intro_upgrade_text'] = '<p>ultimateXnova zainstalowane, chcesz teraz sprawdzić aktualizacje?</p><p>Aktualizacje!</p>';
-
-$LNG['upgrade_success'] = 'Aktualizacja przebiegła pomyślnie, baza danych została zaktualizowana do %s.';
-$LNG['upgrade_nothingtodo'] = 'Baza danych aktualna z wersją %s.';
-$LNG['upgrade_back'] = 'Wróć';
-$LNG['upgrade_intro_welcome'] = 'Witaj w aktualizatorze bazy danych!';
-$LNG['upgrade_available'] = 'Dostępna jest aktualizacja bazy danych. Aktualna wersja bazy to %s i może zostać zaktualizowana do wersji %s.<br><br>Wybierz z menu wersję do której chcesz zaktualizować:';
-$LNG['upgrade_notavailable'] = 'Wersja %s bazy to aktualna wersja!.';
-$LNG['upgrade_required_rev'] = 'Aktualizator bazy danych działa od wersji r2579 (ultimateXnova v1.7) lub wyższej!.';
-
-$LNG['licence_head'] = 'Licencja';
-$LNG['licence_desc'] = 'Prosze przeczytać licencję, przewiń by przeczytać całą!.';
-$LNG['licence_accept'] = 'Możesz zainstalować ten program tylko wtedy, gdy zgadasz sie z postanowieniami licencji.';
-$LNG['licence_need_accept'] = 'By przejść dalej zaakceptuj licencję.';
-
-$LNG['req_head'] = 'Wymagania systemowe';
-$LNG['req_desc'] = 'ultimateXnova sprawdzi teraz konfigurację twojego serwera. Czytaj uważnie wyniki testów nim przejdziesz dalej. Jeśli chcesz używać opcjonalnych modułów to upewnij się że dodatkowe testy mają wynik pozytywny..';
-$LNG['reg_yes'] = 'Tak';
-$LNG['reg_no'] = 'Nie';
-$LNG['reg_found'] = 'Znalazłem';
-$LNG['reg_not_found'] = 'Nie znalazłem';
-$LNG['reg_writable'] = 'zapisywalny';
-$LNG['reg_not_writable'] = 'Nie zapisywalny';
-$LNG['reg_file'] = 'Dane &raquo;%s&laquo; zapisywalne?';
-$LNG['reg_dir'] = 'Katalogi &raquo;%s&laquo; zapisywalne ?';
-$LNG['req_php_need'] = 'Minimalna wersja &raquo;PHP&laquo;';
-$LNG['req_php_need_desc'] = '<strong>Wymagane</strong> — PHP to język skryptowy wykonywane po stronie serwera, ultimateXnova jest w nim napisany. Do poprawnej instalacji wymagana wersja minimalna to PHP Version 5.2.5.';
-$LNG['reg_gd_need'] = 'Zainstalowana wersja biblioteki graficznej &raquo;gdlib&laquo;';
-$LNG['reg_gd_desc'] = '<strong>Opcjonalne</strong> — Biblioteka graficzna &raquo;gdlib&laquo; jest potrzebna do generowania grafik w "locie". Bez niej nie wykorzystasz wszystkich możliwości ultimateXnova.';
-$LNG['reg_mysqli_active'] = 'Rozszerzenie &raquo;MySQLi&laquo;';
-$LNG['reg_mysqli_desc'] = '<strong>Wymagane</strong> — musisz mieć zainstalowane rozszerzenie MYSQLi dla php. Jeśli nie masz musisz się skontaktować z dostawcą usługi lub zainstalować samemu.';
-$LNG['reg_json_need'] = 'Dostępny &raquo;JSON&laquo; ?';
-$LNG['reg_iniset_need'] = 'Funkcja php &raquo;ini_set&laquo; dostępna?';
-$LNG['reg_global_need'] = 'register_globals deaktywowane?';
-$LNG['reg_global_desc'] = 'ultimateXnova nie będzie funkcjonował gdy register_globals jest aktywne. Z powodów bezpieczeństwa zaleca się by, register_globals wyłączyć w ustawieniach php.';
-$LNG['req_ftp_head'] = 'Dostęp do FTP';
-$LNG['req_ftp_desc'] = 'Tutaj podaj dane dostępowe do serwera FTP, dzięki temu ultimateXnova będzie mogło się automatycznie aktualizować. Alternatywnym sposobem jest robienie tego ręcznie.';
-$LNG['req_ftp_host'] = 'Hostname';
-$LNG['req_ftp_username'] = 'Nazwa użytkownika';
-$LNG['req_ftp_password'] = 'Hasło';
-$LNG['req_ftp_dir'] = 'Ścieżka do katalogu w którym jest zainstalowane ultimateXnova';
-$LNG['req_ftp_send'] = 'Wyślij';
-$LNG['req_ftp_error_data'] = 'Połączenie z serwerem nie powiodło się.';
-$LNG['req_ftp_error_dir'] = 'Błędna ścieżka dostępu do plików.';
-
-$LNG['step1_head'] = 'Konfiguracja bazy danych';
-$LNG['step1_desc'] = 'Tutaj musisz podać dane do połączenia się z baza mysql, jeśli ich nie znasz skontaktują się usługodwacą hostingu, lub napisz na forum wsparcia.';
-$LNG['step1_mysql_server'] = 'Adres serwera mysql';
-$LNG['step1_mysql_port'] = 'Port serwera';
-$LNG['step1_mysql_dbuser'] = 'Nazwa użytkownika';
-$LNG['step1_mysql_dbpass'] = 'Hasło';
-$LNG['step1_mysql_dbname'] = 'Nazwa bazy danych';
-$LNG['step1_mysql_prefix'] = 'Prefix tabeli:';
-
-$LNG['step2_prefix_invalid'] = 'Prefix może mieć tylko litery i cyfry ewentualnie znak podkreślenia.';
-$LNG['step2_db_no_dbname'] = 'Nie znaleziono bazy danych o takiej nazwie.';
-$LNG['step2_db_too_long'] = 'Nazwa tabeli jest za długa, maksymalnie 36 znaków.';
-$LNG['step2_db_con_fail'] = 'Nie można połączyć z bazą danych, szczegóły poniżej.';
-$LNG['step2_config_exists'] = 'config.php już istnieje!';
-$LNG['step2_conf_op_fail'] = 'config.php jest nie zapisywalny!';
-$LNG['step2_conf_create'] = 'config.php utworzono pomyślnie';
-$LNG['step2_db_done'] = 'Połączenie z bazą danych ustalone!';
-
-$LNG['step3_head'] = 'Instalacja tabeli';
-$LNG['step3_desc'] = 'Tabele utworzone, przejdź do następnego kroku.';
-$LNG['step3_db_error'] = 'Błąd podczas łączenia do bazy danych:';
-
-$LNG['step4_head'] = 'Dane administratora';
-$LNG['step4_desc'] = 'Kreator instalacji utworzy teraz konto administratora, proszę podać hasło, nazwę użytkownika i adres email.';
-$LNG['step4_admin_name'] = 'Nazwa konta administratora:';
-$LNG['step4_admin_name_desc'] = 'Nazwa musi mieć od 3 do 20 znaków.';
-$LNG['step4_admin_pass'] = 'Hasło:';
-$LNG['step4_admin_pass_desc'] = 'Minimalna długość hasła to 6 a maksymalnie 30 znaków.';
-$LNG['step4_admin_mail'] = 'Adres kontaktowy email:';
-
-$LNG['step6_head'] = 'Gratualcje!';
-$LNG['step6_desc'] = 'Zainstalowałeś prawidłowo ultimateXnova.';
-$LNG['step6_info_head'] = 'Możesz już grać!';
-$LNG['step6_info_additional'] = 'Po kliknięciu zostaniesz przeniesiony na stronę zarządzania grą.<br/><br/><strong>Skasuj plik &raquo;includes/ENABLE_INSTALL_TOOL&laquo; nim gra zostanie udostępniona, w przeciwnym wypadku bezpieczeństwo serwera będzie zagrożone!</strong>';
-
-$LNG['sql_close_reason'] = 'Gra chwilowo zamknięta';
-$LNG['sql_welcome'] = 'Serdecznie witamy na ultimateXnova v';
-
-// ---- translations added 2026-12 ----
-$LNG['reg_pdo_active'] = 'Obsługa rozszerzenia &raquo;PDO&laquo;';
-$LNG['reg_pdo_desc'] = '<strong>Wymaganie</strong> — PHP musi obsługiwać PDO.';
-$LNG['step8_need_fields'] = 'Musisz wypełnić wszystkie pola.';
+$LNG['ins_title'] = 'Instalacja';
+$LNG['ins_language'] = 'Język';
+$LNG['ins_step_start'] = 'Start';
+$LNG['ins_step_server'] = 'Serwer';
+$LNG['ins_step_database'] = 'Baza danych';
+$LNG['ins_step_features'] = 'Funkcje';
+$LNG['ins_step_admin'] = 'Administrator';
+$LNG['ins_step_done'] = 'Gotowe';
+$LNG['ins_step_of'] = 'Krok %1$d z %2$d';
+$LNG['ins_left'] = 'zostało: %d';
+$LNG['ins_left_last'] = 'ostatni';
+$LNG['ins_next'] = 'Dalej';
+$LNG['ins_back'] = 'Wstecz';
+$LNG['ins_retry'] = 'Sprawdź ponownie';
+$LNG['ins_welcome'] = 'Witamy';
+$LNG['ins_version'] = 'Wersja %s';
+$LNG['ins_begin'] = 'Rozpocznij instalację';
+$LNG['ins_licence'] = 'Wolne oprogramowanie na licencji %s';
+$LNG['ins_server_ok'] = 'Wszystko gotowe';
+$LNG['ins_server_bad'] = 'Popraw punkty oznaczone na czerwono.';
+$LNG['ins_min'] = 'co najmniej %s';
+$LNG['ins_missing'] = 'brak';
+$LNG['ins_missing_optional'] = 'brak, ale opcjonalne';
+$LNG['ins_writable'] = 'zapisywalny';
+$LNG['ins_not_writable'] = 'brak prawa zapisu';
+$LNG['ins_ext_pdo_mysql'] = 'Baza danych';
+$LNG['ins_ext_mbstring'] = 'Znaki specjalne';
+$LNG['ins_ext_gd'] = 'Obrazy';
+$LNG['ins_ext_curl'] = 'Usługi zewnętrzne';
+$LNG['ins_ext_openssl'] = 'Szyfrowanie';
+$LNG['ins_db_host'] = 'Serwer';
+$LNG['ins_db_port'] = 'Port';
+$LNG['ins_db_user'] = 'Użytkownik';
+$LNG['ins_db_password'] = 'Hasło';
+$LNG['ins_db_name'] = 'Nazwa bazy danych';
+$LNG['ins_db_prefix'] = 'Prefiks tabel';
+$LNG['ins_db_go'] = 'Utwórz tabele';
+$LNG['ins_busy'] = 'Chwileczkę…';
+$LNG['ins_show'] = 'Pokaż hasło';
+$LNG['ins_err_fields'] = 'Wypełnij wszystkie pola.';
+$LNG['ins_err_prefix'] = 'Prefiks może zawierać tylko litery, cyfry i _ i musi zaczynać się od litery.';
+$LNG['ins_err_connect'] = 'Brak połączenia z bazą danych';
+$LNG['ins_err_used'] = 'W tej bazie są już tabele z tym prefiksem.';
+$LNG['ins_err_config'] = 'Nie można zapisać includes/config.php.';
+$LNG['ins_err_tables'] = 'Nie udało się utworzyć tabel';
+$LNG['ins_err_name'] = 'Nazwa użytkownika musi mieć od 3 do 20 znaków, bez znaków specjalnych.';
+$LNG['ins_err_mail'] = 'Podaj prawidłowy adres e-mail.';
+$LNG['ins_base'] = 'W wersji podstawowej';
+$LNG['ins_base_build'] = 'Budynki, badania, stocznia i obrona';
+$LNG['ins_base_fleet'] = 'Floty, bitwy i ekspedycje';
+$LNG['ins_base_galaxy'] = 'Galaktyka, kolonie i księżyce';
+$LNG['ins_base_alliance'] = 'Sojusze i znajomi';
+$LNG['ins_base_command'] = 'Centrum dowodzenia';
+$LNG['ins_base_simulator'] = 'Symulator walki';
+$LNG['ins_base_trade'] = 'Handlarz i oficerowie';
+$LNG['ins_base_multiverse'] = 'Wiele wszechświatów na jednym koncie';
+$LNG['ins_base_mobile'] = 'Widok mobilny i powiadomienia push';
+$LNG['ins_base_login'] = 'Logowanie dwuetapowe';
+$LNG['ins_base_admin'] = 'Centrum admina ze statystykami i kopiami';
+$LNG['ins_base_languages'] = '12 języków';
+$LNG['ins_premium'] = 'Moduły premium';
+$LNG['ins_premium_there'] = 'zainstalowany';
+$LNG['ins_premium_more'] = 'Więcej na ultimatexnova.de';
+$LNG['ins_admin_name'] = 'Nazwa użytkownika';
+$LNG['ins_admin_mail'] = 'E-mail';
+$LNG['ins_admin_go'] = 'Utwórz konto';
+$LNG['ins_done_head'] = 'Twój wszechświat jest gotowy';
+$LNG['ins_done_admin'] = 'Centrum admina';
+$LNG['ins_done_game'] = 'Do gry';
+$LNG['ins_key_gone'] = 'Instalator jest teraz zablokowany.';
+$LNG['ins_key_left'] = 'Usuń teraz plik %s.';
+$LNG['ins_locked'] = 'Instalator jest zablokowany';
+$LNG['ins_locked_other'] = 'Należy teraz do innej przeglądarki. Usuń ten plik i utwórz go ponownie jako pusty:';
+$LNG['ins_err_admin'] = 'Nie udało się utworzyć konta';
+$LNG['ins_err_login'] = 'Błędna nazwa lub hasło albo konto nie jest administratorem.';
+$LNG['ins_locked_how'] = 'Utwórz ten pusty plik, aby go otworzyć:';
+$LNG['ins_update'] = 'Aktualizacja bazy danych';
+$LNG['ins_update_none'] = 'Baza danych jest aktualna';
+$LNG['ins_update_done'] = 'Baza danych została zaktualizowana';
+$LNG['ins_update_backup'] = 'Najpierw powstanie kopia zapasowa.';
+$LNG['ins_update_go'] = 'Aktualizuj teraz';
+$LNG['ins_update_skipped'] = 'Pominięto poleceń: %d, szczegóły w includes/error.log.';
+$LNG['ins_update_failed'] = 'Aktualizacja nie powiodła się';
+$LNG['ins_announcement'] = 'Witamy w ultimateXnova v';
+$LNG['ins_closed'] = 'Gra jest obecnie zamknięta';
+$LNG['ins_mod_views3d'] = 'Widoki 3D';
+$LNG['ins_mod_immersive'] = 'Tryb immersyjny';
+$LNG['ins_mod_achievements'] = 'Poziomy i osiągnięcia';
+$LNG['ins_mod_chat'] = 'Czat';
+$LNG['ins_mod_discord'] = 'Integracja z Discordem';
+$LNG['ins_mod_bots'] = 'Boty';
+$LNG['ins_mod_booster'] = 'Boostery';
+$LNG['ins_mod_coupons'] = 'Kupony';
+$LNG['ins_mod_newsletter'] = 'Newsletter';
+$LNG['ins_mod_oauth'] = 'Logowanie społecznościowe';
+$LNG['ins_mod_stealth'] = 'Tryb stealth';

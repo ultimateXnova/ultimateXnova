@@ -115,7 +115,7 @@ if (!file_exists($path))
 }
 
 // Added Autoload in feature Versions
-require $path;
+require_once $path;
 
 $pageObj = new $pageClass();
 $pageProps = get_class_vars(get_class($pageObj));

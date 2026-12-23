@@ -99,7 +99,7 @@
           <script type="module">
             // the same rotating globe as in the overview and the 3D view; the picture stays without the 3D module
             var b = document.querySelector('.ng-pl-globe');
-            if (b{if $no3d} && false{/if}) import('./premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) {
+            if (b{if $no3d || !isset($premium_views.galaxy_system)} && false{/if}) import('./premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) {
               m.mountGlobe(b, '{$dpath}planeten/tex/');
               // the list draws the same globes, once, when it is opened the first time
               var btn = document.getElementById('ng-planets-btn');

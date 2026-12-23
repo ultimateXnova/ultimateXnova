@@ -157,6 +157,7 @@
 
   /* ---------- buildings / research / shipyard: 3D view on top, queue as a card below ---------- */
   .items_wrapper > .top { flex-direction: column !important; height: auto !important; min-height: 0 !important; }
+  .items_wrapper > .top:not(.top-base) { min-height: 200px !important; }
   .items_wrapper > .top > .ng-base { height: 230px !important; min-height: 0 !important; }
   .items_wrapper > .top > .ng-base canvas { height: 230px !important; }
   .ng-base-hint { display: none !important; }
