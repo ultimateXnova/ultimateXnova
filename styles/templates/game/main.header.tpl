@@ -31,7 +31,7 @@
 	{if !empty($goto)}
 	<meta http-equiv="refresh" content="{$gotoinsec};URL={$goto}">
 	{/if}
-	{assign var="REV" value="1.0.0.470" nocache}
+	{assign var="REV" value="1.0.0.474" nocache}
 
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
@@ -164,7 +164,7 @@
 
 {if !empty($head_extra)}{$head_extra nofilter}{/if}
 </head>
-<body id="{if isset($smarty.get.page)}{$smarty.get.page|htmlspecialchars|default:'overview'}{/if}" class="{$bodyclass}">
+<body id="{if isset($smarty.get.page)}{$smarty.get.page|htmlspecialchars|default:'overview'}{/if}" class="{$bodyclass}" data-player="{$userID|default:0}">
 	<div id="tooltipNotify" class="tip"></div>
 	{if $bodyclass == 'full'}
 	<script data-ng-keep>

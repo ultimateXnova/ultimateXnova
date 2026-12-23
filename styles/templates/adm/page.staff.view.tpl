@@ -1,7 +1,7 @@
 {block name="content"}
 {assign var="act" value="admin.php?page=staff&amp;id=`$member.id`&amp;mode="}
 <div class="adm-page pa-file">
-<header class="pa-head"><div class="pa-head-text"><h2>{$member.name}</h2><p>#{$member.id} · {$member.uni} · <a href="admin.php?page=players&amp;mode=view&amp;id={$member.id}">{$LNG.pa_open_player}</a></p></div>
+<header class="pa-head"><div class="pa-head-text"><h2>{$member.name}</h2><p>#{$member.id} · <a href="admin.php?page=players&amp;mode=view&amp;id={$member.id}&amp;uni={$member.uni}">{$LNG.pa_open_player}</a></p></div>
 	<a class="btn" href="admin.php?page=staff"><i class="bi bi-arrow-left" aria-hidden="true"></i> {$LNG.pa_nav_staff}</a></header>
 <form method="post" action="{$act}save"><input type="hidden" name="token" value="{$adm_token}"><fieldset{if $member.fixed} disabled{/if}>
 	<div class="adm-panel"><div class="adm-form"><label>{$LNG.pa_rank}<select class="form-control" name="level" id="pa-rank">{html_options options=$ranks selected=$member.level}</select></label></div></div>

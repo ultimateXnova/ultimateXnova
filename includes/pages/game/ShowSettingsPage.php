@@ -72,16 +72,6 @@ class ShowSettingsPage extends AbstractGamePage
             return;
         }
 
-        // ultimateXnova: create a linked account (users.child_of) in another universe
-        $new_uni_msg = false;
-        $start_in_uni = HTTP::_GP('startinuni', 0);
-        if ($start_in_uni > 0)
-        {
-            $new_uni_msg = $this->createAccountInUniverse($start_in_uni);
-        }
-
-        $available_universes = $this->getFreeUniverses();
-
         $this->assign([
             'Selectors' => [
                 'timezones' => get_timezone_selector(),
@@ -133,9 +123,6 @@ class ShowSettingsPage extends AbstractGamePage
             'bg_images'       => self::BACKGROUND_IMAGES,
             'banner_style'    => StatBanner::style((string) ($USER['banner_style'] ?? '')),
             'banner_styles'   => array_combine(StatBanner::STYLES, array_map(fn ($s) => $LNG['ub_style_'.$s] ?? $s, StatBanner::STYLES)),
-            'is_multi_universe'   => count(Universe::getAvailableUniverses()) > 1,
-            'available_universes' => $available_universes,
-            'new_uni_msg'         => $new_uni_msg,
         ]);
 
         // push notifications: the choices of this player, the event list and the hours for the quiet time
@@ -156,53 +143,6 @@ class ShowSettingsPage extends AbstractGamePage
         ]);
 
         $this->display('page.settings.default.tpl');
-    }
-
-    /**
-     * ultimateXnova: universes the player has no (linked) account in yet
-     * universe id => universe name
-     */
-    private function getFreeUniverses(): array
-    {
-        global $USER;
-
-        $player_util = new PlayerUtil();
-        $free_universes = $player_util->getFreeUniverses($USER['id']);
-
-        return is_array($free_universes) ? $free_universes : [];
-    }
-
-    /**
-     * ultimateXnova: clone the current account into another universe (child account)
-     * returns the message for the settings page
-     */
-    private function createAccountInUniverse(int $universe_id): string
-    {
-        global $USER, $LNG;
-
-        $msg_success = isset($LNG['multiUniverseCreated']) ?
-            $LNG['multiUniverseCreated'] :
-            'Your account has been created in the new universe.';
-        $msg_error = isset($LNG['multiUniverseError']) ?
-            $LNG['multiUniverseError'] :
-            'An error occurred while creating your account in the new universe.';
-
-        if (!array_key_exists($universe_id, $this->getFreeUniverses()))
-        {
-            return $msg_error;
-        }
-
-        try
-        {
-            $player_util = new PlayerUtil();
-            $result = $player_util->duplicatePlayer($USER['id'], $universe_id);
-        }
-        catch (Exception $e)
-        {
-            return $msg_error;
-        }
-
-        return ($result === false) ? $msg_error : $msg_success;
     }
 
     private function CheckVMode(): bool
@@ -334,6 +274,7 @@ class ShowSettingsPage extends AbstractGamePage
                 ':userID' => $USER['id'],
             ]);
         }
+        Accounts::share((int) $USER['id']);
 
         $this->printMessage($LNG['op_options_changed'], [[
             'label' => $LNG['sys_forward'],
@@ -629,6 +570,8 @@ class ShowSettingsPage extends AbstractGamePage
             ':banner_style'     => $banner_style,
             ':userID'           => $USER['id'],
         ]);
+        // settings belong to the account: they are the same in every universe
+        Accounts::share((int) $USER['id']);
 
         $this->printMessage($LNG['op_options_changed'], [[
             'label' => $LNG['sys_forward'],

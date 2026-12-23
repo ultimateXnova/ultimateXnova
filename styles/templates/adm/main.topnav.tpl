@@ -16,8 +16,10 @@
 	$(document).on('change', '#universe_select', function() {
 		const val = $('#universe_select').val();
 		if (val === undefined || val === null) return;
-		const url = new URL(window.location.href);
-		url.searchParams.set('uni', val);
-		window.location.href = url.pathname + '?' + url.searchParams.toString();
+		// a page that shows one player, planet or alliance leads to its list: the entry belongs to the other universe
+		const now = new URL(window.location.href).searchParams, go = new URLSearchParams();
+		(now.has('id') ? ['page'] : ['page', 'mode', 't', 'f']).forEach(function (key) { if (now.get(key)) go.set(key, now.get(key)); });
+		go.set('uni', val);
+		window.location.href = 'admin.php?' + go.toString();
 	});
 </script>

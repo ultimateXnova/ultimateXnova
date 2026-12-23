@@ -40,11 +40,15 @@ if ($foreign && ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['mode'])))
     HTTP::redirectTo('admin.php');
 }
 
-$uni = HTTP::_GP('uni', 0);
-
-if ($USER['authlevel'] == AUTH_ADM && !empty($uni))
+// Choice of the universe. Only from the address: in $_REQUEST the "uni" cookie of the start page would win, and forms
+// have fields with that name. The address is cleaned right away, so that going back or reloading never switches again.
+if (isset($_GET['uni']) && $_SERVER['REQUEST_METHOD'] === 'GET')
 {
-    Universe::setEmulated($uni);
+    if ($USER['authlevel'] == AUTH_ADM && Universe::exists((int) $_GET['uni']))
+    {
+        Universe::setEmulated((int) $_GET['uni']);
+    }
+    HTTP::redirectTo('admin.php?'.http_build_query(array_diff_key($_GET, ['uni' => 1])));
 }
 
 $page = HTTP::_GP('page', 'overview');

@@ -80,6 +80,7 @@ class ShowOnboardingPage extends AbstractGamePage
         {
             $color = ThemeColor::normalize((string) ($_POST[($_POST['color'] ?? '') === 'own' ? 'color_own' : 'color'] ?? ''));
             Database::get()->update('UPDATE %%USERS%% SET theme_color = :c WHERE id = :id;', [':c' => $color, ':id' => (int) $USER['id']]);
+            Accounts::share((int) $USER['id']);
         }
         // no save of the old planet here: it is gone after a move
         HTTP::redirectTo('game.php?page=overview');

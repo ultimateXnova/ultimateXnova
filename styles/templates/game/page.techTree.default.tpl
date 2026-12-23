@@ -17,7 +17,8 @@
   var W = 200, H = 64, GX = 70, GY = 14;
 
   // the new pictures for everything; the old one only where no new one exists
-  function img(id) { return dpath + 'gebaeude3d/' + id + '.webp'; }
+  var PV = '{4|ngimg}'.split('?')[1] || '';
+  function img(id) { return dpath + 'gebaeude3d/' + id + '.webp?' + PV; }
   function oldImg(id) { return dpath + 'gebaeude/' + id + (id >= 600 && id < 700 ? '.jpg' : '.gif'); }
   function ok(n) { return n.req.every(function (r) { return r[2] >= r[1]; }); }
   function esc(t) { var d = document.createElement('i'); d.textContent = t; return d.innerHTML; }

@@ -121,15 +121,6 @@
 			<div class="ng-set-row is-danger"><div class="ng-set-txt"><b>{$LNG.op_dlte_account} <i class="bi bi-info-circle ng-set-tip" title="{$LNG.op_dlte_account_descrip}"></i></b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="delete" type="checkbox" value="1" {if $delete > 0}checked{/if}><i></i></label></div></div>
 		</section>
 
-		{if $is_multi_universe}
-		<section class="ng-set-card ng-set-wide">
-			<h2><i class="bi bi-diagram-3" aria-hidden="true"></i>{$LNG.multiUniverse}</h2>
-			{if !empty($new_uni_msg)}<p class="ng-set-note">{$new_uni_msg}</p>{/if}
-			<p class="ng-set-note">{$LNG.multiUniverseDescription}</p>
-			<div class="ng-set-chips">{foreach $available_universes as $universeID => $universeName}<a class="ng-set-chip is-link" href="game.php?page=settings&amp;startinuni={$universeID}"><span><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{$LNG.startInMultiUniverse} {$universeName}</span></a>{/foreach}</div>
-		</section>
-		{/if}
-
 		{if isModuleAvailable($smarty.const.MODULE_BANNER)}
 		<section class="ng-set-card ng-set-wide">
 			<h2><i class="bi bi-image" aria-hidden="true"></i>{$LNG.ov_userbanner}</h2>

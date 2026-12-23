@@ -49,76 +49,6 @@ abstract class AbstractGamePage
         {
             $this->setWindow('ajax');
         }
-
-        // ultimateXnova: multi universe support - switch to the linked account in another universe
-        $switch_universe = HTTP::_GP('switch_universe', 0);
-        if ($switch_universe > 0)
-        {
-            $this->switchAccount($switch_universe);
-        }
-    }
-
-    /**
-     * ultimateXnova: switch the session to the account of the current player
-     * (parent or child account, see users.child_of) in the given universe.
-     */
-    protected function switchAccount(int $universe_id): void
-    {
-        global $USER;
-
-        if (empty($USER['id'])
-            || $universe_id == Universe::current()
-            || !Universe::exists($universe_id))
-        {
-            return;
-        }
-
-        $player_util = new PlayerUtil();
-        $new_player_id = $player_util->getChildPlayerUniverse($USER['id'], $universe_id);
-
-        if ($new_player_id === false)
-        {
-            return;
-        }
-
-        $session = Session::create();
-        $session->userId = (int) $new_player_id;
-        $session->adminAccess = 0;
-        $session->save();
-
-        HTTP::redirectTo('game.php?page=overview');
-        exit;
-    }
-
-    /**
-     * ultimateXnova: list of the other universes the current player has a linked account in
-     * (universe id => universe name).
-     */
-    protected function getMultiUniverseAccounts(): array
-    {
-        global $USER;
-
-        $mu_unis = [];
-
-        if (empty($USER['id']))
-        {
-            return $mu_unis;
-        }
-
-        $player_util = new PlayerUtil();
-        foreach ($player_util->getChildPlayers($USER['id'], 'all') as $c_child)
-        {
-            if (empty($c_child)
-                || $c_child['id'] == $USER['id']
-                || $c_child['universe'] == Universe::current())
-            {
-                continue;
-            }
-
-            $mu_unis[$c_child['universe']] = Universe::getName($c_child['universe']);
-        }
-
-        return $mu_unis;
     }
 
     protected function GetFleets(): array
@@ -546,8 +476,6 @@ abstract class AbstractGamePage
         }
         unset($c_planet);
 
-        // ultimateXnova: multi universe support (accounts linked via users.child_of)
-        $mu_unis = $this->getMultiUniverseAccounts();
         $fleet_events = $this->GetFleets();
 
         $this->assign([
@@ -559,7 +487,6 @@ abstract class AbstractGamePage
             // no own background picture: the open space with the main planet from the login fly-out, live in 3D
             'space3d'               => !$this->plainView() && ThemeColor::uses3d(0, $USER),
             'space_home'            => ThemeColor::uses3d(0, $USER) ? json_encode(PlanetLook::home((int) $USER['id'])) : '',
-            'space_ships'           => is_file(ROOT_PATH.'premium/views3d/models/ship202.lp') ? 'premium/views3d/models/' : '',
             'game_name'             => $config->game_name,
             'uni_name'              => $config->uni_name,
             'game_speed'            => pretty_number($config->game_speed / 2500),
@@ -584,8 +511,6 @@ abstract class AbstractGamePage
             'fleet_groups'          => $this->fleetGroups($fleet_events),
             'show_fleets_active'    => $USER['show_fleets_active'],
             'attack_listen_time'    => ATTACK_LISTEN_TIME,
-            'has_multi_universe_accounts' => count($mu_unis) > 0,
-            'mu_unis'               => $mu_unis,
         ]);
     }
 
@@ -643,7 +568,7 @@ abstract class AbstractGamePage
         foreach (['room_global', 'room_uni', 'room_ally', 'room_dm', 'placeholder', 'send', 'report', 'report_reason',
             'reported', 'delete', 'deleted', 'purge', 'purge_sure', 'mute', 'mute_minutes', 'mute_reason', 'muted_done', 'unmute', 'dm_new',
             'dm_search', 'dm_none', 'back', 'empty', 'block_unverified', 'block_muted', 'block_disabled', 'block_level', 'verify_send',
-            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms'] as $key)
+            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms', 'react_up', 'react_heart', 'react_wow'] as $key)
         {
             $chat_l10n[$key] = $LNG['chat_'.$key] ?? $key;
         }

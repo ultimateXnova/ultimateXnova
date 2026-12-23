@@ -14,8 +14,8 @@
   <div class="ng-more-unis" role="group" aria-label="{$LNG.mv_title}">
     <div class="ng-more-unis-t"><i class="bi bi-diagram-3" aria-hidden="true"></i>{$LNG.mv_title}</div>
     {foreach $mv_bar as $u}
-      {if $u.current}<span class="ng-more-uni is-current" aria-current="true"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><b>{$u.name}</b><small>{$u.username}</small></span>
-      {elseif $u.member}<a class="ng-more-uni" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>{$u.name}</b><small>{$u.username}</small></a>
+      {if $u.current}<span class="ng-more-uni is-current" aria-current="true"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><b>{$u.name}</b></span>
+      {elseif $u.member}<a class="ng-more-uni" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>{$u.name}</b></a>
       {else}<a class="ng-more-uni is-join" href="game.php?page=multiverse"><i class="bi bi-plus-circle" aria-hidden="true"></i><b>{$u.name}</b><small>{$LNG.mv_join}</small></a>{/if}
     {/foreach}
   </div>

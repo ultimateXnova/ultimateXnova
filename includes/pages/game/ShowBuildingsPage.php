@@ -19,7 +19,7 @@
 
 class ShowBuildingsPage extends AbstractGamePage
 {
-    public const BASE_DEFENSE = [401, 402, 403, 404, 405, 406, 407, 408, 502, 503];
+    public const BASE_DEFENSE = [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 502, 503];
 
     public static int $require_module = MODULE_BUILDING;
 
@@ -239,6 +239,7 @@ class ShowBuildingsPage extends AbstractGamePage
 
         return [
             'type'         => in_array($base_type, $base_known, true) ? $base_type : 'trocken',
+            'site'         => PlayerUtil::landscape((int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet'], (int) $PLANET['planet_type']),
             'levels'       => $base_levels,
             'construction' => $base_construction,
             'ships'        => array_map(fn ($ship_id) => isset($RESOURCE[$ship_id], $PLANET[$RESOURCE[$ship_id]]) ? (int) $PLANET[$RESOURCE[$ship_id]] : 0, [202 => 202, 203 => 203, 204 => 204, 205 => 205, 209 => 209, 210 => 210]),

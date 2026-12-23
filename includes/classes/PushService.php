@@ -108,6 +108,13 @@ class PushService
     }
 
     // ---------------------------------------------------------------- subscriptions and choices
+    // devices and choices belong to the account: whatever universe they were set in, they count in all
+
+    /** ids of the account for an IN list */
+    private static function ids(int $user_id): string
+    {
+        return implode(',', Accounts::ids($user_id));
+    }
 
     public static function subscribe(int $user_id, string $endpoint, string $p256dh, string $auth, string $agent): bool
     {
@@ -120,26 +127,26 @@ class PushService
             ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), p256dh = VALUES(p256dh), auth = VALUES(auth), agent = VALUES(agent);',
             [':u' => $user_id, ':h' => sha1($endpoint), ':e' => $endpoint, ':p' => $p256dh, ':a' => $auth, ':g' => mb_substr($agent, 0, 120), ':t' => TIMESTAMP]);
         // first device: everything on, the player trims it in the settings
-        $db->insert('INSERT IGNORE INTO '.self::t('prefs').' SET user_id = :u, events = :e;', [':u' => $user_id, ':e' => implode(',', self::EVENTS)]);
+        $db->insert('INSERT IGNORE INTO '.self::t('prefs').' SET user_id = :u, events = :e;', [':u' => Accounts::ids($user_id)[0], ':e' => implode(',', self::EVENTS)]);
         return true;
     }
 
     public static function unsubscribe(int $user_id, string $endpoint): void
     {
         self::ensureTables();
-        Database::get()->delete('DELETE FROM '.self::t('subs').' WHERE user_id = :u AND endpoint_hash = :h;', [':u' => $user_id, ':h' => sha1($endpoint)]);
+        Database::get()->delete('DELETE FROM '.self::t('subs').' WHERE user_id IN ('.self::ids($user_id).') AND endpoint_hash = :h;', [':h' => sha1($endpoint)]);
     }
 
     public static function devices(int $user_id): int
     {
         self::ensureTables();
-        return (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM '.self::t('subs').' WHERE user_id = :u;', [':u' => $user_id], 'n');
+        return (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM '.self::t('subs').' WHERE user_id IN ('.self::ids($user_id).');', [], 'n');
     }
 
     public static function prefs(int $user_id): array
     {
         self::ensureTables();
-        $row = Database::get()->selectSingle('SELECT * FROM '.self::t('prefs').' WHERE user_id = :u;', [':u' => $user_id]);
+        $row = Database::get()->selectSingle('SELECT * FROM '.self::t('prefs').' WHERE user_id IN ('.self::ids($user_id).') ORDER BY user_id LIMIT 1;');
         if (empty($row)) {
             return ['events' => self::EVENTS, 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
         }
@@ -153,6 +160,7 @@ class PushService
         $events = array_values(array_intersect(self::EVENTS, $events));
         $from = $from >= 0 && $from <= 23 ? $from : -1;
         $to = $to >= 0 && $to <= 23 ? $to : -1;
+        $user_id = Accounts::ids($user_id)[0];
         Database::get()->insert('INSERT INTO '.self::t('prefs').' SET user_id = :u, events = :e, quiet_from = :f, quiet_to = :t, quiet_attacks = :q
             ON DUPLICATE KEY UPDATE events = VALUES(events), quiet_from = VALUES(quiet_from), quiet_to = VALUES(quiet_to), quiet_attacks = VALUES(quiet_attacks);',
             [':u' => $user_id, ':e' => implode(',', $events), ':f' => $from, ':t' => $to, ':q' => $quiet_attacks ? 1 : 0]);
@@ -166,13 +174,22 @@ class PushService
         if (!self::available()) return 0;
         self::ensureTables();
         $db = Database::get();
-        $subs = $db->select('SELECT id, endpoint, p256dh, auth FROM '.self::t('subs').' WHERE user_id = :u;', [':u' => $user_id]);
+        $subs = $db->select('SELECT id, endpoint, p256dh, auth FROM '.self::t('subs').' WHERE user_id IN ('.self::ids($user_id).');');
         if (empty($subs)) return 0;
         if ($event !== 'test') {
             $p = self::prefs($user_id);
             if (!in_array($event, $p['events'], true)) return 0;
             $hard = in_array($event, ['attack', 'spy'], true) && $p['quiet_attacks'];
             if (!$hard && self::quietNow($user_id, $p['quiet_from'], $p['quiet_to'])) return 0;
+        }
+        if ($event !== 'test' && count(Accounts::ids($user_id)) > 1) {
+            // several universes: say which one it is about and open it there
+            $uni = (int) $db->selectSingle('SELECT universe FROM %%USERS%% WHERE id = :u;', [':u' => $user_id], 'universe');
+            if (Universe::exists($uni)) {
+                $title .= ' · '.Universe::getName($uni);
+                $tag = $tag === '' ? '' : $tag.'-u'.$uni;
+                if (Multiverse::enabled() && preg_match('/[?&]page=([A-Za-z]+)/', $url, $m)) $url = '/game.php?page=multiverse&mode=switch&uni='.$uni.'&go='.$m[1];
+            }
         }
         $payload = json_encode(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $sent = 0;
@@ -315,7 +332,8 @@ class PushService
             if ($db->rowCount() < 1) return;
             if ($from < $now - 3600) $from = $now - 3600; // after a long pause only the last hour
 
-            $users = $db->select('SELECT DISTINCT user_id FROM '.self::t('subs').';');
+            $users = $db->select('SELECT DISTINCT o.id AS user_id FROM '.self::t('subs').' d INNER JOIN %%USERS%% u ON u.id = d.user_id
+                INNER JOIN %%USERS%% o ON o.id = u.id OR (u.account_id > 0 AND o.account_id = u.account_id);');
             if (empty($users)) {
                 $db->update('UPDATE '.self::t('state').' SET fleet_until = :n WHERE id = 1;', [':n' => $now + self::FLEET_AHEAD]);
                 return;

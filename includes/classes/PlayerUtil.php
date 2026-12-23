@@ -223,8 +223,7 @@ class PlayerUtil
         $authlevel = 0,
         $user_ip_addr = null,
         $user_secret_question_id = 0,
-        $user_secret_question_answer = '',
-        int $child_of = 0
+        $user_secret_question_answer = ''
     ): array {
         $config = Config::get($universe);
 
@@ -252,7 +251,6 @@ class PlayerUtil
             ':username'                    => $user_name,
             ':email'                       => $user_mail,
             ':email2'                      => $user_mail,
-            ':child_of'                    => $child_of,
             ':user_secret_question_id'     => $user_secret_question_id,
             ':user_secret_question_answer' => $user_secret_question_answer,
             ':authlevel'                   => $authlevel,
@@ -271,7 +269,6 @@ class PlayerUtil
 		`username`		= :username,
 		`email`			= :email,
 		`email_2`			= :email2,
-		`child_of`		= :child_of,
 		`user_secret_question_id` = :user_secret_question_id,
 		`user_secret_question_answer` = :user_secret_question_answer,
 		`authlevel`		= :authlevel,
@@ -335,171 +332,6 @@ class PlayerUtil
         $config->save();
 
         return [$user_id, $planet_id];
-    }
-
-    /**
-     * ultimateXnova multi-universe support:
-     * Clone a player account into another universe. The new account is a child
-     * of the parent account (users.child_of) and shares name, password and e-mail.
-     *
-     * @return int|false id of the (existing or new) child account in that universe
-     */
-    public static function duplicatePlayer(int $player_id, int $universe)
-    {
-        if (!Universe::exists($universe))
-        {
-            return false;
-        }
-
-        $db = Database::get();
-
-        $parent_id = self::getParentPlayer($player_id);
-
-        // Return the existing account, if the player already has one in this universe
-        $existing_id = self::getChildPlayerUniverse($parent_id, $universe);
-        if ($existing_id !== false)
-        {
-            return $existing_id;
-        }
-
-        $sql = "SELECT * FROM %%USERS%% WHERE id = :player_id;";
-        $parent = $db->selectSingle($sql, [
-            ':player_id' => $parent_id,
-        ]);
-
-        if (empty($parent))
-        {
-            return false;
-        }
-
-        [$user_id] = self::createPlayer(
-            $universe,
-            $parent['username'],
-            $parent['password'],
-            $parent['email'],
-            $parent['lang'],
-            0,
-            0,
-            0,
-            null,
-            0,
-            $parent['ip_at_reg'],
-            $parent['user_secret_question_id'],
-            $parent['user_secret_question_answer'],
-            (int) $parent_id
-        );
-        $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [
-            ':v' => (int) ($parent['email_verified'] ?? 0), ':id' => $user_id,
-        ]);
-
-        return (int) $user_id;
-    }
-
-    /**
-     * Returns the id of the parent account of a player,
-     * or the id of the player itself if it is not a child account.
-     */
-    public static function getParentPlayer(int $player_id): int
-    {
-        $sql = "SELECT child_of FROM %%USERS%% WHERE id = :player_id;";
-        $child_of = Database::get()->selectSingle($sql, [
-            ':player_id' => $player_id,
-        ], 'child_of');
-
-        if (empty($child_of))
-        {
-            return $player_id;
-        }
-
-        return (int) $child_of;
-    }
-
-    /**
-     * Returns all accounts connected to a player (children of the parent account,
-     * optionally including the parent account itself).
-     *
-     * @param string $mode all = complete user rows, id = user ids, uni = universe ids
-     */
-    public static function getChildPlayers(int $player_id, string $mode = "all", bool $include_parent = true): array
-    {
-        $db = Database::get();
-
-        $parent_id = self::getParentPlayer($player_id);
-
-        $sql = "SELECT * FROM %%USERS%% WHERE child_of = :parent_id;";
-        $accounts = $db->select($sql, [
-            ':parent_id' => $parent_id,
-        ]);
-
-        if ($include_parent)
-        {
-            $sql = "SELECT * FROM %%USERS%% WHERE id = :parent_id;";
-            $parent = $db->selectSingle($sql, [
-                ':parent_id' => $parent_id,
-            ]);
-
-            if (!empty($parent))
-            {
-                $accounts[] = $parent;
-            }
-        }
-
-        $result = [];
-        foreach ($accounts as $account)
-        {
-            switch ($mode)
-            {
-                case 'id':
-                    $result[] = (int) $account['id'];
-                    break;
-                case 'uni':
-                    $result[] = (int) $account['universe'];
-                    break;
-                default:
-                    $result[] = $account;
-                    break;
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Returns the universes (id => name) in which the player has no account yet.
-     */
-    public static function getFreeUniverses(int $player_id): array
-    {
-        $used_universes = self::getChildPlayers($player_id, "uni");
-
-        $universes = [];
-        foreach (Universe::getAvailableUniverses() as $universe)
-        {
-            if (!in_array((int) $universe, $used_universes))
-            {
-                $universes[$universe] = Universe::getName($universe);
-            }
-        }
-
-        return $universes;
-    }
-
-    /**
-     * Returns the id of the connected account of a player in a specific universe,
-     * or false if the player has no account there.
-     *
-     * @return int|false
-     */
-    public static function getChildPlayerUniverse(int $player_id, int $universe_id)
-    {
-        foreach (self::getChildPlayers($player_id) as $account)
-        {
-            if ((int) $account['universe'] === $universe_id)
-            {
-                return (int) $account['id'];
-            }
-        }
-
-        return false;
     }
 
     public static function updateColonyWithStartValues(int $planetID): void
@@ -823,12 +655,15 @@ class PlayerUtil
         return $id_moon;
     }
 
-    /** Ends a ban and removes its public entry */
+    /** Ends a ban of the account in every universe and removes its public entries */
     public static function liftBan(int $user_id): void
     {
         $db = Database::get();
-        $db->delete('DELETE b FROM %%BANNED%% b INNER JOIN %%USERS%% u ON u.username = b.who AND u.universe = b.universe WHERE u.id = :id;', [':id' => $user_id]);
-        $db->update('UPDATE %%USERS%% SET bana = 0, banaday = 0 WHERE id = :id;', [':id' => $user_id]);
+        foreach (Accounts::ids($user_id) as $user_id)
+        {
+            $db->delete('DELETE b FROM %%BANNED%% b INNER JOIN %%USERS%% u ON u.username = b.who AND u.universe = b.universe WHERE u.id = :id;', [':id' => $user_id]);
+            $db->update('UPDATE %%USERS%% SET bana = 0, banaday = 0 WHERE id = :id;', [':id' => $user_id]);
+        }
     }
 
     /** Vacation mode with everything that belongs to it: stopped production, and full production afterwards */
@@ -1102,5 +937,11 @@ class PlayerUtil
             ':unread'       => $unread,
             ':universe'     => $universe,
         ]);
+    }
+
+    /** Landscape of the 3D planet view: fixed for the coordinates, neighbours get different ones */
+    public static function landscape(int $galaxy, int $system, int $planet, int $type = 1): int
+    {
+        return $galaxy * 100003 + $system * 1000 + $planet + ($type == 3 ? 1 : 0);
     }
 }

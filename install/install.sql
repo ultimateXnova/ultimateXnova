@@ -476,6 +476,12 @@ CREATE TABLE `%PREFIX%chat_mute` (
   `created` INT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_reaction` (
+  `message_id` BIGINT UNSIGNED NOT NULL,
+  `user_id` INT UNSIGNED NOT NULL,
+  `kind` VARCHAR(8) NOT NULL,
+  PRIMARY KEY (`message_id`, `user_id`, `kind`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `%PREFIX%chat_report` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `message_id` BIGINT UNSIGNED NOT NULL,
@@ -802,6 +808,12 @@ CREATE TABLE `%PREFIX%news_lang` (
   `title` VARCHAR(64) NOT NULL,
   `text` TEXT NOT NULL,
   PRIMARY KEY (`news_id`, `lang`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%news_closed` (
+  `account_id` INT UNSIGNED NOT NULL,
+  `news_key` VARCHAR(40) NOT NULL,
+  PRIMARY KEY (`account_id`, `news_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%notes` (

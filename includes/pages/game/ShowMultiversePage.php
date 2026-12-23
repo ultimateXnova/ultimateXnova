@@ -30,25 +30,26 @@ class ShowMultiversePage extends AbstractGamePage
         $this->display('page.multiverse.default.tpl');
     }
 
-    /** Switch to an own player in another universe */
+    /** On with the account's game in another universe; notifications name the page to open there */
     public function switch(): void
     {
         global $USER;
 
         // not HTTP::_GP: the "uni" cookie of the start page would win over the link
         $universe = (int) ($_GET['uni'] ?? 0);
+        $go = preg_match('/^[A-Za-z]{2,30}$/', (string) ($_GET['go'] ?? '')) ? $_GET['go'] : 'overview';
         if ($universe === (int) $USER['universe'])
         {
-            HTTP::redirectTo('game.php?page=overview');
+            HTTP::redirectTo('game.php?page='.$go);
         }
         if (!Multiverse::switchTo($USER, $universe))
         {
             HTTP::redirectTo('game.php?page=multiverse&msg=no_account');
         }
-        HTTP::redirectTo(Multiverse::gameUrl($universe), true);
+        HTTP::redirectTo(Multiverse::gameUrl($universe, 'page='.$go), true);
     }
 
-    /** Join a universe: new player of this account there, then switch */
+    /** First time in a universe: the account gets its home planet there, then switch */
     public function join(): void
     {
         global $USER;

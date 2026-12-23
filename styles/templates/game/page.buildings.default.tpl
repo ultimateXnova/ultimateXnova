@@ -33,7 +33,7 @@
       {foreach $build_info_list as $id => $element}
         <div class="item_big hidden ng-bi" id="item_big_{$id}">
           <header class="ng-bi-head">
-            <img class="ng-bi-thumb hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}gebaeude3d/{$id}.webp" alt="{$LNG.tech.{$id}}" width="64" height="64">
+            <img class="ng-bi-thumb hover-pointer" onclick="return Dialog.info({$id})" src="{$dpath}{$id|ngimg}" alt="{$LNG.tech.{$id}}" width="64" height="64">
             <div class="ng-bi-title">
               <h3>{$LNG.tech.{$id}}</h3>
               <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$element.level}{if $element.level_to_build < $element.max_level}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$element.level_to_build + 1}</b>{/if}{if $element.max_level != 255}<small>/{$element.max_level}</small>{/if}</span>
@@ -54,7 +54,7 @@
             <div class="ng-bi-req-list">
               {foreach $element.requirements as $req}
                 <span class="{if $req.current_level >= $req.needed_level}is-ok{else}is-miss{/if}" title="{$LNG.tech.{$req.require_id}}" onclick="return Dialog.info({$req.require_id})">
-                  <img src="{$dpath}gebaeude3d/{$req.require_id}.webp" onerror="this.onerror=null;this.src='{$dpath}{$req.require_id|ngimg}'" alt="">
+                  <img src="{$dpath}{$req.require_id|ngimg}" onerror="this.onerror=null;this.src='{$dpath}{$req.require_id|ngimg}'" alt="">
                   <em>{$LNG.tech.{$req.require_id}}</em>
                   <b>{$req.current_level}/{$req.needed_level}</b>
                 </span>
@@ -230,7 +230,7 @@
             {if !$can_build_element || !$room_is_ok || !$element.buyable || !$element.technology_satisfied || ($is_busy.research && ($id == 6 || $id == 31)) || ($is_busy.shipyard && ($id == 15 || $id == 21))}
               <div class="black-screen"></div>
             {/if}
-            <img class="hover-pointer" src="{$dpath}gebaeude3d/{$id}.webp" alt="{$LNG.tech.{$id}}" width="90" height="90">
+            <img class="hover-pointer" src="{$dpath}{$id|ngimg}" alt="{$LNG.tech.{$id}}" width="90" height="90">
             {if $can_build_element && $room_is_ok && $element.buyable && $element.technology_satisfied && !($is_busy.research && ($id == 6 || $id == 31)) && !($is_busy.shipyard && ($id == 15 || $id == 21))}
               <form action="game.php?page=buildings" method="post">
                 <input type="hidden" name="cmd" value="insert">

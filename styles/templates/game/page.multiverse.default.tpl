@@ -15,9 +15,9 @@
 				</div>
 			</header>
 			{if $u.current}
-				<p class="ng-mv-state"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {$LNG.mv_here|sprintf:$u.username}</p>
+				<p class="ng-mv-state"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {$LNG.mv_here}</p>
 			{elseif $u.member}
-				<p class="ng-mv-state"><i class="bi bi-person-check" aria-hidden="true"></i> {$LNG.mv_member|sprintf:$u.username}</p>
+				<p class="ng-mv-state"><i class="bi bi-person-check" aria-hidden="true"></i> {$LNG.mv_member}</p>
 				{if $u.closed}<span class="ng-mv-note">{$LNG.mv_closed}</span>
 				{else}<a class="ng-mv-btn" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {$LNG.mv_switch}</a>{/if}
 			{elseif $u.reg_closed || $u.closed}

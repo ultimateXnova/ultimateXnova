@@ -127,6 +127,7 @@ class ShowCommandPage extends AbstractGamePage
                     $type = (int) ($d['t'] ?? 1) === 3 ? 'mond' : (preg_match('/^(trocken|wuesten|dschjungel|eis|wasser|normaltemp|gas)/', $image, $tm) ? $tm[1] : 'normaltemp');
                     $card['aerial']['base'] = json_encode([
                         'type'       => $type,
+                        'site'       => PlayerUtil::landscape((int) $d['g'], (int) $d['s'], (int) $d['p'], (int) ($d['t'] ?? 1)),
                         'levels'     => (object) $seen['build'],
                         'ships'      => (object) $seen['ships'],
                         'defense'    => (object) $seen['def'],
@@ -357,6 +358,7 @@ class ShowCommandPage extends AbstractGamePage
             'cc_pages'    => $pages,
             'cc_pagelist' => range(1, $pages),
             'cc_incoming' => $incoming,
+            'cc_planet'   => $PLANET['name'],
             'cc_balance'  => ['wins' => (int) $USER['wons'], 'losses' => (int) $USER['loos'], 'draws' => (int) $USER['draws']],
             'cc_home'     => ['g' => (int) $PLANET['galaxy'], 's' => (int) $PLANET['system'], 'p' => (int) $PLANET['planet']],
             'cc_probes'   => (int) $PLANET[$GLOBALS['RESOURCE'][210]],

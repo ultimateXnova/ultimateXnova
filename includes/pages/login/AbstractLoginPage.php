@@ -128,7 +128,7 @@ abstract class AbstractLoginPage
             'isMultiUniverse'        => $this->isMultiverse(),
             'page'                   => HTTP::_GP('page', ''),
             // passing ships in the 3D login background come from the premium 3D package, if installed
-            'login3d_ships'          => is_file(ROOT_PATH.'premium/views3d/models/ship202.lp') ? 'premium/views3d/models/' : '',
+            'login3d_ships'          => is_file(ROOT_PATH.'premium/views3d/models/ship202.mesh') ? 'premium/views3d/models/' : '',
         ]);
     }
 

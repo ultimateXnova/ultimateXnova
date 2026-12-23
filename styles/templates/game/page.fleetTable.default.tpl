@@ -61,7 +61,7 @@
 		<div class="ng-fl-grid">
 			{foreach $fleets_on_planet as $FleetRow}
 			<div class="ng-fl-ship{if $FleetRow.speed == 0} is-static{/if}">
-				<img src="{$dpath}gebaeude3d/{$FleetRow.id}.webp" onerror="this.onerror=null;this.src='{$dpath}{$FleetRow.id|ngimg}'" alt="">
+				<img src="{$dpath}{$FleetRow.id|ngimg}" onerror="this.onerror=null;this.src='{$dpath}{$FleetRow.id|ngimg}'" alt="">
 				<div class="ng-fl-ship-info">
 					<b>{$LNG.tech.{$FleetRow.id}}</b>
 					<span><span id="ship{$FleetRow.id}_value">{$FleetRow.count}</span> {$LNG.fl_ship_available}</span>

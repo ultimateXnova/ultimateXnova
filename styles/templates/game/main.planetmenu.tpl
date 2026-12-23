@@ -78,10 +78,3 @@
 {/foreach}
   </div>
 {/if}
-{if !empty($mu_unis)}
-  {foreach $mu_unis as $universe_id => $universe_name}
-    <div class="universes" uk-grid="">
-      <a href="game.php?page=overview&amp;switch_universe={$universe_id}" class="uk-button">Switch to {$universe_name}</a>
-    </div>
-  {/foreach}
-{/if}

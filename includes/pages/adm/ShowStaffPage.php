@@ -75,20 +75,16 @@ class ShowStaffPage extends AbstractAdminPage
             $known += $group['rights'];
         }
         $staff = [];
-        foreach (Database::get()->select('SELECT id, username, universe, authlevel, rights, onlinetime FROM %%USERS%% WHERE authlevel > 0 ORDER BY authlevel DESC, username;') as $row)
+        foreach (Database::get()->select('SELECT MIN(id) AS id, username, authlevel, MAX(rights) AS rights, MAX(onlinetime) AS onlinetime FROM %%USERS%%
+            WHERE authlevel > 0 GROUP BY IF(account_id > 0, account_id, -id), username, authlevel ORDER BY authlevel DESC, username;') as $row)
         {
             $staff[] = [
-                'id' => (int) $row['id'], 'name' => self::esc($row['username']), 'uni' => self::esc(Universe::getName((int) $row['universe'])), 'level' => (int) $row['authlevel'], 'rank' => $LNG['rank_'.$row['authlevel']],
+                'id' => (int) $row['id'], 'name' => self::esc($row['username']), 'level' => (int) $row['authlevel'], 'rank' => $LNG['rank_'.$row['authlevel']],
                 'rights' => (int) $row['authlevel'] === AUTH_ADM ? $LNG['pa_all_rights'] : count(array_intersect(self::stored($row), array_keys($known))).' / '.count($known),
                 'ago' => $this->ago($row['onlinetime']), 'fixed' => $this->isFixed($row),
             ];
         }
-        $unis = [];
-        foreach (Universe::getAvailableUniverses() as $uni)
-        {
-            $unis[$uni] = Universe::getName((int) $uni);
-        }
-        $this->assign(['staff' => $staff, 'unis' => $unis, 'uni_now' => Universe::getEmulated(), 'ranks' => [AUTH_MOD => $LNG['rank_1'], AUTH_OPS => $LNG['rank_2'], AUTH_ADM => $LNG['rank_3']]]);
+        $this->assign(['staff' => $staff, 'ranks' => [AUTH_MOD => $LNG['rank_1'], AUTH_OPS => $LNG['rank_2'], AUTH_ADM => $LNG['rank_3']]]);
         $this->display('page.staff.list.tpl');
     }
 
@@ -97,7 +93,7 @@ class ShowStaffPage extends AbstractAdminPage
     {
         global $USER;
 
-        return (int) $user['id'] === (int) ROOT_USER || (int) $user['id'] === (int) $USER['id'];
+        return Accounts::isRoot((int) $user['id']) || Accounts::same((int) $USER['id'], (int) $user['id']);
     }
 
     private function member(bool $write): array
@@ -125,7 +121,7 @@ class ShowStaffPage extends AbstractAdminPage
             $this->redirectTo(self::LIST_URL);
         }
         $this->assign([
-            'member' => ['id' => (int) $user['id'], 'name' => self::esc($user['username']), 'uni' => self::esc(Universe::getName((int) $user['universe'])), 'level' => (int) $user['authlevel'], 'fixed' => $this->isFixed($user)],
+            'member' => ['id' => (int) $user['id'], 'name' => self::esc($user['username']), 'uni' => (int) $user['universe'], 'level' => (int) $user['authlevel'], 'fixed' => $this->isFixed($user)],
             'groups' => $this->rights(), 'stored' => array_fill_keys(self::stored($user), true), 'ranks' => [AUTH_MOD => $LNG['rank_1'], AUTH_OPS => $LNG['rank_2'], AUTH_ADM => $LNG['rank_3']],
         ]);
         $this->display('page.staff.view.tpl');
@@ -136,8 +132,8 @@ class ShowStaffPage extends AbstractAdminPage
         global $LNG;
         self::requirePost();
         $name = self::post('player');
-        $user = Database::get()->selectSingle('SELECT id, username, universe, authlevel, rights, is_bot FROM %%USERS%% WHERE universe = :u AND (username = :n OR id = :id) ORDER BY username = :n2 DESC LIMIT 1;', [
-            ':u' => (int) self::post('uni', (string) Universe::getEmulated()), ':n' => $name, ':id' => ctype_digit($name) ? $name : '0', ':n2' => $name,
+        $user = Database::get()->selectSingle('SELECT id, username, universe, authlevel, rights, is_bot FROM %%USERS%% WHERE username = :n OR id = :id ORDER BY username = :n2 DESC, id LIMIT 1;', [
+            ':n' => $name, ':id' => ctype_digit($name) ? $name : '0', ':n2' => $name,
         ]) ?: [];
         if ($user === [] || (int) $user['is_bot'] === 1 || $this->isFixed($user))
         {
@@ -151,6 +147,7 @@ class ShowStaffPage extends AbstractAdminPage
     {
         global $LNG;
         Database::get()->update('UPDATE %%USERS%% SET authlevel = :l WHERE id = :id;', [':l' => $level, ':id' => $user['id']]);
+        Accounts::share((int) $user['id']);
         PlayerAdmin::log(1, (int) $user['id'], ['rank' => $LNG['rank_'.$user['authlevel']]], ['rank' => $LNG['rank_'.$level]]);
     }
 
@@ -166,6 +163,7 @@ class ShowStaffPage extends AbstractAdminPage
         $sent = is_array($_POST['r'] ?? null) ? array_keys($_POST['r']) : [];
         $rights = array_values(array_intersect(array_keys($labels), $sent));
         Database::get()->update('UPDATE %%USERS%% SET rights = :r WHERE id = :id;', [':r' => serialize(array_fill_keys($rights, 1)), ':id' => $user['id']]);
+        Accounts::share((int) $user['id']);
         $names = static fn (array $keys): string => implode(', ', array_intersect_key($labels, array_flip($keys)));
         PlayerAdmin::log(1, (int) $user['id'], ['rights' => $names(self::stored($user))], ['rights' => $names($rights)]);
         $level = (int) self::post('level', (string) $user['authlevel']);

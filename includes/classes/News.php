@@ -12,6 +12,30 @@ class News
 
     public const STYLES = ['default', 'info', 'warn', 'alert'];
 
+    /** the news of a list the account has not closed yet */
+    public static function notClosed(array $news, int $account_id): array
+    {
+        if ($news === [] || $account_id <= 0)
+        {
+            return $news;
+        }
+        $closed = array_column(Database::get()->select('SELECT news_key FROM %%NEWS_CLOSED%% WHERE account_id = :a;', [':a' => $account_id]), 'news_key');
+
+        return array_values(array_filter($news, static fn (array $n): bool => !in_array((string) $n['key'], $closed, true)));
+    }
+
+    /** closes news for the account, on every device and in every universe */
+    public static function close(int $account_id, array $keys): void
+    {
+        foreach (array_slice($keys, 0, 20) as $key)
+        {
+            if ($account_id > 0 && is_string($key) && preg_match('/^[\w.-]{1,40}$/', $key))
+            {
+                Database::get()->insert('INSERT IGNORE INTO %%NEWS_CLOSED%% SET account_id = :a, news_key = :k;', [':a' => $account_id, ':k' => $key]);
+            }
+        }
+    }
+
     /** categories with their icon */
     public const CATEGORIES = ['general' => 'bi-megaphone', 'update' => 'bi-arrow-repeat', 'event' => 'bi-stars', 'maintenance' => 'bi-tools', 'community' => 'bi-people'];
 

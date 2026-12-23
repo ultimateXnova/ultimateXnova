@@ -6,6 +6,7 @@
 		<div class="ng-cc-hero-txt">
 			<h1>{$LNG.cc_title}</h1>
 			<p>
+				<button type="button" class="ng-cc-pill is-planet" onclick="return Dialog.PlanetAction();" title="{$LNG.ov_planet_rename}"><i class="bi bi-globe2" aria-hidden="true"></i>{$cc_planet|escape}<i class="bi bi-pencil-square" aria-hidden="true"></i></button>
 				<span class="ng-cc-pill {if $cc_incoming}is-alert{else}is-ok{/if}"><i class="bi {if $cc_incoming}bi-exclamation-triangle-fill{else}bi-shield-check{/if}" aria-hidden="true"></i>{if $cc_incoming}{$LNG.cc_threat|sprintf:count($cc_incoming)}{else}{$LNG.cc_quiet}{/if}</span>
 				{if $cc_unread > 0}<span class="ng-cc-pill is-new"><i class="bi bi-envelope-paper" aria-hidden="true"></i>{$LNG.cc_new_reports|sprintf:$cc_unread}</span>{/if}
 			</p>

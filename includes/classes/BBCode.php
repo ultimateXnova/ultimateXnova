@@ -19,7 +19,7 @@
 
 class BBCode
 {
-    public static function parse(string $text): string
+    public static function parse(?string $text): string
     {
         if (!isset($text))
         {

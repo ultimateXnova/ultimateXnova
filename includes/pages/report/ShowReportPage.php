@@ -246,6 +246,7 @@ class ShowReportPage extends AbstractReportPage
         $this->assign([
             'replay_data'        => ['rounds' => $rounds, 'result' => $result, 'steal' => (object) $steal, 'base' => [
                 'type'       => in_array($base_type, ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'], true) ? $base_type : 'trocken',
+                'site'       => PlayerUtil::landscape((int) $koords[0], (int) $koords[1], (int) $koords[2], $planet_type),
                 'levels'     => $base_levels,
                 'ships'      => (object) [],
                 'defense'    => (object) $base_defense,

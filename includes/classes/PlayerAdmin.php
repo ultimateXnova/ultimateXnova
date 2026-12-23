@@ -103,12 +103,12 @@ class PlayerAdmin
     public static function mayTouch(array $player, bool $also_self = true): bool
     {
         global $USER;
-        if ((int) $player['id'] === (int) $USER['id'])
+        if (Accounts::same((int) $USER['id'], (int) $player['id']))
         {
             return $also_self;
         }
 
-        return (int) $USER['id'] === ROOT_USER || (int) $USER['authlevel'] > (int) $player['authlevel'];
+        return Accounts::isRoot((int) $USER['id']) || (int) $USER['authlevel'] > (int) $player['authlevel'];
     }
 
     public static function planets(int $user_id): array
@@ -272,6 +272,7 @@ class PlayerAdmin
             $lang = $player['lang'];
         }
         $db->update('UPDATE %%USERS%% SET email_2 = :m, lang = :l WHERE id = :id;', [':m' => $mail_2, ':l' => $lang, ':id' => $id]);
+        Accounts::share($id);
         if ($name !== $player['username'])
         {
             Accounts::rename($player, $name);
@@ -304,11 +305,12 @@ class PlayerAdmin
     public static function signOut(array $player): void
     {
         $db = Database::get();
-        $db->delete('DELETE FROM %%SESSION%% WHERE userID = :id;', [':id' => $player['id']]);
-        $db->delete('DELETE FROM %%REMEMBER_ME%% WHERE user_id = :id;', [':id' => $player['id']]);
+        $ids = implode(',', Accounts::ids((int) $player['id'])); // ints only
+        $db->delete('DELETE FROM %%SESSION%% WHERE userID IN ('.$ids.');');
+        $db->delete('DELETE FROM %%REMEMBER_ME%% WHERE user_id IN ('.$ids.');');
     }
 
-    /** @param int $hours 0 = for good */
+    /** Bans the account in every universe. @param int $hours 0 = for good */
     public static function banFor(array $player, int $hours, string $reason, bool $vacation): string
     {
         global $USER;
@@ -318,15 +320,18 @@ class PlayerAdmin
         }
         $db = Database::get();
         $until = $hours === 0 ? 2147483647 : min(2147483647, TIMESTAMP + $hours * 3600);
-        $db->delete('DELETE FROM %%BANNED%% WHERE who = :w AND universe = :u;', [':w' => $player['username'], ':u' => $player['universe']]);
-        $db->insert('INSERT INTO %%BANNED%% SET who = :w, theme = :r, time = :t, longer = :l, author = :a, email = :m, universe = :u;', [
-            ':w' => $player['username'], ':r' => mb_substr($reason, 0, 500), ':t' => TIMESTAMP, ':l' => $until,
-            ':a' => $USER['username'], ':m' => $USER['email'], ':u' => $player['universe'],
-        ]);
-        $db->update('UPDATE %%USERS%% SET bana = 1, banaday = :l WHERE id = :id;', [':l' => $until, ':id' => $player['id']]);
-        if ($vacation && (int) $player['vacation_mode'] === 0)
+        foreach ($db->select('SELECT id, username, universe, vacation_mode FROM %%USERS%% WHERE id IN ('.implode(',', Accounts::ids((int) $player['id'])).');') as $row)
         {
-            PlayerUtil::setVacation((int) $player['id'], true, $hours === 0 ? 0 : $until);
+            $db->delete('DELETE FROM %%BANNED%% WHERE who = :w AND universe = :u;', [':w' => $row['username'], ':u' => $row['universe']]);
+            $db->insert('INSERT INTO %%BANNED%% SET who = :w, theme = :r, time = :t, longer = :l, author = :a, email = :m, universe = :u;', [
+                ':w' => $row['username'], ':r' => mb_substr($reason, 0, 500), ':t' => TIMESTAMP, ':l' => $until,
+                ':a' => $USER['username'], ':m' => $USER['email'], ':u' => $row['universe'],
+            ]);
+            $db->update('UPDATE %%USERS%% SET bana = 1, banaday = :l WHERE id = :id;', [':l' => $until, ':id' => $row['id']]);
+            if ($vacation && (int) $row['vacation_mode'] === 0)
+            {
+                PlayerUtil::setVacation((int) $row['id'], true, $hours === 0 ? 0 : $until);
+            }
         }
         self::signOut($player);
         self::log(1, (int) $player['id'], $player, ['banaday' => $until, 'reason' => $reason] + ($vacation ? ['vacation_mode' => 1] : []));
@@ -406,14 +411,17 @@ class PlayerAdmin
                 break;
             case 'verified':
                 $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [':v' => (int) $on, ':id' => $id]);
+                Accounts::share($id);
                 self::log(1, $id, $player, ['email_verified' => (int) $on]);
                 break;
             case 'twofa':
                 $db->update('UPDATE %%USERS%% SET twofa_mail = :v WHERE id = :id;', [':v' => (int) $on, ':id' => $id]);
+                Accounts::share($id);
                 self::log(1, $id, $player, ['twofa_mail' => (int) $on]);
                 break;
             case 'leaving':
                 $db->update('UPDATE %%USERS%% SET delete_mode = :v WHERE id = :id;', [':v' => $on ? TIMESTAMP : 0, ':id' => $id]);
+                Accounts::share($id);
                 self::log(1, $id, $player, ['delete_mode' => $on ? TIMESTAMP : 0]);
                 break;
             case 'multi':
@@ -439,7 +447,7 @@ class PlayerAdmin
         }
         $db = Database::get();
         self::signOut($player);
-        PlayerUtil::liftBan((int) $player['id']);
+        $db->delete('DELETE FROM %%BANNED%% WHERE who = :w AND universe = :u;', [':w' => $player['username'], ':u' => $player['universe']]);
         $db->delete('DELETE FROM %%MULTI%% WHERE user_id = :id;', [':id' => $player['id']]);
         // an alliance never stays without a leader: the member with the longest membership takes over
         $next = (int) $db->selectSingle('SELECT u.id FROM %%USERS%% u INNER JOIN %%ALLIANCE%% a ON a.id = u.ally_id

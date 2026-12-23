@@ -3,10 +3,9 @@
 /**
  *  ultimateXnova
  *
- * Multiverse: one account, several universes. An account is every (non-bot) player with the
- * same e-mail address; each universe keeps its own player row, so the game logic stays per
- * universe. Players switch between their universes without signing in again and can join
- * universes they are not in yet (same name, same password).
+ * Multiverse: one account for every universe. The account has a game state per universe (a row in
+ * users with its planets, research and points); switching only changes which of them is on screen.
+ * See Accounts for what is the same everywhere.
  *
  * @package ultimateXnova
  * @licence MIT
@@ -20,7 +19,7 @@ class Multiverse
         return count(Universe::getAvailableUniverses()) > 1 && isModuleAvailable(MODULE_MULTIVERSE, ROOT_UNI);
     }
 
-    /** universe => player row (id, username, universe, bana, onlinetime) of this account */
+    /** universe => game state (id, username, universe, bana, onlinetime) of this account */
     public static function accounts(array $user): array
     {
         $account_id = Accounts::ofUser($user);
@@ -28,7 +27,7 @@ class Multiverse
         return $account_id > 0 ? Accounts::players($account_id) : [(int) $user['universe'] => $user];
     }
 
-    /** Every universe with name, state and whether this account plays there */
+    /** Every universe with name, state and whether this account has started there */
     public static function overview(array $user): array
     {
         $accounts = self::accounts($user);
@@ -41,7 +40,6 @@ class Multiverse
                 'name'     => (string) $config->uni_name,
                 'current'  => (int) $uni === (int) $user['universe'],
                 'member'   => isset($accounts[$uni]),
-                'username' => $accounts[$uni]['username'] ?? '',
                 'closed'   => (int) $config->game_disable === 1 && (int) $user['authlevel'] === AUTH_USR,
                 'reg_closed' => (int) $config->reg_closed === 1,
                 'speed'    => round((float) $config->game_speed / 2500, 1),
@@ -52,7 +50,7 @@ class Multiverse
         return $list;
     }
 
-    /** Moves the session to the player of this account in $universe; false if there is none */
+    /** Shows the account's game in $universe from now on; false if it has not started there */
     public static function switchTo(array $user, int $universe): bool
     {
         $accounts = self::accounts($user);
@@ -63,12 +61,13 @@ class Multiverse
         $session = Session::load();
         $session->userId = (int) $accounts[$universe]['id'];
         $session->planetId = 0;
+        $session->emulatedUniverse = $universe; // the admin centre opens where the account is playing
         $session->save();
 
         return true;
     }
 
-    /** Creates a player of this account in $universe; returns the new user id or 0 */
+    /** Starts the account's game in $universe: a home planet there; returns the id of the game state or 0 */
     public static function join(array $user, int $universe): int
     {
         if (!Universe::exists($universe) || isset(self::accounts($user)[$universe]))
@@ -81,17 +80,7 @@ class Multiverse
             return 0;
         }
 
-        $db = Database::get();
-        $name = self::freeName($user);
-
-        [$user_id] = PlayerUtil::createPlayer($universe, $name, (string) $user['password'], (string) $user['email'], (string) $user['lang']);
-        // the look of the account comes along
-        $db->update('UPDATE %%USERS%% SET theme_color = :c, bg_img = :b WHERE id = :id;', [
-            ':c'  => (string) ($user['theme_color'] ?? ''),
-            ':b'  => (string) ($user['bg_img'] ?? ''),
-            ':id' => (int) $user_id,
-        ]);
-
+        [$user_id] = PlayerUtil::createPlayer($universe, self::freeName($user), (string) $user['password'], (string) $user['email'], (string) $user['lang']);
         return (int) $user_id;
     }
 

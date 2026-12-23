@@ -376,6 +376,7 @@ class ShowShipyardPage extends AbstractGamePage
         if ($mode == 'defense')
         {
             // the defence page shows the planet's base with the turrets around the buildings
+            $hangar_view['site'] = PlayerUtil::landscape((int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet'], (int) $PLANET['planet_type']);
             $hangar_view['levels'] = [];
             $hangar_view['names'] = [];
             foreach ([1, 2, 3, 4, 6, 12, 14, 15, 21, 22, 23, 24, 31, 33, 34, 41, 42, 43, 44] as $base_element)

@@ -11,8 +11,8 @@
                   <ul class="dropdown-menu ng-mv-menu">
                     {foreach $mv_bar as $u}
                     <li>
-                      {if $u.current}<span class="dropdown-item is-current"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {$u.name}<small>{$u.username}</small></span>
-                      {elseif $u.member}<a class="dropdown-item" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {$u.name}<small>{$u.username}</small></a>
+                      {if $u.current}<span class="dropdown-item is-current"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {$u.name}</span>
+                      {elseif $u.member}<a class="dropdown-item" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {$u.name}</a>
                       {else}<a class="dropdown-item is-join" href="game.php?page=multiverse"><i class="bi bi-plus-circle" aria-hidden="true"></i> {$u.name}<small>{$LNG.mv_join}</small></a>{/if}
                     </li>
                     {/foreach}

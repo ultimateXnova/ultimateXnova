@@ -35,7 +35,7 @@
 		{foreach $productionList as $productionID => $productionRow}
 		<tr>
 			<td class="ng-rs-name">
-				<img src="{$dpath}gebaeude3d/{$productionID}.webp" onerror="this.onerror=null;this.src='{$dpath}gebaeude/{$productionID}.{if $productionID >=600 && $productionID <= 699}jpg{else}gif{/if}'" alt="" onclick="return Dialog.info({$productionID})">
+				<img src="{$dpath}{$productionID|ngimg}" onerror="this.onerror=null;this.src='{$dpath}gebaeude/{$productionID}.{if $productionID >=600 && $productionID <= 699}jpg{else}gif{/if}'" alt="" onclick="return Dialog.info({$productionID})">
 				<span><b>{$LNG.tech.$productionID}</b><small>{if $productionID > 200}{$LNG.rs_amount}{else}{$LNG.rs_lvl}{/if} {$productionRow.elementLevel}</small></span>
 			</td>
 			{foreach $ngRes as $rid => $ico}

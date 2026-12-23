@@ -3,10 +3,10 @@
 /**
  *  ultimateXnova
  *
- * Central accounts: one row per person for the whole server (e-mail, name, password, language,
- * look, newsletter). Every universe has its own player row (users) that points to it with
- * users.account_id. The password lives here and is mirrored into the player rows, so older code
- * that still reads users.password keeps working.
+ * One account for every universe: name, password, e-mail, rank, rights, bans and settings are the
+ * same everywhere. A row in users is only the game state of the account in one universe (planets,
+ * research, points, alliance); it points to the account with users.account_id. What belongs to the
+ * account is kept equal in all its rows: write to one of them, then call share().
  *
  * @package ultimateXnova
  * @licence MIT
@@ -15,6 +15,45 @@
 
 class Accounts
 {
+    /** columns of users that belong to the account, not to the game in one universe */
+    private const SHARED = ['authlevel', 'rights', 'password', 'email', 'email_2', 'email_verified', 'email_verify_key', 'setmail', 'twofa_mail',
+        'user_secret_question_id', 'user_secret_question_answer', 'uctime', 'delete_mode', 'lang', 'timezone', 'theme_color', 'bg_img', 'banner_style',
+        'planet_sort', 'planet_sort_order', 'spio_anz', 'settings_fleetactions', 'settings_esp', 'settings_wri', 'settings_bud', 'settings_mis',
+        'settings_blockPM', 'hof', 'spy_message_mode', 'show_fleets_active', 'show_news_active'];
+
+    /** Copies everything that belongs to the account from this row to its rows in the other universes */
+    public static function share(int $user_id, int $only = 0): void
+    {
+        $set = implode(', ', array_map(static fn (string $c): string => 't.`'.$c.'` = s.`'.$c.'`', self::SHARED));
+        Database::get()->update('UPDATE %%USERS%% t INNER JOIN %%USERS%% s ON s.account_id = t.account_id AND s.id <> t.id SET '.$set.'
+            WHERE s.id = :id AND s.account_id > 0'.($only > 0 ? ' AND t.id = '.$only : '').';', [':id' => $user_id]);
+    }
+
+    /** Ids of the account's rows in all universes, lowest first; the id itself for bots and rows without an account */
+    public static function ids(int $user_id): array
+    {
+        static $known = [];
+        if (!isset($known[$user_id]))
+        {
+            $rows = Database::get()->select('SELECT o.id FROM %%USERS%% u INNER JOIN %%USERS%% o ON o.id = u.id OR (u.account_id > 0 AND o.account_id = u.account_id)
+                WHERE u.id = :id ORDER BY o.id;', [':id' => $user_id]);
+            $known[$user_id] = $rows === [] ? [$user_id] : array_map('intval', array_column($rows, 'id'));
+        }
+
+        return $known[$user_id];
+    }
+
+    public static function same(int $user_id, int $other_id): bool
+    {
+        return $user_id === $other_id || in_array($other_id, self::ids($user_id), true);
+    }
+
+    /** The first administrator, whatever universe the account is playing in */
+    public static function isRoot(int $user_id): bool
+    {
+        return self::same($user_id, ROOT_USER);
+    }
+
     public static function get(int $account_id): array
     {
         return Database::get()->selectSingle('SELECT * FROM %%ACCOUNTS%% WHERE id = :id;', [':id' => $account_id]) ?: [];
@@ -64,16 +103,19 @@ class Accounts
             $account_id = (int) $db->lastInsertId();
             Modules::fire('account.created', $account_id, $mail);
         }
+        $db->update('UPDATE %%USERS%% SET account_id = :a WHERE id = :id;', [':a' => $account_id, ':id' => $user_id]);
+        $first = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE account_id = :a AND id <> :id ORDER BY id LIMIT 1;', [':a' => $account_id, ':id' => $user_id], 'id');
+        if ($first > 0)
+        {
+            self::share($first, $user_id);
+        }
         else
         {
-            // a new player of a known account uses the account's password
-            $password = (string) $db->selectSingle('SELECT password FROM %%ACCOUNTS%% WHERE id = :id;', [':id' => $account_id], 'password');
-            if ($password !== '')
-            {
-                $db->update('UPDATE %%USERS%% SET password = :p WHERE id = :id;', [':p' => $password, ':id' => $user_id]);
-            }
+            // the account had no player left (or is new): name and password are those of this sign-up
+            $db->update('UPDATE %%ACCOUNTS%% SET username = :n, password = :p, lang = :l WHERE id = :a;', [
+                ':n' => (string) $user['username'], ':p' => (string) $user['password'], ':l' => (string) $user['lang'], ':a' => $account_id,
+            ]);
         }
-        $db->update('UPDATE %%USERS%% SET account_id = :a WHERE id = :id;', [':a' => $account_id, ':id' => $user_id]);
 
         return $account_id;
     }

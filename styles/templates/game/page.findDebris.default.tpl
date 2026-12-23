@@ -4,8 +4,8 @@
 	<header class="ng-debris-head">
 		<h2><i class="bi bi-recycle" aria-hidden="true"></i>{$LNG.lm_find_debris}</h2>
 		<span class="ng-debris-chip"><i class="bi bi-broadcast" aria-hidden="true"></i>{$LNG.fd_range} ±{$range}</span>
-		<span class="ng-debris-chip"><img src="{$dpath}gebaeude3d/209.webp" alt="">{$LNG.tech.209} <b>{$num_recycler}</b></span>
-		<span class="ng-debris-chip"><img src="{$dpath}gebaeude3d/219.webp" alt="">{$LNG.tech.219} <b>{$num_giga_recycler}</b></span>
+		<span class="ng-debris-chip"><img src="{$dpath}{209|ngimg}" alt="">{$LNG.tech.209} <b>{$num_recycler}</b></span>
+		<span class="ng-debris-chip"><img src="{$dpath}{219|ngimg}" alt="">{$LNG.tech.219} <b>{$num_giga_recycler}</b></span>
 		<a href="game.php?page=findDebris" class="ng-debris-refresh" title="{$LNG.fd_refresh}" onclick="Dialog.modal(this.href, 760); return false;"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></a>
 	</header>
 	<div class="ng-debris-list">

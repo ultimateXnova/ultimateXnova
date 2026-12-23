@@ -276,6 +276,8 @@ $LNG['ov_ac_password'] = "password";
 $LNG['ov_ac_error_1'] = "Name cannot be empty !";
 $LNG['ov_ac_error_2'] = "Planet name is too long !";
 $LNG['ov_ac_error_3'] = "planet name is not entered !";
+$LNG['ov_ac_error_4'] = 'Please enter your password!';
+$LNG['ov_ac_error_5'] = 'The password is wrong!';
 
 //----------------------------------------------------------------------------//
 // Galaxy
@@ -318,6 +320,7 @@ $LNG['gl_free_position'] = 'Free position';
 $LNG['gl_hint_list'] = 'Show in list';
 $LNG['gl_view_list'] = 'List view';
 $LNG['bv_hint'] = 'Drag to rotate · scroll to zoom · double-click to reset';
+$LNG['bv_hint_base'] = 'Drag to rotate and tilt · right-drag to move · scroll to zoom · double-click to reset';
 $LNG['bv_attacked'] = 'Aftermath of an attack';
 $LNG['bv_incoming'] = 'Attack incoming!';
 $LNG['gl_pos'] = 'Pos.';
@@ -1196,11 +1199,6 @@ $LNG['op_block_pm'] = 'Block private messages';
 $LNG['op_sfx'] = 'Sound effects';
 $LNG['op_sfx_hint'] = 'Sounds for clicks and actions';
 
-$LNG['multiUniverse']                       = 'Multi Universe';
-$LNG['multiUniverseDescription']             = 'You can start in a new universe. The universes are independent of each other. You can play in all universes with the same account.';
-$LNG['multiUniverseCreated'] = 'Your account has been created in the new universe.';
-$LNG['multiUniverseError'] = 'An error occurred while creating your account in the new universe.';
-$LNG['startInMultiUniverse']                 = 'Start in ';
 
 //----------------------------------------------------------------------------//
 // Lista de Jogadores Banidos
@@ -1620,13 +1618,13 @@ $LNG['mv_title'] = 'Multiverse';
 $LNG['mv_intro'] = 'Play several universes with one account: switch without signing in again or join another universe. Name and password are the same everywhere; planets, research and alliances are separate per universe.';
 $LNG['mv_players'] = '%d players';
 $LNG['mv_speed'] = 'speed ×%s';
-$LNG['mv_here'] = 'You play here as %s';
-$LNG['mv_member'] = 'Your player: %s';
+$LNG['mv_here'] = 'You are playing here';
+$LNG['mv_member'] = 'You have already started here';
 $LNG['mv_switch'] = 'Switch';
-$LNG['mv_join'] = 'Join';
-$LNG['mv_join_confirm'] = 'Join the universe "%s"? You start there with a new home planet.';
+$LNG['mv_join'] = 'Start here';
+$LNG['mv_join_confirm'] = 'Start in the universe "%s"? Your account gets a home planet there.';
 $LNG['mv_join_failed'] = 'Joining is not possible: the universe does not take new players right now.';
-$LNG['mv_no_account'] = 'You have no player in this universe yet.';
+$LNG['mv_no_account'] = 'You have not started in this universe yet.';
 $LNG['mv_closed'] = 'Closed right now';
 $LNG['mv_reg_closed'] = 'Takes no new players';
 $LNG['mv_all'] = 'All universes';
@@ -1645,6 +1643,9 @@ $LNG['tt_legend_built'] = 'built';
 $LNG['chat_you'] = 'You';
 $LNG['chat_channels'] = 'Channels';
 $LNG['chat_dms'] = 'Direct messages';
+$LNG['chat_react_up'] = 'Thumbs up';
+$LNG['chat_react_heart'] = 'Heart';
+$LNG['chat_react_wow'] = 'Wow';
 $LNG['lm_help'] = 'Help & support';
 $LNG['faq_search'] = 'Search the questions …';
 $LNG['faq_all'] = 'All';

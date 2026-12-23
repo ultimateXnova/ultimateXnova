@@ -1709,7 +1709,15 @@ tr.ng-row-flash > td {
 .ng-chat-meta time { margin-left: auto; color: var(--ng-muted); font-size: 0.75rem; }
 .ng-chat-text { margin: 1px 0 0; color: #e6e6e6; font-family: 'Source Sans 3', Rajdhani, sans-serif; font-size: 0.92rem; line-height: 1.35; word-wrap: break-word; overflow-wrap: anywhere; }
 .ng-chat-tools { position: absolute; top: 3px; right: 46px; display: none; gap: 2px; }
-.ng-chat-msg:hover .ng-chat-tools, .ng-chat-msg:focus-within .ng-chat-tools { display: flex; }
+.ng-chat-msg:hover .ng-chat-tools, .ng-chat-msg:focus-within .ng-chat-tools, .ng-chat-msg.is-picked .ng-chat-tools { display: flex; }
+.ng-chat-tools .is-react, .ng-chat-tools .is-react:hover { color: #fff; }
+.ng-chat-tools .is-react { width: 26px; font-size: 0.86rem; line-height: 1; }
+.ng-chat-tools .is-react:hover { background: rgba(var(--ng-a), 0.28); }
+.ng-chat-rx { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ng-chat-rx button { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; font-size: 0.76rem; font-weight: 700; color: #e6e6e6; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 11px; cursor: pointer; }
+.ng-chat-rx button:hover { border-color: rgba(var(--ng-a), 0.7); }
+.ng-chat-rx button.is-mine { color: #fff; background: rgba(var(--ng-a), 0.24); border-color: rgba(var(--ng-a), 0.75); }
+@media (hover: none) { .ng-chat-tools button { width: 34px; height: 32px; } .ng-chat-tools .is-react { width: 38px; font-size: 1.05rem; } .ng-chat-rx button { height: 28px; padding: 0 10px; border-radius: 14px; } }
 .ng-chat-tools button { width: 24px; height: 22px; padding: 0; border: 1px solid var(--ng-line); background: rgba(10, 10, 14, 0.9); color: var(--ng-muted); cursor: pointer; }
 .ng-chat-tools button:hover { color: var(--ng-accent); border-color: var(--ng-edge); }
 .ng-chat-tools button.is-danger { color: #ff7d6b; }
@@ -3831,6 +3839,8 @@ select.ng-set-input option { color: #fff; background: #10141c; }
 .ng-cc-hero h1 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
 .ng-cc-hero p { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .ng-cc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; border: 1px solid; }
+.ng-cc-pill.is-planet { color: #fff; border-color: rgba(var(--ng-a), 0.55); background: rgba(var(--ng-a), 0.12); cursor: pointer; }
+.ng-cc-pill.is-planet:hover { background: rgba(var(--ng-a), 0.3); }
 .ng-cc-pill.is-ok { color: #8fe3a7; border-color: rgba(79, 214, 138, 0.45); background: rgba(79, 214, 138, 0.08); }
 .ng-cc-pill.is-alert { color: #fff; border-color: rgba(255, 90, 90, 0.7); background: rgba(200, 30, 30, 0.35); }
 .ng-cc-pill.is-new { color: #fff; border-color: color-mix(in srgb, var(--ng-accent) 60%, transparent); background: color-mix(in srgb, var(--ng-accent) 20%, transparent); }
@@ -4433,3 +4443,30 @@ html[lang="zh"] body { font-family: var(--primary-font-family, Rajdhani), "Micro
 img.is-3dwait, .ng-dash-planet.is-3dwait > img, .ng-pl-globe.is-3dwait > img, .ng-system.is-3dwait .ng-body-planet img { opacity: 0; animation: ng-3d-late 0s linear 8s forwards; }
 @keyframes ng-3d-late { to { opacity: 1; } }
 .ng-dash-planet.is-3dwait { background: radial-gradient(circle, rgba(var(--ng-a), .12), transparent 70%); box-shadow: none; }
+
+/* planet window: rename, give up */
+.ng-pw-edit { display: grid; gap: 18px; }
+.ng-pw-head { display: flex; align-items: center; gap: 18px; padding: 4px 44px 14px 0; border-bottom: 1px solid rgba(var(--ng-a), 0.25); }
+.ng-pl-globe.ng-pw-ball { position: relative; flex: none; width: 72px; height: 72px; margin: 8px; }
+.ng-pl-globe.ng-pw-ball img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.ng-pl-globe.ng-pw-ball.has-ring .ng-globe3d { inset: -22px; width: calc(100% + 44px); height: calc(100% + 44px); }
+.ng-pw-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+.ng-pw-head h2 + span { font-size: 0.82rem; color: var(--ng-accent); }
+.ng-pw-form label { display: block; margin-bottom: 7px; font-size: 0.82rem; line-height: 1.45; color: var(--ng-muted); }
+.ng-pw-line { display: flex; gap: 10px; }
+.ng-pw-line input { flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 13px; font-size: 0.95rem; color: #fff; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(var(--ng-a), 0.35); border-radius: 0; outline: 0; transition: border-color 0.15s, box-shadow 0.15s; }
+.ng-pw-line input:focus { border-color: var(--ng-accent); box-shadow: 0 0 0 3px rgba(var(--ng-a), 0.2); }
+.ng-pw-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 18px; font-size: 0.86rem; font-weight: 700; color: #fff; background: rgba(var(--ng-a), 0.3); border: 1px solid rgba(var(--ng-a), 0.75); transition: background 0.15s; }
+.ng-pw-btn:hover { background: rgba(var(--ng-a), 0.5); }
+.ng-pw-btn:disabled { opacity: 0.5; }
+.ng-pw-btn.is-danger { background: rgba(220, 60, 60, 0.25); border-color: rgba(240, 90, 90, 0.7); }
+.ng-pw-btn.is-danger:hover { background: rgba(220, 60, 60, 0.45); }
+.ng-pw-leave { border-top: 1px solid rgba(255, 255, 255, 0.09); padding-top: 12px; }
+.ng-pw-leave summary { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: #ff9b9b; cursor: pointer; list-style: none; }
+.ng-pw-leave summary::-webkit-details-marker { display: none; }
+.ng-pw-leave summary .bi-chevron-down { margin-left: auto; transition: transform 0.15s; }
+.ng-pw-leave[open] summary .bi-chevron-down { transform: rotate(180deg); }
+.ng-pw-leave .ng-pw-form { margin-top: 12px; }
+.ng-pw-msg { margin: 0; padding: 10px 13px; font-size: 0.86rem; color: #c9ffd9; background: rgba(60, 200, 110, 0.13); border-left: 3px solid #45d483; }
+.ng-pw-msg.is-bad { color: #ffd0d0; background: rgba(220, 60, 60, 0.15); border-left-color: #ff6b6b; }
+@media (max-width: 575.98px) { .ng-pw-line { flex-direction: column; } .ng-pw-btn { width: 100%; } }

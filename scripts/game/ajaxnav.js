@@ -106,7 +106,9 @@
 			var u = new URL(href, location.href);
 			if (u.origin !== location.origin || !/\/game\.php$/.test(u.pathname)) return null;
 			var q = u.searchParams;
-			if (q.get('ajax') || q.has('cp') || q.has('bot_control_end') || q.has('switch_universe')) return null;
+			if (q.get('ajax') || q.has('cp') || q.has('bot_control_end')) return null;
+			// another universe is another game: menu, chat and 3D space all change, so the page loads anew
+			if (q.get('page') === 'multiverse' && q.get('mode')) return null;
 			if (/^(logout)$/i.test(q.get('page') || '')) return null;
 			return u;
 		} catch (e) { return null; }
@@ -188,6 +190,8 @@
 				if (!/text\/html/.test(ct)) return hardLoad(finalUrl, opts, null);
 				var doc = new DOMParser().parseFromString(r.html, 'text/html');
 				var next = doc.querySelector('content.content-wrapper');
+				// the universe was changed meanwhile (another tab, a notification)
+				if ((doc.body.dataset.player || '') !== (document.body.dataset.player || '')) return hardLoad(finalUrl, {}, null);
 				if (!next || !doc.body.classList.contains('full') || !gameUrl(finalUrl)) return hardLoad(finalUrl, opts, r.html);
 				return swap(doc, finalUrl, opts);
 			})
@@ -294,7 +298,18 @@
 			// scripts outside those parts that belong to the page (resource ticker, page start script)
 			doc.querySelectorAll('body script[data-ng-run]').forEach(function (s) { scripts.push(document.importNode(s, true)); });
 
-			// menu: mark the current entry, then the phone bar
+			// menu: entries that were unlocked or got a badge, the current entry, then the phone bar
+			var nuLi = doc.querySelectorAll('#main-navigation .main-menu > li'), li = document.querySelectorAll('#main-navigation .main-menu > li');
+			if (nuLi.length === li.length) nuLi.forEach(function (n, i) {
+				var a = li[i].querySelector('a'), b = n.querySelector('a');
+				if (!a || !b || a.innerHTML === b.innerHTML && a.getAttribute('href') === b.getAttribute('href')) return;
+				var tip = window.bootstrap && bootstrap.Tooltip && bootstrap.Tooltip.getInstance(a); if (tip) tip.dispose();
+				// the element itself stays: the phone bar keeps it
+				Array.prototype.slice.call(a.attributes).forEach(function (t) { a.removeAttribute(t.name); });
+				Array.prototype.slice.call(b.attributes).forEach(function (t) { a.setAttribute(t.name, t.value); });
+				a.innerHTML = b.innerHTML;
+				if (a.dataset.bsToggle === 'tooltip' && window.jQuery && jQuery.fn.tooltip) jQuery(a).tooltip({ container: 'body', html: true, whiteList: window.myDefaultWhiteList });
+			});
 			var on = {};
 			doc.querySelectorAll('#main-navigation a.menuActive').forEach(function (a) { on[a.getAttribute('href')] = 1; });
 			document.querySelectorAll('#main-navigation a[href]').forEach(function (a) { a.classList.toggle('menuActive', !!on[a.getAttribute('href')]); });

@@ -34,11 +34,12 @@ class template extends Smarty
     // relative to the theme path ($dpath): gebaeude3d/ID.webp, else gebaeude/ID.gif (officers .jpg)
     public static function elementImage($id): string
     {
-        static $has = null;
+        static $has = null, $ver = 0;
         if ($has === null) {
             $has = [];
             foreach (glob(__DIR__ . '/../../styles/theme/nextgen/gebaeude3d/*.webp') ?: [] as $f) {
                 $has[(int) basename($f, '.webp')] = true;
+                $ver = max($ver, (int) filemtime($f)); // new pictures must not wait for the browser cache
             }
         }
         $id = (int) $id;
@@ -48,7 +49,7 @@ class template extends Smarty
             return 'img/res/' . $res[$id] . '.webp';
         }
         if (isset($has[$id])) {
-            return 'gebaeude3d/' . $id . '.webp';
+            return 'gebaeude3d/' . $id . '.webp?v=' . $ver;
         }
         return 'gebaeude/' . $id . ($id >= 600 && $id <= 699 ? '.jpg' : '.gif');
     }

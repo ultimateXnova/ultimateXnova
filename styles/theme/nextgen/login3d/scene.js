@@ -12,7 +12,7 @@
 
 import * as THREE from './vendor/three/build/three.module.min.js';
 import { hasCanvas, makeHullTextures, makeScreenTexture, makeGlowTexture, makeConsoleScreens, consoleUV, makeGlassWear } from './textures.js';
-import { loadLP } from './lp.js';
+import { loadShip } from './shipmesh.js';
 
 export const ORANGE = 0xff8000; // rgb(255,128,0), the game's accent colour
 
@@ -1130,15 +1130,15 @@ function rockMaterial() {
 /** Shared view-space light direction of the bright star, for the rock and the ships. */
 const sunView = { value: V3(0, 0, 1) };
 
-/** Flat-shaded vertex-coloured material for the passing ships, lit by the bright star only. */
+/** Smooth vertex-coloured material for the passing ships, lit by the bright star only. */
 function shipMaterial() {
 	return new THREE.ShaderMaterial({
 		name: 'ship', vertexColors: true, side: THREE.DoubleSide, uniforms: { uLight: sunView },
-		vertexShader: 'varying vec3 vP; varying vec3 vC; void main() { vC = color; vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
+		vertexShader: 'attribute float glow; varying vec3 vP; varying vec3 vC; varying vec3 vN; varying float vG; void main() { vC = color; vG = glow; vN = normalMatrix * normal; vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
 		fragmentShader: /* glsl */`
-			uniform vec3 uLight; varying vec3 vP; varying vec3 vC;
+			uniform vec3 uLight; varying vec3 vP; varying vec3 vC; varying vec3 vN; varying float vG;
 			void main() {
-				vec3 n = normalize( cross( dFdx( vP ), dFdy( vP ) ) );
+				vec3 n = normalize( vN );
 				if ( dot( n, vP ) > 0.0 ) n = - n;
 				vec3 v = normalize( - vP );
 				float nl = dot( n, uLight );
@@ -1147,7 +1147,7 @@ function shipMaterial() {
 				float rim = pow( 1.0 - abs( dot( n, v ) ), 4.0 ) * smoothstep( 0.0, 0.4, nl ) * 0.3;
 				// faint fill from the nebula so the shadow side is not pure black
 				vec3 col = vC * ( 0.035 + l ) + vec3( 1.0, 0.96, 0.9 ) * spec + vec3( 0.75, 0.85, 1.0 ) * rim;
-				gl_FragColor = vec4( col, 1.0 );
+				gl_FragColor = vec4( mix( col, vC, vG ), 1.0 ); // lights of the ship shine by themselves
 				#include <colorspace_fragment>
 			}`,
 	});
@@ -1602,21 +1602,21 @@ function applyState(parts, camera, t, drift, pulse, turn = 0) {
 
 // ---------------------------------------------------------------- passing ships
 
-// the game's ship models; yaw turns the nose to +Z (from the game's base view)
-const SHIP_MODELS = [[202, 0], [203, Math.PI / 2], [204, 0], [205, 0], [209, 0], [210, -Math.PI / 2]];
+// the game's ship models (nose along +Z, centred)
+const SHIP_MODELS = [202, 203, 204, 205, 206, 208, 209, 215, 217, 220];
 
 /** Loads the ship models in the background. Until they arrive (or if fetch fails) nothing flies. */
 function loadShips(parts, base) {
 	const glowTex = makeGlowTexture(32), mat = shipMaterial();
 	const ships = [];
 	parts.flyby = { ships, active: null, next: 6 + Math.random() * 6 };
-	for (const [id, yaw] of SHIP_MODELS) {
-		loadLP(new URL(`ship${id}.lp`, new URL(base.endsWith('/') ? base : base + '/', location.href)).href).then((geo) => {
+	for (const id of SHIP_MODELS) {
+		loadShip(new URL(`ship${id}.mesh`, new URL(base.endsWith('/') ? base : base + '/', location.href)).href).then((geo) => {
 			const b = geo.boundingBox, size = b.getSize(V3()), c = b.getCenter(V3());
 			geo.translate(-c.x, -c.y, -c.z);
 			const mesh = new THREE.Mesh(geo, mat); mesh.name = `ship${id}`;
 			const inner = new THREE.Group(); inner.add(mesh);
-			inner.rotation.y = yaw; inner.scale.setScalar(1 / Math.max(size.x, size.z)); // unit length
+			inner.scale.setScalar(1 / Math.max(size.x, size.z)); // unit length
 			// engine glow at the tail
 			const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x8fd8ff, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
 			glow.position.set(0, 0, -0.52); glow.scale.setScalar(0.11);

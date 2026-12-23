@@ -26,6 +26,18 @@ class ShowOverviewPage extends AbstractGamePage
         parent::__construct();
     }
 
+    /** News closed on the overview */
+    public function closeNews(): void
+    {
+        global $USER;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            News::close(Accounts::ofUser($USER), explode(',', (string) ($_POST['keys'] ?? '')));
+        }
+        $this->sendJSON(['ok' => true]);
+    }
+
     public function changeNewsVisibility(): void
     {
         global $USER;
@@ -39,6 +51,7 @@ class ShowOverviewPage extends AbstractGamePage
         Database::get()->update($sql, [
             ':user_id' => $USER['id'],
         ]);
+        Accounts::share((int) $USER['id']);
 
         $this->sendJSON($result);
     }
@@ -199,8 +212,8 @@ class ShowOverviewPage extends AbstractGamePage
 
         // get news
 
-        // pinned on top of the overview, each player closes the ones read (remembered in the browser)
-        $news = News::forScope('ingame', 5);
+        // pinned on top of the overview, each player closes the ones read (remembered with the account)
+        $news = News::notClosed(News::forScope('ingame', 5), Accounts::ofUser($USER));
         foreach ($news as &$c_news)
         {
             $c_news['date'] = _date($LNG['php_tdformat'], $c_news['date'], $USER['timezone']);
@@ -307,13 +320,17 @@ class ShowOverviewPage extends AbstractGamePage
 
     public function actions(): void
     {
-        global $LNG, $PLANET;
+        global $LNG, $PLANET, $USER;
 
         $this->initTemplate();
 
         $this->setWindow('popup');
 
         $this->assign([
+            'planet_name'     => $PLANET['name'],
+            'planet_image'    => $PLANET['image'],
+            'planet_pos'      => [(int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet']],
+            'planet_leavable' => (int) $USER['id_planet'] !== (int) $PLANET['id'],
             'ov_security_confirm' => sprintf(
                 $LNG['ov_security_confirm'],
                 $PLANET['name'].' ['.$PLANET['galaxy'].':'.$PLANET['system'].':'.$PLANET['planet'].']'
@@ -336,7 +353,7 @@ class ShowOverviewPage extends AbstractGamePage
             $error[] = $LNG['ov_ac_error_1'];
         }
 
-        if (strlen($new_name) > 20)
+        if (mb_strlen($new_name) > 20)
         {
             $error[] = $LNG['ov_ac_error_2'];
         }
@@ -398,7 +415,7 @@ class ShowOverviewPage extends AbstractGamePage
             $error[] = $LNG['ov_principal_planet_cant_abanone'];
         }
 
-        if (!password_verify($password, $USER['password']))
+        if (!empty($password) && !password_verify($password, $USER['password']))
         {
             $error[] = $LNG['ov_ac_error_5'];
         }

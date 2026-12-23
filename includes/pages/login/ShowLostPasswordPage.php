@@ -203,7 +203,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
         ], [
             $user_name,
             $config->game_name.' - '.$config->uni_name,
-            HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$userID.'&k='.$val_key,
+            HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$uid.'&k='.$val_key,
         ], $mail_raw);
 
         if (!empty($config->smtp_host))

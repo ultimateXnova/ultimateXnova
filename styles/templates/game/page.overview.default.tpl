@@ -4,7 +4,7 @@
 	{if !empty($news)}
 	<div class="ng-pins" id="ng-pins">
 		{foreach $news as $n}
-		<article class="ng-pin is-{$n.style}" data-key="{$n.key}" hidden>
+		<article class="ng-pin is-{$n.style}" data-key="{$n.key}">
 			<i class="bi {$n.icon} ng-pin-ico" aria-hidden="true"></i>
 			<div class="ng-pin-body"><span class="ng-pin-cat"><i class="bi {$n.cat_icon}" aria-hidden="true"></i>{$n.cat_label}</span><h3>{$n.title nofilter}</h3><div class="ng-pin-text ng-rich">{$n.text nofilter}</div><span class="ng-pin-meta">{$n.date} · {$n.user}</span></div>
 			<button type="button" class="ng-pin-close" aria-label="{$LNG.ov_news_close}" title="{$LNG.ov_news_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
@@ -13,15 +13,20 @@
 	</div>
 	<script data-ng-run>(function () {
 		var box = document.getElementById('ng-pins'); if (!box) return;
-		var store = window.localStorage, closed = {};
-		try { closed = JSON.parse(store.getItem('ngNewsClosed') || '{}'); } catch (e) { closed = {}; }
+		function close(keys) {
+			fetch('game.php?page=overview&mode=closeNews&ajax=1', { method: 'POST', credentials: 'same-origin', keepalive: true, body: new URLSearchParams({ keys: keys.join(',') }) });
+		}
+		// closed in this browser before the account remembered it
+		var old = {}, late = [];
+		try { old = JSON.parse(localStorage.getItem('ngNewsClosed') || '{}') || {}; localStorage.removeItem('ngNewsClosed'); } catch (e) {}
 		box.querySelectorAll('.ng-pin').forEach(function (n) {
-			if (!closed[n.dataset.key]) n.hidden = false;
+			if (old[n.dataset.key]) { late.push(n.dataset.key); n.hidden = true; }
 			n.querySelector('.ng-pin-close').addEventListener('click', function () {
-				closed[n.dataset.key] = 1; try { store.setItem('ngNewsClosed', JSON.stringify(closed)); } catch (e) {}
+				close([n.dataset.key]);
 				n.classList.add('is-gone'); setTimeout(function () { n.hidden = true; }, 220);
 			});
 		});
+		if (late.length) close(late);
 	})();</script>
 	{/if}
 

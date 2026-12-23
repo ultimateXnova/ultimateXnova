@@ -17,7 +17,7 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-define('DB_VERSION_REQUIRED', 18);
+define('DB_VERSION_REQUIRED', 19);
 define('DB_NAME', $database['databasename']);
 define('DB_PREFIX', $database['tableprefix']);
 
@@ -46,6 +46,7 @@ $dbTableNames = [
     'LOSTPASSWORD'           => DB_PREFIX.'lostpassword',
     'NEWS'                   => DB_PREFIX.'news',
     'NEWS_LANG'              => DB_PREFIX.'news_lang',
+    'NEWS_CLOSED'            => DB_PREFIX.'news_closed',
     'NOTES'                  => DB_PREFIX.'notes',
     'MESSAGES'               => DB_PREFIX.'messages',
     'MULTI'                  => DB_PREFIX.'multi',
@@ -86,6 +87,7 @@ $dbTableNames = [
     'CHAT_MSG'               => DB_PREFIX.'chat_msg',
     'CHAT_MUTE'              => DB_PREFIX.'chat_mute',
     'CHAT_REPORT'            => DB_PREFIX.'chat_report',
+    'CHAT_REACTION'          => DB_PREFIX.'chat_reaction',
     'CHAT_READ'              => DB_PREFIX.'chat_read',
     'CHAT_SETTINGS'          => DB_PREFIX.'chat_settings',
     'CHAT_BOT_QUEUE'         => DB_PREFIX.'chat_bot_queue',

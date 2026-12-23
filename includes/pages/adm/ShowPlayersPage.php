@@ -239,8 +239,8 @@ class ShowPlayersPage extends AbstractAdminPage
             'langs' => $LNG->getAllowedLangs(false),
             'tab' => HTTP::_GP('t', 'overview'),
             'may_edit' => $touch && allowedTo('players_edit'),
-            'may_ban' => PlayerAdmin::mayTouch($player, false) && allowedTo('players_ban') && $id !== ROOT_USER,
-            'may_delete' => PlayerAdmin::mayTouch($player, false) && allowedTo('players_delete') && $id !== ROOT_USER,
+            'may_ban' => PlayerAdmin::mayTouch($player, false) && allowedTo('players_ban') && !Accounts::isRoot($id),
+            'may_delete' => PlayerAdmin::mayTouch($player, false) && allowedTo('players_delete') && !Accounts::isRoot($id),
             'may_planets' => self::mayOpen('ShowPlanetsPage'), 'may_allies' => self::mayOpen('ShowAlliancesPage'),
             'pw_hint' => SecureLogin::passwordHint(),
             'durations' => self::durations(),
@@ -346,7 +346,7 @@ class ShowPlayersPage extends AbstractAdminPage
     public function ban(): void
     {
         $player = $this->target('players_ban', false);
-        $error = (int) $player['id'] === ROOT_USER ? 'pa_err_root'
+        $error = Accounts::isRoot((int) $player['id']) ? 'pa_err_root'
             : PlayerAdmin::banFor($player, (int) self::post('hours', '-1'), HTTP::_GP('reason', '', true), self::post('vacation') === '1');
         $this->back($player, $error, 'actions');
     }
@@ -468,7 +468,7 @@ class ShowPlayersPage extends AbstractAdminPage
     {
         global $USER;
 
-        return (int) $USER['authlevel'] === AUTH_ADM && ((int) $USER['id'] === ROOT_USER || $rank < AUTH_ADM);
+        return (int) $USER['authlevel'] === AUTH_ADM && (Accounts::isRoot((int) $USER['id']) || $rank < AUTH_ADM);
     }
 
     private function creating(): string

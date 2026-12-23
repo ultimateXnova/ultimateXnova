@@ -341,7 +341,7 @@
 		var data;
 		try { data = JSON.parse(cv.getAttribute('data-base')); } catch (e) { return Promise.reject(e); }
 		var seed = parseInt(cv.getAttribute('data-seed'), 10) || 1, kind = cv.getAttribute('data-kind') || 'normal';
-		return import(cv.getAttribute('data-base3d')).then(function (mod) {
+		return import(new URL(cv.getAttribute('data-base3d'), document.baseURI).href).then(function (mod) {
 			return new Promise(function (ok, fail) {
 				var host = document.createElement('div');
 				host.style.cssText = 'position:fixed;left:-10000px;top:0;width:640px;height:400px;pointer-events:none;';
