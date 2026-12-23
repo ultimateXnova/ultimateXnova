@@ -40,7 +40,7 @@
 							{if $c.unread}<span class="ng-cc-new">{$LNG.cc_hint_new}</span>{/if}
 							<time title="{$c.date}">{$c.clock}</time>
 						</header>
-						{if !empty($c.aerial)}<figure class="ng-cc-aerial"><canvas class="ng-aerial" width="320" height="200" data-seed="{$c.aerial.seed}" data-kind="{$c.aerial.kind}" data-img="{if $c.aerial.img}{$dpath}planeten/{$c.aerial.img}.jpg{/if}" data-build="{$c.aerial.build}"{if !empty($c.aerial.base)} data-base="{$c.aerial.base|escape:'html'}" data-base3d="{$cc_aerial3d}" data-models="./premium/views3d/models/"{/if} data-shield="{$c.aerial.shield}" data-def="{$c.aerial.def}" data-fleet="{$c.aerial.fleet}" data-label="{$c.aerial.label}" data-time="{$c.aerial.time}"></canvas></figure>{/if}
+						{if !empty($c.aerial)}<figure class="ng-cc-aerial"><canvas class="ng-aerial" width="320" height="200" data-seed="{$c.aerial.seed}" data-kind="{$c.aerial.kind}" data-img="{if $c.aerial.img}{$dpath}planeten/{$c.aerial.img}.webp{/if}" data-build="{$c.aerial.build}"{if !empty($c.aerial.base)} data-base="{$c.aerial.base|escape:'html'}" data-base3d="{$cc_aerial3d}" data-models="./premium/views3d/models/"{/if} data-shield="{$c.aerial.shield}" data-def="{$c.aerial.def}" data-fleet="{$c.aerial.fleet}" data-label="{$c.aerial.label}" data-time="{$c.aerial.time}"></canvas></figure>{/if}
 						<h3>{$c.title}</h3>
 						{if $c.sub}<p class="ng-cc-sub">{$c.sub|escape}</p>{/if}
 						{if !empty($c.note)}<p class="ng-cc-note">{$c.note|escape}</p>{/if}

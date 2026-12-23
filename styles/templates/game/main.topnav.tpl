@@ -90,7 +90,7 @@
         <li class="ng-planets">
           {foreach $all_planets as $p}{if $p.selected || (isset($p.moonInfo) && $p.moonInfo[0].selected)}{$cur = $p}{/if}{/foreach}
           <button type="button" class="ng-fleets-btn ng-planets-btn" id="ng-planets-btn" aria-expanded="false" aria-controls="ng-planets-panel" onclick="ngTogglePanel('planets')">
-            {if isset($cur)}<span class="ng-pl-globe{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$cur.galaxy}" data-s="{$cur.system}" data-p="{$cur.planet}"><img src="{$dpath}planeten/{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}mond{else}{$cur.image}{/if}.jpg" alt=""></span>
+            {if isset($cur)}<span class="ng-pl-globe{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$cur.galaxy}" data-s="{$cur.system}" data-p="{$cur.planet}"><img src="{$dpath}planeten/{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}mond{else}{$cur.image}{/if}.webp" alt=""></span>
             <span class="ng-planets-name">{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}{$cur.moonInfo[0].name}{else}{$cur.name}{/if}</span>
             <small>[{$cur.galaxy}:{$cur.system}:{$cur.planet}]</small>{/if}
             <span class="ng-fleets-count">{$all_planets|@count}</span>
@@ -115,7 +115,7 @@
             {foreach $all_planets as $p}
             <div class="ng-pl-row{if $p.selected} is-current{/if}">
               <a class="ng-pl-main" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$p.id}">
-                <img{if !$no3d && isset($premium_views.galaxy_system)} class="is-3dwait"{/if} src="{$dpath}planeten/{$p.image}.jpg" alt="" data-g="{$p.galaxy}" data-s="{$p.system}" data-p="{$p.planet}">
+                <img{if !$no3d && isset($premium_views.galaxy_system)} class="is-3dwait"{/if} src="{$dpath}planeten/{$p.image}.webp" alt="" data-g="{$p.galaxy}" data-s="{$p.system}" data-p="{$p.planet}">
                 <span class="ng-pl-text">
                   <b>{$p.name}{if $p.selected}<i class="bi bi-geo-alt-fill" aria-hidden="true"></i>{/if}</b>
                   <small><span class="ng-pl-coord">{$p.galaxy}:{$p.system}:{$p.planet}</span>{$p.field_current} / {$p.field_max} {$LNG.pm_fields}</small>

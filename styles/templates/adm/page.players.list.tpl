@@ -16,7 +16,7 @@
 		<tbody>
 		{foreach $rows as $row}
 		<tr data-href="admin.php?page=players&amp;mode=view&amp;id={$row.id}">
-			<td class="pa-main"><img src="./styles/theme/nextgen/planeten/{$row.image}.jpg" alt="" loading="lazy" width="40" height="40">
+			<td class="pa-main"><img src="./styles/theme/nextgen/planeten/{$row.image}.webp" alt="" loading="lazy" width="40" height="40">
 				<div><a href="admin.php?page=players&amp;mode=view&amp;id={$row.id}"><i class="pa-dot {$row.state}" aria-hidden="true"></i>{$row.name}</a>{if $row.ally} <a class="pa-ally" href="admin.php?page=alliances&amp;mode=view&amp;id={$row.ally_id}">[{$row.ally}]</a>{/if} {include file="part.badges.tpl" badges=$row.badges}
 				<small>#{$row.id} · {$row.email}{if $row.reason} · {$row.reason}{/if}</small></div></td>
 			<td class="is-num">{$row.points}<small>{if $row.rank}#{$row.rank}{/if}</small></td>

@@ -589,6 +589,7 @@ abstract class AbstractGamePage
             // extra menu entries from premium modules: [page, icon, label, badge]
             'nav_extra'   => array_merge([], ...array_values(array_filter(Modules::fire('game.nav'), 'is_array'))),
             'topbar_extra' => Modules::html('game.topbar'),
+            'quick_extra' => Modules::html('game.quick'),
             'ngDaily'     => $this->dailyBonusInfo(),
             'ng_tour'     => $this->getWindow() === 'full' && Onboarding::state($GLOBALS['USER'] ?? []) === Onboarding::TOUR ? Onboarding::tour($GLOBALS['USER']) : null,
             // menu entries that need a building on this planet first

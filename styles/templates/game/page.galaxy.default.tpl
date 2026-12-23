@@ -126,7 +126,7 @@
 				</tr>
 				{/if}
 				<tr>
-					<td style='width:80px'><img src='{$dpath}planeten/{$currentPlanet.planet.image}.jpg' height='75' width='75'></td>
+					<td style='width:80px'><img src='{$dpath}planeten/{$currentPlanet.planet.image}.webp' height='75' width='75'></td>
 					<td>
 						<div class='d-flex flex-column'>
 						{if $currentPlanet.missions.6}
@@ -173,7 +173,7 @@
 					</td>
 				</tr>
 			</table>">
-				<img class="hover-border-yellow{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" src="{$dpath}planeten/{$currentPlanet.planet.image}.jpg" height="40" width="40" alt="">
+				<img class="hover-border-yellow{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" src="{$dpath}planeten/{$currentPlanet.planet.image}.webp" height="40" width="40" alt="">
 			</a>
 			<i id="iap_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.planet.incoming_fleets == 1} show{/if}"></i>
 			<i id="inp_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.planet.incoming_fleets == 2} show{/if}"></i>
@@ -201,7 +201,7 @@
  				{/if}
 				 <tr>
 					 <td style='width:80px'>
-						 <img src='{$dpath}planeten/mond.jpg' height='75' width='75'>
+						 <img src='{$dpath}planeten/mond.webp' height='75' width='75'>
 					 </td>
 					 <td>
 						 <table class='table table-gow table-sm fs-11' style='width:100%'>
@@ -263,7 +263,7 @@
 						</table>
 					</td>
 			</table>">
-				<img class="hover-border-yellow" src="{$dpath}planeten/mond.jpg" height="28" width="28" alt="{$currentPlanet.moon.name}">
+				<img class="hover-border-yellow" src="{$dpath}planeten/mond.webp" height="28" width="28" alt="{$currentPlanet.moon.name}">
 			</a>
 			{if !empty($currentPlanet.moon.lastActivity)}<span class="last_activity">{$currentPlanet.moon.lastActivity}</span>{/if}
 			<i id="iam_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.moon.incoming_fleets == 1} show{/if}"></i>
@@ -281,7 +281,7 @@
 					 <button style='height:18px;width:18px;bottom:3px;right:3px;' class='position-absolute p-0 m-0 text-white fs-11' onclick='closePopover();'>X</button>
 				 </tr>
 				 <tr>
-					 <td style='width:80px'><img src='{$dpath}planeten/debris.jpg' height='75' style='width:75'></td>
+					 <td style='width:80px'><img src='{$dpath}planeten/debris.webp' height='75' style='width:75'></td>
 					 <td>
 						 <table style='width:100%'>
 							 <tr>
@@ -304,7 +304,7 @@
 					 </td>
 				 </tr>
 			 </table>">
-			<img class="hover-border-yellow" src="{$dpath}planeten/debris.jpg" height="28" width="28" alt="">
+			<img class="hover-border-yellow" src="{$dpath}planeten/debris.webp" height="28" width="28" alt="">
 			</a>
 			<i id="ind_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.debris.incoming_fleets != 0} show{/if}"></i>
         {/if}

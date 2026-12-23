@@ -2637,6 +2637,8 @@ body.popup .ng-inf-lv thead th { background: rgb(12, 15, 22); }
 .ng-bi-req.is-ok { background: rgba(125, 255, 154, 0.04); border-color: rgba(125, 255, 154, 0.25); }
 .ng-bi-req > small { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff8a80; }
 .ng-bi-req.is-ok > small { color: #7dff9a; }
+.ng-bi-req.is-fx { background: rgba(var(--ng-a), .05); border-color: rgba(var(--ng-a), .3); }
+.ng-bi-req.is-fx > small { color: var(--ng-accent); }
 .ng-bi-req-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .ng-bi-req-list span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; }
 .ng-bi-req-list span:hover { border-color: var(--ng-edge); }

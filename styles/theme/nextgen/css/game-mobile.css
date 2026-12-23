@@ -55,9 +55,10 @@
     font-size: .64rem; text-align: center; line-height: 1.1; color: rgba(255, 255, 255, .85); text-decoration: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
   .ng-more-quick a i { font-size: 1.2rem; color: var(--ng-accent, #a35cff); }
   .ng-more-quick a.is-out i { color: #ff7b7b; }
+  .ng-more-quick a.is-on { border-color: rgba(var(--ng-a), .7); background: rgba(var(--ng-a), .14); }
   .ng-more-quick a b { position: absolute; top: 4px; right: 6px; min-width: 18px; padding: 0 4px; font-size: .62rem; line-height: 16px; color: #fff; background: #e5332a; border-radius: 9px; }
   /* universe switcher (the top bar hides it on phones) */
-  .ng-more-unis { display: grid; gap: 6px; margin-bottom: 12px; }
+  .ng-more-unis { display: grid; gap: 6px; margin: 16px 0 12px; }
   .ng-more-unis-t { display: flex; align-items: center; gap: 8px; font: 700 .72rem/1 Rajdhani, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ng-accent, #a35cff); }
   .ng-more-uni { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
   .ng-more-uni i { color: var(--ng-accent, #a35cff); }

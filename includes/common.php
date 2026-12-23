@@ -63,6 +63,7 @@ require 'includes/classes/Cache.php';
 require 'includes/classes/Database.php';
 require 'includes/classes/Config.php';
 require 'includes/classes/FleetFunctions.php';
+require 'includes/classes/ResearchInfo.php';
 require 'includes/classes/HTTP.php';
 require 'includes/classes/Language.php';
 require 'includes/classes/PlayerUtil.php';

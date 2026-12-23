@@ -462,7 +462,7 @@ class StatBanner
     private function drawPlanet(array $d): void
     {
         $this->vgrad(0, 0, self::W - 1, self::H - 1, 0x07090e, 0x0d1118);
-        $file = ROOT_PATH.'styles/theme/nextgen/planeten/'.$d['image'].'.jpg';
+        $file = ROOT_PATH.'styles/theme/nextgen/planeten/banner/'.$d['image'].'.jpg';
         $src = ($d['image'] !== '' && is_file($file)) ? @imagecreatefromjpeg($file) : false;
         $dw = 380;
         if ($src)

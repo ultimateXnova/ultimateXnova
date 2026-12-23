@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.0.3 (24.12.2026)
+
+### Konten
+- Ein Konto für alle Universen: Name, Passwort, E-Mail und Einstellungen gelten überall
+- Jeder Spielername kommt nur noch einmal vor
+- Einführung für neue Spieler mit Wahl von Universum, Ansicht und Farbe
+
+### 3D-Ansichten
+- Neue Modelle und Vorschaubilder für alle Gebäude, Schiffe und Verteidigungsanlagen
+- Größeres Gelände, das zum Rand hin ausläuft, und freiere Kamera
+- Schalter für den Immersive Mode auf dem Smartphone unter „Mehr“
+- Immersive Mode: Die 3D-Szene rückt in den freien Bereich neben den Fenstern, auf dem Smartphone lässt sich die Fensterhöhe ziehen
+
+### Chat
+- Reaktionen auf Nachrichten
+- Gelesene Chats und geschlossene News gelten auf allen Geräten
+
+### Oberfläche
+- Neue, hochauflösende Kopfbilder für Gebäude, Einrichtungen, Forschung, Werft und Verteidigung
+- Planeten im Kommandozentrum umbenennen
+- Planetenbilder sind weniger als halb so groß und laden schneller
+- Forschung zeigt die Wirkung der nächsten Stufe, schnellere Schiffe und was freigeschaltet wird
+
+### Installation
+- Neues Setup in sechs Schritten, in allen Sprachen
+- Eigene Fehlerseiten, zum Beispiel für 403 und 404
+- Private Dateien sind von außen gesperrt
+
+### Behoben
+- Menü und Admin-Center folgen dem gewählten Universum
+- Link zum Zurücksetzen des Passworts in der E-Mail
+- Flackernder Bildschirm in der Schiffswerft
+
 ## 2.0.2 (22.12.2026)
 
 ### Immersive Mode
@@ -25,14 +58,9 @@
 - Fehlende Texte in allen Sprachen ergänzt
 - Neue Sprache: Bairisch
 
-### Installation
-- Neues Setup in sechs Schritten, in allen Sprachen
-- Eigene Fehlerseiten, zum Beispiel für 403 und 404
-
 ### Oberfläche
 - Universumswechsel auf dem Smartphone unter „Mehr“
 - Kürzere Adressen ohne Universumsnummer
-- Neue, hochauflösende Kopfbilder für Gebäude, Einrichtungen, Forschung, Werft und Verteidigung
 
 ### Administration
 - Admin-Center neu aufgebaut: Spieler, Planeten, Allianzen, Team und Protokoll mit Suche, Filtern und Detailansichten

@@ -33,7 +33,7 @@ class ShowChangelogPage extends AbstractGamePage
         'administration' => 'bi-gear-wide-connected',
         'immersive' => 'bi-badge-3d', '3d-' => 'bi-box', 'anmeldung' => 'bi-person-check', 'freunde' => 'bi-person-plus',
         'sprachen' => 'bi-translate', 'kampf' => 'bi-crosshair', 'flotten' => 'bi-rocket-takeoff', 'allianz' => 'bi-people',
-        'behoben' => 'bi-bug', 'fixed' => 'bi-bug',
+        'chat' => 'bi-chat-dots', 'installation' => 'bi-hdd-stack', 'behoben' => 'bi-bug', 'fixed' => 'bi-bug',
     ];
 
     public function show(): void

@@ -32,7 +32,26 @@
       <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
       <div class="ng-bi-stats">
         <div class="ng-bi-stat"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><small>{$LNG.fgf_time}</small><b>{pretty_time($Element.elementTime)}</b></span></div>
+        {foreach $Element.effects.stats as $fx}
+        <div class="ng-bi-stat{if $fx.now != $fx.next} is-good{/if}"><i class="bi {$fx.icon}" aria-hidden="true"></i><span><small>{$fx.label}</small><b>{$fx.now}{if $fx.now != $fx.next} <i class="bi bi-arrow-right" aria-hidden="true"></i> {$fx.next}{/if}</b></span></div>
+        {/foreach}
       </div>
+      {if !empty($Element.effects.ships)}
+      <div class="ng-bi-req is-fx">
+        <small><i class="bi bi-speedometer2" aria-hidden="true"></i>{$LNG.rs_ships}</small>
+        <div class="ng-bi-req-list">
+          {foreach $Element.effects.ships as $sp}<span title="{$LNG.tech.{$sp.id}}" onclick="return Dialog.info({$sp.id})"><img src="{$dpath}{$sp.id|ngimg}" alt=""><em>{$LNG.tech.{$sp.id}}</em><b>{$sp.now} <i class="bi bi-arrow-right" aria-hidden="true"></i> {$sp.next}</b></span>{/foreach}
+        </div>
+      </div>
+      {/if}
+      {if !empty($Element.unlocks)}
+      <div class="ng-bi-req is-fx">
+        <small><i class="bi bi-unlock" aria-hidden="true"></i>{$LNG.rs_unlocks}</small>
+        <div class="ng-bi-req-list">
+          {foreach $Element.unlocks as $uid => $ulv}<span{if $ulv <= $Element.level} class="is-ok"{/if} title="{$LNG.tech.{$uid}}" onclick="return Dialog.info({$uid})"><img src="{$dpath}{$uid|ngimg}" alt=""><em>{$LNG.tech.{$uid}}</em><b>{$LNG.bd_lvl} {$ulv}</b></span>{/foreach}
+        </div>
+      </div>
+      {/if}
       {if !empty($Element.requirements)}
       <div class="ng-bi-req{if $Element.technologySatisfied} is-ok{/if}">
         <small><i class="bi {if $Element.technologySatisfied}bi-check2-circle{else}bi-lock{/if}" aria-hidden="true"></i>{$LNG.bd_requirements}</small>

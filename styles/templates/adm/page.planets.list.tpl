@@ -12,7 +12,7 @@
 	<div class="pa-count">{$total}{include file="part.pager.tpl"}</div>
 	{if $rows}<div class="pa-scroll"><table class="pa-table"><thead>{include file="part.heads.tpl"}</thead><tbody>
 	{foreach $rows as $row}<tr data-href="admin.php?page=planets&amp;mode=edit&amp;id={$row.id}">
-		<td class="pa-main"><img src="./styles/theme/nextgen/planeten/{$row.image}.jpg" alt="" loading="lazy" width="40" height="40"><div><a href="admin.php?page=planets&amp;mode=edit&amp;id={$row.id}">{$row.name}</a>{if $row.moon} <a class="pa-tag is-muted" href="admin.php?page=planets&amp;mode=edit&amp;id={$row.moon}" title="{$LNG.pa_moon}"><i class="bi bi-moon-fill" aria-hidden="true"></i></a>{/if}<small>#{$row.id}</small></div></td>
+		<td class="pa-main"><img src="./styles/theme/nextgen/planeten/{$row.image}.webp" alt="" loading="lazy" width="40" height="40"><div><a href="admin.php?page=planets&amp;mode=edit&amp;id={$row.id}">{$row.name}</a>{if $row.moon} <a class="pa-tag is-muted" href="admin.php?page=planets&amp;mode=edit&amp;id={$row.moon}" title="{$LNG.pa_moon}"><i class="bi bi-moon-fill" aria-hidden="true"></i></a>{/if}<small>#{$row.id}</small></div></td>
 		<td class="is-num">[{$row.coords}]</td>
 		<td>{if $row.owner_id}<a href="admin.php?page=players&amp;mode=view&amp;id={$row.owner_id}">{$row.owner}</a>{if $row.bot} <span class="pa-tag is-muted"><i class="bi bi-robot" aria-hidden="true"></i></span>{/if}{else}–{/if}</td>
 		<td class="is-num">{$row.fields}</td>

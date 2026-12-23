@@ -8,18 +8,9 @@
     {if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<a href="game.php?page=statistics"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>{$LNG.lm_statistics}</span></a>{/if}
     {if isModuleAvailable($smarty.const.MODULE_SEARCH)}<a href="game.php?page=search"><i class="bi bi-search" aria-hidden="true"></i><span>{$LNG.lm_search}</span></a>{/if}
     <a href="game.php?page=settings"><i class="bi bi-gear" aria-hidden="true"></i><span>{$LNG.lm_options}</span></a>
+    {$quick_extra|default:'' nofilter}
     <a href="game.php?page=logout" class="is-out"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>{$LNG.lm_logout}</span></a>
   </div>
-  {if !empty($mv_bar)}
-  <div class="ng-more-unis" role="group" aria-label="{$LNG.mv_title}">
-    <div class="ng-more-unis-t"><i class="bi bi-diagram-3" aria-hidden="true"></i>{$LNG.mv_title}</div>
-    {foreach $mv_bar as $u}
-      {if $u.current}<span class="ng-more-uni is-current" aria-current="true"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><b>{$u.name}</b></span>
-      {elseif $u.member}<a class="ng-more-uni" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>{$u.name}</b></a>
-      {else}<a class="ng-more-uni is-join" href="game.php?page=multiverse"><i class="bi bi-plus-circle" aria-hidden="true"></i><b>{$u.name}</b><small>{$LNG.mv_join}</small></a>{/if}
-    {/foreach}
-  </div>
-  {/if}
   <ul class="main-menu">
       <li>
         <a class="{if $page == 'overview'}menuActive{/if}" href="game.php?page=overview"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>{$LNG.lm_overview}</span></a>
@@ -134,6 +125,16 @@
       </li>
       {/if}
   </ul>
+  {if !empty($mv_bar)}
+  <div class="ng-more-unis" role="group" aria-label="{$LNG.mv_title}">
+    <div class="ng-more-unis-t"><i class="bi bi-diagram-3" aria-hidden="true"></i>{$LNG.mv_title}</div>
+    {foreach $mv_bar as $u}
+      {if $u.current}<span class="ng-more-uni is-current" aria-current="true"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><b>{$u.name}</b></span>
+      {elseif $u.member}<a class="ng-more-uni" href="game.php?page=multiverse&amp;mode=switch&amp;uni={$u.id}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>{$u.name}</b></a>
+      {else}<a class="ng-more-uni is-join" href="game.php?page=multiverse"><i class="bi bi-plus-circle" aria-hidden="true"></i><b>{$u.name}</b><small>{$LNG.mv_join}</small></a>{/if}
+    {/foreach}
+  </div>
+  {/if}
   <div class="toggle-menu-button-container"> 
     <div class="toggle-menu-button dark-blur-bg" role="button" tabindex="0" aria-label="Menu" onclick="document.getElementById('main-navigation').classList.toggle('main-menu-hidden'); saveMenuStateToSession();">
       <div class="toggle-menu-button-icon"><i class="bi bi-chevron-up" aria-hidden="true"></i></div>

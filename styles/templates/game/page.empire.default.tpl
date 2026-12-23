@@ -73,7 +73,7 @@
 	<section class="ng-emp-planets">
 		{foreach $planet_list.name as $pid => $pname}
 		<a class="ng-emp-planet" href="game.php?page=overview&amp;cp={$pid}">
-			<img src="{$dpath}planeten/{$planet_list.image.$pid}.jpg" alt="">
+			<img src="{$dpath}planeten/{$planet_list.image.$pid}.webp" alt="">
 			<span class="ng-emp-planet-t"><b>{$pname}</b><small>{$planet_list.coords.$pid.galaxy}:{$planet_list.coords.$pid.system}:{$planet_list.coords.$pid.planet}</small></span>
 			<span class="ng-emp-planet-f"><span class="ng-emp-bar"><span style="width:{if $planet_list.field.$pid.max > 0}{min(100, $planet_list.field.$pid.current * 100 / $planet_list.field.$pid.max)}{else}0{/if}%"></span></span><small>{$planet_list.field.$pid.current} / {$planet_list.field.$pid.max}</small></span>
 			<span class="ng-emp-planet-r">
@@ -95,7 +95,7 @@
 		</div>
 		<div class="ng-emp-matrix-wrap">
 		<table class="ng-emp-matrix">
-			<thead><tr><th></th><th>&Sigma;</th>{foreach $planet_list.name as $pid => $pname}<th title="{$pname}"><img src="{$dpath}planeten/{$planet_list.image.$pid}.jpg" alt=""><span>{$pname}</span></th>{/foreach}</tr></thead>
+			<thead><tr><th></th><th>&Sigma;</th>{foreach $planet_list.name as $pid => $pname}<th title="{$pname}"><img src="{$dpath}planeten/{$planet_list.image.$pid}.webp" alt=""><span>{$pname}</span></th>{/foreach}</tr></thead>
 			{foreach $matrixSects as $sect}
 			<tbody data-t="{if $sect == 'missiles'}defense{else}{$sect}{/if}"{if $sect != 'build'} hidden{/if}>
 			{foreach $planet_list.$sect as $elementID => $row}

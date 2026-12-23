@@ -2,7 +2,7 @@
 {assign var="act" value="admin.php?page=planets&amp;id=`$planet.id`&amp;mode="}
 <div class="adm-page pa-file">
 <header class="pa-head">
-	<img src="./styles/theme/nextgen/planeten/{$planet.image}.jpg" alt="" width="84" height="84">
+	<img src="./styles/theme/nextgen/planeten/{$planet.image}.webp" alt="" width="84" height="84">
 	<div class="pa-head-text">
 		<h2>{$planet.name}</h2>
 		<p>#{$planet.id} · [{$planet.coords}]{if $owner} · {if $may_players}<a href="admin.php?page=players&amp;mode=view&amp;id={$owner.id}">{$owner.name}</a>{else}{$owner.name}{/if}{/if}{if $other} · <a href="admin.php?page=planets&amp;mode=edit&amp;id={$other.id}"><i class="bi {if $planet.moon}bi-globe{else}bi-moon{/if}" aria-hidden="true"></i> {$other.name}</a>{elseif !$planet.moon && $may_create} · <a href="admin.php?page=players&amp;mode=create&amp;at={$planet.coords}"><i class="bi bi-moon" aria-hidden="true"></i> {$LNG.pa_add_moon}</a>{/if}</p>

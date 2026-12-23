@@ -2,7 +2,7 @@
 {assign var="act" value="admin.php?page=players&amp;id=`$player.id`&amp;mode="}
 <div class="adm-page pa-file">
 <header class="pa-head">
-	<img src="./styles/theme/nextgen/planeten/{$player.image}.jpg" alt="" width="84" height="84">
+	<img src="./styles/theme/nextgen/planeten/{$player.image}.webp" alt="" width="84" height="84">
 	<div class="pa-head-text">
 		<h2><i class="pa-dot {$player.state}" aria-hidden="true"></i>{$player.name}</h2>
 		<p>#{$player.id} · <a href="admin.php?page=planets&amp;q={$player.coords}">[{$player.coords}]</a>{if $player.ally} · {if $may_allies}<a href="admin.php?page=alliances&amp;mode=view&amp;id={$player.ally_id}">[{$player.ally}] {$player.ally_name}</a>{else}[{$player.ally}] {$player.ally_name}{/if}{/if}</p>
@@ -75,7 +75,7 @@
 	<div class="pa-cards">
 	{foreach $planets as $p}
 	<{if $may_planets}a href="admin.php?page=planets&amp;mode=edit&amp;id={$p.id}"{else}div{/if} class="pa-planet{if $p.gone} is-gone{/if}">
-		<img src="./styles/theme/nextgen/planeten/{$p.image}.jpg" alt="" loading="lazy" width="72" height="72">
+		<img src="./styles/theme/nextgen/planeten/{$p.image}.webp" alt="" loading="lazy" width="72" height="72">
 		<div><b>{$p.name}</b> <span>[{$p.coords}]</span>{if $p.home} <span class="pa-tag is-info"><i class="bi bi-house-fill" aria-hidden="true"></i></span>{/if}{if $p.moon} <span class="pa-tag is-muted"><i class="bi bi-moon-fill" aria-hidden="true"></i></span>{/if}{if $p.busy} <span class="pa-tag is-warn"><i class="bi bi-hammer" aria-hidden="true"></i></span>{/if}
 		<small>{$LNG.pa_fields}: {$p.fields}</small>
 		<ul><li title="{$LNG.tech.901}"><i class="pa-res is-901"></i>{$p.metal}</li><li title="{$LNG.tech.902}"><i class="pa-res is-902"></i>{$p.crystal}</li><li title="{$LNG.tech.903}"><i class="pa-res is-903"></i>{$p.deuterium}</li></ul></div>

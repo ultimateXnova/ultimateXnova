@@ -2,7 +2,7 @@
 {block name="content"}
 <div class="ng-pw-edit">
 	<div class="ng-pw-head">
-		<span class="ng-pl-globe ng-pw-ball" data-g="{$planet_pos.0}" data-s="{$planet_pos.1}" data-p="{$planet_pos.2}"><img src="{$dpath}planeten/{$planet_image}.jpg" alt="" width="72" height="72"></span>
+		<span class="ng-pl-globe ng-pw-ball" data-g="{$planet_pos.0}" data-s="{$planet_pos.1}" data-p="{$planet_pos.2}"><img src="{$dpath}planeten/{$planet_image}.webp" alt="" width="72" height="72"></span>
 		<div><h2>{$planet_name}</h2><span>[{":"|implode:$planet_pos}]</span></div>
 	</div>
 	<form class="ng-pw-form" id="ng-pw-rename" data-mode="rename">
