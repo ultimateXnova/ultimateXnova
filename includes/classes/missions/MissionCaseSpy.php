@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -144,6 +144,20 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             }
         }
 
+        // who was spied on, and with how much
+        require_once 'includes/classes/missions/functions/reportParties.php';
+        $target_stat = $db->selectSingle('SELECT total_rank, total_points FROM %%USER_POINTS%% WHERE id_owner = :id;', [':id' => $target_user['id']]) ?: ['total_rank' => 0, 'total_points' => 0];
+        $target_level = (class_exists('AchievementService', false) && defined('MODULE_ACHIEVEMENTS') && isModuleAvailable(MODULE_ACHIEVEMENTS)) ? AchievementService::userLevel((int) $target_user['id']) : 0;
+        $target_info = [
+            'name'   => $target_user['username'],
+            'tag'    => reportAllyTag((int) $target_user['ally_id']),
+            'level'  => $target_level,
+            'rank'   => (int) $target_stat['total_rank'],
+            'points' => (float) $target_stat['total_points'],
+            'probes' => (int) $this->_fleet['fleet_amount'],
+            'tech'   => [(int) $sender_user['spy_tech'], (int) $target_user['spy_tech']],
+        ];
+
         // I'm use template class here, because i want to exclude HTML in PHP.
 
         require_once 'includes/classes/template.php';
@@ -159,6 +173,7 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             'spyData'      => $spy_data,
             'targetPlanet' => $target_planet,
             'targetChance' => $target_chance,
+            'targetInfo'   => $target_info,
             'spyChance'    => $spy_chance,
             'isBattleSim'  => ENABLE_SIMULATOR_LINK == true && isModuleAvailable(MODULE_SIMULATOR),
             'title'        => sprintf(
@@ -181,6 +196,23 @@ class MissionCaseSpy extends MissionFunctions implements Mission
         ], false);
 
         $spy_report = $template->fetch('styles/templates/game/shared.mission.spyReport.tpl');
+
+        // data for the command centre cards
+        $spy_sum = static fn (int $class): ?int => isset($spy_data[$class]) ? (int) array_sum($spy_data[$class]) : null;
+        $spy_report .= CommandCenter::payload([
+            'k'     => 'spy',
+            'g'     => (int) $target_planet['galaxy'], 's' => (int) $target_planet['system'], 'p' => (int) $target_planet['planet'], 't' => (int) $target_planet['planet_type'],
+            'name'  => $target_planet['name'],
+            'owner' => $target_user['username'],
+            'tag'   => $target_info['tag'], 'level' => $target_info['level'], 'rank' => $target_info['rank'], 'probes' => $target_info['probes'],
+            'res'   => [901 => (int) $target_planet['metal'], 902 => (int) $target_planet['crystal'], 903 => (int) $target_planet['deuterium']],
+            'fleet' => $spy_sum(200),
+            'def'   => $spy_sum(400),
+            'fleet_list' => isset($spy_data[200]) ? array_filter($spy_data[200]) : null,
+            'def_list'   => isset($spy_data[400]) ? array_filter($spy_data[400]) : null,
+            'chance' => (int) $target_chance,
+            'seen'  => $target_chance >= $spy_chance,
+        ]);
 
         PlayerUtil::sendMessage(
             $this->_fleet['fleet_owner'],
@@ -217,6 +249,21 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             $LNG['sys_mess_spy_seen_at'],
             $target_planet['name']
         );
+
+        $sender_tag = reportAllyTag((int) $sender_user['ally_id']);
+        $target_message .= '<div class="spyBy">'.$LNG['sys_spy_by'].': <span class="reportPlayer">'.htmlspecialchars($sender_user['username'], ENT_QUOTES).'</span>'
+            .($sender_tag !== '' ? ' <span class="reportAlly">['.htmlspecialchars($sender_tag, ENT_QUOTES).']</span>' : '')
+            .' · '.pretty_number($this->_fleet['fleet_amount']).' '.$LNG['sys_spy_probe_count']
+            .' · '.$LNG['sys_spy_kill_chance'].' '.(int) $target_chance.' %</div>';
+
+        $target_message .= CommandCenter::payload([
+            'k'  => 'spied',
+            'g'  => (int) $this->_fleet['fleet_end_galaxy'], 's' => (int) $this->_fleet['fleet_end_system'], 'p' => (int) $this->_fleet['fleet_end_planet'], 't' => (int) $this->_fleet['fleet_end_type'],
+            'fg' => (int) $this->_fleet['fleet_start_galaxy'], 'fs' => (int) $this->_fleet['fleet_start_system'], 'fp' => (int) $this->_fleet['fleet_start_planet'],
+            'by' => $sender_user['username'],
+            'by_tag' => $sender_tag, 'probes' => (int) $this->_fleet['fleet_amount'], 'chance' => (int) $target_chance,
+            'name' => $target_planet['name'],
+        ]);
 
         PlayerUtil::sendMessage(
             $this->_fleet['fleet_target_owner'],

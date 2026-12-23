@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -19,6 +19,51 @@
 
 class PlayerUtil
 {
+    /** Names the game gave a planet on its own, in every language; such a planet was never renamed. */
+    public const DEFAULT_PLANET_NAMES = [
+        'Hauptplanet', 'Main Planet', 'Principal', 'Planeta inicial', 'Planeta principal', 'Planète mère', 'Pianeta principale',
+        'Planeta domowa', 'Ana Gezegen', 'Главная планета', 'Планета', '主星球', 'الكوكب الرئيسي', 'Planet',
+        'Kolonie', 'Colony', 'Colonia', 'Colonie', 'Colónia', 'Kolonia', 'Koloni', 'Колония', '殖民地', 'مستعمرة',
+    ];
+
+    private const NAME_START = ['Ka', 'Ve', 'Zor', 'Tha', 'Ny', 'Or', 'Qua', 'Sel', 'Dra', 'Ix', 'Lu', 'Mor', 'Cy', 'Ae', 'Bri',
+        'Eri', 'Ty', 'Vor', 'Xa', 'Ul', 'Kes', 'Pha', 'Ri', 'So', 'Te', 'Ga', 'Hy', 'Ja', 'No', 'Ze', 'Al', 'Ar', 'Ce', 'Di', 'Fe', 'Il', 'Ma', 'Pe', 'Sy', 'Va'];
+    private const NAME_MID = ['', '', 'ra', 'no', 'li', 'te', 'va', 'ri', 'do', 'sa', 'ku', 'me', 'ly', 'ta', 'vi', 'ne', 'ro', 'ga', 'phi', 'to'];
+    private const NAME_END = ['n', 'x', 'th', 'ra', 'on', 'is', 'ar', 'ea', 'um', 'os', 'ia', 'ex', 'or', 'ys', 'an', 'el', 'ix', 'us', 'ae', 'ion', 'eth', 'ara', 'ond', 'ira'];
+    private const NAME_ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    private const NAME_TAG = ['Prime', 'Minor', 'Major', 'Nova', 'Alpha', 'Beta', 'Gamma', 'Secundus'];
+
+    public static function isDefaultPlanetName(string $name): bool
+    {
+        return in_array(trim($name), self::DEFAULT_PLANET_NAMES, true);
+    }
+
+    /** A made-up planet name, always the same for the same seed and at most 20 characters long. */
+    public static function randomPlanetName(?int $seed = null): string
+    {
+        $state = crc32((string) ($seed ?? random_int(1, PHP_INT_MAX))) & 0x7fffffff;
+        $pick = static function (array $list) use (&$state) {
+            $state = ($state * 1103515245 + 12345) & 0x7fffffff;
+            return $list[($state >> 8) % count($list)];
+        };
+
+        $head = $pick(self::NAME_START).$pick(self::NAME_MID);
+        $tail = $pick(self::NAME_END);
+        if (strlen($tail) > 1 && strpbrk(substr($head, -1), 'aeiouy') !== false && strpbrk($tail[0], 'aeiouy') !== false) {
+            $tail = substr($tail, 1);
+        }
+        $base = strlen($head.$tail) < 5 ? $head.$pick(self::NAME_MID).$pick(['n', 'ra', 'x', 'th', 'on']) : $head.$tail;
+        $base = ucfirst(strtolower($base));
+        $style = $pick([0, 0, 0, 0, 0, 1, 1, 2, 2, 3]);
+        $name = match ($style) {
+            1 => $base.' '.$pick(self::NAME_ROMAN),
+            2 => $base.' '.$pick(self::NAME_TAG),
+            3 => $base.'-'.$pick([2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 17, 23, 42]),
+            default => $base,
+        };
+
+        return mb_substr($name, 0, 20);
+    }
     public static function cryptPassword(string $password): string
     {
         $result = password_hash($password, PASSWORD_BCRYPT, ['cost' => 13]);
@@ -110,6 +155,61 @@ class PlayerUtil
             || $config->max_planets < $position);
     }
 
+    /** The next free home position [galaxy, system, planet] of a universe; the caller saves the config */
+    public static function homePosition(int $universe): array
+    {
+        $config = Config::get($universe);
+        $galaxy = $config->last_settled_galaxy_pos;
+        $system = $config->last_settled_system_pos;
+        $planet = $config->last_settled_planet_pos;
+
+        if ($galaxy > $config->max_galaxy)
+        {
+            $galaxy = 1;
+        }
+
+        if ($system > $config->max_system)
+        {
+            $system = 1;
+        }
+
+        do
+        {
+            $position = mt_rand(round($config->max_planets * 0.2), round($config->max_planets * 0.8));
+            if ($planet < 3)
+            {
+                $planet += 1;
+            }
+            else
+            {
+                if ($system >= $config->max_system)
+                {
+                    $system = 1;
+                    if ($galaxy >= $config->max_galaxy)
+                    {
+                        $galaxy = 1;
+                    }
+                    else
+                    {
+                        $galaxy += 1;
+                    }
+                }
+                else
+                {
+                    $system += 1;
+                }
+            }
+        }
+        while (self::isPositionFree($universe, $galaxy, $system, $position) === false);
+
+        // Update last coordinates to config table
+        $config->last_settled_galaxy_pos = $galaxy;
+        $config->last_settled_system_pos = $system;
+        $config->last_settled_planet_pos = $planet;
+
+        return [(int) $galaxy, (int) $system, (int) $position];
+    }
+
     public static function createPlayer(
         int $universe,
         string $user_name,
@@ -123,8 +223,7 @@ class PlayerUtil
         $authlevel = 0,
         $user_ip_addr = null,
         $user_secret_question_id = 0,
-        $user_secret_question_answer = '',
-        int $child_of = 0
+        $user_secret_question_answer = ''
     ): array {
         $config = Config::get($universe);
 
@@ -145,60 +244,13 @@ class PlayerUtil
         }
         else
         {
-            $galaxy = $config->last_settled_galaxy_pos;
-            $system = $config->last_settled_system_pos;
-            $planet = $config->last_settled_planet_pos;
-
-            if ($galaxy > $config->max_galaxy)
-            {
-                $galaxy = 1;
-            }
-
-            if ($system > $config->max_system)
-            {
-                $system = 1;
-            }
-
-            do
-            {
-                $position = mt_rand(round($config->max_planets * 0.2), round($config->max_planets * 0.8));
-                if ($planet < 3)
-                {
-                    $planet += 1;
-                }
-                else
-                {
-                    if ($system >= $config->max_system)
-                    {
-                        $system = 1;
-                        if ($galaxy >= $config->max_galaxy)
-                        {
-                            $galaxy = 1;
-                        }
-                        else
-                        {
-                            $galaxy += 1;
-                        }
-                    }
-                    else
-                    {
-                        $system += 1;
-                    }
-                }
-            }
-            while (self::isPositionFree($universe, $galaxy, $system, $position) === false);
-
-            // Update last coordinates to config table
-            $config->last_settled_galaxy_pos = $galaxy;
-            $config->last_settled_system_pos = $system;
-            $config->last_settled_planet_pos = $planet;
+            [$galaxy, $system, $position] = self::homePosition($universe);
         }
 
         $params = [
             ':username'                    => $user_name,
             ':email'                       => $user_mail,
             ':email2'                      => $user_mail,
-            ':child_of'                    => $child_of,
             ':user_secret_question_id'     => $user_secret_question_id,
             ':user_secret_question_answer' => $user_secret_question_answer,
             ':authlevel'                   => $authlevel,
@@ -217,7 +269,6 @@ class PlayerUtil
 		`username`		= :username,
 		`email`			= :email,
 		`email_2`			= :email2,
-		`child_of`		= :child_of,
 		`user_secret_question_id` = :user_secret_question_id,
 		`user_secret_question_answer` = :user_secret_question_answer,
 		`authlevel`		= :authlevel,
@@ -236,6 +287,7 @@ class PlayerUtil
         $db->insert($sql, $params);
 
         $user_id = $db->lastInsertId();
+        Accounts::link((int) $user_id);
         $planet_id = self::createPlanet($galaxy, $system, $position, $universe, $user_id, $name, true, $authlevel);
 
         $currentUserAmount = $config->users_amount + 1;
@@ -280,168 +332,6 @@ class PlayerUtil
         $config->save();
 
         return [$user_id, $planet_id];
-    }
-
-    /**
-     * ultimateXnova multi-universe support:
-     * Clone a player account into another universe. The new account is a child
-     * of the parent account (users.child_of) and shares name, password and e-mail.
-     *
-     * @return int|false id of the (existing or new) child account in that universe
-     */
-    public static function duplicatePlayer(int $player_id, int $universe)
-    {
-        if (!Universe::exists($universe))
-        {
-            return false;
-        }
-
-        $db = Database::get();
-
-        $parent_id = self::getParentPlayer($player_id);
-
-        // Return the existing account, if the player already has one in this universe
-        $existing_id = self::getChildPlayerUniverse($parent_id, $universe);
-        if ($existing_id !== false)
-        {
-            return $existing_id;
-        }
-
-        $sql = "SELECT * FROM %%USERS%% WHERE id = :player_id;";
-        $parent = $db->selectSingle($sql, [
-            ':player_id' => $parent_id,
-        ]);
-
-        if (empty($parent))
-        {
-            return false;
-        }
-
-        [$user_id] = self::createPlayer(
-            $universe,
-            $parent['username'],
-            $parent['password'],
-            $parent['email'],
-            $parent['lang'],
-            0,
-            0,
-            0,
-            null,
-            0,
-            $parent['ip_at_reg'],
-            $parent['user_secret_question_id'],
-            $parent['user_secret_question_answer'],
-            (int) $parent_id
-        );
-
-        return (int) $user_id;
-    }
-
-    /**
-     * Returns the id of the parent account of a player,
-     * or the id of the player itself if it is not a child account.
-     */
-    public static function getParentPlayer(int $player_id): int
-    {
-        $sql = "SELECT child_of FROM %%USERS%% WHERE id = :player_id;";
-        $child_of = Database::get()->selectSingle($sql, [
-            ':player_id' => $player_id,
-        ], 'child_of');
-
-        if (empty($child_of))
-        {
-            return $player_id;
-        }
-
-        return (int) $child_of;
-    }
-
-    /**
-     * Returns all accounts connected to a player (children of the parent account,
-     * optionally including the parent account itself).
-     *
-     * @param string $mode all = complete user rows, id = user ids, uni = universe ids
-     */
-    public static function getChildPlayers(int $player_id, string $mode = "all", bool $include_parent = true): array
-    {
-        $db = Database::get();
-
-        $parent_id = self::getParentPlayer($player_id);
-
-        $sql = "SELECT * FROM %%USERS%% WHERE child_of = :parent_id;";
-        $accounts = $db->select($sql, [
-            ':parent_id' => $parent_id,
-        ]);
-
-        if ($include_parent)
-        {
-            $sql = "SELECT * FROM %%USERS%% WHERE id = :parent_id;";
-            $parent = $db->selectSingle($sql, [
-                ':parent_id' => $parent_id,
-            ]);
-
-            if (!empty($parent))
-            {
-                $accounts[] = $parent;
-            }
-        }
-
-        $result = [];
-        foreach ($accounts as $account)
-        {
-            switch ($mode)
-            {
-                case 'id':
-                    $result[] = (int) $account['id'];
-                    break;
-                case 'uni':
-                    $result[] = (int) $account['universe'];
-                    break;
-                default:
-                    $result[] = $account;
-                    break;
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Returns the universes (id => name) in which the player has no account yet.
-     */
-    public static function getFreeUniverses(int $player_id): array
-    {
-        $used_universes = self::getChildPlayers($player_id, "uni");
-
-        $universes = [];
-        foreach (Universe::getAvailableUniverses() as $universe)
-        {
-            if (!in_array((int) $universe, $used_universes))
-            {
-                $universes[$universe] = Universe::getName($universe);
-            }
-        }
-
-        return $universes;
-    }
-
-    /**
-     * Returns the id of the connected account of a player in a specific universe,
-     * or false if the player has no account there.
-     *
-     * @return int|false
-     */
-    public static function getChildPlayerUniverse(int $player_id, int $universe_id)
-    {
-        foreach (self::getChildPlayers($player_id) as $account)
-        {
-            if ((int) $account['universe'] === $universe_id)
-            {
-                return (int) $account['id'];
-            }
-        }
-
-        return false;
     }
 
     public static function updateColonyWithStartValues(int $planetID): void
@@ -613,7 +503,7 @@ class PlayerUtil
 
         if (empty($name))
         {
-            $name = $isHome ? $LNG['fcm_mainplanet'] : $LNG['fcp_colony'];
+            $name = self::randomPlanetName(crc32($universe.':'.$galaxy.':'.$system.':'.$position.':'.microtime()));
         }
 
         $params = [
@@ -765,6 +655,31 @@ class PlayerUtil
         return $id_moon;
     }
 
+    /** Ends a ban of the account in every universe and removes its public entries */
+    public static function liftBan(int $user_id): void
+    {
+        $db = Database::get();
+        foreach (Accounts::ids($user_id) as $user_id)
+        {
+            $db->delete('DELETE b FROM %%BANNED%% b INNER JOIN %%USERS%% u ON u.username = b.who AND u.universe = b.universe WHERE u.id = :id;', [':id' => $user_id]);
+            $db->update('UPDATE %%USERS%% SET bana = 0, banaday = 0 WHERE id = :id;', [':id' => $user_id]);
+        }
+    }
+
+    /** Vacation mode with everything that belongs to it: stopped production, and full production afterwards */
+    public static function setVacation(int $user_id, bool $on, int $until = 0): void
+    {
+        $db = Database::get();
+        $db->update('UPDATE %%USERS%% SET vacation_mode = :v, vacation_until = :t WHERE id = :id;', [
+            ':v' => $on ? 1 : 0, ':t' => $on ? $until : 0, ':id' => $user_id,
+        ]);
+        $level = $on ? 0 : 10;
+        $sql = 'UPDATE %%PLANETS%% SET metal_mine_percent = :l, crystal_mine_percent = :l, deuterium_synthesizer_percent = :l,
+            solar_plant_percent = :l, fusion_plant_percent = :l, solar_satellite_percent = :l, energy_used = :l, energy = :l, eco_hash = \'\'';
+        $sql .= $on ? ', metal_perhour = 0, crystal_perhour = 0, deuterium_perhour = 0' : ', last_update = '.TIMESTAMP;
+        $db->update($sql.' WHERE id_owner = :id;', [':l' => (string) $level, ':id' => $user_id]);
+    }
+
     public static function deletePlayer(int $user_id): bool
     {
         if (ROOT_USER == $user_id)
@@ -805,11 +720,11 @@ class PlayerUtil
                 $db->delete($sql, [
                     ':alliance_id' => $user_data['ally_id'],
                 ]);
+                Modules::fire('alliance.deleted', (int) $user_data['ally_id']);
 
                 $sql = 'DELETE FROM %%ALLIANCE_POINTS%% WHERE id_owner = :alliance_id;';
                 $db->delete($sql, [
                     ':alliance_id' => $user_data['ally_id'],
-                    ':type'        => 2,
                 ]);
 
                 $sql = 'UPDATE %%USER_POINTS%% SET id_ally = :resetId WHERE id_ally = :alliance_id;';
@@ -1022,5 +937,11 @@ class PlayerUtil
             ':unread'       => $unread,
             ':universe'     => $universe,
         ]);
+    }
+
+    /** Landscape of the 3D planet view: fixed for the coordinates, neighbours get different ones */
+    public static function landscape(int $galaxy, int $system, int $planet, int $type = 1): int
+    {
+        return $galaxy * 100003 + $system * 1000 + $planet + ($type == 3 ? 1 : 0);
     }
 }

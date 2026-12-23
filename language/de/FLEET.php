@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -238,3 +238,16 @@ $LNG['type_planet_3'] = 'Mond';
 
 $LNG['sys_transfer_mess_owner'] = $LNG['sys_tran_mess_owner'];
 $LNG['sys_transfer_mess_user'] = $LNG['sys_tran_mess_user'];
+$LNG['sys_report_support'] = 'Unterstützung';
+$LNG['sys_report_units'] = 'Einheiten';
+$LNG['sys_spy_player'] = 'Spieler';
+$LNG['sys_spy_level'] = 'Level';
+$LNG['sys_spy_rank'] = 'Platz';
+$LNG['sys_spy_points'] = 'Punkte';
+$LNG['sys_spy_probes'] = 'Deine Sonden';
+$LNG['sys_spy_tech'] = 'Spionagetechnik';
+$LNG['sys_spy_you'] = 'du';
+$LNG['sys_spy_target'] = 'Ziel';
+$LNG['sys_spy_by'] = 'Spionage durch';
+$LNG['sys_spy_probe_count'] = 'Sonden';
+$LNG['sys_spy_kill_chance'] = 'Abschusschance';

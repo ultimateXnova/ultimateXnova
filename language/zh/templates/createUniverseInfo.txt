@@ -1,0 +1,12 @@
+<div class="left">
+<h2>多宇宙支持说明</h2>
+<p>ultimateXnova 能够良好地支持多宇宙，但您必须按要求配置 Web 服务器。</p>
+<p>您可以通过“信息”按钮查看您的服务器支持哪些功能。如果不确定，最好咨询您的主机服务商。</p>
+<h3>Apache</h3>
+<p>如果您使用的是 Apache 服务器，只需在主目录的 .htacces 文件中取消第 48-51 行的注释（删除行首的注释符号）。<br>
+此外，还需要启用 mod_rewrite。</p>
+<h3>nginx</h3>
+<p>如果您使用的是 nginx 服务器，需要在 vhost 配置中直接添加以下重写规则：</p>
+<p><code>{NGINX-CODE}</code></p>
+<p>只需将这段代码粘贴到包含“server_name”的那一行下方即可。</p>
+</div>

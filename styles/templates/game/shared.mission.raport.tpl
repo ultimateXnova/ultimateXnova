@@ -1,158 +1,58 @@
 {block name="title" prepend}{$pageTitle}{/block}
 {block name="content"}
-{if isset($Info)}
-<table class="table table-gow fs-12 table-sm">
-	<tr>
-		<td class="transparent" style="width:40%;font-size:22px;font-weight:bold;padding:10px 0 30px;color:{if $Raport.result == "a"}lime{elseif $Raport.result == "r"}red{else}white{/if}">{$Info.0}</td>
-		<td class="transparent" style="font-size:22px;font-weight:bold;padding:10px 0 30px;">VS</td>
-		<td class="transparent" style="width:40%;font-size:22px;font-weight:bold;padding:10px 0 30px;color:{if $Raport.result == "r"}lime{elseif $Raport.result == "a"}red{else}white{/if}">{$Info.1}</td>
-	</tr>
-</table>
-{/if}
-<div style="width:100%;text-align:center">
-{if $Raport.mode == 1}{$LNG.sys_destruc_title}{else}{$LNG.sys_attack_title}{/if}
-{$Raport.time}:<br><br>
+<div class="ng-rep{if $embed} is-embed{/if}">
+<header class="ng-rep-head">
+	{if $hall}
+	<div class="ng-rep-vs">
+		<b class="{if $Raport.result == "a"}is-win{elseif $Raport.result == "r"}is-lose{/if}">{$Info.0}</b>
+		<em>VS</em>
+		<b class="{if $Raport.result == "r"}is-win{elseif $Raport.result == "a"}is-lose{/if}">{$Info.1}</b>
+	</div>
+	{/if}
+	<div class="ng-rep-when"><i class="bi bi-clock" aria-hidden="true"></i> {$Raport.time}</div>
+	{if $replayUrl}<a class="ng-br-open" href="{$replayUrl}"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> {$LNG.br_open}</a>{/if}
+</header>
+
+<nav class="ng-rep-tl" aria-label="{$LNG.br_round}">
+	<button type="button" class="ng-rep-tl-arrow" data-tl="-1" aria-label="&lsaquo;"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+	<ol>
+	{foreach $Raport.rounds as $Round => $RoundInfo}
+		<li><button type="button" data-step="{$RoundInfo@index}"{if $RoundInfo@first} class="is-on"{/if}>
+			<i aria-hidden="true"></i>
+			<span>{if $RoundInfo@first}{$LNG.rep_start}{else}{$LNG.br_round} {$Round}{/if}</span>
+			<small><em class="is-a">{$RoundInfo.sum.a|number:0:',':'.'}</em> : <em class="is-d">{$RoundInfo.sum.d|number:0:',':'.'}</em></small>
+		</button></li>
+	{/foreach}
+	</ol>
+	<button type="button" class="ng-rep-tl-arrow" data-tl="1" aria-label="&rsaquo;"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+</nav>
+
 {foreach $Raport.rounds as $Round => $RoundInfo}
-<table style="width:auto;" class="table table-gow table-sm fs-12">
-	<tr>
-		{foreach $RoundInfo.attacker as $Player}
-		{$PlayerInfo = $Raport.players[$Player.userID]}
-		<td class="transparent">
-			<table>
-				<tr>
-					<td>
-						{$LNG.sys_attack_attacker_pos} {$PlayerInfo.name} {if isset($Info)}([XX:XX:XX]){else}([{$PlayerInfo.koords[0]}:{$PlayerInfo.koords[1]}:{$PlayerInfo.koords[2]}]{if isset($PlayerInfo.koords[3])} ({$LNG["type_planet_short_{$PlayerInfo.koords[3]}"]}){/if}){/if}<br>
-						{$LNG.sys_ship_weapon} {$PlayerInfo.tech[0]}% - {$LNG.sys_ship_shield} {$PlayerInfo.tech[1]}% - {$LNG.sys_ship_armour} {$PlayerInfo.tech[2]}%
-						<table>
-						{if !empty($Player.ships)}
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_type}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$LNG.shortNames.{$ShipID}}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_count}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[0]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_weapon}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[1]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_shield}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[2]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_armour}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[3]|number}</td>
-								{/foreach}
-							</tr>
-						{else}
-							<tr>
-								<td class="transparent">
-									<br>{$LNG.sys_destroyed}<br><br>
-								</td>
-							</tr>
-						{/if}
-						</table>
-					</td>
-				</tr>
-			</table>
-		</td>
-		{/foreach}
-	</tr>
-</table>
-<table style="width:auto;" class="table table-gow table-sm fs-12 my-2">
-	<tr>
-		{foreach $RoundInfo.defender as $Player}
-		{$PlayerInfo = $Raport.players[$Player.userID]}
-		<td class="transparent">
-			<table>
-				<tr>
-					<td>
-						{$LNG.sys_attack_defender_pos} {$PlayerInfo.name} {if isset($Info)}([XX:XX:XX]){else}([{$PlayerInfo.koords[0]}:{$PlayerInfo.koords[1]}:{$PlayerInfo.koords[2]}]{if isset($PlayerInfo.koords[3])} ({$LNG.type_planet_short[$PlayerInfo.koords[3]]}){/if}){/if}<br>
-						{$LNG.sys_ship_weapon} {$PlayerInfo.tech[0]}% - {$LNG.sys_ship_shield} {$PlayerInfo.tech[1]}% - {$LNG.sys_ship_armour} {$PlayerInfo.tech[2]}%
-						<table class="table table-gow table-sm fs-12 my-2">
-						{if !empty($Player.ships)}
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_type}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$LNG.shortNames.{$ShipID}}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_count}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[0]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_weapon}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[1]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_shield}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[2]|number}</td>
-								{/foreach}
-							</tr>
-							<tr>
-								<td class="transparent">{$LNG.sys_ship_armour}</td>
-								{foreach $Player.ships as $ShipID => $ShipData}
-								<td class="transparent">{$ShipData[3]|number}</td>
-								{/foreach}
-							</tr>
-						{else}
-							<tr>
-								<td class="transparent">
-									<br>{$LNG.sys_destroyed}<br><br>
-								</td>
-							</tr>
-						{/if}
-						</table>
-					</td>
-				</tr>
-			</table>
-		</td>
-		{/foreach}
-	</tr>
-</table>
-{if !$RoundInfo@last}
-{$LNG.fleet_attack_1} {$RoundInfo.info[0]|number} {$LNG.fleet_attack_2} {$RoundInfo.info[3]|number} {$LNG.damage}<br>
-{$LNG.fleet_defs_1} {$RoundInfo.info[2]|number} {$LNG.fleet_defs_2} {$RoundInfo.info[1]|number} {$LNG.damage}<br><hr>
-{/if}
+<section class="ng-rep-round{if $RoundInfo@first} is-on{/if}" data-step="{$RoundInfo@index}">
+	<h2>{if $RoundInfo@first}{$LNG.rep_start}{else}{$LNG.br_round} {$Round}{/if}</h2>
+	<div class="ng-rep-sides">
+	{foreach $RoundInfo.attacker as $Player}{include file="shared.mission.raport.side.tpl" side="a" Player=$Player PlayerInfo=$Raport.players[$Player.userID] first=$RoundInfo@first}{/foreach}
+	{foreach $RoundInfo.defender as $Player}{include file="shared.mission.raport.side.tpl" side="d" Player=$Player PlayerInfo=$Raport.players[$Player.userID] first=$RoundInfo@first}{/foreach}
+	</div>
+	{if !$RoundInfo@last}
+	<div class="ng-rep-shots">
+		<span class="is-a"><i class="bi bi-bullseye" aria-hidden="true"></i> {$LNG.br_att_shot} <b>{$RoundInfo.info[0]|number:0:',':'.'}</b> {$LNG.rep_damage} · {$RoundInfo.info[3]|number:0:',':'.'} {$LNG.rep_absorbed}</span>
+		<span class="is-d"><i class="bi bi-shield-shaded" aria-hidden="true"></i> {$LNG.br_def_shot} <b>{$RoundInfo.info[2]|number:0:',':'.'}</b> {$LNG.rep_damage} · {$RoundInfo.info[1]|number:0:',':'.'} {$LNG.rep_absorbed}</span>
+	</div>
+	{/if}
+</section>
 {/foreach}
-<br><br>
-{if $Raport.result == "a"}
 
-<span class="text-white fs-6">{$LNG.sys_attacker_won}</span><br><br>
-
-<span class="text-white fs-6">
-	{$LNG.sys_stolen_resources} {foreach $Raport.steal as $elementID => $amount}{$amount|number} {$LNG.tech.$elementID}{if ($amount@index + 2) == count($Raport.steal)} {$LNG.sys_and} {elseif !$amount@last}, {/if}{/foreach}
-</span>
-
-{elseif $Raport.result == "r"}
-<span class="fs-6 text-white">{$LNG.sys_defender_won}</span>
-{else}
-<span class="text-white fs-6">{$LNG.sys_both_won}</span>
-{/if}
-<br><br>
-<span class="text-white fs-6">{$LNG.sys_attacker_lostunits} {$Raport['units'][0]|number} {$LNG.sys_units}</span>
-<br>
-<span class="text-white fs-6">{$LNG.sys_defender_lostunits} {$Raport['units'][1]|number} {$LNG.sys_units}</span>
-<br>
-<span class="text-white fs-6">{$LNG.debree_field_1} {foreach $Raport.debris as $elementID => $amount}{$amount|number} {$LNG.tech.$elementID}{if ($amount@index + 2) == count($Raport.debris)} {$LNG.sys_and} {elseif !$amount@last}, {/if}{/foreach}{$LNG.debree_field_2}</span>
-<br><br>
+<section class="ng-rep-result is-{$Raport.result}">
+	<h2>{$LNG.br_result}</h2>
+	<strong>{if $viewer && $Raport.result != "w"}{if $viewer == "a" && $Raport.result == "a" || $viewer == "d" && $Raport.result == "r"}{$LNG.rep_you_won}{else}{$LNG.rep_you_lost}{/if}{elseif $Raport.result == "a"}{$LNG.sys_attacker_won}{elseif $Raport.result == "r"}{$LNG.sys_defender_won}{else}{$LNG.sys_both_won}{/if}</strong>
+	<dl>
+		<div><dt>{$LNG.br_lost_a}</dt><dd>{$Raport['units'][0]|number:0:',':'.'}</dd></div>
+		<div><dt>{$LNG.br_lost_d}</dt><dd>{$Raport['units'][1]|number:0:',':'.'}</dd></div>
+		<div><dt>{$LNG.br_debris}</dt><dd>{foreach $Raport.debris as $elementID => $amount}<span>{$amount|number:0:',':'.'} <small>{$LNG.tech.$elementID}</small></span>{/foreach}</dd></div>
+		{if $Raport.result == "a"}<div><dt>{$LNG.br_loot}</dt><dd>{foreach $Raport.steal as $elementID => $amount}<span>{$amount|number:0:',':'.'} <small>{$LNG.tech.$elementID}</small></span>{/foreach}</dd></div>{/if}
+	</dl>
+	<p class="ng-rep-moon">
 {if $Raport.mode == 1}
 	{* Destruction *}
 	{if $Raport.moon.moonDestroySuccess == -1}
@@ -177,10 +77,10 @@
 	{/if}
 {else}
 	{* Normal Attack *}
-	<span class="text-white fs-6">{$LNG.sys_moonproba} {$Raport.moon.moonChance} %</span>
+	<span>{$LNG.sys_moonproba} {$Raport.moon.moonChance} %</span>
 	<br>
 	{if !empty($Raport.moon.moonName)}
-		{if isset($Info)}
+		{if $hall}
 			{* Moon created (HoF Mode) *}
 			{sprintf($LNG.sys_moonbuilt, "{$Raport.moon.moonName}", "XX", "XX", "XX")}
 		{else}
@@ -190,7 +90,36 @@
 	{/if}
 {/if}
 
-<span class="text-white fs-6">{$Raport.additionalInfo}</span>
-
+	</p>
+	{if !empty($Raport.additionalInfo)}<p class="ng-rep-extra">{$Raport.additionalInfo}</p>{/if}
+</section>
 </div>
+<script>
+{literal}
+(function () {
+	var root = document.querySelector('.ng-rep'), tl = root && root.querySelector('.ng-rep-tl');
+	if (!tl) return;
+	var dots = [].slice.call(tl.querySelectorAll('[data-step]')), secs = [].slice.call(root.querySelectorAll('section.ng-rep-round')), cur = 0;
+	root.classList.add('has-tl');
+	function go(i) {
+		cur = Math.max(0, Math.min(secs.length - 1, i));
+		secs.forEach(function (s, n) { s.classList.toggle('is-on', n === cur); });
+		dots.forEach(function (d, n) { d.classList.toggle('is-on', n === cur); d.classList.toggle('is-past', n < cur); });
+		tl.querySelector('[data-tl="-1"]').disabled = cur === 0;
+		tl.querySelector('[data-tl="1"]').disabled = cur === secs.length - 1;
+		dots[cur].scrollIntoView({ block: 'nearest', inline: 'center' });
+	}
+	tl.addEventListener('click', function (e) {
+		var b = e.target.closest('button');
+		if (!b) return;
+		go(b.hasAttribute('data-tl') ? cur + parseInt(b.getAttribute('data-tl'), 10) : parseInt(b.getAttribute('data-step'), 10));
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'ArrowLeft') go(cur - 1);
+		else if (e.key === 'ArrowRight') go(cur + 1);
+	});
+	go(0);
+})();
+{/literal}
+</script>
 {/block}

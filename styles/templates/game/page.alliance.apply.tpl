@@ -1,56 +1,23 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<form action="game.php?page=alliance&amp;mode=apply&amp;id={$allyid}" method="post">
-		<table>
-	<tr>
-		<th colspan="2">{$al_write_request}</th>
-	</tr>
-	<tr>
-		<td width="40%"><label for="message">{$LNG.al_message}</label></td>
-		<td>
-			<textarea name="text" cols="40" rows="10" class="tinymce bg-dark text-white" id="message">{$applytext}</textarea>
-		</td>
-	</tr>
-	<tr>
-		<td colspan="2">
-			<input class="btn btn-block text-white btn-primary w-100 my-2" type="submit" value="{$LNG.al_applyform_send}">
-		</td>
-	</tr>
-</table>
+<form action="game.php?page=alliance&amp;mode=apply&amp;id={$allyid}" method="post" class="ng-apply">
+	<header class="ng-apply-head">
+		<div class="ng-apply-logo">{if $allyImage}<img src="{$allyImage}" alt="">{else}<span>{$allyTag|truncate:3:""}</span>{/if}</div>
+		<div>
+			<small>{$LNG.al_request}</small>
+			<h2>{$allyName} <em>[{$allyTag}]</em></h2>
+			<span class="ng-apply-meta"><i class="bi bi-people" aria-hidden="true"></i>{$allyMembers}</span>
+		</div>
+	</header>
+	<label class="ng-apply-field" for="message">
+		<span>{$LNG.al_message}</span>
+		<textarea name="text" id="message" rows="9" maxlength="2000" required oninput="this.form.querySelector('.ng-apply-count').textContent = this.value.length + ' / 2000'">{$applytext}</textarea>
+		<small class="ng-apply-count">0 / 2000</small>
+	</label>
+	<div class="ng-apply-actions">
+		<a href="game.php?page=alliance" class="ng-apply-back"><i class="bi bi-arrow-left" aria-hidden="true"></i>{$LNG.al_back}</a>
+		<button type="submit" class="ng-apply-send"><i class="bi bi-send" aria-hidden="true"></i>{$LNG.al_applyform_send}</button>
+	</div>
+	<script>(function () { var t = document.getElementById('message'); t.dispatchEvent(new Event('input')); t.focus(); t.setSelectionRange(t.value.length, t.value.length); })();</script>
 </form>
-{/block}
-{block name="script" append}
-<script type="text/javascript" src="scripts/base/tinymce/tiny_mce_gzip.js"></script>
-<script type="text/javascript">
-$(function() {
-	tinyMCE_GZ.init({
-		plugins : 'bbcode,fullscreen',
-		themes : 'advanced',
-		languages : '{$lang}',
-		disk_cache : true,
-		debug : false
-	}, function() {
-		tinyMCE.init({
-			script_url : 'scripts/base/tinymce/tiny_mce.js',
-			theme : "advanced",
-			mode : "textareas",
-			plugins : "bbcode,fullscreen",
-			theme_advanced_buttons1 : "bold,italic,underline,undo,redo,link,unlink,image,forecolor,removeformat,cleanup,code,fullscreen",
-			theme_advanced_buttons2 : "",
-			theme_advanced_buttons3 : "",
-			theme_advanced_toolbar_location : "top",
-			theme_advanced_toolbar_align : "center",
-			theme_advanced_styles : "Code=codeStyle;Quote=quoteStyle",
-			content_css : "{$dpath}formate.css",
-			entity_encoding : "raw",
-			add_unload_trigger : false,
-			remove_linebreaks : false,
-			fullscreen_new_window : false,
-			fullscreen_settings : {
-				theme_advanced_path_location : "top"
-			}
-		});
-	});
-});
-</script>
 {/block}

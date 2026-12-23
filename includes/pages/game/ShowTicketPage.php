@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -39,7 +39,8 @@ class ShowTicketPage extends AbstractGamePage
         $sql = "SELECT t.*, COUNT(a.ticket_id) as answer
 		FROM %%TICKETS%% t
 		INNER JOIN %%TICKETS_ANSWER%% a USING (ticket_id)
-		WHERE t.owner_id = :user_id GROUP BY a.ticket_id ORDER BY t.ticket_id DESC;";
+		WHERE t.owner_id = :user_id AND t.category_id <> ".SupportTickets::ERROR_CATEGORY."
+		GROUP BY a.ticket_id ORDER BY t.ticket_id DESC;";
 
         $ticket_result = $db->select($sql, [
             ':user_id' => $USER['id'],
@@ -58,8 +59,16 @@ class ShowTicketPage extends AbstractGamePage
             $ticket_list[$c_ticket['ticket_id']] = $c_ticket;
         }
 
+        // help and support on one page: the FAQ above the own tickets
+        $show_faq = isModuleAvailable(MODULE_QUESTIONS);
+        if ($show_faq)
+        {
+            $LNG->includeData(['FAQ']);
+        }
+
         $this->assign([
             'ticket_list' => $ticket_list,
+            'show_faq'    => $show_faq,
         ]);
 
         $this->display('page.ticket.default.tpl');
@@ -107,16 +116,29 @@ class ShowTicketPage extends AbstractGamePage
                 ]]);
             }
 
+            if (!isset($this->ticket_obj->getCategoryList()[$category_id]))
+            {
+                $this->redirectTo('game.php?page=ticket&mode=create');
+            }
+
             $ticket_id = $this->ticket_obj->createTicket($USER['id'], $category_id, $subject);
         }
         else
         {
             $db = Database::get();
 
-            $sql = "SELECT status FROM %%TICKETS%% WHERE ticket_id = :ticket_id;";
+            // only own tickets can be answered, error reports not at all
+            $sql = "SELECT status FROM %%TICKETS%% WHERE ticket_id = :ticket_id
+            AND owner_id = :owner_id AND category_id <> ".SupportTickets::ERROR_CATEGORY.";";
             $ticket_status = $db->selectSingle($sql, [
                 ':ticket_id' => $ticket_id,
+                ':owner_id'  => $USER['id'],
             ], 'status');
+
+            if ($ticket_status === false)
+            {
+                $this->redirectTo('game.php?page=ticket');
+            }
 
             if ($ticket_status == 2)
             {
@@ -148,7 +170,8 @@ class ShowTicketPage extends AbstractGamePage
 
         $sql = "SELECT a.*, t.category_id, t.status 
         FROM %%TICKETS_ANSWER%% a INNER JOIN %%TICKETS%% t USING(ticket_id) 
-        WHERE a.ticket_id = :ticket_id AND t.owner_id = :owner_id ORDER BY a.answer_id;";
+        WHERE a.ticket_id = :ticket_id AND t.owner_id = :owner_id
+        AND t.category_id <> ".SupportTickets::ERROR_CATEGORY." ORDER BY a.answer_id;";
 
         $answer_result = $db->select($sql, [
             ':ticket_id' => $ticket_id,

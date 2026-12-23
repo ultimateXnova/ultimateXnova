@@ -107,7 +107,7 @@ class Buildings
 
         $current_max_fields = CalculateMaxPlanetFields($PLANET);
 
-        if (($config->max_elements_build != 0 && $actual_count == $config->max_elements_build)
+        if (($config->max_elements_build != 0 && $actual_count >= queueLimit((int) $config->max_elements_build, $USER, 'build'))
             || ($add_mode && $PLANET["field_current"] >= ($current_max_fields - $demolished_queue)))
         {
             return;
@@ -183,6 +183,12 @@ class Buildings
             }
 
             if ($PRICELIST[$element]['max'] < $build_level)
+            {
+                return;
+            }
+
+            // a queued level is paid when it starts, but only what could be paid now may be added
+            if ($add_mode && !BuildFunctions::isElementBuyable($USER, $PLANET, $element, BuildFunctions::getElementPrice($USER, $PLANET, $element, false, $build_level)))
             {
                 return;
             }

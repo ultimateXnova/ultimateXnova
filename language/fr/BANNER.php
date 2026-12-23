@@ -14,3 +14,6 @@ $LNG['ub_defenses'] = 'Défense';
 $LNG['ub_fights'] = 'Batailles';
 $LNG['ub_quote'] = 'Citer';
 $LNG['ub_rank'] = 'Position';
+
+// ---- translations added 2026-12 ----
+$LNG['ub_wins'] = 'Victoires';

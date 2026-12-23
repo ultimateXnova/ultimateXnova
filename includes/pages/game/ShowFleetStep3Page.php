@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -341,6 +341,15 @@ class ShowFleetStep3Page extends AbstractGamePage
             ]]);
         }
 
+        $blocked = fleetBlocked($USER, (int) ($target_player_data['id'] ?? 0), (int) $target_mission);
+        if ($blocked !== '')
+        {
+            $this->printMessage($blocked, [[
+                'label' => $LNG['sys_back'],
+                'url'   => 'game.php?page=fleetTable',
+            ]]);
+        }
+
         if ($target_mission == 1
             || $target_mission == 2
             || $target_mission == 9)
@@ -378,10 +387,16 @@ class ShowFleetStep3Page extends AbstractGamePage
             ]);
 
             $is_noob_protec = CheckNoobProtec($USER, $target_player_data, $target_player_data);
+            // the level protection only stops attacks: holding and spying stay possible
+            if ($target_mission == 5 || $target_mission == 6)
+            {
+                $is_noob_protec['NoobPlayer'] = $is_noob_protec['PointsNoob'];
+                $is_noob_protec['StrongPlayer'] = $is_noob_protec['PointsStrong'];
+            }
 
             if ($is_noob_protec['NoobPlayer'])
             {
-                $this->printMessage($LNG['fl_player_is_noob'], [[
+                $this->printMessage($is_noob_protec['PointsNoob'] ? $LNG['fl_player_is_noob'] : sprintf($LNG['fl_level_noob'], $is_noob_protec['TargetLevel'], $is_noob_protec['OwnLevel']), [[
                     'label' => $LNG['sys_back'],
                     'url'   => 'game.php?page=fleetTable',
                 ]]);
@@ -389,7 +404,7 @@ class ShowFleetStep3Page extends AbstractGamePage
 
             if ($is_noob_protec['StrongPlayer'])
             {
-                $this->printMessage($LNG['fl_player_is_strong'], [[
+                $this->printMessage($is_noob_protec['PointsStrong'] ? $LNG['fl_player_is_strong'] : sprintf($LNG['fl_level_strong'], $is_noob_protec['TargetLevel'], $is_noob_protec['OwnLevel']), [[
                     'label' => $LNG['sys_back'],
                     'url'   => 'game.php?page=fleetTable',
                 ]]);

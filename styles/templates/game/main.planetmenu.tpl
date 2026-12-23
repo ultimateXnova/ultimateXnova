@@ -5,7 +5,7 @@
       {if (isset($PlanetRow.moonInfo) && $PlanetRow.moonInfo[0].selected) || $PlanetRow.selected}
         <div class="uk-width-1-1 uk-margin-remove-top">
           
-            <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-active" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.jpg');">
+            <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-active" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.webp');">
             <a class="planet-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$PlanetRow.id}">
             &nbsp; </a>  
            
@@ -51,7 +51,7 @@
     {if !(isset($PlanetRow.moonInfo) && $PlanetRow.moonInfo[0].selected) && !$PlanetRow.selected}
       <div class="uk-width-1-2 uk-margin-remove-top">
       
-        <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-box-small planet-inactive" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.jpg');">
+        <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-box-small planet-inactive" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.webp');">
         <a class="planet-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$PlanetRow.id}">
         &nbsp; </a>   
         <div class="planet-info">
@@ -77,11 +77,4 @@
   
 {/foreach}
   </div>
-{/if}
-{if !empty($mu_unis)}
-  {foreach $mu_unis as $universe_id => $universe_name}
-    <div class="universes" uk-grid="">
-      <a href="game.php?page=overview&amp;switch_universe={$universe_id}" class="uk-button">Switch to {$universe_name}</a>
-    </div>
-  {/foreach}
 {/if}

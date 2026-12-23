@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -58,7 +58,6 @@ if (!defined('CACHE_PATH'))
 
 define('DISCORD_URL', 'https://discord.gg/9zRCUUaHaR');
 
-define('COMBAT_ENGINE', 'xnova');
 
 // For Fatal Errors!
 define('DEFAULT_LANG', 'de');
@@ -234,7 +233,17 @@ define('MODULE_QUESTIONS', 61);
 define('MODULE_PLANET_SELECTOR', 62);
 define('MODULE_FIND_DEBRIS', 63);
 define('MODULE_MARKET_PLACE', 64);
-define('MODULE_AMOUNT', 65);
+// features added in 1.9 (each can be switched off per universe)
+define('MODULE_BOTS', 65);
+define('MODULE_BOT_CHAT', 66);
+define('MODULE_DISCORD_BRIDGE', 67);
+define('MODULE_BACKUP', 68);
+define('MODULE_AUTH_OAUTH', 69);
+define('MODULE_TWOFA', 70);
+define('MODULE_THEME_CHOICE', 71);
+define('MODULE_BOT_MESSAGES', 72);
+define('MODULE_MULTIVERSE', 73);
+define('MODULE_AMOUNT', 74);
 
 // FLEET STATE
 define('FLEET_OUTWARD', 0);

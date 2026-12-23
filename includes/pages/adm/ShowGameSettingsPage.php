@@ -1,215 +1,249 @@
 <?php
 
 /**
- *
+ *  ultimateXnova
+ *  Game rules: costs and values of everything that can be built, rapid fire and requirements
  */
+
+require_once 'includes/classes/PlayerAdmin.php';
+
 class ShowGameSettingsPage extends AbstractAdminPage
 {
+    protected string $page_scope = 'global';
+    private const LOG_TARGET = 6;
+    /** tab => [list name in $RESLIST, class numbers in the table, columns] */
+    private const LISTS = [
+        'build'    => ['build', '0', ['cost901', 'cost902', 'cost903', 'cost911', 'cost921', 'factor', 'max_level']],
+        'tech'     => ['tech', '100', ['cost901', 'cost902', 'cost903', 'cost911', 'cost921', 'factor', 'max_level']],
+        'fleet'    => ['fleet', '200', ['cost901', 'cost902', 'cost903', 'cost921', 'attack', 'defend', 'capacity', 'speed1', 'speed2', 'consumption1', 'consumption2']],
+        'defs'     => ['defense', '400, 401, 500', ['cost901', 'cost902', 'cost903', 'cost921', 'attack', 'defend']],
+        'officers' => ['officers', '600, 700', ['cost921', 'factor', 'max_level']],
+    ];
+    /** tab => [table, table with the defaults, column of the other element, column of the number] */
+    private const RULES = [
+        'rapidfire' => ['%%VARS_RAPIDFIRE%%', '%%VARS_RAPIDFIRE_DEFAULT%%', 'rapidfire_id', 'shoots'],
+        'require'   => ['%%VARS_REQUIRE%%', '%%VARS_REQUIRE_DEFAULT%%', 'require_id', 'require_level'],
+    ];
+
     public function __construct()
     {
         parent::__construct();
     }
 
+    private static function label(string $column): string
+    {
+        global $LNG;
+
+        return str_starts_with($column, 'cost') ? $LNG['tech'][(int) substr($column, 4)] : $LNG['pa_g_'.$column];
+    }
+
+    /** @return int[] */
+    private static function ids(string ...$lists): array
+    {
+        global $RESLIST, $LNG;
+        $ids = [];
+        foreach ($lists as $list)
+        {
+            $ids = array_merge($ids, $RESLIST[$list] ?? []);
+        }
+
+        return array_values(array_filter(array_unique($ids), static fn ($id): bool => isset($LNG['tech'][$id])));
+    }
+
+    /** @return array{0: int[], 1: int[]} the elements that may have a rule, and those a rule may name */
+    private static function sides(string $tab): array
+    {
+        return $tab === 'rapidfire'
+            ? [self::ids('fleet', 'defense'), self::ids('fleet', 'defense')]
+            : [self::ids('build', 'tech', 'fleet', 'defense', 'missile', 'officers'), self::ids('build', 'tech')];
+    }
+
     public function show(): void
     {
-        $this->display('page.gameSettings.default.tpl');
-    }
-
-    public function buildings(): void
-    {
+        global $LNG;
         $db = Database::get();
-        $sql = "SELECT * FROM %%VARS%% WHERE element_id < 100;";
-        $buildings_data = $db->select($sql);
-
-        $buildings_list = [];
-        foreach ($buildings_data as $c_building)
+        $vars = array_column($db->select('SELECT * FROM %%VARS%%;'), null, 'element_id');
+        $names = ['build' => ['pa_p_build', 'bi-building'], 'tech' => ['pa_p_tech', 'bi-mortarboard'], 'fleet' => ['pa_p_fleet', 'bi-rocket-takeoff'], 'defs' => ['pa_p_defs', 'bi-shield'],
+            'officers' => ['pa_officers', 'bi-person-badge'], 'rapidfire' => ['pa_g_rapidfire', 'bi-lightning'], 'require' => ['pa_g_require', 'bi-diagram-2']];
+        $lists = $rules = $tabs = [];
+        foreach (self::LISTS as $tab => [$list, , $columns])
         {
-            $buildings_list[$c_building['element_id']] = [
-                'factor'  => $c_building['factor'],
-                'cost901' => $c_building['cost901'],
-                'cost902' => $c_building['cost902'],
-                'cost903' => $c_building['cost903'],
-                'cost911' => $c_building['cost911'],
-                'cost921' => $c_building['cost921'],
-            ];
+            $rows = [];
+            foreach (self::ids($list, ...(['defs' => ['missile'], 'officers' => ['dmfunc']][$tab] ?? [])) as $id)
+            {
+                if (isset($vars[$id]))
+                {
+                    $values = [];
+                    foreach ($columns as $column)
+                    {
+                        $values[$column] = $vars[$id][$column] === null ? null : (string) (float) $vars[$id][$column];
+                    }
+                    $rows[] = ['id' => $id, 'name' => $LNG['tech'][$id], 'values' => $values];
+                }
+            }
+            $lists[] = ['key' => $tab, 'heads' => array_map([self::class, 'label'], $columns), 'rows' => $rows];
         }
-
-        $this->assign([
-            'buildings_list' => $buildings_data,
-        ]);
-
-        $this->display('page.gameSettings.buildings.tpl');
-    }
-
-    public function updateBuildings(): void
-    {
-        $element_id = HTTP::_GP('element_id', 0);
-        $factor = HTTP::_GP('factor', 0.00);
-        $cost_metal = HTTP::_GP('cost_metal', 0);
-        $cost_crystal = HTTP::_GP('cost_crystal', 0);
-        $cost_deu = HTTP::_GP('cost_deu', 0);
-        $cost_energy = HTTP::_GP('cost_energy', 0);
-        $cost_dm = HTTP::_GP('cost_dm', 0);
-
-        $sql = "UPDATE %%VARS%% SET 
-        factor = :factor,
-        cost901 = :cost901,
-        cost902 = :cost902,
-        cost903 = :cost903,
-        cost911 = :cost911,
-        cost921 = :cost921
-        WHERE element_id = :element_id;";
-
-        Database::get()->update($sql, [
-            ':factor'     => $factor,
-            ':cost901'    => $cost_metal,
-            ':cost902'    => $cost_crystal,
-            ':cost903'    => $cost_deu,
-            ':cost911'    => $cost_energy,
-            ':cost921'    => $cost_dm,
-            ':element_id' => $element_id,
-        ]);
-
-        ClearCache();
-        $this->redirectTo('admin.php?page=gameSettings&mode=buildings');
-    }
-
-    public function restoreBuildings(): void
-    {
-        $db = Database::get();
-        $sql = "DELETE FROM %%VARS%% WHERE element_id < 100; 
-        INSERT INTO %%VARS%% SELECT * FROM %%VARS_DEFAULT%% WHERE element_id < 100";
-        $db->nativeQuery($sql);
-        ClearCache();
-        $this->redirectTo('admin.php?page=gameSettings&mode=buildings');
-    }
-
-    public function rapidFire(): void
-    {
-        global $RESLIST;
-        $db = Database::get();
-        $sql = "SELECT * FROM %%VARS_RAPIDFIRE%%;";
-        $rapid_fire_data = $db->select($sql, []);
-
-        $rapid_fire_list = [];
-        foreach ($rapid_fire_data as $c_data)
+        foreach (self::RULES as $tab => [$table, , $other, $number])
         {
-            $rapid_fire_list[$c_data['element_id']][] = [
-                'id'     => $c_data['rapidfire_id'],
-                'shoots' => $c_data['shoots'],
-            ];
+            $groups = [];
+            foreach ($db->select('SELECT element_id AS e, '.$other.' AS o, '.$number.' AS n FROM '.$table.' ORDER BY element_id, '.$other.';') as $row)
+            {
+                $groups[(int) $row['e']][] = ['id' => (int) $row['o'], 'name' => $LNG['tech'][(int) $row['o']] ?? '#'.$row['o'], 'value' => (int) $row['n']];
+            }
+            $rows = [];
+            foreach ($groups as $id => $list)
+            {
+                $rows[] = ['id' => $id, 'name' => $LNG['tech'][$id] ?? '#'.$id, 'list' => $list];
+            }
+            [$left, $right] = self::sides($tab);
+            $option = static fn (int $id): array => [$id, $LNG['tech'][$id]];
+            $rules[] = ['key' => $tab, 'rows' => $rows, 'left' => array_map($option, $left), 'right' => array_map($option, $right)];
         }
-
-        $this->assign([
-            'rapid_fire_list' => $rapid_fire_list,
-            'elements'        => array_merge($RESLIST['fleet'], $RESLIST['defense']),
-        ]);
-
-        $this->display('page.gameSettings.rapidFire.tpl');
+        foreach ($names as $key => [$label, $icon])
+        {
+            $tabs[] = ['key' => $key, 'label' => $LNG[$label], 'icon' => $icon];
+        }
+        $this->assign(['tabs' => $tabs, 'lists' => $lists, 'rules' => $rules, 'tab' => preg_replace('/\W/', '', HTTP::_GP('t', ''))]);
+        $this->display('page.rules.default.tpl');
     }
 
-    public function removeRapidFire(): void
+    private function finish(string $tab, array $old, array $new): void
     {
         global $LNG;
-        $element_id = HTTP::_GP('element_id', 0);
-        $rapidfire_id = HTTP::_GP('rapidfire_id', 0);
-
-        if ($element_id === 0
-            || $rapidfire_id === 0)
+        if ($new !== [])
         {
-            $this->printMessage($LNG['rf_err_remove_1']);
+            PlayerAdmin::log(3, self::LOG_TARGET, $old, $new);
+            ClearCache();
         }
-
-        $sql = "DELETE FROM %%VARS_RAPIDFIRE%% 
-        WHERE element_id = :element_id 
-        AND rapidfire_id = :rapidfire_id";
-
-        Database::get()->delete($sql, [
-            ':element_id'   => $element_id,
-            ':rapidfire_id' => $rapidfire_id,
-        ]);
-
-        ClearCache();
-        $this->redirectTo('admin.php?page=gameSettings&mode=rapidFire');
+        $this->done($new === [] ? $LNG['pa_no_change'] : sprintf($LNG['pa_saved_n'], count($new)), 'admin.php?page=gameSettings&t='.$tab);
     }
 
-    public function addRapidFire(): void
+    public function save(): void
     {
         global $LNG;
-        $element_id = HTTP::_GP('element_id', 0);
-        $rapidfire_id = HTTP::_GP('rapidfire_id', 0);
-        $shoots = HTTP::_GP('shoots', 0);
-
-        if ($element_id === 0
-            || $rapidfire_id === 0
-            || $shoots === 0)
+        self::requirePost();
+        $tab = self::post('tab');
+        if (!isset(self::LISTS[$tab]))
         {
-            $this->printMessage($LNG['rf_err_add_1']);
+            $this->redirectTo('admin.php?page=gameSettings');
         }
-
         $db = Database::get();
-
-        $sql = "SELECT COUNT(*) as count FROM %%VARS_RAPIDFIRE%% 
-        WHERE element_id = :element_id AND rapidfire_id = :rapidfire_id;";
-
-        $count = $db->selectSingle($sql, [
-            ':element_id'   => $element_id,
-            ':rapidfire_id' => $rapidfire_id,
-        ], 'count');
-
-        if ($count > 0)
+        [$list, , $columns] = self::LISTS[$tab];
+        $ids = self::ids($list, ...(['defs' => ['missile'], 'officers' => ['dmfunc']][$tab] ?? []));
+        $old = $new = [];
+        foreach (is_array($_POST['v'] ?? null) ? $_POST['v'] : [] as $id => $values)
         {
-            $this->printMessage($LNG['rf_err_add_2'], $this->createButtonBack());
+            if (!is_array($values) || !in_array((int) $id, $ids, true))
+            {
+                continue;
+            }
+            $row = $db->selectSingle('SELECT * FROM %%VARS%% WHERE element_id = :id;', [':id' => (int) $id]);
+            $set = $params = [];
+            foreach ($values as $column => $value)
+            {
+                $value = is_string($value) ? str_replace(',', '.', trim($value)) : '';
+                if (!in_array($column, $columns, true) || $row === null || ($row[$column] ?? null) === null || !is_numeric($value) || $value < 0)
+                {
+                    continue;
+                }
+                $value = $column === 'factor' ? round((float) $value, 3) : min(str_starts_with($column, 'cost') ? 1.0E+15 : 4294967295, round((float) $value));
+                if ((float) $row[$column] === (float) $value)
+                {
+                    continue;
+                }
+                $set[] = '`'.$column.'` = :'.$column;
+                $params[':'.$column] = $value;
+                $name = $LNG['tech'][(int) $id].': '.self::label($column);
+                $old[$name] = $row[$column];
+                $new[$name] = $value;
+            }
+            if ($set !== [])
+            {
+                $db->update('UPDATE %%VARS%% SET '.implode(', ', $set).' WHERE element_id = :id;', $params + [':id' => (int) $id]);
+            }
         }
-
-        $sql = "INSERT INTO %%VARS_RAPIDFIRE%% SET element_id = :element_id, 
-        rapidfire_id = :rapidfire_id, shoots = :shoots;";
-
-        $db->insert($sql, [
-            ':element_id'   => $element_id,
-            ':rapidfire_id' => $rapidfire_id,
-            ':shoots'       => $shoots,
-        ]);
-
-        ClearCache();
-        $this->printMessage($LNG['rf_suc_add'], $this->createButtonBack());
+        $this->finish($tab, $old, $new);
     }
 
-    public function updateRapidFire(): void
+    /** Rapid fire or requirements: 0 removes a rule */
+    public function saveRules(): void
     {
         global $LNG;
-
-        $shoots = HTTP::_GP('shoots', [0]);
-        $element_id = HTTP::_GP('element_id', 0);
-        if (empty($shoots)
-            || $element_id === 0)
+        self::requirePost();
+        $tab = self::post('tab');
+        if (!isset(self::RULES[$tab]))
         {
-            $this->printMessage($LNG['rf_err_update_1']);
+            $this->redirectTo('admin.php?page=gameSettings');
         }
-
         $db = Database::get();
-        foreach ($shoots as $id => $val)
+        [$table, , $other, $number] = self::RULES[$tab];
+        [$left, $right] = self::sides($tab);
+        $wanted = is_array($_POST['r'] ?? null) ? $_POST['r'] : [];
+        if ((int) self::post('add_value') > 0)
         {
-            $sql = "UPDATE %%VARS_RAPIDFIRE%% SET shoots = :shoots 
-            WHERE element_id = :element_id AND rapidfire_id = :rapidfire_id;";
-            $db->update($sql, [
-                ':shoots'       => $val,
-                ':element_id'   => $element_id,
-                ':rapidfire_id' => $id,
-            ]);
+            $wanted[(int) self::post('add_left')][(int) self::post('add_right')] = self::post('add_value');
         }
-
-        ClearCache();
-        $this->redirectTo('admin.php?page=gameSettings&mode=rapidFire');
+        $known = [];
+        foreach ($db->select('SELECT element_id AS e, '.$other.' AS o, '.$number.' AS n FROM '.$table.';') as $row)
+        {
+            $known[(int) $row['e']][(int) $row['o']] = (int) $row['n'];
+        }
+        $old = $new = [];
+        foreach ($wanted as $id => $list)
+        {
+            foreach (is_array($list) ? $list : [] as $to => $value)
+            {
+                $before = $known[(int) $id][(int) $to] ?? null;
+                $value = max(0, min(100000, (int) (is_string($value) ? $value : 0)));
+                if ($before === $value || ($before === null && ($value === 0 || !in_array((int) $id, $left, true) || !in_array((int) $to, $right, true) || (int) $id === (int) $to)))
+                {
+                    continue;
+                }
+                $params = [':e' => (int) $id, ':o' => (int) $to];
+                if ($value === 0)
+                {
+                    $db->delete('DELETE FROM '.$table.' WHERE element_id = :e AND '.$other.' = :o;', $params);
+                }
+                elseif ($before === null)
+                {
+                    $db->insert('INSERT INTO '.$table.' SET element_id = :e, '.$other.' = :o, '.$number.' = :n;', $params + [':n' => $value]);
+                }
+                else
+                {
+                    $db->update('UPDATE '.$table.' SET '.$number.' = :n WHERE element_id = :e AND '.$other.' = :o;', $params + [':n' => $value]);
+                }
+                $name = ($LNG['tech'][(int) $id] ?? '#'.(int) $id).' → '.($LNG['tech'][(int) $to] ?? '#'.(int) $to);
+                $old[$name] = (string) (int) $before;
+                $new[$name] = (string) $value;
+            }
+        }
+        $this->finish($tab, $old, $new);
     }
 
-    public function restoreRapidFire(): void
+    public function restore(): void
     {
-        $sql = "TRUNCATE TABLE %%VARS_RAPIDFIRE%%;
-        INSERT INTO %%VARS_RAPIDFIRE%% 
-        SELECT * FROM %%VARS_RAPIDFIRE_DEFAULT%%;";
-        Database::get()->nativeQuery($sql);
+        global $LNG;
+        self::requirePost();
+        $tab = self::post('tab');
+        $db = Database::get();
+        if (isset(self::LISTS[$tab]))
+        {
+            $class = ' WHERE class IN ('.self::LISTS[$tab][1].')';
+            $db->nativeQuery('DELETE FROM %%VARS%%'.$class.';');
+            $db->nativeQuery('INSERT INTO %%VARS%% SELECT * FROM %%VARS_DEFAULT%%'.$class.';');
+        }
+        elseif (isset(self::RULES[$tab]))
+        {
+            [$table, $default] = self::RULES[$tab];
+            $db->nativeQuery('DELETE FROM '.$table.';');
+            $db->nativeQuery('INSERT INTO '.$table.' SELECT * FROM '.$default.';');
+        }
+        else
+        {
+            $this->redirectTo('admin.php?page=gameSettings');
+        }
+        PlayerAdmin::log(3, self::LOG_TARGET, [], [$LNG['pa_g_restored'] => $tab]);
         ClearCache();
-        $this->redirectTo('admin.php?page=gameSettings&mode=rapidFire');
+        $this->done($LNG['pa_g_restored'].'.', 'admin.php?page=gameSettings&t='.$tab);
     }
 }

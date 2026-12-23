@@ -1,0 +1,12 @@
+<div class="left">
+<h2>Infos zum Multiuniversum-Support</h2>
+<p>Damit ultimateXnova mit Multiuniversum-Support sauber laft, muass da Webserver gscheid eigstellt sei.</p>
+<p>Wos fia an Server du host, findst bei "Server Infos" unter "Informationen" raus. Wennst da ned sicher bist, frag bei deim Hoster nach – der woaß des, so wia da Wirt woaß, wo s Fass steht.</p>
+<h3>Apache</h3>
+<p>Wenn bei dir a Apache-Server ois Backendserver laft, muasst bloß de Zeiln 48-51 in da .htacces Datei im Hauptverzeichnis auskommentiern (d Raute wegmacha).<br>
+Außerdem brauchts mod_rewrite.</p>
+<h3>nginx</h3>
+<p>Wenn bei dir a nginx-Server ois Backendserver laft, erweiterst d vhost-Konfiguration direkt um de rewrite-Regl:</p>
+<p><code>{NGINX-CODE}</code></p>
+<p>Am eifachstn packst des Codeschnipsl unter d Zeil mit "server_name". Fertig is – Zeit fia a Brotzeit.</p>
+</div>

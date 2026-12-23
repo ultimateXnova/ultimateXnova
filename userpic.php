@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -49,7 +49,10 @@ if (empty($Data))
     clearGIF();
 }
 
-$ETag = md5(implode('', $Data));
+// the design the player picked; ?s= shows another one (the previews in the settings)
+$style = StatBanner::style(isset($_GET['s']) ? (string) $_GET['s'] : (string) $Data['banner_style']);
+
+$ETag = md5(implode('', $Data).$style.date('Ymd'));
 header('ETag: '.$ETag);
 
 if (isset($_SERVER['HTTP_IF_NONE_MATCH'])
@@ -59,4 +62,5 @@ if (isset($_SERVER['HTTP_IF_NONE_MATCH'])
     exit;
 }
 
-$banner->CreateUTF8Banner($Data);
+header('Cache-Control: public, max-age=600');
+$banner->create($Data, $style);

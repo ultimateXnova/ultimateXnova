@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -62,7 +62,8 @@ class ShowLostPasswordPage extends AbstractLoginPage
             ]]);
         }
 
-        $new_pass = uniqid();
+        // random, not derived from the time like uniqid()
+        $new_pass = substr(strtr(base64_encode(random_bytes(12)), '+/', 'kX'), 0, 14).random_int(10, 99);
 
         $sql = "SELECT username, email_2 as mail, universe FROM %%USERS%% WHERE id = :userID;";
 
@@ -85,16 +86,12 @@ class ShowLostPasswordPage extends AbstractLoginPage
             $new_pass,
         ], $mail_raw);
 
-        $sql = "UPDATE %%USERS%% SET password = :newPassword WHERE id = :userID;";
-
-        $db->update($sql, [
-            ':userID'      => $uid,
-            ':newPassword' => PlayerUtil::cryptPassword($new_pass),
-        ]);
+        // one password for all universes of the account
+        Multiverse::setPassword((int) $uid, PlayerUtil::cryptPassword($new_pass));
 
         if (!empty($config->smtp_host))
         {
-            require 'includes/classes/Mail.php';
+            require_once 'includes/classes/Mail.php';
             $subject = sprintf($LNG['passwordChangedMailTitle'], $config->game_name);
             Mail::send($user_data['mail'], $user_data['username'], $subject, $mail_content);
         }
@@ -206,12 +203,12 @@ class ShowLostPasswordPage extends AbstractLoginPage
         ], [
             $user_name,
             $config->game_name.' - '.$config->uni_name,
-            HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$userID.'&k='.$val_key,
+            HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$uid.'&k='.$val_key,
         ], $mail_raw);
 
         if (!empty($config->smtp_host))
         {
-            require 'includes/classes/Mail.php';
+            require_once 'includes/classes/Mail.php';
             $subject = sprintf($LNG['passwordValidMailTitle'], $config->game_name);
             Mail::send($mail, $user_name, $subject, $mail_content);
         }

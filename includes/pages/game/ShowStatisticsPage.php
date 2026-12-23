@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -31,6 +31,12 @@ class ShowStatisticsPage extends AbstractGamePage
         global $USER, $LNG;
 
         $who = HTTP::_GP('who', 1);
+        if (($who == 3 && isModuleAvailable(MODULE_RECORDS)) || ($who == 4 && isModuleAvailable(MODULE_BATTLEHALL))
+            || ($who == 5 && isModuleAvailable(MODULE_BANLIST)))
+        {
+            $this->showExtra((int) $who);
+            return;
+        }
         $type = HTTP::_GP('type', 1);
         $range = HTTP::_GP('range', 1);
 
@@ -172,7 +178,9 @@ class ShowStatisticsPage extends AbstractGamePage
 
                 $start = max(floor(($range - 1) / 100) * 100, 0);
 
-                $sql = 'SELECT DISTINCT s.*, a.id, a.ally_members, a.ally_name 
+                require_once 'includes/classes/AllianceEmblem.php';
+                AllianceEmblem::ensureColumn();
+                $sql = 'SELECT DISTINCT s.*, a.id, a.ally_members, a.ally_name, a.ally_emblem
                 FROM %%ALLIANCE_POINTS%% as s
                 INNER JOIN %%ALLIANCE%% as a ON a.id = s.id_owner
                 WHERE universe = :universe
@@ -189,6 +197,7 @@ class ShowStatisticsPage extends AbstractGamePage
                     $range_list[] = [
                         'id'       => $c_stat['id'],
                         'name'     => $c_stat['ally_name'],
+                        'emblem'   => AllianceEmblem::svg($c_stat['ally_emblem'] ?? '', 24),
                         'members'  => $c_stat['ally_members'],
                         'rank'     => $c_stat[$rank],
                         'mppoints' => pretty_number(floor($c_stat[$points] / $c_stat['ally_members'])),
@@ -200,7 +209,33 @@ class ShowStatisticsPage extends AbstractGamePage
                 break;
         }
 
+        // player levels from packages (achievements): id => level
+        if ($who == 1 && $range_list) {
+            $levels = [];
+            foreach (Modules::fire('stats.levels', array_map('intval', array_column($range_list, 'id'))) as $part) {
+                if (is_array($part)) {
+                    $levels += $part;
+                }
+            }
+            foreach ($range_list as &$row) {
+                $row['level'] = $levels[(int) $row['id']] ?? 0;
+            }
+            unset($row);
+        }
+
         $selector['who'] = [1 => $LNG['st_player'], 2 => $LNG['st_alliance']];
+        if (isModuleAvailable(MODULE_RECORDS))
+        {
+            $selector['who'][3] = $LNG['lm_records'];
+        }
+        if (isModuleAvailable(MODULE_BATTLEHALL))
+        {
+            $selector['who'][4] = $LNG['lm_topkb'];
+        }
+        if (isModuleAvailable(MODULE_BANLIST))
+        {
+            $selector['who'][5] = $LNG['lm_banned'];
+        }
         $selector['type'] = [1 => $LNG['st_points'], 2 => $LNG['st_fleets'], 3 => $LNG['st_researh'], 4 => $LNG['st_buildings'], 5 => $LNG['st_defenses']];
 
         require_once 'includes/classes/Cronjob.php';
@@ -229,6 +264,59 @@ class ShowStatisticsPage extends AbstractGamePage
                 'friend'       => $LNG['gl_short_friend'],
                 'member'       => $LNG['gl_short_member'],
             ],
+        ]);
+
+        $this->display('page.statistics.default.tpl');
+    }
+
+    /** Records (3) and hall of fame (4) as further views of the statistics */
+    private function showExtra(int $who): void
+    {
+        global $USER, $LNG;
+
+        require_once 'includes/classes/Cronjob.php';
+
+        $selector = [1 => $LNG['st_player'], 2 => $LNG['st_alliance']];
+        if (isModuleAvailable(MODULE_RECORDS))
+        {
+            $selector[3] = $LNG['lm_records'];
+        }
+        if (isModuleAvailable(MODULE_BATTLEHALL))
+        {
+            $selector[4] = $LNG['lm_topkb'];
+        }
+        if (isModuleAvailable(MODULE_BANLIST))
+        {
+            $selector[5] = $LNG['lm_banned'];
+        }
+
+        $data = [];
+        if ($who === 3)
+        {
+            require_once 'includes/pages/game/ShowRecordsPage.php';
+            foreach (ShowRecordsPage::collect() as $cat => $list)
+            {
+                $data[$cat] = ['name' => $LNG['tech'][$cat] ?? '', 'items' => $list];
+            }
+        }
+        elseif ($who === 4)
+        {
+            require_once 'includes/pages/game/ShowBattleHallPage.php';
+            $data = ShowBattleHallPage::collect();
+        }
+        else
+        {
+            require_once 'includes/pages/game/ShowBanListPage.php';
+            $this->assign(ShowBanListPage::collect());
+        }
+
+        $this->assign([
+            'Selectors'   => ['who' => $selector],
+            'who'         => $who,
+            'rec_groups'  => $who === 3 ? $data : [],
+            'top_kb_list' => $who === 4 ? $data : [],
+            'CUser_id'    => $USER['id'],
+            'stat_date'   => _date($LNG['php_tdformat'], Cronjob::getLastExecutionTime('statistic'), $USER['timezone']),
         ]);
 
         $this->display('page.statistics.default.tpl');

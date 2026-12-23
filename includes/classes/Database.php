@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -73,6 +73,9 @@ class Database
         //Connect
         $db = new PDO("mysql:host=".$database['host'].";port=".$database['port'].";dbname=".$database['databasename'], $database['user'], $database['userpw'], [
             PDO::MYSQL_ATTR_INIT_COMMAND => "SET CHARACTER SET utf8mb4, NAMES utf8mb4, sql_mode = 'STRICT_ALL_TABLES'",
+            // Defence in depth: one statement per query, so an injection can never
+            // append a second one. The installer runs install.sql in one go.
+            PDO::MYSQL_ATTR_MULTI_STATEMENTS => defined('MODE') && MODE === 'INSTALL',
         ]);
         //error behaviour
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -138,7 +141,7 @@ class Database
                 }
                 else
                 {
-                    $stmt->bindValue($param, (int) $value, PDO::PARAM_STR);
+                    $stmt->bindValue($param, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
                 }
             }
         }

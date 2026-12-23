@@ -2,70 +2,65 @@
 		{foreach $cronjobs as $cronjob}<img src="cronjob.php?cronjobID={$cronjob}" alt="">{/foreach}
 
 		<div style="z-index:9999;" class="dark-blur-bg footer-container box-shadow-large">
+			<span class="font-size-12 px-2 border-end footer-time"><i class="bi bi-clock" aria-hidden="true"></i> <span class="servertime">{$servertime}</span></span>
 			{if isModuleAvailable($smarty.const.MODULE_SERVER_INFO)}
-			<span class="font-size-12 px-2 border-end hover-underline text-white hover-pointer" data-bs-toggle="tooltip"
-			data-bs-placement="left"
-			data-bs-html="true"
-			title="
-			<table class='table-tooltip bg-black'>
-				<thead>
-					<tr>
-						<th></th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td class='text-start color-red fw-bold'>{$LNG.si_game_speed}:</td>
-						<td>{$game_speed}</td>
-					</tr>
-					<tr>
-						<td class='text-start color-red'>{$LNG.si_fleet_speed}:</td>
-						<td>{$fleet_speed}</td>
-					</tr>
-					<tr>
-						<td class='text-start color-red'>{$LNG.si_production_speed}:</td>
-						<td>{$production_speed}</td>
-					</tr>
-					<tr>
-						<td class='text-start color-red'>{$LNG.si_storage_multiplier}:</td>
-						<td>{$storage_multiplier}</td>
-					</tr>
-				</tbody>
-			</table>
-			">{$LNG.si_universe_info}</span>
-			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_BANLIST)}
-			<a class="color-red font-size-12 px-2 border-end hover-underline" href="game.php?page=banList">{$LNG.lm_banned}</a>
-			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_RECORDS)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=records">{$LNG.lm_records}</a>
-			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_BATTLEHALL)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=battleHall">{$LNG.lm_topkb}</a>
-			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=battleSimulator">{$LNG.lm_battlesim}</a>
-			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_FLIGHT_SIMULATOR)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=flightSimulator">{$LNG.lm_flight_simulator}</a>
+			<button type="button" class="font-size-12 px-2 border-end text-white ng-uni-btn" id="ng-uni-btn" aria-expanded="false" aria-controls="ng-uni-panel">{$LNG.si_universe_info}</button>
 			{/if}
 
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="index.php?page=rules" target="rules">{$LNG.lm_rules}</a>
+			<a class="font-size-12 px-2 border-end text-white hover-underline" href="index.php?page=rules" onclick="Dialog.modal(this.href, 820); return false;">{$LNG.lm_rules}</a>
+			{if isModuleAvailable($smarty.const.MODULE_SUPPORT) || isModuleAvailable($smarty.const.MODULE_QUESTIONS)}
+			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page={if isModuleAvailable($smarty.const.MODULE_SUPPORT)}ticket{else}questions{/if}" onclick="Dialog.modal(this.href, 900); return false;">{$LNG.lm_help}</a>
+			{/if}
 
-			{if isModuleAvailable($smarty.const.MODULE_FORUM)}{if !empty($has_board)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=board" target="forum">{$LNG.lm_forums}</a>
-			{/if}{/if}
 			{if isModuleAvailable($smarty.const.MODULE_DISCORD)}
 			<a class="font-size-12 px-2 border-end text-white hover-underline" href="{$discord_url}" target="copy">Discord</a>
 			{/if}
-			{if isModuleAvailable($smarty.const.MODULE_CHAT)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=chat">{$LNG.lm_chat}</a>
-			{/if}
 			{if isModuleAvailable($smarty.const.MODULE_CHANGELOG)}
-			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=changeLog">{$LNG.lm_changelog}</a>
+			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=changelog" onclick="Dialog.modal(this.href, 820); return false;">{$LNG.lm_changelog}</a>
 			{/if}
-			<a href="https://github.com/Pfahli" target="_blank" class=" font-size-12 text-white">Designed by Pfahli</a>
+			<a class="font-size-12 px-2 border-end text-white hover-underline" href="index.php?page=privacy" target="_blank" rel="noopener">{$LNG.lm_privacy}</a>
+			<a href="https://github.com/Pfahli" target="_blank" class="font-size-12 px-2 text-white{if !empty($commit)} border-end{/if}">Designed by Pfahli</a>
+			{if !empty($commit)}
+			<a href="https://github.com/ultimateXnova/ultimateXnova/commit/{$commit}" target="_blank" rel="noopener" class="font-size-12 px-2 text-white hover-underline footer-commit" title="{$commit}"><i class="bi bi-git" aria-hidden="true"></i> {$commit_short}</a>
+			{/if}
 		</div>
+		{if isModuleAvailable($smarty.const.MODULE_SERVER_INFO)}
+		<div class="ng-uni-panel" id="ng-uni-panel" role="dialog" aria-labelledby="ng-uni-title" hidden>
+			<div class="ng-uni-head"><i class="bi bi-globe2" aria-hidden="true"></i><span id="ng-uni-title">{$uni_name}</span><small>{$LNG.si_universe_info}</small></div>
+			<div class="ng-uni-speeds">
+				{foreach $uni_info.speed as $r}
+				<div class="ng-uni-tile"><i class="bi {$r[0]}" aria-hidden="true"></i><b>{$r[2]}</b><span>{$r[1]}</span></div>
+				{/foreach}
+			</div>
+			<dl class="ng-uni-rules">
+				{foreach $uni_info.rules as $r}
+				<div><dt><i class="bi {$r[0]}" aria-hidden="true"></i>{$r[1]}</dt><dd>{$r[2]}</dd></div>
+				{/foreach}
+			</dl>
+		</div>
+		<script>
+		(function () {
+			var btn = document.getElementById('ng-uni-btn'), panel = document.getElementById('ng-uni-panel'), timer = 0, pinned = false;
+			if (!btn || !panel) return;
+			function place() {
+				var r = btn.getBoundingClientRect(), w = panel.offsetWidth;
+				panel.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+				panel.style.bottom = (window.innerHeight - r.top + 12) + 'px';
+			}
+			function open() { clearTimeout(timer); if (!panel.hidden) return; panel.hidden = false; place(); btn.setAttribute('aria-expanded', 'true'); requestAnimationFrame(function () { panel.classList.add('is-open'); }); }
+			function close() { pinned = false; panel.classList.remove('is-open'); panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+			function later() { if (pinned) return; clearTimeout(timer); timer = setTimeout(close, 180); }
+			btn.addEventListener('mouseenter', open);
+			btn.addEventListener('mouseleave', later);
+			panel.addEventListener('mouseenter', function () { clearTimeout(timer); });
+			panel.addEventListener('mouseleave', later);
+			btn.addEventListener('click', function () { if (pinned) { close(); } else { open(); pinned = true; } });
+			document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+			document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) close(); });
+			window.addEventListener('resize', function () { if (!panel.hidden) place(); });
+		})();
+		</script>
+		{/if}
 	</footer>
 
 {if $ga_active}

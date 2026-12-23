@@ -1,154 +1,159 @@
 <?php
 
 /**
- *  2Moons
- *   by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * For the full copyright and license information, please view the LICENSE
+ * Shared by all pages of the setup: templates, steps and the state of the installation.
  *
- * @package 2Moons
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
+ * @package ultimateXnova
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/2Moons
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 abstract class AbstractInstallPage
 {
+    /** the setup only opens while this file exists */
+    public const KEY_FILE = 'includes/ENABLE_INSTALL_TOOL';
+
+    protected const CONFIG = 'includes/config.php';
+
+    /** cookie of the browser the installation belongs to */
+    private const OWNER = 'uxn_setup';
+
+    /** steps of an installation, in order */
+    protected const STEPS = ['start', 'server', 'database', 'features', 'admin', 'done'];
+
+    /** names of the languages in their own language, in the order of the selection */
+    private const LANGS = ['de' => 'Deutsch', 'bar' => 'Boarisch', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français', 'it' => 'Italiano',
+        'pl' => 'Polski', 'pt' => 'Português', 'tr' => 'Türkçe', 'ru' => 'Русский', 'ar' => 'العربية', 'zh' => '中文'];
+
+    abstract public function show(): void;
+
+    /** @param string $step one of STEPS, empty outside of the installation */
+    protected function display(string $file, array $data = [], string $step = ''): never
+    {
+        global $LNG;
+
+        $allowed = Language::getAllowedLangs(false);
+        $steps = [];
+        $at = (int) array_search($step, self::STEPS, true);
+        foreach ($step === '' ? [] : self::STEPS as $i => $key)
+        {
+            $steps[] = ['name' => $LNG['ins_step_'.$key], 'state' => $i < $at ? 'done' : ($i === $at ? 'now' : 'open')];
+        }
+
+        HTTP::sendHeader('Cache-Control', 'no-store');
+        HTTP::sendHeader('X-Frame-Options', 'DENY');
+        HTTP::sendHeader('X-Content-Type-Options', 'nosniff');
+        HTTP::sendHeader('Referrer-Policy', 'same-origin');
+        HTTP::sendHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; "
+            ."worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+
+        $tpl = new template();
+        $tpl->setCaching(Smarty::CACHING_OFF);
+        $tpl->setTemplateDir(ROOT_PATH.'styles/templates/install/');
+        $tpl->assign($data + [
+            'LNG'     => $LNG,
+            'lang'    => $LNG->getLanguage(),
+            'langs'   => array_intersect_key(self::LANGS, $allowed) + $allowed,
+            'steps'   => $steps,
+            'step_nr' => $at + 1,
+            'step_all' => count(self::STEPS),
+            'left'    => count(self::STEPS) - $at - 1,
+            'version' => trim((string) file_get_contents('install/VERSION')),
+            'asset'   => (int) @filemtime('styles/theme/nextgen/css/install.css'),
+        ]);
+        $tpl->display('extends:layout.tpl|'.$file);
+        exit;
+    }
+
     /**
-     * reference of the template object
-     * @var template
+     * The installation belongs to the browser that started it: a random token in a cookie, its hash in the key file.
+     * Everyone else sees the locked page. The cookie is strict, so forms of other websites do not work either.
      */
-    protected object $tpl_obj;
-    protected string $window;
-    public $default_window = 'full';
-
-    protected function __construct()
+    protected function owned(): bool
     {
-        if (!AJAX_REQUEST)
+        $content = (string) file_get_contents(self::KEY_FILE);
+        $token = $_COOKIE[self::OWNER] ?? '';
+        if (preg_match('/^owner:([0-9a-f]{64})$/m', $content, $match))
         {
-            $this->setWindow($this->default_window);
-            $this->initTemplate();
-        }
-        else
-        {
-            $this->setWindow('ajax');
-        }
-    }
-
-    protected function initTemplate(): void
-    {
-        if (isset($this->tpl_obj))
-        {
-            return;
+            return is_string($token) && hash_equals($match[1], hash('sha256', $token));
         }
 
-        $this->tpl_obj = new template();
-        list($tpl_dir) = $this->tpl_obj->getTemplateDir();
-        $this->tpl_obj->setTemplateDir($tpl_dir.'install/');
-    }
-
-    protected function setWindow(string $window): void
-    {
-        $this->window = $window;
-    }
-
-    protected function getWindow(): string
-    {
-        return $this->window;
-    }
-
-    protected function getQueryString(): string
-    {
-        $query_string = [];
-        $page = HTTP::_GP('page', '');
-
-        if (!empty($page))
+        $token = bin2hex(random_bytes(32));
+        $content = ltrim(trim($content)."\nowner:".hash('sha256', $token)."\n");
+        if (@file_put_contents(self::KEY_FILE, $content, LOCK_EX) === false)
         {
-            $query_string['page'] = $page;
+            // uploaded by another system user: replace it, the folder is writable
+            @unlink(self::KEY_FILE);
+            if (@file_put_contents(self::KEY_FILE, $content, LOCK_EX) === false)
+            {
+                return false;
+            }
         }
+        setcookie(self::OWNER, $token, ['path' => dirname($_SERVER['SCRIPT_NAME']), 'secure' => HTTPS, 'httponly' => true, 'samesite' => 'Strict']);
 
-        $mode = HTTP::_GP('mode', '');
-        if (!empty($mode))
-        {
-            $query_string['mode'] = $mode;
-        }
-
-        return http_build_query($query_string);
+        return true;
     }
 
-    protected function AssignPageData(): void
+    protected function go(string $query): never
     {
-        global $LNG;
-
-        $this->tpl_obj->assign_vars([
-            'lang'       => $LNG->getLanguage(),
-            'Selector'   => $LNG->getAllowedLangs(false),
-            'title'      => $LNG['title_install'] . ' &bull; 2Moons',
-            'header'     => $LNG['menu_install'],
-            'canUpgrade' => file_exists('includes/config.php') && filesize('includes/config.php') !== 0,
-        ]);
-    }
-
-    protected function printMessage(
-        string $msg,
-        $redirect_btns = null,
-        $redirect = null,
-        bool $full = true
-    ): void {
-        $this->assign([
-            'msg'           => $msg,
-            'redirect_btns' => $redirect_btns,
-        ]);
-
-        if (isset($redirect))
-        {
-            $this->tpl_obj->gotoside($redirect[0], $redirect[1]);
-        }
-
-        $this->display('error.default.tpl');
-    }
-
-    protected function assign(
-        array $array,
-        bool $nocache = true
-    ): void {
-        $this->tpl_obj->assign_vars($array, $nocache);
-    }
-
-    protected function display(string $file): void
-    {
-        global $LNG;
-
-        if ($this->getWindow() !== 'ajax')
-        {
-            $this->AssignPageData();
-        }
-
-        $this->assign([
-            'lang'      => $LNG->getLanguage(),
-            'bodyclass' => $this->getWindow(),
-        ]);
-
-        $this->assign([
-            'LNG' => $LNG,
-        ], false);
-
-        $this->tpl_obj->display('extends:layout.'.$this->getWindow().'.tpl|'.$file);
+        HTTP::redirectTo('index.php'.$query);
         exit;
     }
 
-    protected function sendJSON($data): void
+    /** a field of the form as it was typed */
+    protected function post(string $name, string $default = ''): string
     {
-        echo json_encode($data);
-        exit;
+        return isset($_POST[$name]) && is_string($_POST[$name]) ? trim($_POST[$name]) : $default;
     }
 
-    protected function redirectTo(string $url): void
+    /** access data of includes/config.php, null when there is none */
+    protected function config(): ?array
     {
-        HTTP::redirectTo($url);
-        exit;
+        $database = [];
+        if (is_file(self::CONFIG) && filesize(self::CONFIG) > 0)
+        {
+            require self::CONFIG;
+        }
+
+        return empty($database['databasename']) ? null : $database;
+    }
+
+    protected function connect(array $database): PDO
+    {
+        return new PDO('mysql:host='.$database['host'].';port='.(int) $database['port'].';dbname='.$database['databasename'].';charset=utf8mb4', $database['user'], $database['userpw'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 8,
+        ]);
+    }
+
+    /** tables of the database that start with the prefix */
+    protected function tables(PDO $pdo, string $prefix): array
+    {
+        return array_values(array_filter($pdo->query('SHOW TABLES;')->fetchAll(PDO::FETCH_COLUMN), static fn (string $t): bool => str_starts_with($t, $prefix)));
+    }
+
+    /** new = nothing there yet, tables = the administrator is missing, ready = installed */
+    protected function state(): string
+    {
+        $database = $this->config();
+        if ($database === null)
+        {
+            return 'new';
+        }
+        try
+        {
+            $pdo = $this->connect($database);
+            if (!in_array($database['tableprefix'].'users', $this->tables($pdo, $database['tableprefix']), true))
+            {
+                return 'new';
+            }
+
+            return (int) $pdo->query('SELECT COUNT(*) FROM `'.$database['tableprefix'].'users`;')->fetchColumn() > 0 ? 'ready' : 'tables';
+        }
+        catch (PDOException)
+        {
+            return 'new';
+        }
     }
 }

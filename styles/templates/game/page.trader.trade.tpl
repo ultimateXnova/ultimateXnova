@@ -1,51 +1,28 @@
 {block name="title" prepend}{$LNG.lm_trader}{/block}
 {block name="content"}
-<form id="trader" action="" method="post">
+<form id="trader" action="" method="post" class="ng-aa">
 	<input type="hidden" name="mode" value="send">
 	<input type="hidden" name="resource" value="{$tradeResourceID}">
-	<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="4">{$LNG.tr_sell} {$LNG.tech.$tradeResourceID}</th>
-	</tr>
-	<tr>
-		<td>{$LNG.tr_resource}</td>
-		<td colspan="2">{$LNG.tr_amount}</td>
-		<td>{$LNG.tr_quota_exchange}</td>
-	</tr>
-	<tr>
-		<td>{$LNG.tech.$tradeResourceID}</td>
-		<td class="text-center">
-			<input class="form-control fs-12 bg-dark text-white p-0 m-0 border border-secondary text-center" readonly id="ress" value="0"></input>
-		</td>
-		<td></td>
-		<td class="text-center">1</td>
-	</tr>
-	{foreach $tradeResources as $tradeResource}
-	<tr>
-		<td>
-			<label class="text-center" for="resource{$tradeResource}">{$LNG.tech[$tradeResource]}</label>
-		</td>
-		<td class="text-center">
-			<input name="trade[{$tradeResource}]" id="resource{$tradeResource}" class="form-control fs-12 bg-dark text-white p-0 m-0 border border-secondary trade_input text-center" type="text" value="0" size="30" data-resource="{$tradeResource}">
-		</td>
-		<td style="width:100px;" class="text-center align-middle">
-			<span id="resource{$tradeResource}Shortly"></span>
-		</td>
-		<td class="text-center">{$charge[$tradeResource]}</td>
-	</tr>
-	{/foreach}
-	<tr>
-		<td class="text-center" colspan="4">
-			<input class="btn btn-primary fs-12 py-0 text-white fw-bold" type="submit" value="{$LNG.tr_exchange}">
-		</td>
-	</tr>
-	</table>
+	<header class="ng-aa-head">
+		<a class="ng-aa-back" href="game.php?page=trader"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>{$LNG.lm_trader}</span></a>
+		<h1><img src="{$dpath}{$tradeResourceID|ngimg}" alt="" width="28" height="28">{$LNG.tr_sell} {$LNG.tech.$tradeResourceID}</h1>
+	</header>
+	<section class="ng-ally-card">
+		<div class="ng-fl-res">
+			{foreach $tradeResources as $tradeResource}
+			<label class="ng-fl-resrow" for="resource{$tradeResource}">
+				<img src="{$dpath}{$tradeResource|ngimg}" alt="" width="32" height="32">
+				<span><b>{$LNG.tech[$tradeResource]}</b><small class="ng-aa-muted">{$LNG.tr_quota_exchange} {$charge[$tradeResource]} : 1</small></span>
+				<input name="trade[{$tradeResource}]" id="resource{$tradeResource}" class="trade_input" type="text" inputmode="numeric" value="0" data-resource="{$tradeResource}">
+				<em id="resource{$tradeResource}Shortly" class="ng-aa-muted"></em>
+			</label>
+			{/foreach}
+		</div>
+		<div class="ng-fl-kpis" style="margin-top:12px">
+			<div><span>{$LNG.tr_amount} {$LNG.tech.$tradeResourceID}</span><b><input readonly id="ress" value="0" class="ng-tr-cost" aria-label="{$LNG.tr_amount}"></b></div>
+		</div>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{$LNG.tr_exchange}</button></div>
+	</section>
 </form>
-
-{block name="script" append}
-<script type="text/javascript">
-var charge = {$charge|json};
-</script>
-{/block}
-
+<script>var charge = {$charge|json nofilter};</script>
 {/block}

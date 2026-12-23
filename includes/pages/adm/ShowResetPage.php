@@ -1,24 +1,24 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
- *
- * For the full copyright and license information, please view the LICENSE
- *
- * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/ultimateXnova/ultimateXnova
+ *  ultimateXnova
+ *  Resets parts of a universe. Every option stands on its own.
  */
+
+require_once 'includes/classes/PlayerAdmin.php';
 
 class ShowResetPage extends AbstractAdminPage
 {
+    /** group => options => text */
+    private const OPTIONS = [
+        're_player_and_planets' => ['players' => 're_reset_player', 'planets' => 're_reset_planets', 'moons' => 're_reset_moons'],
+        're_defenses_and_ships' => ['ships' => 're_ships', 'defenses' => 're_defenses', 'shipyard' => 're_reset_hangar', 'fleets' => 're_reset_fleets'],
+        're_buldings'           => ['buildings' => 're_buildings_pl', 'moonbuildings' => 're_buildings_lu', 'queue' => 're_reset_buldings'],
+        're_inve_ofis'          => ['tech' => 're_investigations', 'officers' => 're_ofici', 'techqueue' => 're_reset_invest'],
+        're_resources'          => ['resources' => 're_resources_met_cry', 'darkmatter' => 're_resources_dark'],
+        're_general'            => ['alliances' => 're_reset_allys', 'friends' => 're_reset_buddies', 'messages' => 're_reset_messages', 'notes' => 're_reset_notes', 'battles' => 're_reset_rw', 'bans' => 're_reset_banned'],
+    ];
+
     public function __construct()
     {
         parent::__construct();
@@ -27,421 +27,126 @@ class ShowResetPage extends AbstractAdminPage
     public function show(): void
     {
         global $LNG;
-
-        $this->assign([
-            'button_submit'                  => $LNG['button_submit'],
-            're_reset_universe_confirmation' => $LNG['re_reset_universe_confirmation'],
-            're_reset_all'                   => $LNG['re_reset_all'],
-            're_defenses_and_ships'          => $LNG['re_defenses_and_ships'],
-            're_reset_buldings'              => $LNG['re_reset_buldings'],
-            're_buildings_lu'                => $LNG['re_buildings_lu'],
-            're_buildings_pl'                => $LNG['re_buildings_pl'],
-            're_buldings'                    => $LNG['re_buldings'],
-            're_reset_hangar'                => $LNG['re_reset_hangar'],
-            're_ships'                       => $LNG['re_ships'],
-            're_defenses'                    => $LNG['re_defenses'],
-            're_resources_met_cry'           => $LNG['re_resources_met_cry'],
-            're_resources_dark'              => $LNG['re_resources_dark'],
-            're_resources'                   => $LNG['re_resources'],
-            're_reset_invest'                => $LNG['re_reset_invest'],
-            're_investigations'              => $LNG['re_investigations'],
-            're_ofici'                       => $LNG['re_ofici'],
-            're_inve_ofis'                   => $LNG['re_inve_ofis'],
-            're_reset_statpoints'            => $LNG['re_reset_statpoints'],
-            're_reset_messages'              => $LNG['re_reset_messages'],
-            're_reset_banned'                => $LNG['re_reset_banned'],
-            're_reset_errors'                => $LNG['re_reset_errors'],
-            're_reset_fleets'                => $LNG['re_reset_fleets'],
-            're_reset_allys'                 => $LNG['re_reset_allys'],
-            're_reset_buddies'               => $LNG['re_reset_buddies'],
-            're_reset_rw'                    => $LNG['re_reset_rw'],
-            're_reset_notes'                 => $LNG['re_reset_notes'],
-            're_reset_moons'                 => $LNG['re_reset_moons'],
-            're_reset_planets'               => $LNG['re_reset_planets'],
-            're_reset_player'                => $LNG['re_reset_player'],
-            're_player_and_planets'          => $LNG['re_player_and_planets'],
-            're_general'                     => $LNG['re_general'],
-        ]);
-
+        $groups = [];
+        foreach (self::OPTIONS as $title => $options)
+        {
+            $groups[] = ['label' => $LNG[$title], 'options' => array_map(static fn (string $key): string => trim(preg_replace('/^Reset\s+/i', '', $LNG[$key])), $options)];
+        }
+        $this->assign(['groups' => $groups, 'uni' => Universe::getName(Universe::getEmulated())]);
         $this->display('page.reset.default.tpl');
     }
 
     public function send(): void
     {
-        global $RESLIST, $RESOURCE, $LNG;
-
-        $config = Config::get(Universe::getEmulated());
-
-        foreach ($RESLIST['build'] as $c_id)
+        global $LNG, $RESLIST, $RESOURCE;
+        self::requirePost();
+        $uni = Universe::getEmulated();
+        $url = 'admin.php?page=reset';
+        $chosen = array_filter(is_array($_POST['do'] ?? null) ? $_POST['do'] : [], 'is_string');
+        $do = static fn (string $name): bool => in_array($name, $chosen, true);
+        if ($chosen === [])
         {
-            $dbcol['build'][$c_id] = "`".$RESOURCE[$c_id]."` = '0'";
+            $this->done($LNG['pa_no_change'], $url, false);
         }
-
-        foreach ($RESLIST['tech'] as $c_id)
+        if (self::post('confirm') !== html_entity_decode(Universe::getName($uni), ENT_QUOTES, 'UTF-8'))
         {
-            $dbcol['tech'][$c_id] = "`".$RESOURCE[$c_id]."` = '0'";
+            $this->done($LNG['pa_err_confirm'], $url, false);
         }
-
-        foreach ($RESLIST['fleet'] as $c_id)
+        // a fleet on its way to a planet that is gone would never arrive
+        if (($do('planets') || $do('moons')) && !$do('fleets'))
         {
-            $dbcol['fleet'][$c_id] = "`".$RESOURCE[$c_id]."` = '0'";
+            $this->done($LNG['pa_err_reset_fleets'], $url, false);
         }
-
-        foreach ($RESLIST['defense'] as $c_id)
-        {
-            $dbcol['defense'][$c_id] = "`".$RESOURCE[$c_id]."` = '0'";
-        }
-
-        foreach ($RESLIST['officers'] as $c_id)
-        {
-            $dbcol['officers'][$c_id] = "`".$RESOURCE[$c_id]."` = '0'";
-        }
-
-        foreach ($RESLIST['resstype'][1] as $c_id)
-        {
-            if (isset($config->{$RESOURCE[$c_id].'_start'}))
-            {
-                $dbcol['resource_planet_start'][$c_id] = "`".$RESOURCE[$c_id]."` = ".$config->{$RESOURCE[$c_id].'_start'};
-            }
-        }
-
-        foreach ($RESLIST['resstype'][3] as $c_id)
-        {
-            if (isset($config->{$RESOURCE[$c_id].'_start'}))
-            {
-                $dbcol['resource_user_start'][$c_id] = "`".$RESOURCE[$c_id]."` = ".$config->{$RESOURCE[$c_id].'_start'};
-            }
-        }
-
-        // Players and Planets
-
+        @set_time_limit(600);
         $db = Database::get();
+        $config = Config::get($uni);
+        $p = [':uni' => $uni];
+        $zero = static fn (array $ids): string => implode(', ', array_map(static fn ($id): string => '`'.$RESOURCE[$id].'` = 0', $ids));
 
-        $delete_players = (HTTP::_GP('players', 'off') == 'on') ? true : false;
-        // delete players and their planets, keep admins.
-        if ($delete_players)
+        if ($do('fleets'))
         {
-            $sql = "DELETE FROM %%USERS%% WHERE authlevel = 0 AND universe = :universe;";
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
-            // delete planets of players.
-            $sql = "DELETE FROM %%PLANETS%% 
-                    WHERE universe = :universe 
-                    AND id NOT IN (
-                        SELECT id_planet FROM %%USERS%% WHERE universe = :universe AND authlevel != 0
-                    );";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->delete('DELETE FROM %%FLEETS_EVENT%% WHERE fleetID IN (SELECT fleet_id FROM %%FLEETS%% WHERE fleet_universe = :uni);', $p);
+            $db->delete('DELETE FROM %%FLEETS%% WHERE fleet_universe = :uni;', $p);
         }
-
-        $delete_planets = (HTTP::_GP('planets', 'off') == 'on') ? true : false;
-        // delete planets, not
-        if ($delete_planets)
+        if ($do('players'))
         {
-            $sql = "DELETE FROM %%PLANETS%% 
-                    WHERE universe = :universe 
-                    AND id NOT IN (
-                        SELECT id_planet FROM %%USERS%% WHERE universe = :universe
-                    )";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
-            $sql = "UPDATE %%PLANETS%% SET id_moon = '0' WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
+            // bots stay: they are managed on their own page
+            foreach ($db->select('SELECT * FROM %%USERS%% WHERE universe = :uni AND authlevel = 0 AND is_bot = 0;', $p) as $player)
+            {
+                PlayerAdmin::delete($player);
+            }
         }
-
-        $delete_moons = (HTTP::_GP('moons', 'off') == 'on') ? true : false;
-        // delete moons
-        if ($delete_moons)
+        if ($do('planets'))
         {
-            $sql = "DELETE FROM %%PLANETS%% 
-            WHERE planet_type = 3 
-            AND universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
-            $sql = "UPDATE %%PLANETS%% 
-            SET id_moon = 0 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->delete("DELETE m FROM %%PLANETS%% m INNER JOIN %%PLANETS%% p ON p.id_moon = m.id AND p.planet_type = '1' LEFT JOIN %%USERS%% u ON u.id_planet = p.id WHERE p.universe = :uni AND u.id IS NULL;", $p);
+            $db->delete("DELETE p FROM %%PLANETS%% p LEFT JOIN %%USERS%% u ON u.id_planet = p.id WHERE p.universe = :uni AND p.planet_type = '1' AND u.id IS NULL;", $p);
         }
-
-        $delete_defenses = (HTTP::_GP('defenses', 'off') == 'on') ? true : false;
-        // delete shipyard & defenses
-        if ($delete_defenses)
+        if ($do('moons'))
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET " . implode(", ", $dbcol['defense']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->delete("DELETE FROM %%PLANETS%% WHERE universe = :uni AND planet_type = '3';", $p);
+            $db->update('UPDATE %%PLANETS%% SET id_moon = 0 WHERE universe = :uni;', $p);
         }
-
-        $delete_ships = (HTTP::_GP('ships', 'off') == 'on') ? true : false;
-        // delete ships
-        if ($delete_ships)
+        foreach (['ships' => $RESLIST['fleet'], 'defenses' => array_merge($RESLIST['defense'], $RESLIST['missile'])] as $name => $ids)
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET " . implode(", ", $dbcol['fleet']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            if ($do($name))
+            {
+                $db->update('UPDATE %%PLANETS%% SET '.$zero($ids).' WHERE universe = :uni;', $p);
+            }
         }
-
-        $delete_hd = (HTTP::_GP('h_d', 'off') == 'on') ? true : false;
-        if ($delete_hd)
+        if ($do('shipyard'))
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET b_shipyard = :b_shipyard, b_shipyard_id = :b_shipyard_id 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':b_shipyard'    => 0,
-                ':b_shipyard_id' => '',
-                ':universe'      => Universe::getEmulated(),
-            ]);
+            $db->update("UPDATE %%PLANETS%% SET b_shipyard = 0, b_shipyard_id = '' WHERE universe = :uni;", $p);
         }
-
-        $delete_edif_p = (HTTP::_GP('edif_p', 'off') == 'on') ? true : false;
-        // fix terra bugs.
-        if ($delete_edif_p)
+        foreach (['buildings' => '1', 'moonbuildings' => '3'] as $name => $type)
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET " . implode(", ", $dbcol['build']) . ", 
-            field_current = :field_current
-            WHERE planet_type = :planet_type 
-            AND universe = :universe";
-
-            $db->update($sql, [
-                ':field_current' => 0,
-                ':planet_type'   => 1,
-                ':universe'      => Universe::getEmulated(),
-            ]);
+            if ($do($name))
+            {
+                $db->update('UPDATE %%PLANETS%% SET '.$zero($RESLIST['build']).', field_current = 0 WHERE universe = :uni AND planet_type = :type;', $p + [':type' => $type]);
+            }
         }
-
-        $delete_edif_l = (HTTP::_GP('edif_l', 'off') == 'on') ? true : false;
-        if ($delete_edif_l)
+        if ($do('queue'))
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET " . implode(", ", $dbcol['build']) . ", 
-            field_current = :field_current WHERE planet_type = :planet_type 
-            AND universe = :universe";
-
-            $db->update($sql, [
-                ':field_current' => 0,
-                ':planet_type'   => 3,
-                ':universe'      => Universe::getEmulated(),
-            ]);
+            $db->update("UPDATE %%PLANETS%% SET b_building = 0, b_building_id = '' WHERE universe = :uni;", $p);
         }
-
-        $delete_edif = (HTTP::_GP('edif', 'off') == 'on') ? true : false;
-        if ($delete_edif)
+        foreach (['tech', 'officers'] as $name)
         {
-            $sql = "UPDATE %%PLANETS%% SET b_building = :b_building, b_building_id = :b_building_id 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':b_building'    => 0,
-                ':b_building_id' => '',
-                ':universe'      => Universe::getEmulated(),
-            ]);
+            if ($do($name))
+            {
+                $db->update('UPDATE %%USERS%% SET '.$zero($RESLIST[$name]).' WHERE universe = :uni;', $p);
+            }
         }
-
-        $delete_inves = (HTTP::_GP('inves', 'off') == 'on') ? true : false;
-        // research & officers
-        if ($delete_inves)
+        if ($do('techqueue'))
         {
-            $sql = "UPDATE %%USERS%% 
-            SET " . implode(", ", $dbcol['tech']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->update("UPDATE %%USERS%% SET b_tech_planet = 0, b_tech = 0, b_tech_id = 0, b_tech_queue = '' WHERE universe = :uni;", $p);
         }
-
-        $delete_ofis = (HTTP::_GP('ofis', 'off') == 'on') ? true : false;
-        if ($delete_ofis)
+        if ($do('resources'))
         {
-            $sql = "UPDATE %%USERS%% 
-            SET " . implode(", ", $dbcol['officers']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->update('UPDATE %%PLANETS%% SET metal = :m, crystal = :c, deuterium = :d WHERE universe = :uni;', $p + [':m' => (int) $config->metal_start, ':c' => (int) $config->crystal_start, ':d' => (int) $config->deuterium_start]);
         }
-
-        $delete_inves_c = (HTTP::_GP('inves_c', 'off') == 'on') ? true : false;
-        if ($delete_inves_c)
+        if ($do('darkmatter'))
         {
-            $sql = "UPDATE %%USERS%% 
-            SET b_tech_planet = :b_tech_planet,
-            b_tech = :b_tech,
-            b_tech_id = :b_tech_id,
-            b_tech_queue = :b_tech_queue
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':b_tech_planet' => 0,
-                ':b_tech'        => 0,
-                ':b_tech_id'     => 0,
-                ':b_tech_queue'  => '',
-                ':universe'      => Universe::getEmulated(),
-            ]);
+            $db->update('UPDATE %%USERS%% SET darkmatter = :d WHERE universe = :uni;', $p + [':d' => (int) $config->darkmatter_start]);
         }
-
-        $delete_dark = (HTTP::_GP('dark', 'off') == 'on') ? true : false;
-        // Resources
-        if ($delete_dark)
+        if ($do('alliances'))
         {
-            $sql = "UPDATE %%USERS%% 
-            SET " . implode(", ", $dbcol['resource_user_start']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->delete('DELETE FROM %%ALLIANCE%% WHERE ally_universe = :uni;', $p);
+            $db->update('UPDATE %%USERS%% SET ally_id = 0, ally_register_time = 0, ally_rank_id = 0 WHERE universe = :uni;', $p);
         }
-
-        $delete_resources = (HTTP::_GP('resources', 'off') == 'on') ? true : false;
-        if ($delete_resources)
+        if ($do('bans'))
         {
-            $sql = "UPDATE %%PLANETS%% 
-            SET " . implode(", ", $dbcol['resource_planet_start']) . " 
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            $db->delete('DELETE FROM %%BANNED%% WHERE universe = :uni;', $p);
+            $db->update("UPDATE %%USERS%% SET bana = '0', banaday = 0 WHERE universe = :uni;", $p);
         }
-
-        $delete_notes = (HTTP::_GP('notes', 'off') == 'on') ? true : false;
-        // notes
-        if ($delete_notes)
+        foreach (['friends' => '%%BUDDY%% WHERE universe', 'messages' => '%%MESSAGES%% WHERE message_universe', 'notes' => '%%NOTES%% WHERE universe', 'battles' => '%%TOPKB%% WHERE universe'] as $name => $table)
         {
-            $sql = "DELETE FROM %%NOTES%% WHERE universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
+            if ($do($name))
+            {
+                $db->delete('DELETE FROM '.$table.' = :uni;', $p);
+            }
         }
-
-        $delete_rw = (HTTP::_GP('rw', 'off') == 'on') ? true : false;
-        if ($delete_rw)
-        {
-            $sql = "DELETE FROM %%TOPKB%% WHERE universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_friends = (HTTP::_GP('rw', 'off') == 'on') ? true : false;
-        if ($delete_friends)
-        {
-            $sql = "DELETE FROM %%BUDDY%% WHERE universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_alliances = (HTTP::_GP('alliances', 'off') == 'on') ? true : false;
-        if ($delete_alliances)
-        {
-            $sql = "DELETE FROM %%ALLIANCE%% 
-            WHERE ally_universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
-            $sql = "UPDATE %%USERS%% 
-            SET ally_id = :ally_id,
-            ally_register_time = :ally_register_time,
-            ally_rank_id = :ally_rank_id
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':ally_id'            => 0,
-                ':ally_register_time' => 0,
-                ':ally_rank_id'       => 0,
-                ':universe'           => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_fleets = (HTTP::_GP('fleets', 'off') == 'on') ? true : false;
-        if ($delete_fleets)
-        {
-            $sql = "DELETE FROM %%FLEETS%% 
-            WHERE fleet_universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_banneds = (HTTP::_GP('banneds', 'off') == 'on') ? true : false;
-        if ($delete_banneds)
-        {
-            $sql = "DELETE FROM %%BANNED%% 
-            WHERE universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
-            $sql = "UPDATE %%USERS%% 
-            SET bana = :bana, 
-            banaday = :banaday
-            WHERE universe = :universe";
-
-            $db->update($sql, [
-                ':bana'     => 0,
-                ':banaday'  => 0,
-                ':universe' => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_messages = (HTTP::_GP('messages', 'off') == 'on') ? true : false;
-        if ($delete_messages)
-        {
-            $sql = "DELETE FROM %%MESSAGES%% 
-            WHERE message_universe = :universe";
-
-            $db->delete($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-        }
-
-        $delete_statpoints = (HTTP::_GP('statpoints', 'off') == 'on') ? true : false;
-        if ($delete_statpoints)
-        {
-            // TODO : fix
-            // if stat points is removed user should also be removed.
-        }
-
-        $this->printMessage($LNG['re_reset_excess']);
+        $texts = array_merge(...array_values(self::OPTIONS));
+        PlayerAdmin::log(3, 7, [], [$LNG['pa_nav_reset'] => implode(', ', array_map(static fn (string $n): string => $LNG[$texts[$n]], array_values(array_intersect($chosen, array_keys($texts)))))]);
+        ClearCache();
+        $this->done($LNG['pa_reset_done'], $url);
     }
-
 }

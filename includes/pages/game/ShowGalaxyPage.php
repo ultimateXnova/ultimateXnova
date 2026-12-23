@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -109,8 +109,63 @@ class ShowGalaxyPage extends AbstractGamePage
             $result = [];
         }
 
+        // moving the current planet to a free slot, offered on the card of an empty position
+        $relocate = null;
+        if (isModuleAvailable(MODULE_RELOCATE))
+        {
+            $block = '';
+            if ($PLANET['planet_type'] == 3) { $block = $LNG['rl_error_type_2']; }
+            elseif (inVacationMode($USER)) { $block = $LNG['cannot_use_in_vac']; }
+            elseif ($PLANET['b_building'] != 0) { $block = $LNG['rl_error_type_5']; }
+            elseif ($USER['b_tech'] != 0 && $USER['b_tech_planet'] == $PLANET['id']) { $block = $LNG['rl_error_type_6']; }
+            elseif (!empty(unserialize($PLANET['b_shipyard_id'] ?? ''))) { $block = $LNG['rl_error_type_9']; }
+            elseif (TIMESTAMP - (int) $PLANET['last_relocate'] < $config->relocate_next_time * 3600) { $block = sprintf($LNG['rl_error_type_8'], $config->relocate_next_time); }
+            elseif ($USER['darkmatter'] < $config->relocate_price) { $block = $LNG['rl_error_type_11']; }
+            $relocate = [
+                'name'  => $PLANET['name'],
+                'price' => pretty_number($config->relocate_price),
+                'dm'    => pretty_number($USER['darkmatter']),
+                'ok'    => $USER['darkmatter'] >= $config->relocate_price,
+                'block' => $block,
+            ];
+        }
+
+        // auto expedition into the deep space of this system, offered on the planet card
+        $expedition = null;
+        if (isModuleAvailable(MODULE_AUTOEXPEDITION))
+        {
+            global $RESLIST, $RESOURCE;
+            $active = FleetFunctions::GetCurrentFleets($USER['id'], 15, true);
+            $max = FleetFunctions::getExpeditionLimit($USER);
+            $room = FleetFunctions::GetMaxFleetSlots($USER) - FleetFunctions::GetCurrentFleets($USER['id']);
+            $ships = 0;
+            foreach ($RESLIST['fleet'] as $element_id)
+            {
+                if ($element_id != 212 && $element_id != 221) { $ships += (int) $PLANET[$RESOURCE[$element_id]]; }
+            }
+            $block = '';
+            if (inVacationMode($USER)) { $block = $LNG['ae_error_2']; }
+            elseif ($active >= $max || $room <= 0) { $block = $LNG['ae_error_1']; }
+            elseif ($ships == 0) { $block = $LNG['ae_error_4']; }
+            $stay = [];
+            for ($i = 1; $i <= max(1, (int) $USER[$RESOURCE[124]]); $i++)
+            {
+                $stay[] = ['v' => $i, 'h' => round($i / $config->expedition_speed, 2)];
+            }
+            $expedition = [
+                'slots'   => $active . ' / ' . $max,
+                'fleets'  => min($room, max(0, $max - $active)),
+                'ships'   => pretty_number($ships),
+                'stay'    => $stay,
+                'block'   => $block,
+                'captcha' => (bool) $config->google_recaptcha_active,
+            ];
+        }
+
         $this->tpl_obj->loadscript('galaxy.js');
         $this->assign([
+            'ngRelocate'            => $relocate,
+            'ngExpedition'          => $expedition,
             'galaxy_rows'           => $result,
             'planet_count'          => sprintf($LNG['gl_populed_planets'], count($result)),
             'action'                => $action,

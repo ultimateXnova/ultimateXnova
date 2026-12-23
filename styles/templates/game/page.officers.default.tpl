@@ -1,104 +1,56 @@
 {block name="title" prepend}{$LNG.lm_officers}{/block}
 {block name="content"}
 {if !empty($darkmatter_list)}
-	<table class="table table-sm table-gow fs-12">
-	<tr>
-		<th colspan="2">{$of_dm_trade}</th>
-	</tr>
+<section class="ng-panel">
+	<h2 class="ng-panel-title"><img class="ng-panel-ico" src="{$dpath}img/res/darkmatter.webp" alt="">{$of_dm_trade}</h2>
+	<div class="ng-offer-grid">
 	{foreach $darkmatter_list as $ID => $Element}
-	<tr>
-		<td rowspan="2" style="width:120px;">
-			<a href="#" onclick="return Dialog.info({$ID});">
-				<img src="{$dpath}gebaeude/{$ID}.gif" alt="{$LNG.tech.{$ID}}" width="120" height="120">
-			</a>
-		</td>
-		<th>
-			<a href="#" onclick="return Dialog.info({$ID});">{$LNG.tech.{$ID}}</a>
-		</th>
-	</tr>
-	<tr>
-		<td>
-			<table>
-				<tbody>
-					<tr>
-						<td class="transparent left" style="width:90%;padding:10px;">
-							<p>{$LNG.shortDescription.{$ID}}</p>
-							{foreach $Element.element_bonus as $BonusName => $Bonus}{if $Bonus@iteration % 3 === 1}<p>{/if}{if $Bonus[0] < 0}-{else}+{/if}{if $Bonus[1] == 0}{abs($Bonus[0] * 100)}%{else}{$Bonus[0]}{/if} {$LNG.bonus.$BonusName}{if $Bonus@iteration % 3 === 0 || $Bonus@last}</p>{else}&nbsp;{/if}{/foreach}
-                            <p>{foreach $Element.cost_resources as $RessID => $RessAmount}<a href='#' onclick='return Dialog.info({$RessID})' class='tooltip' data-tooltip-content="<table><tr><th>{$LNG.tech.{$RessID}}</th></tr><tr><table class='hoverinfo'><tr><td><img src='{$dpath}gebaeude/{$RessID}.{if $RessID >=600 && $RessID <= 699}jpg{else}gif{/if}'></td><td>{$LNG.shortDescription.$RessID}</td></tr></table></tr></table>">{$LNG.tech.{$RessID}}</a>: <b><span style="color:{if $Element.cost_overflow[$RessID] == 0}lime{else}red{/if}">{$RessAmount|number}</span></b>{/foreach} | {$LNG.in_dest_durati}: <span style="color:lime">{$Element.time|time}</span></p>
-						</td>
-						<td class="transparent" style="vertical-align:middle;width:100px">
-						{if $Element.time_left > 0}
-							{$LNG.of_still}<br>
-							<span id="time_{$ID}">-</span>
-							{$LNG.of_active}
-							{if $Element.buyable}
-							<form action="game.php?page=officers" method="post" class="build_form">
-								<input type="hidden" name="id" value="{$ID}">
-								<button type="submit" class="build_submit">{$LNG.of_recruit}</button>
-							</form>
-							{/if}
-						{elseif $Element.buyable}
-						<form action="game.php?page=officers" method="post" class="build_form">
-							<input type="hidden" name="id" value="{$ID}">
-							<button type="submit" class="build_submit">{$LNG.of_recruit}</button>
-						</form>
-						{else}
-						<span style="color:#FF0000">{$LNG.of_recruit}</span>
-						{/if}
-						</td>
-					</tr>
-				</tbody>
-			</table>
-		</td>
-	</tr>
+		<article class="ng-offer{if $Element.time_left > 0} is-active{/if}">
+			<a class="ng-offer-img" href="#" onclick="return Dialog.info({$ID});"><img src="{$dpath}{$ID|ngimg}" alt="{$LNG.tech.{$ID}}"></a>
+			<div class="ng-offer-body">
+				<a class="ng-offer-name" href="#" onclick="return Dialog.info({$ID});">{$LNG.tech.{$ID}}</a>
+				<ul class="ng-offer-bonus">{foreach $Element.element_bonus as $BonusName => $Bonus}<li>{if $Bonus[0] < 0}-{else}+{/if}{if $Bonus[1] == 0}{abs($Bonus[0] * 100)}%{else}{$Bonus[0]}{/if} {$LNG.bonus.$BonusName}</li>{/foreach}</ul>
+				<div class="ng-offer-meta">
+					{foreach $Element.cost_resources as $RessID => $RessAmount}<span class="ng-cost{if $Element.cost_overflow[$RessID] != 0} is-short{/if}"><img src="{$dpath}img/res/darkmatter.webp" alt="">{$RessAmount|number}</span>{/foreach}
+					<span class="ng-dur"><i class="bi bi-hourglass-split" aria-hidden="true"></i>{$Element.time|time}</span>
+				</div>
+			</div>
+			<div class="ng-offer-act">
+				{if $Element.time_left > 0}<span class="ng-offer-left"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span id="time_{$ID}">-</span></span>{/if}
+				{if $Element.buyable}
+				<form action="game.php?page=officers" method="post" class="build_form"><input type="hidden" name="id" value="{$ID}"><button type="submit" class="ng-btn ng-btn-primary build_submit">{$LNG.of_recruit}</button></form>
+				{else}<button type="button" class="ng-btn" disabled>{$LNG.of_recruit}</button>{/if}
+			</div>
+		</article>
 	{/foreach}
-</table>
+	</div>
+</section>
 {/if}
 {if $officer_list}
-<table class="table table-sm table-gow fs-12 my-2">
-	<tr>
-		<th colspan="2">{$LNG.of_offi}</th>
-	</tr>
+<section class="ng-panel">
+	<h2 class="ng-panel-title"><i class="bi bi-person-badge" aria-hidden="true"></i>{$LNG.of_offi}</h2>
+	<div class="ng-offer-grid">
 	{foreach $officer_list as $ID => $Element}
-	<tr>
-		<td rowspan="2" style="width:120px;">
-			<a href="#" onclick="return Dialog.info({$ID})">
-				<img src="{$dpath}gebaeude/{$ID}.jpg" alt="{$LNG.tech.{$ID}}" width="120" height="120">
-			</a>
-		</td>
-		<th>
-			<a href="#" onclick="return Dialog.info({$ID})">{$LNG.tech.{$ID}}</a> ({$LNG.of_lvl} {$Element.level}/{$Element.max_level})
-		</th>
-	</tr>
-	<tr>
-		<td>
-			<table>
-				<tbody>
-					<tr>
-						<td class="transparent left" style="width:90%;padding:0px 10px 10px 10px;">
-							<p>{$LNG.shortDescription.{$ID}}</p>
-							<p>{foreach $Element.element_bonus as $BonusName => $Bonus}{if $Bonus[0] < 0}-{else}+{/if}{if $Bonus[1] == 0}{abs($Bonus[0] * 100)}%{else}{floatval($Bonus[0])}{/if} {$LNG.bonus.$BonusName}<br>{/foreach}</p>
-                            <p>{foreach $Element.cost_resources as $RessID => $RessAmount}<a href='#' onclick='return Dialog.info({$RessID})' class='tooltip' data-tooltip-content="<table><tr><th>{$LNG.tech.{$RessID}}</th></tr><tr><table class='hoverinfo'><tr><td><img src='{$dpath}gebaeude/{$RessID}.{if $RessID >=600 && $RessID <= 699}jpg{else}gif{/if}'></td><td>{$LNG.shortDescription.$RessID}</td></tr></table></tr></table>">{$LNG.tech.{$RessID}}</a>: <b><span style="color:{if $Element.cost_overflow[$RessID] == 0}lime{else}red{/if}">{$RessAmount|number}</span></b>{/foreach}</p>
-						</td>
-						<td class="transparent" style="vertical-align:middle;width:100px">
-						{if $Element.max_level <= $Element.level}
-							<span style="color:red">{$LNG.bd_maxlevel}</span>
-						{elseif $Element.buyable}
-							<form action="game.php?page=officers" method="post" class="build_form">
-								<input type="hidden" name="id" value="{$ID}">
-								<button type="submit" class="build_submit">{$LNG.of_recruit}</button>
-							</form>
-						{else}
-							<span style="color:red">{$LNG.of_recruit}</span>
-						{/if}
-						</td>
-					</tr>
-				</tbody>
-			</table>
-		</td>
-	</tr>
+		<article class="ng-offer{if $Element.level > 0} is-active{/if}">
+			<a class="ng-offer-img" href="#" onclick="return Dialog.info({$ID})"><img src="{$dpath}{$ID|ngimg}" alt="{$LNG.tech.{$ID}}"></a>
+			<div class="ng-offer-body">
+				<a class="ng-offer-name" href="#" onclick="return Dialog.info({$ID})">{$LNG.tech.{$ID}}</a>
+				<div class="ng-offer-level"><span style="width:{if $Element.max_level > 0}{min(100, $Element.level / $Element.max_level * 100)}{else}0{/if}%"></span><small>{$LNG.of_lvl} {$Element.level}/{$Element.max_level}</small></div>
+				<ul class="ng-offer-bonus">{foreach $Element.element_bonus as $BonusName => $Bonus}<li>{if $Bonus[0] < 0}-{else}+{/if}{if $Bonus[1] == 0}{abs($Bonus[0] * 100)}%{else}{floatval($Bonus[0])}{/if} {$LNG.bonus.$BonusName}</li>{/foreach}</ul>
+				<div class="ng-offer-meta">
+					{foreach $Element.cost_resources as $RessID => $RessAmount}<span class="ng-cost{if $Element.cost_overflow[$RessID] != 0} is-short{/if}"><img src="{$dpath}img/res/darkmatter.webp" alt="">{$RessAmount|number}</span>{/foreach}
+				</div>
+			</div>
+			<div class="ng-offer-act">
+				{if $Element.max_level <= $Element.level}<span class="ng-badge-max">{$LNG.bd_maxlevel}</span>
+				{elseif $Element.buyable}
+				<form action="game.php?page=officers" method="post" class="build_form"><input type="hidden" name="id" value="{$ID}"><button type="submit" class="ng-btn ng-btn-primary build_submit">{$LNG.of_recruit}</button></form>
+				{else}<button type="button" class="ng-btn" disabled>{$LNG.of_recruit}</button>{/if}
+			</div>
+		</article>
 	{/foreach}
-</table>
+	</div>
+</section>
 {/if}
 <script src="scripts/game/officers.js"></script>
 {/block}

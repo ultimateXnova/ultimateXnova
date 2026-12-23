@@ -231,9 +231,12 @@ class ShowAutoExpeditionPage extends AbstractGamePage
 
         }
 
+        $back = HTTP::_GP('from', '') === 'galaxy'
+            ? 'game.php?page=galaxy&galaxy=' . $target_galaxy . '&system=' . $target_system
+            : 'game.php?page=fleetTable';
         $this->printMessage($LNG['ae_success'], [[
             'label' => $LNG['sys_back'],
-            'url'   => 'game.php?page=fleetTable',
+            'url'   => $back,
         ]]);
 
     }

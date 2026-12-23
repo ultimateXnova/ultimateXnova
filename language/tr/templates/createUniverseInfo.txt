@@ -1,6 +1,6 @@
 <div class="left">
 <h2>Coklu Evren hakkinda bilgi</h2>
-<p>2Moons birden fazla evrene saglikli bir sekilde imkan saglar, fakat web sunucunuzu istenilen sekilde ayarlamalisiniz.</p>
+<p>ultimateXnova birden fazla evrene saglikli bir sekilde imkan saglar, fakat web sunucunuzu istenilen sekilde ayarlamalisiniz.</p>
 <p>Admin penelingdeki "Sunucu Bilgileri" kismindan gereksinimler hakkinda bilgi alabilirsiniz. Eger emin degilseniz, host formaniz ile gorusmeniz tavsiye edilir.</p>
 <h3>Apache</h3>
 <p>Eger Apache Server kullaniyorsaniz .htacces dosyasindan 48-51 arasindaki satirlari silmelisiniz.<br>

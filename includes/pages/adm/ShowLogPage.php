@@ -1,27 +1,17 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
- *
- * For the full copyright and license information, please view the LICENSE
- *
- * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/ultimateXnova/ultimateXnova
+ *  ultimateXnova
+ *  Log: everything the staff changed, in one list with filters.
  */
 
-/**
- *
- */
+require_once 'includes/classes/PlayerAdmin.php';
+
 class ShowLogPage extends AbstractAdminPage
 {
+    private const AREAS = [1 => ['pa_l_player', 'bi-person'], 2 => ['pa_l_planet', 'bi-globe'], 6 => ['pa_l_alliance', 'bi-flag'], 3 => ['pa_l_settings', 'bi-sliders'], 4 => ['pa_l_giveaway', 'bi-gift'], 5 => ['pa_l_transport', 'bi-truck']];
+    private const SETTINGS = [0 => 'log_ssettings', 1 => 'log_usettings', 2 => 'log_statsettings', 3 => 'log_chatsettings', 4 => 'log_disclamersettings', 5 => 'log_disclamersettings', 6 => 'pa_nav_rules', 7 => 'pa_nav_reset', 8 => 'mu_cronjob'];
+
     public function __construct()
     {
         parent::__construct();
@@ -29,320 +19,71 @@ class ShowLogPage extends AbstractAdminPage
 
     public function show(): void
     {
-        $this->display("page.log.default.tpl");
-    }
-
-    public function planet(): void
-    {
-        global $LNG, $USER;
-
+        global $LNG;
         $db = Database::get();
-
-        $sql = "SELECT DISTINCT l.id, l.admin, l.target, l.time, l.universe,u_t.username as target_username, p.galaxy as target_galaxy, p.system as target_system,
-		p.planet as target_planet,u_a.username as admin_username FROM %%LOG%% as l
-		 LEFT JOIN %%USERS%% as u_a ON  u_a.id = l.admin
-		 LEFT JOIN %%PLANETS%% as p ON p.id = l.target
-		 LEFT JOIN %%USERS%% as u_t ON u_t.id = p.id_owner WHERE mode = 2
-		 ORDER BY id DESC;";
-
-        $result = $db->select($sql);
-
-        if (!$result)
+        $area = HTTP::_GP('a', 0);
+        $area = isset(self::AREAS[$area]) ? $area : 0;
+        $search = trim((string) (is_string($_GET['q'] ?? null) ? $_GET['q'] : ''));
+        $params = [];
+        $from = ' FROM %%LOG%% l LEFT JOIN %%USERS%% u ON u.id = l.admin LEFT JOIN %%USERS%% t ON l.mode IN (1, 5) AND t.id = l.target
+            LEFT JOIN %%PLANETS%% p ON l.mode = 2 AND p.id = l.target LEFT JOIN %%ALLIANCE%% a ON l.mode = 6 AND a.id = l.target WHERE 1 = 1';
+        if ($search !== '')
         {
-            $this->printMessage($LNG['log_no_data']);
+            $from .= " AND CONCAT_WS(' ', u.username, t.username, p.name, CONCAT(p.galaxy, ':', p.system, ':', p.planet), a.ally_name, a.ally_tag, l.data) LIKE :q";
+            $params[':q'] = '%'.addcslashes($search, '%_\\').'%';
         }
-
-        $log_array = [];
-        foreach ($result as $c_result)
+        $counts = array_column($db->select('SELECT l.mode AS m, COUNT(*) AS c'.$from.' GROUP BY l.mode;', $params), 'c', 'm');
+        $chips = [];
+        foreach (self::AREAS as $id => [$label, $icon])
         {
-            $log_array[] = [
-                'id'         => $c_result['id'],
-                'admin'      => $c_result['admin_username'],
-                'target_uni' => $c_result['universe'],
-                'target'     => '['.$c_result['target_galaxy'].':'.$c_result['target_system'].':'.$c_result['target_planet'].'] -> '.$c_result['target_username'],
-                'time'       => _date($LNG['php_tdformat'], $c_result['time'], $USER['timezone']),
-            ];
-        }
-
-        $this->assign([
-            'LogArray'   => $log_array,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_planet'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
-
-        $this->display("page.log.list.tpl");
-
-    }
-
-    public function player(): void
-    {
-
-        global $LNG, $USER;
-
-        $db = Database::get();
-
-        $sql = "SELECT DISTINCT l.id, l.admin, l.target, l.time, l.universe,u_t.username as target_username,
-		u_a.username as admin_username FROM %%LOG%% as l LEFT JOIN %%USERS%% as u_a ON  u_a.id = l.admin
-		LEFT JOIN %%USERS%% as u_t ON u_t.id = l.target
-		WHERE mode = 1 ORDER BY l.id DESC;";
-
-        $result = $db->select($sql);
-
-        if (!$result)
-        {
-            $this->printMessage($LNG['log_no_data']);
-        }
-
-        $LogArray = [];
-        foreach ($result as $LogRow)
-        {
-            $LogArray[] = [
-                'id'         => $LogRow['id'],
-                'admin'      => $LogRow['admin_username'],
-                'target_uni' => $LogRow['universe'],
-                'target'     => $LogRow['target_username'],
-                'time'       => _date($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
-            ];
-        }
-
-        $this->assign([
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_user'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
-
-        $this->display("page.log.list.tpl");
-
-    }
-
-    public function settings(): void
-    {
-
-        global $LNG, $USER;
-
-        $db = Database::get();
-
-        $sql = "SELECT l.id, l.admin, l.time, l.universe, l.target,u_a.username as admin_username FROM
-		 %%LOG%% as l LEFT JOIN %%USERS%% as u_a ON  u_a.id = l.admin WHERE mode = 3 ORDER BY id DESC;";
-
-        $result = $db->select($sql);
-
-        if (!$result)
-        {
-            $this->printMessage($LNG['log_no_data']);
-        }
-
-        $targetkey = [
-            0 => $LNG['log_ssettings'],
-            1 => $LNG['log_usettings'],
-            2 => $LNG['log_statsettings'],
-            3 => $LNG['log_chatsettings'],
-            4 => $LNG['log_disclamersettings'],
-        ];
-
-        foreach ($result as $LogRow)
-        {
-            $LogArray[] = [
-                'id'         => $LogRow['id'],
-                'admin'      => $LogRow['admin_username'],
-                'target_uni' => ($LogRow['target'] == 0 ? '' : $LogRow['universe']),
-                'target'     => $targetkey[$LogRow['target']],
-                'time'       => _date($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
-            ];
-        }
-
-        $this->assign([
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_universe'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
-
-        $this->display("page.log.list.tpl");
-
-    }
-
-    public function present(): void
-    {
-
-        global $LNG, $USER;
-
-        $db = Database::get();
-
-        $sql = "SELECT DISTINCT l.id, l.admin, l.target, l.time, l.universe, u_a.username as admin_username
-		FROM %%LOG%% as l LEFT JOIN %%USERS%% as u_a ON u_a.id = l.admin WHERE mode = 4 ORDER BY l.id DESC;";
-
-        $result = $db->select($sql);
-
-        if (!$result)
-        {
-            $this->printMessage($LNG['log_no_data']);
-        }
-
-        $LogArray = [];
-        foreach ($result as $LogRow)
-        {
-            $LogArray[] = [
-                'id'         => $LogRow['id'],
-                'admin'      => $LogRow['admin_username'],
-                'target_uni' => $LogRow['universe'],
-                'target'     => $LNG['fcm_universe'],
-                'time'       => _date($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
-            ];
-        }
-
-        $this->assign([
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_user'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
-
-        $this->display("page.log.list.tpl");
-
-    }
-
-    public function detail(): void
-    {
-
-        global $LNG, $USER;
-        $logid = HTTP::_GP('id', 0);
-
-        $db = Database::get();
-
-        $sql = "SELECT l.*, u_a.username as admin_username FROM %%LOG%% as l
-		LEFT JOIN %%USERS%% as u_a ON  u_a.id = l.admin WHERE l.id = :logid;";
-
-        $result = $db->selectSingle($sql, [
-            ':logid' => $logid,
-        ]);
-
-        $data = unserialize($result['data']);
-        $conf_before = [];
-        $conf_after = [];
-        foreach ($data[0] as $key => $i)
-        {
-            $conf_before[$key] = $i;
-        }
-        foreach ($data[1] as $key => $i)
-        {
-            $conf_after[$key] = $i;
-        }
-
-        $Wrapper = [
-            'resource_multiplier'     => $LNG['se_resources_producion_speed'],
-            'forum_url'               => $LNG['se_forum_link'],
-            'game_speed'              => $LNG['se_general_speed'],
-            'chat_socket_chatid_info' => $LNG['ch_socket_chatid_info'],
-            'chat_socket_port_info'   => $LNG['ch_socket_port_info'],
-            'chat_socket_ip_info'     => $LNG['ch_socket_ip_info'],
-            'chat_socket_host_info'   => $LNG['ch_socket_host_info'],
-            'chat_socket_chatid'      => $LNG['ch_socket_chatid'],
-            'chat_socket_port'        => $LNG['ch_socket_port'],
-            'chat_socket_ip'          => $LNG['ch_socket_ip'],
-            'chat_socket_host'        => $LNG['ch_socket_host'],
-            'chat_socket_active'      => $LNG['ch_socket_active'],
-            'chat_socket'             => $LNG['ch_socket'],
-            'chat_closed'             => $LNG['ch_closed'],
-            'chat_allowchan'          => $LNG['ch_allowchan'],
-            'chat_allowmes'           => $LNG['ch_allowmes'],
-            'chat_allowdelmes'        => $LNG['ch_allowcelmes'],
-            'chat_logmessage'         => $LNG['ch_logmessage'],
-            'chat_nickchange'         => $LNG['ch_nickchange'],
-            'chat_botname'            => $LNG['ch_botname'],
-            'chat_channelname'        => $LNG['ch_channelname'],
-
-            'stat_settings'    => $LNG['cs_point_per_resources_used'],
-            'stat'             => $LNG['cs_points_to_zero'],
-            'stat_update_time' => $LNG['cs_time_between_updates'],
-            'stat_level'       => $LNG['cs_access_lvl'],
-
-            'google_recaptcha_active'      => $LNG['se_recaptcha_active'],
-            'google_recaptcha_public_key'  => $LNG['se_recaptcha_public'],
-            'google_recaptcha_private_key' => $LNG['se_recaptcha_private'],
-            'ga_key'                       => $LNG['se_google_key'],
-
-            'metal'      => $LNG['tech'][901],
-            'crystal'    => $LNG['tech'][902],
-            'deuterium'  => $LNG['tech'][903],
-            'darkmatter' => $LNG['tech'][921],
-
-            'authattack' => $LNG['qe_authattack'],
-            'username'   => $LNG['adm_username'],
-            'field_max'  => $LNG['qe_fields'],
-        ];
-
-        $LogArray = [];
-
-        foreach ($conf_before as $key => $val)
-        {
-            if ($key != 'universe')
+            if (!empty($counts[$id]) || $id === $area)
             {
-                if (isset($LNG['tech'][$key]))
-                {
-                    $Element = $LNG['tech'][$key];
-                }
-                elseif (isset($LNG['se_'.$key]))
-                {
-                    $Element = $LNG['se_'.$key];
-                }
-                elseif (isset($LNG[$key]))
-                {
-                    $Element = $LNG[$key];
-                }
-                elseif (isset($Wrapper[$key]))
-                {
-                    $Element = $Wrapper[$key];
-                }
-                else
-                {
-                    $Element = $key;
-                }
-
-                $LogArray[] = [
-                    'Element' => $Element,
-                    'old'     => ($Element == 'vacation_until' ? _date($LNG['php_tdformat'], $val) : (is_numeric($val) ? pretty_number($val) : $val)),
-                    'new'     => ($Element == 'vacation_until' ? _date($LNG['php_tdformat'], $conf_after[$key]) : (is_numeric($conf_after[$key]) ? pretty_number($conf_after[$key]) : $conf_after[$key])),
-                ];
+                $chips[] = ['id' => $id, 'label' => $LNG[$label], 'icon' => $icon, 'count' => (int) ($counts[$id] ?? 0)];
             }
         }
-
+        // transports are written by the game itself and would bury the rest
+        $total = $area > 0 ? (int) ($counts[$area] ?? 0) : (int) array_sum($counts) - (int) ($counts[5] ?? 0);
+        $from .= $area > 0 ? ' AND l.mode = '.$area : ' AND l.mode <> 5';
+        $pages = max(1, (int) ceil($total / PlayerAdmin::PER_PAGE));
+        $page = min(max(1, HTTP::_GP('p', 1)), $pages);
+        $rows = [];
+        foreach ($db->select('SELECT l.*, u.username AS admin_name, t.username AS player_name, p.name AS planet_name, p.galaxy, p.system, p.planet, a.ally_tag, a.ally_name'
+            .$from.' ORDER BY l.id DESC LIMIT '.(($page - 1) * PlayerAdmin::PER_PAGE).', '.PlayerAdmin::PER_PAGE.';', $params) as $row)
+        {
+            $mode = (int) $row['mode'];
+            $target = '#'.$row['target'];
+            $url = '';
+            if ($row['player_name'] !== null)
+            {
+                [$target, $url] = [$row['player_name'], 'admin.php?page=players&mode=view&id='.$row['target']];
+            }
+            elseif ($row['planet_name'] !== null)
+            {
+                [$target, $url] = [$row['planet_name'].' ['.$row['galaxy'].':'.$row['system'].':'.$row['planet'].']', 'admin.php?page=planets&mode=edit&id='.$row['target']];
+            }
+            elseif ($row['ally_name'] !== null)
+            {
+                [$target, $url] = ['['.$row['ally_tag'].'] '.$row['ally_name'], 'admin.php?page=alliances&mode=view&id='.$row['target']];
+            }
+            elseif ($mode === 3)
+            {
+                $target = html_entity_decode($LNG[self::SETTINGS[(int) $row['target']] ?? 'log_usettings']);
+            }
+            elseif ($mode === 4)
+            {
+                $target = Universe::getName((int) $row['universe']);
+            }
+            $data = @unserialize((string) $row['data'], ['allowed_classes' => false]);
+            $rows[] = [
+                'time' => $this->when($row['time']), 'ago' => $this->ago($row['time']), 'admin' => self::esc($row['admin_name'] ?? '–'), 'admin_id' => (int) $row['admin'],
+                'area' => $LNG[self::AREAS[$mode][0] ?? 'pa_l_settings'], 'icon' => self::AREAS[$mode][1] ?? 'bi-dot', 'target' => self::esc($target), 'url' => $url,
+                'uni' => self::esc(Universe::getName((int) $row['universe'])), 'changes' => PlayerAdmin::describe(is_array($data) ? (isset($data[1]) ? $data : [[], $data]) : []),
+            ];
+        }
         $this->assign([
-            'LogArray'    => $LogArray,
-            'admin'       => $result['admin_username'],
-            'target'      => $result['universe'],
-            'id'          => $result['id'],
-            'time'        => _date($LNG['php_tdformat'], $result['time'], $USER['timezone']),
-            'log_info'    => $LNG['log_info'],
-            'log_admin'   => $LNG['log_admin'],
-            'log_time'    => $LNG['log_time'],
-            'log_target'  => $LNG['log_universe'],
-            'log_id'      => $LNG['log_id'],
-            'log_element' => $LNG['log_element'],
-            'log_old'     => $LNG['log_old'],
-            'log_new'     => $LNG['log_new'],
+            'rows' => $rows, 'chips' => $chips, 'area' => $area, 'all' => (int) array_sum($counts) - (int) ($counts[5] ?? 0), 'q' => self::esc($search), 'many_unis' => count(Universe::getAvailableUniverses()) > 1,
+            'total' => sprintf($LNG['pa_total'], pretty_number($total)), 'pager' => self::pager(['page' => 'log', 'a' => $area, 'q' => $search], $page, $pages),
         ]);
-
-        $this->display("page.log.detail.tpl");
-
+        $this->display('page.log.default.tpl');
     }
-
 }

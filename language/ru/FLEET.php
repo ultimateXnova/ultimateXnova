@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -235,3 +235,21 @@ $LNG['type_planet_3'] = 'Луна';
 
 $LNG['sys_transfer_mess_owner'] = $LNG['sys_tran_mess_owner'];
 $LNG['sys_transfer_mess_user'] = $LNG['sys_tran_mess_user'];
+
+// ---- translations added 2026-12 ----
+$LNG['sys_trade_mess_back'] = 'Один из ваших торговых флотов возвращается на планету %s %s без результата.';
+$LNG['type_mission_16'] = 'Торговля';
+$LNG['type_mission_17'] = 'Передача';
+$LNG['sys_report_support'] = 'поддержка';
+$LNG['sys_report_units'] = 'единиц';
+$LNG['sys_spy_player'] = 'Игрок';
+$LNG['sys_spy_level'] = 'Уровень';
+$LNG['sys_spy_rank'] = 'Место';
+$LNG['sys_spy_points'] = 'очков';
+$LNG['sys_spy_probes'] = 'Ваши зонды';
+$LNG['sys_spy_tech'] = 'Техн. шпионажа';
+$LNG['sys_spy_you'] = 'вы';
+$LNG['sys_spy_target'] = 'цель';
+$LNG['sys_spy_by'] = 'Шпионаж со стороны';
+$LNG['sys_spy_probe_count'] = 'зондов';
+$LNG['sys_spy_kill_chance'] = 'Шанс уничтожения';

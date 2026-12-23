@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -19,6 +19,8 @@
 
 class ShowBuildingsPage extends AbstractGamePage
 {
+    public const BASE_DEFENSE = [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 502, 503];
+
     public static int $require_module = MODULE_BUILDING;
 
     public function __construct()
@@ -75,7 +77,7 @@ class ShowBuildingsPage extends AbstractGamePage
 
         $can_build_element = inVacationMode($USER)
         || $config->max_elements_build == 0
-        || $queue_count < $config->max_elements_build;
+        || $queue_count < queueLimit((int) $config->max_elements_build, $USER, 'build');
         $current_max_fields = CalculateMaxPlanetFields($PLANET);
 
         $room_is_ok = $PLANET['field_current'] < ($current_max_fields - $queue_destroy);
@@ -85,7 +87,9 @@ class ShowBuildingsPage extends AbstractGamePage
         $build_temp = $PLANET['temp_max'];
 
         $build_info_list = [];
-        $elements = Buildings::filterElements($RESLIST['allow'][$PLANET['planet_type']], 1);
+        // buildings and facilities on one page, facilities listed below
+        $facilities = Buildings::filterElements($RESLIST['allow'][$PLANET['planet_type']], 2);
+        $elements = array_merge(Buildings::filterElements($RESLIST['allow'][$PLANET['planet_type']], 1), $facilities);
 
         foreach ($elements as $c_element)
         {
@@ -134,7 +138,8 @@ class ShowBuildingsPage extends AbstractGamePage
             $destroy_resources = BuildFunctions::getElementPrice($USER, $PLANET, $c_element, true);
             $destroy_time = BuildFunctions::getBuildingTime($USER, $PLANET, $c_element, $destroy_resources);
             $destroy_overflow = BuildFunctions::getRestPrice($USER, $PLANET, $c_element, $destroy_resources);
-            $buyable = $queue_count != 0 || BuildFunctions::isElementBuyable($USER, $PLANET, $c_element, $cost_resources);
+            // only what can be paid now, also when the list already holds something
+            $buyable = BuildFunctions::isElementBuyable($USER, $PLANET, $c_element, $cost_resources);
 
             $require_array = [];
 
@@ -152,6 +157,7 @@ class ShowBuildingsPage extends AbstractGamePage
             }
 
             $build_info_list[$c_element] = [
+                'group'                => in_array($c_element, $facilities) ? 2 : (in_array($c_element, $RESLIST['storage'] ?? []) ? 3 : 1),
                 'level'                => $PLANET[$RESOURCE[$c_element]],
                 'max_level'            => $PRICELIST[$c_element]['max'],
                 'info_energy_short'    => pretty_number($require_energy),
@@ -175,7 +181,32 @@ class ShowBuildingsPage extends AbstractGamePage
             $this->tpl_obj->loadscript('buildlist.js');
         }
 
+        $base_construction = null;
+        if (!empty($queue))
+        {
+            $first = reset($queue);
+            $base_construction = [
+                'id'       => (int) $first['element'],
+                'time'     => (int) $first['time'],
+                'resttime' => (int) $first['resttime'],
+                'destroy'  => (bool) $first['destroy'],
+            ];
+            // cancelling the running job gives its full price back
+            $cancel_cost = BuildFunctions::getElementPrice($USER, $PLANET, (int) $first['element'], (bool) $first['destroy'], (int) $first['level']);
+            $cancel_refund = [];
+            foreach ([901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 921 => 'darkmatter'] as $res_id => $res_ico)
+            {
+                if (!empty($cancel_cost[$res_id]))
+                {
+                    $cancel_refund[] = ['ico' => $res_ico, 'name' => $LNG['tech'][$res_id], 'amount' => pretty_number($cancel_cost[$res_id])];
+                }
+            }
+            $this->assign(['cancelRefund' => $cancel_refund]);
+        }
+        $base_view = self::baseView($base_construction);
+
         $this->assign([
+            'ngResIco' => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'],
             'build_info_list'   => $build_info_list,
             'can_build_element' => $can_build_element,
             'room_is_ok'        => $room_is_ok,
@@ -185,8 +216,49 @@ class ShowBuildingsPage extends AbstractGamePage
             'used_field'        => $PLANET['field_current'],
             'max_field'         => CalculateMaxPlanetFields($PLANET),
             'user_build_points' => pretty_number($USER['build_points']),
+            'base_view'         => $base_view,
+            'build_groups'      => [1, 3, 2],
+            'jump_gate_level'   => $PLANET['planet_type'] == 3 ? (int) $PLANET[$RESOURCE[43]] : 0,
         ]);
 
         $this->display('page.buildings.default.tpl');
+    }
+
+    /** data for the 3D base of the current planet; also used by the immersive mode */
+    public static function baseView(?array $base_construction = null): array
+    {
+        global $USER, $PLANET, $RESOURCE, $LNG;
+
+        $base_levels = [];
+        foreach ([1, 2, 3, 4, 6, 12, 14, 15, 21, 22, 23, 24, 31, 33, 34, 41, 42, 43, 44] as $base_element)
+        {
+            $base_levels[$base_element] = isset($RESOURCE[$base_element], $PLANET[$RESOURCE[$base_element]]) ? (int) $PLANET[$RESOURCE[$base_element]] : 0;
+        }
+        $base_type = $PLANET['planet_type'] == 3 ? 'mond' : preg_replace('/planet.*$/', '', (string) $PLANET['image']);
+        $base_known = ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'];
+
+        return [
+            'type'         => in_array($base_type, $base_known, true) ? $base_type : 'trocken',
+            'site'         => PlayerUtil::landscape((int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet'], (int) $PLANET['planet_type']),
+            'levels'       => $base_levels,
+            'construction' => $base_construction,
+            'ships'        => array_map(fn ($ship_id) => isset($RESOURCE[$ship_id], $PLANET[$RESOURCE[$ship_id]]) ? (int) $PLANET[$RESOURCE[$ship_id]] : 0, [202 => 202, 203 => 203, 204 => 204, 205 => 205, 209 => 209, 210 => 210]),
+            // the defence stands as a belt around the buildings
+            'defense'      => array_map(fn ($def_id) => isset($RESOURCE[$def_id], $PLANET[$RESOURCE[$def_id]]) ? (float) $PLANET[$RESOURCE[$def_id]] : 0, array_combine(self::BASE_DEFENSE, self::BASE_DEFENSE)),
+            'names'        => array_combine(self::BASE_DEFENSE, array_map(fn ($def_id) => $LNG['tech'][$def_id] ?? (string) $def_id, self::BASE_DEFENSE)),
+            // a debris field above the planet means a battle took place here; base_attack=1 previews the damage
+            'attack'       => [
+                'debris' => (float) ($PLANET['debris_metal'] ?? 0) + (float) ($PLANET['debris_crystal'] ?? 0),
+                'force'  => HTTP::_GP('base_attack', 0) == 1,
+            ],
+            // hostile fleets on their way here: some buildings flash red (base_incoming=1 previews it)
+            'incoming'     => HTTP::_GP('base_incoming', 0) == 1 ? 1 : (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 'n'),
+            // a full storage stops the mine: no flowing pipes or glowing crystals then
+            'production'   => [
+                'metal'     => $PLANET['metal'] < $PLANET['metal_max'] ? max(0, (float) $PLANET['metal_perhour']) : 0.0,
+                'crystal'   => $PLANET['crystal'] < $PLANET['crystal_max'] ? max(0, (float) $PLANET['crystal_perhour']) : 0.0,
+                'deuterium' => $PLANET['deuterium'] < $PLANET['deuterium_max'] ? max(0, (float) $PLANET['deuterium_perhour']) : 0.0,
+            ],
+        ];
     }
 }

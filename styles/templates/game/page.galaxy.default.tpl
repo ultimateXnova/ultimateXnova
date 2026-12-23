@@ -12,66 +12,44 @@
 
 	<form action="?page=galaxy" method="post" id="galaxy_form">
 	<input type="hidden" id="auto" value="dr">
-	<table class="table table-gow table-sm fs-12 my-1">
-		<thead>
-			<tr class="border-3 border-orange">
-				<th class="text-center" colspan="4">{$LNG.gl_galaxy}</th>
-				<th class="text-center" colspan="4">{$LNG.gl_solar_system}</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td class="text-center">
-					<input class="btn bg-dark m-0 text-yellow text-center fs-12 fw-bold" type="button" name="galaxyLeft" value="&lt;" onclick="galaxy_submit('galaxyLeft')">
-				</td>
-				<td class="text-center">
-					<input class="text-center form-control bg-dark text-white border-0" type="text" name="galaxy" value="{$galaxy}" size="5" maxlength="3" tabindex="1">
-				</td>
-				<td class="text-center">
-					<input class="btn bg-dark text-yellow text-center fs-12 fw-bold" type="button" name="galaxyRight" value="&gt;" onclick="galaxy_submit('galaxyRight')">
-				</td>
-				<td class="text-center">
-					<input class="btn bg-dark text-yellow text-center fs-12 fw-bold" type="button" name="systemLeft" value="&lt;" onclick="galaxy_submit('systemLeft')">
-				</td>
-				<td class="text-center">
-					<input class="text-center form-control bg-dark text-white border-0" type="text" name="system" value="{$system}" size="5" maxlength="3" tabindex="2">
-				</td>
-				<td class="text-center">
-					<input class="btn bg-dark text-yellow text-center fs-12 fw-bold" type="button" name="systemRight" value="&gt;" onclick="galaxy_submit('systemRight')">
-				</td>
-				<td colspan="1">
-					<input class="btn bg-dark text-yellow text-center fs-12 fw-bold w-100" id="galaxySubmit" type="submit" value="{$LNG.gl_show}">
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<div class="ng-gx-nav">
+		<div class="ng-gx-step">
+			<span class="ng-gx-label">{$LNG.gl_galaxy}</span>
+			<button class="ng-gx-arrow" type="button" name="galaxyLeft" onclick="galaxy_submit('galaxyLeft')" aria-label="{$LNG.gl_galaxy} -1"><i class="bi bi-chevron-left"></i></button>
+			<input class="ng-gx-input" type="text" name="galaxy" value="{$galaxy}" size="3" maxlength="3" tabindex="1" inputmode="numeric" aria-label="{$LNG.gl_galaxy}">
+			<button class="ng-gx-arrow" type="button" name="galaxyRight" onclick="galaxy_submit('galaxyRight')" aria-label="{$LNG.gl_galaxy} +1"><i class="bi bi-chevron-right"></i></button>
+		</div>
+		<div class="ng-gx-step">
+			<span class="ng-gx-label">{$LNG.gl_solar_system}</span>
+			<button class="ng-gx-arrow" type="button" name="systemLeft" onclick="galaxy_submit('systemLeft')" aria-label="{$LNG.gl_solar_system} -1"><i class="bi bi-chevron-left"></i></button>
+			<input class="ng-gx-input" type="text" name="system" value="{$system}" size="3" maxlength="3" tabindex="2" inputmode="numeric" aria-label="{$LNG.gl_solar_system}">
+			<button class="ng-gx-arrow" type="button" name="systemRight" onclick="galaxy_submit('systemRight')" aria-label="{$LNG.gl_solar_system} +1"><i class="bi bi-chevron-right"></i></button>
+		</div>
+		<button class="btn ng-gx-go" id="galaxySubmit" type="submit"><i class="bi bi-search"></i> {$LNG.gl_show}</button>
+		{if isModuleAvailable($smarty.const.MODULE_FIND_DEBRIS)}<button class="btn ng-gx-debris" type="button" onclick="Dialog.modal('game.php?page=findDebris', 760)"><i class="bi bi-recycle"></i> {$LNG.lm_find_debris}</button>{/if}
+	</div>
+	<div class="ng-gx-hint"><i class="bi bi-keyboard"></i> {$LNG.gl_hint}</div>
 	</form>
+
+	{if isset($premium_views.galaxy_system)}{include file=$premium_views.galaxy_system}{/if}
 	{if $action == 'sendMissle'}
     <form action="?page=fleetMissile" method="post">
 			<input type="hidden" name="galaxy" value="{$galaxy}">
 			<input type="hidden" name="system" value="{$system}">
 			<input type="hidden" name="planet" value="{$planet}">
 			<input type="hidden" name="type" value="{$type}">
-		<table class="table table-gow table-sm fs-12 my-1">
-			<tr>
-				<th colspan="2">{$LNG.gl_missil_launch} [{$galaxy}:{$system}:{$planet}]</th>
-			</tr>
-			<tr>
-				<td>{$missile_count} <input type="text" name="SendMI" size="2" maxlength="7"></td>
-				<td>{$LNG.gl_objective}:
-					{html_options name=Target options=$missile_selector}
-				</td>
-			</tr>
-			<tr>
-				<th colspan="2" style="text-align:center;"><input type="submit" value="{$LNG.gl_missil_launch_action}"></th>
-			</tr>
-		</table>
+		<section class="ng-ally-card ng-aa" style="margin:8px 0">
+			<h2><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.gl_missil_launch} [{$galaxy}:{$system}:{$planet}]</h2>
+			<div class="ng-aa-grid">
+				<label><span>{$missile_count}</span><input type="text" name="SendMI" maxlength="7" inputmode="numeric" required></label>
+				<label class="is-half"><span>{$LNG.gl_objective}</span>{html_options name=Target options=$missile_selector}</label>
+			</div>
+			<div class="ng-aa-save"><button type="submit" class="ng-aa-btn is-danger"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.gl_missil_launch_action}</button></div>
+		</section>
 	</form>
     {/if}
-	<table class="table table-sm table-gow fs-12">
-    <tr>
-			<th class="text-center" colspan="8">{$LNG.gl_solar_system} {$galaxy}:{$system}</th>
-		</tr>
+	<div id="ng-gx-list" class="ng-gx-list"{if isset($premium_views.galaxy_system)} hidden{/if}>
+	<table class="table table-sm table-gow ng-gx-table">
 	<tr>
 		<th>{$LNG.gl_pos}</th>
 		<th>{$LNG.gl_planet}</th>
@@ -83,7 +61,7 @@
 		<th>{$LNG.gl_actions}</th>
 	</tr>
     {for $planet=1 to $max_planets}
-	<tr>
+	<tr id="gx-row-{$planet}" class="{if !isset($galaxy_rows[$planet]) || $galaxy_rows[$planet] === false}is-empty{elseif $galaxy_rows[$planet].ownPlanet}is-own{else}is-taken{/if}">
     {if !isset($galaxy_rows[$planet])}
 		<td class="text-center align-middle">
 			{$planet}
@@ -148,7 +126,7 @@
 				</tr>
 				{/if}
 				<tr>
-					<td style='width:80px'><img src='{$dpath}planeten/{$currentPlanet.planet.image}.jpg' height='75' width='75'></td>
+					<td style='width:80px'><img src='{$dpath}planeten/{$currentPlanet.planet.image}.webp' height='75' width='75'></td>
 					<td>
 						<div class='d-flex flex-column'>
 						{if $currentPlanet.missions.6}
@@ -195,9 +173,9 @@
 					</td>
 				</tr>
 			</table>">
-				<img class="hover-border-yellow" src="{$dpath}planeten/{$currentPlanet.planet.image}.jpg" height="30" width="30" alt="">
+				<img class="hover-border-yellow{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" src="{$dpath}planeten/{$currentPlanet.planet.image}.webp" height="40" width="40" alt="">
 			</a>
-			<i id="iap_{$planet}" class="bi bi-crosshair text-danger incoming_attack{if $currentPlanet.planet.incoming_fleets == 1} show{/if}"></i>
+			<i id="iap_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.planet.incoming_fleets == 1} show{/if}"></i>
 			<i id="inp_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.planet.incoming_fleets == 2} show{/if}"></i>
 		</td>
 		<td class="text-center align-middle" style="white-space: nowrap;">{if mb_strlen($currentPlanet.planet.name, 'UTF-8') > 12}<span title="{$currentPlanet.planet.name}">{limitText($currentPlanet.planet.name, 12)}</span>{else}{$currentPlanet.planet.name}{/if} {$currentPlanet.lastActivity}</td>
@@ -223,7 +201,7 @@
  				{/if}
 				 <tr>
 					 <td style='width:80px'>
-						 <img src='{$dpath}planeten/mond.jpg' height='75' width='75'>
+						 <img src='{$dpath}planeten/mond.webp' height='75' width='75'>
 					 </td>
 					 <td>
 						 <table class='table table-gow table-sm fs-11' style='width:100%'>
@@ -285,10 +263,10 @@
 						</table>
 					</td>
 			</table>">
-				<img class="hover-border-yellow" src="{$dpath}planeten/mond.jpg" height="22" width="22" alt="{$currentPlanet.moon.name}">
+				<img class="hover-border-yellow" src="{$dpath}planeten/mond.webp" height="28" width="28" alt="{$currentPlanet.moon.name}">
 			</a>
 			{if !empty($currentPlanet.moon.lastActivity)}<span class="last_activity">{$currentPlanet.moon.lastActivity}</span>{/if}
-			<i id="iam_{$planet}" class="bi bi-crosshair text-danger incoming_attack{if $currentPlanet.moon.incoming_fleets == 1} show{/if}"></i>
+			<i id="iam_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.moon.incoming_fleets == 1} show{/if}"></i>
 			<i id="inm_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.moon.incoming_fleets == 2} show{/if}"></i>
 			{/if}
 		</td>
@@ -303,7 +281,7 @@
 					 <button style='height:18px;width:18px;bottom:3px;right:3px;' class='position-absolute p-0 m-0 text-white fs-11' onclick='closePopover();'>X</button>
 				 </tr>
 				 <tr>
-					 <td style='width:80px'><img src='{$dpath}planeten/debris.jpg' height='75' style='width:75'></td>
+					 <td style='width:80px'><img src='{$dpath}planeten/debris.webp' height='75' style='width:75'></td>
 					 <td>
 						 <table style='width:100%'>
 							 <tr>
@@ -326,7 +304,7 @@
 					 </td>
 				 </tr>
 			 </table>">
-			<img class="hover-border-yellow" src="{$dpath}planeten/debris.jpg" height="22" width="22" alt="">
+			<img class="hover-border-yellow" src="{$dpath}planeten/debris.webp" height="28" width="28" alt="">
 			</a>
 			<i id="ind_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.debris.incoming_fleets != 0} show{/if}"></i>
         {/if}
@@ -405,21 +383,21 @@
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.gl_spy}" class='hover-underline my-1 hover-pointer' onclick="doit(6,{$galaxy},{$system},{$planet},1)">
-					<img width="18" height="18" src="{$dpath}img/e.gif" alt="">
+					<i class="bi bi-eye ng-ico" aria-hidden="true"></i>
 				</a>{/if}
 				{if $currentPlanet.action.message}
 				<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.write_message}" onclick="return Dialog.PM({$currentPlanet.user.id})">
-					<img width="18" height="18" src="{$dpath}img/m.gif" title="{$LNG.write_message}" alt="">
+					<i class="bi bi-envelope ng-ico" title="{$LNG.write_message}" aria-hidden="true"></i>
 				</a>{/if}
 				{if $currentPlanet.action.buddy}
         <a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.gl_buddy_request}" onclick="return Dialog.Buddy({$currentPlanet.user.id})">
-					<img width="18" height="18" src="{$dpath}img/b.gif" title="{$LNG.gl_buddy_request}" alt="">
+					<i class="bi bi-person-plus ng-ico" title="{$LNG.gl_buddy_request}" aria-hidden="true"></i>
 				</a>
 				{/if}
 				{if $currentPlanet.action.missle}
@@ -427,7 +405,7 @@
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.gl_missile_attack}" class='hover-pointer text-decoration-none' href="?page=galaxy&amp;action=sendMissle&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;type=1">
-					<img width="18" height="18" src="{$dpath}img/r.gif" title="{$LNG.gl_missile_attack}" alt="">
+					<i class="bi bi-rocket-takeoff ng-ico" title="{$LNG.gl_missile_attack}" aria-hidden="true"></i>
 				</a>
 				{/if}
 
@@ -437,23 +415,23 @@
 			data-bs-placement="top"
 			data-bs-html="true"
 			title="{$LNG.gl_phalanx}" class='hover-pointer text-decoration-none' onclick="OpenPopup('?page=phalanx&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1','',640,510);return false;">
-				<img width="18" height="18" src="{$dpath}img/r.gif" title="{$LNG.gl_phalanx}" alt="">
+				<i class="bi bi-broadcast ng-ico" title="{$LNG.gl_phalanx}" aria-hidden="true"></i>
 			</a>
 			{/if}
 		</td>
 	{/if}
 	</tr>
 	{/for}
-	<tr>
+	<tr class="is-special">
 		<td class="text-center align-middle">{$max_planets + 1}</td>
 		<td class="text-center align-middle" colspan="7"><a href="?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$max_planets + 1}&amp;planettype=1&amp;target_mission=15">{$LNG.gl_out_space}</a></td>
 	</tr>
-	<tr>
+	<tr class="is-special">
 		<td class="text-center align-middle">{$max_planets + 2}</td>
 		<td class="text-center align-middle" colspan="7"><a href="?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$max_planets + 2}&amp;planettype=1&amp;target_mission=16">{$LNG.gl_trade_space}</a></td>
 	</tr>
 
-	<tr>
+	<tr class="is-foot">
 		<td class="text-center align-middle" colspan="6">({$planet_count})</td>
 		<td colspan="2">
 			<a data-bs-toggle="popover"
@@ -462,19 +440,14 @@
 			 title="<table class='table table-gow fs-11' style='width:240px'><tr><th colspan='2'>{$LNG.gl_legend}</td></tr><tr><td style='width:220px'>{$LNG.gl_strong_player}</td><td><span class='galaxy-short-strong'>{$LNG.gl_short_strong}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_week_player}</td><td><span class='galaxy-short-noob'>{$LNG.gl_short_newbie}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_vacation}</td><td><span class='galaxy-short-vacation'>{$LNG.gl_short_vacation}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_banned}</td><td><span class='galaxy-short-banned'>{$LNG.gl_short_ban}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_inactive_seven}</td><td><span class='galaxy-short-inactive'>{$LNG.gl_short_inactive}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_inactive_twentyeight}</td><td><span class='galaxy-short-longinactive'>{$LNG.gl_short_long_inactive}</span></td></tr></table>">{$LNG.gl_legend}</a>
 		</td>
 	</tr>
-	<tr>
-		<td colspan="4"><span id="missiles">{$current_mip|number}</span> {$LNG.gl_avaible_missiles}</td>
-		<td colspan="4"><span id="slots">{$max_fleet_count}</span>/{$fleet_max} {$LNG.gl_fleets}</td>
-	</tr>
-	<tr>
-		<td colspan="4">
-			<span id="elementID210">{$spy_probes|number}</span> {$LNG.gl_avaible_spyprobes}
-		</td>
-		<td colspan="4">
-			<span id="elementID209">{$recyclers|number}</span> {$LNG.gl_avaible_recyclers}
-		</td>
-	</tr>
 	</table>
+	<div class="ng-gx-stats">
+		<span><i class="bi bi-send" aria-hidden="true"></i><b><span id="slots">{$max_fleet_count}</span>/{$fleet_max}</b> {$LNG.gl_fleets}</span>
+		<span><i class="bi bi-eye" aria-hidden="true"></i><b id="elementID210">{$spy_probes|number}</b> {$LNG.gl_avaible_spyprobes}</span>
+		<span><i class="bi bi-recycle" aria-hidden="true"></i><b id="elementID209">{$recyclers|number}</b> {$LNG.gl_avaible_recyclers}</span>
+		<span><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><b id="missiles">{$current_mip|number}</b> {$LNG.gl_avaible_missiles}</span>
+	</div>
+	</div>
 	<table id="fleetstatusrow" class="hidden table table-sm table-gow fs-12">
 		<thead>
 			<tr>

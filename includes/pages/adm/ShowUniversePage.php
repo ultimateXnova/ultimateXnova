@@ -1,383 +1,265 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-/**
- *
- */
-class ShowUniversePage extends AbstractAdminPage
+require_once 'includes/pages/adm/AbstractSettingsPage.php';
+
+class ShowUniversePage extends AbstractSettingsPage
 {
+    protected string $address = 'universe';
+    private array $colony = [];
+
     public function __construct()
     {
         parent::__construct();
     }
 
-    public function show(): void
+    /** what a new colony starts with is kept in its own table */
+    private static function isColony(string $name): bool
     {
-
-        global $LNG;
-
-        $config = Config::get(Universe::getEmulated());
-
-        $this->assign([
-            'game_name'                    => $config->game_name,
-            'uni_name'                     => $config->uni_name,
-            'game_speed'                   => ($config->game_speed / 2500),
-            'fleet_speed'                  => ($config->fleet_speed / 2500),
-            'resource_multiplier'          => $config->resource_multiplier,
-            'storage_multiplier'           => $config->storage_multiplier,
-            'expedition_speed'             => $config->expedition_speed,
-            'energySpeed'                  => $config->energySpeed,
-            'forum_url'                    => $config->forum_url,
-            'initial_fields'               => $config->initial_fields,
-            'metal_basic_income'           => $config->metal_basic_income,
-            'crystal_basic_income'         => $config->crystal_basic_income,
-            'deuterium_basic_income'       => $config->deuterium_basic_income,
-            'game_disable'                 => $config->game_disable,
-            'close_reason'                 => $config->close_reason,
-            'debug'                        => $config->debug,
-            'adm_attack'                   => $config->adm_attack,
-            'defenses'                     => $config->debris_percentage_defense,
-            'shiips'                       => $config->debris_percentage_fleet,
-            'noob_protection'              => $config->noob_protection,
-            'noob_protection_max_points'   => $config->noob_protection_max_points,
-            'noob_protection_multiplier'   => $config->noob_protection_multiplier,
-            'mail_active'                  => $config->mail_active,
-            'mail_use'                     => $config->mail_use,
-            'smail_path'                   => $config->smail_path,
-            'smtp_host'                    => $config->smtp_host,
-            'smtp_port'                    => $config->smtp_port,
-            'smtp_user'                    => $config->smtp_user,
-            'smtp_pass'                    => $config->smtp_pass,
-            'smtp_sendmail'                => $config->smtp_sendmail,
-            'smtp_ssl'                     => $config->smtp_ssl,
-            'user_valid'                   => $config->user_valid,
-            'display_announcement_frame'   => $config->display_announcement_frame,
-            'reg_closed'                   => $config->reg_closed,
-            'announcement_text'            => $config->announcement_text,
-            'google_recaptcha_private_key' => $config->google_recaptcha_private_key,
-            'google_recaptcha_public_key'  => $config->google_recaptcha_public_key,
-            'google_recaptcha_active'      => $config->google_recaptcha_active,
-            'min_build_time'               => $config->min_build_time,
-            'trade_allowed_ships'          => $config->trade_allowed_ships,
-            'trade_charge'                 => $config->trade_charge,
-            'Selector'                     => [
-                'langs' => $LNG->getAllowedLangs(false),
-                'mail'  => [0 => $LNG['se_mail_sel_0'], 1 => $LNG['se_mail_sel_1'], 2 => $LNG['se_mail_sel_2']],
-                'encry' => ['' => $LNG['se_smtp_ssl_1'], 'ssl' => $LNG['se_smtp_ssl_2'], 'tls' => $LNG['se_smtp_ssl_3']],
-            ],
-            'lang'                       => $config->lang,
-            'max_galaxy'                 => $config->max_galaxy,
-            'max_system'                 => $config->max_system,
-            'max_planets'                => $config->max_planets,
-            'min_player_planets'         => $config->min_player_planets,
-            'planets_tech'               => $config->planets_tech,
-            'planets_officers'           => $config->planets_officers,
-            'planets_per_tech'           => $config->planets_per_tech,
-            'planet_factor'              => $config->planet_factor,
-            'max_elements_build'         => $config->max_elements_build,
-            'max_elements_tech'          => $config->max_elements_tech,
-            'max_elements_ships'         => $config->max_elements_ships,
-            'max_fleet_per_build'        => $config->max_fleet_per_build,
-            'max_overflow'               => $config->max_overflow,
-            'moon_factor'                => $config->moon_factor,
-            'moon_chance'                => $config->moon_chance,
-            'darkmatter_cost_trader'     => $config->darkmatter_cost_trader,
-            'factor_university'          => $config->factor_university,
-            'max_fleets_per_acs'         => $config->max_fleets_per_acs,
-            'vmode_min_time'             => $config->vmode_min_time,
-            'gate_wait_time'             => $config->gate_wait_time,
-            'darkmatter_start'           => $config->darkmatter_start,
-            'debris_moon'                => $config->debris_moon,
-            'deuterium_cost_galaxy'      => $config->deuterium_cost_galaxy,
-            'ref_active'                 => $config->ref_active,
-            'ref_bonus'                  => $config->ref_bonus,
-            'ref_minpoints'              => $config->ref_minpoints,
-            'ref_max_referals'           => $config->ref_max_referals,
-            'silo_factor'                => $config->silo_factor,
-            'max_dm_missions'            => $config->max_dm_missions,
-            'alliance_create_min_points' => $config->alliance_create_min_points,
-            'show_unlearned_ships'       => $config->show_unlearned_ships,
-            'show_unlearned_buildings'   => $config->show_unlearned_buildings,
-            'show_unlearned_technology'  => $config->show_unlearned_technology,
-            'user_max_notes'             => $config->user_max_notes,
-            'show_ships_no_shipyard'     => $config->show_ships_no_shipyard,
-            'show_tech_no_research'      => $config->show_tech_no_research,
-        ]);
-
-        $this->display('page.universe.default.tpl');
-
+        return str_ends_with($name, '_start') && $name !== 'darkmatter_start';
     }
 
-    public function saveSettings(): void
+    protected function read(string $name): string
     {
-        global $LNG;
-
-        $config = Config::get(Universe::getEmulated());
-
-        $config_before = [
-            'noob_protection_max_points'   => $config->noob_protection_max_points,
-            'noob_protection_multiplier'   => $config->noob_protection_multiplier,
-            'noob_protection'              => $config->noob_protection,
-            'debris_percentage_defense'    => $config->debris_percentage_defense,
-            'debris_percentage_fleet'      => $config->debris_percentage_fleet,
-            'game_disable'                 => $config->game_disable,
-            'close_reason'                 => $config->close_reason,
-            'display_announcement_frame'   => $config->display_announcement_frame,
-            'reg_closed'                   => $config->reg_closed,
-            'announcement_text'            => $config->announcement_text,
-            'uni_name'                     => $config->uni_name,
-            'forum_url'                    => $config->forum_url,
-            'game_speed'                   => $config->game_speed,
-            'fleet_speed'                  => $config->fleet_speed,
-            'resource_multiplier'          => $config->resource_multiplier,
-            'storage_multiplier'           => $config->storage_multiplier,
-            'expedition_speed'             => $config->expedition_speed,
-            'energySpeed'                  => $config->energySpeed,
-            'initial_fields'               => $config->initial_fields,
-            'metal_basic_income'           => $config->metal_basic_income,
-            'crystal_basic_income'         => $config->crystal_basic_income,
-            'deuterium_basic_income'       => $config->deuterium_basic_income,
-            'debug'                        => $config->debug,
-            'adm_attack'                   => $config->adm_attack,
-            'lang'                         => $config->lang,
-            'min_build_time'               => $config->min_build_time,
-            'user_valid'                   => $config->user_valid,
-            'trade_charge'                 => $config->trade_charge,
-            'trade_allowed_ships'          => $config->trade_allowed_ships,
-            'game_name'                    => $config->game_name,
-            'google_recaptcha_active'      => $config->google_recaptcha_active,
-            'google_recaptcha_private_key' => $config->google_recaptcha_private_key,
-            'google_recaptcha_public_key'  => $config->google_recaptcha_public_key,
-            'max_galaxy'                   => $config->max_galaxy,
-            'max_system'                   => $config->max_system,
-            'max_planets'                  => $config->max_planets,
-            'min_player_planets'           => $config->min_player_planets,
-            'planets_tech'                 => $config->planets_tech,
-            'planets_officers'             => $config->planets_officers,
-            'planets_per_tech'             => $config->planets_per_tech,
-            'planet_factor'                => $config->planet_factor,
-            'max_elements_build'           => $config->max_elements_build,
-            'max_elements_tech'            => $config->max_elements_tech,
-            'max_elements_ships'           => $config->max_elements_ships,
-            'max_overflow'                 => $config->max_overflow,
-            'moon_factor'                  => $config->moon_factor,
-            'moon_chance'                  => $config->moon_chance,
-            'darkmatter_cost_trader'       => $config->darkmatter_cost_trader,
-            'factor_university'            => $config->factor_university,
-            'max_fleets_per_acs'           => $config->max_fleets_per_acs,
-            'vmode_min_time'               => $config->vmode_min_time,
-            'gate_wait_time'               => $config->gate_wait_time,
-            'darkmatter_start'             => $config->darkmatter_start,
-            'debris_moon'                  => $config->debris_moon,
-            'deuterium_cost_galaxy'        => $config->deuterium_cost_galaxy,
-            'ref_active'                   => $config->ref_active,
-            'ref_bonus'                    => $config->ref_bonus,
-            'ref_minpoints'                => $config->ref_minpoints,
-            'ref_max_referals'             => $config->ref_max_referals,
-            'silo_factor'                  => $config->silo_factor,
-            'max_dm_missions'              => $config->max_dm_missions,
-            'alliance_create_min_points'   => $config->alliance_create_min_points,
-            'max_fleet_per_build'          => $config->max_fleet_per_build,
-            'show_unlearned_ships'         => $config->show_unlearned_ships,
-            'show_unlearned_buildings'     => $config->show_unlearned_buildings,
-            'show_unlearned_technology'    => $config->show_unlearned_technology,
-            'user_max_notes'               => $config->user_max_notes,
-            'show_ships_no_shipyard'       => $config->show_ships_no_shipyard,
-            'show_tech_no_research'        => $config->show_tech_no_research,
-        ];
-
-        $game_disable = isset($_POST['closed']) && $_POST['closed'] == 'on' ? 1 : 0;
-        $noob_protection = isset($_POST['noob_protection']) && $_POST['noob_protection'] == 'on' ? 1 : 0;
-        $debug = isset($_POST['debug']) && $_POST['debug'] == 'on' ? 1 : 0;
-        $adm_attack = isset($_POST['adm_attack']) && $_POST['adm_attack'] == 'on' ? 1 : 0;
-        $display_announcement_frame = isset($_POST['display_announcement_frame']) && $_POST['display_announcement_frame'] == 'on' ? 1 : 0;
-        $reg_closed = isset($_POST['reg_closed']) && $_POST['reg_closed'] == 'on' ? 1 : 0;
-        $user_valid = isset($_POST['user_valid']) && $_POST['user_valid'] == 'on' ? 1 : 0;
-        $debris_moon = isset($_POST['debris_moon']) && $_POST['debris_moon'] == 'on' ? 1 : 0;
-        $ref_active = isset($_POST['ref_active']) && $_POST['ref_active'] == 'on' ? 1 : 0;
-
-        $announcement_text = $_POST['announcement_text'];
-        $close_reason = HTTP::_GP('close_reason', '', true);
-        $uni_name = HTTP::_GP('uni_name', '', true);
-        $forum_url = HTTP::_GP('forum_url', '', true);
-        $game_speed = (2500 * HTTP::_GP('game_speed', 0.0));
-        $fleet_speed = (2500 * HTTP::_GP('fleet_speed', 0.0));
-        $resource_multiplier = HTTP::_GP('resource_multiplier', 0.0);
-        $storage_multiplier = HTTP::_GP('storage_multiplier', 0.0);
-        $expedition_speed = HTTP::_GP('expedition_speed', 0.0);
-        $energySpeed = HTTP::_GP('energySpeed', 0.0);
-        $initial_fields = HTTP::_GP('initial_fields', 0);
-        $metal_basic_income = HTTP::_GP('metal_basic_income', 0);
-        $crystal_basic_income = HTTP::_GP('crystal_basic_income', 0);
-        $deuterium_basic_income = HTTP::_GP('deuterium_basic_income', 0);
-        $lang = HTTP::_GP('lang', '');
-        $debris_percentage_defense = HTTP::_GP('debris_percentage_defense', 0);
-        $debris_percentage_fleet = HTTP::_GP('debris_percentage_fleet', 0);
-        $noob_protection_max_points = HTTP::_GP('noob_protection_max_points', 0);
-        $noob_protection_multiplier = HTTP::_GP('noob_protection_multiplier', 0);
-        $min_build_time = HTTP::_GP('min_build_time', 0);
-        $trade_allowed_ships = HTTP::_GP('trade_allowed_ships', '');
-        $trade_charge = HTTP::_GP('trade_charge', 0.0);
-        $max_galaxy = HTTP::_GP('max_galaxy', 0);
-        $max_system = HTTP::_GP('max_system', 0);
-        $max_planets = HTTP::_GP('max_planets', 0);
-        $min_player_planets = HTTP::_GP('min_player_planets', 0);
-        $planets_tech = HTTP::_GP('planets_tech', 0);
-        $planets_officers = HTTP::_GP('planets_officers', 0);
-        $planets_per_tech = HTTP::_GP('planets_per_tech', 0.0);
-        $planet_factor = HTTP::_GP('planet_factor', 0.0);
-        $max_elements_build = HTTP::_GP('max_elements_build', 0);
-        $max_elements_tech = HTTP::_GP('max_elements_tech', 0);
-        $max_elements_ships = HTTP::_GP('max_elements_ships', 0);
-        $max_overflow = HTTP::_GP('max_overflow', 0);
-        $moon_factor = HTTP::_GP('moon_factor', 0.0);
-        $moon_chance = HTTP::_GP('moon_chance', 0);
-        $darkmatter_cost_trader = HTTP::_GP('darkmatter_cost_trader', 0);
-        $factor_university = HTTP::_GP('factor_university', 0);
-        $max_fleets_per_acs = HTTP::_GP('max_fleets_per_acs', 0);
-        $vmode_min_time = HTTP::_GP('vmode_min_time', 0);
-        $gate_wait_time = HTTP::_GP('gate_wait_time', 0);
-        $darkmatter_start = HTTP::_GP('darkmatter_start', 0);
-        $deuterium_cost_galaxy = HTTP::_GP('deuterium_cost_galaxy', 0);
-        $max_fleet_per_build = max(0, round(HTTP::_GP('max_fleet_per_build', 0.0)));
-        $ref_bonus = HTTP::_GP('ref_bonus', 0);
-        $ref_minpoints = HTTP::_GP('ref_minpoints', 0);
-        $silo_factor = HTTP::_GP('silo_factor', 0);
-        $ref_max_referals = HTTP::_GP('ref_max_referals', 0);
-        $max_dm_missions = HTTP::_GP('max_dm_missions', 1);
-        $alliance_create_min_points = HTTP::_GP('alliance_create_min_points', 0);
-        $show_unlearned_ships = (HTTP::_GP('show_unlearned_ships', 'off') == 'on') ? 1 : 0;
-        $show_unlearned_buildings = (HTTP::_GP('show_unlearned_buildings', 'off') == 'on') ? 1 : 0;
-        $show_unlearned_technology = (HTTP::_GP('show_unlearned_technology', 'off') == 'on') ? 1 : 0;
-        $user_max_notes = HTTP::_GP('user_max_notes', 20);
-        $show_ships_no_shipyard = (HTTP::_GP('show_ships_no_shipyard', 'off') == 'on') ? 1 : 0;
-        $show_tech_no_research = (HTTP::_GP('show_tech_no_research', 'off') == 'on') ? 1 : 0;
-
-        $config_after = [
-            'noob_protection_max_points' => $noob_protection_max_points,
-            'noob_protection_multiplier' => $noob_protection_multiplier,
-            'noob_protection'            => $noob_protection,
-            'debris_percentage_defense'  => $debris_percentage_defense,
-            'debris_percentage_fleet'    => $debris_percentage_fleet,
-            'game_disable'               => $game_disable,
-            'close_reason'               => $close_reason,
-            'display_announcement_frame' => $display_announcement_frame,
-            'reg_closed'                 => $reg_closed,
-            'announcement_text'          => $announcement_text,
-            'uni_name'                   => $uni_name,
-            'forum_url'                  => $forum_url,
-            'game_speed'                 => $game_speed,
-            'fleet_speed'                => $fleet_speed,
-            'resource_multiplier'        => $resource_multiplier,
-            'storage_multiplier'         => $storage_multiplier,
-            'expedition_speed'           => $expedition_speed,
-            'energySpeed'                => $energySpeed,
-            'initial_fields'             => $initial_fields,
-            'metal_basic_income'         => $metal_basic_income,
-            'crystal_basic_income'       => $crystal_basic_income,
-            'deuterium_basic_income'     => $deuterium_basic_income,
-            'debug'                      => $debug,
-            'adm_attack'                 => $adm_attack,
-            'lang'                       => $lang,
-            'min_build_time'             => $min_build_time,
-            'user_valid'                 => $user_valid,
-            'trade_charge'               => $trade_charge,
-            'trade_allowed_ships'        => $trade_allowed_ships,
-            'max_galaxy'                 => $max_galaxy,
-            'max_system'                 => $max_system,
-            'max_planets'                => $max_planets,
-            'min_player_planets'         => $min_player_planets,
-            'planets_tech'               => $planets_tech,
-            'planets_officers'           => $planets_officers,
-            'planets_per_tech'           => $planets_per_tech,
-            'planet_factor'              => $planet_factor,
-            'max_elements_build'         => $max_elements_build,
-            'max_elements_tech'          => $max_elements_tech,
-            'max_elements_ships'         => $max_elements_ships,
-            'max_overflow'               => $max_overflow,
-            'moon_factor'                => $moon_factor,
-            'moon_chance'                => $moon_chance,
-            'darkmatter_cost_trader'     => $darkmatter_cost_trader,
-            'factor_university'          => $factor_university,
-            'max_fleets_per_acs'         => $max_fleets_per_acs,
-            'vmode_min_time'             => $vmode_min_time,
-            'gate_wait_time'             => $gate_wait_time,
-            'darkmatter_start'           => $darkmatter_start,
-            'debris_moon'                => $debris_moon,
-            'deuterium_cost_galaxy'      => $deuterium_cost_galaxy,
-            'ref_active'                 => $ref_active,
-            'ref_bonus'                  => $ref_bonus,
-            'ref_minpoints'              => $ref_minpoints,
-            'ref_max_referals'           => $ref_max_referals,
-            'silo_factor'                => $silo_factor,
-            'max_dm_missions'            => $max_dm_missions,
-            'alliance_create_min_points' => $alliance_create_min_points,
-            'max_fleet_per_build'        => $max_fleet_per_build,
-            'show_unlearned_ships'       => $show_unlearned_ships,
-            'show_unlearned_buildings'   => $show_unlearned_buildings,
-            'show_unlearned_technology'  => $show_unlearned_technology,
-            'user_max_notes'             => $user_max_notes,
-            'show_ships_no_shipyard'     => $show_ships_no_shipyard,
-            'show_tech_no_research'      => $show_tech_no_research,
-        ];
-
-        foreach ($config_after as $key => $value)
+        if (!self::isColony($name))
         {
-            $config->$key = $value;
+            return parent::read($name);
         }
-        $config->save();
+        $this->colony = $this->colony ?: (Database::get()->selectSingle('SELECT * FROM %%COLONY_SETTINGS%%;') ?: []);
 
-        $log = new Log(3);
-        $log->target = 1;
-        $log->old = $config_before;
-        $log->new = $config_after;
-        $log->save();
+        return (string) ($this->colony[$name] ?? '0');
+    }
 
-        if ($config->adm_attack == 0)
+    protected function write(array $changed): void
+    {
+        $colony = array_filter($changed, [self::class, 'isColony'], ARRAY_FILTER_USE_KEY);
+        if ($colony !== [])
         {
+            $set = implode(', ', array_map(static fn (string $c): string => '`'.$c.'` = :'.$c, array_keys($colony)));
+            Database::get()->update('UPDATE %%COLONY_SETTINGS%% SET '.$set.';', array_combine(array_map(static fn (string $c): string => ':'.$c, array_keys($colony)), array_values($colony)));
+        }
+        parent::write(array_diff_key($changed, $colony));
+    }
 
-            $sql = "UPDATE %%USERS%% SET `authattack` = '0' WHERE `universe` = :universe ;";
-
-            Database::get()->update($sql, [
-                ':universe' => Universe::getEmulated(),
-            ]);
-
+    /** numbers behind the previews: real costs and formulas of the game */
+    protected function known(): array
+    {
+        global $LNG, $PRICELIST, $PRODGRID;
+        $build_temp = 40;
+        $build_energy = 0;
+        $build_level_factor = 10;
+        $mine = $store = [];
+        for ($build_level = 0; $build_level <= 40; $build_level++)
+        {
+            $mine[] = round((float) eval(ResourceUpdate::getProd($PRODGRID[1]['production'][901])));
+            $store[] = $build_level <= 10 ? round((float) eval(ResourceUpdate::getProd($PRODGRID[22]['storage'][901]))) : 0;
+        }
+        $speed = static fn (string $name, int $n): array => ['name' => $LNG[$name].' ×'.$n, 'set' => ['game_speed' => $n, 'fleet_speed' => min($n, 20), 'resource_multiplier' => $n, 'storage_multiplier' => $n]];
+        $fight = static fn (string $name, int $debris, int $defense, int $moon, int $noob): array => ['name' => $LNG[$name], 'set' => ['debris_percentage_fleet' => $debris, 'debris_percentage_defense' => $defense, 'moon_chance' => $moon,
+            'noob_protection' => $noob > 0 ? 1 : 0] + ($noob > 0 ? ['noob_protection_max_points' => $noob, 'noob_protection_multiplier' => 5] : [])];
+        $texts = [];
+        foreach (['presets', 'undo', 'mine', 'build', 'prod', 'full', 'fly', 'far', 'robo', 'store', 'cargo', 'per_h', 'per_d', 'loss', 'points', 'debris', 'debris_def', 'moon', 'noob', 'at_most', 'safe', 'open', 'safe_from',
+            'open_all', 'planets', 'size', 'fields', 'colonies', 'astro', 'over', 'x_loss', 'x_time', 'x_none', 'daily', 'day', 'week', 'month', 'friend', 'friend_at', 'off', 'd', 'h', 'm', 's'] as $key)
+        {
+            $texts[$key] = $LNG['pa_v_'.$key];
         }
 
-        $redirect_button = [];
-        $redirect_button[] = [
-            'url'   => 'admin.php?page=universe&mode=show',
-            'label' => $LNG['uvs_back'],
+        return [
+            'tabs'    => ['economy', 'combat', 'planets', 'expedition', 'bonus'],
+            'l'       => $texts + ['dm' => $LNG['pa_u_dm'], 'x_resources' => $LNG['es_chances_percent_resources'], 'x_ships' => $LNG['es_chances_percent_ships'], 'x_darkmatter' => $LNG['es_chances_percent_darkmatter'], 'x_pirates' => $LNG['es_chances_percent_pirates']],
+            'mine'    => ['cost' => $PRICELIST[1]['cost'][901] + $PRICELIST[1]['cost'][902], 'factor' => (float) $PRICELIST[1]['factor'], 'prod' => $mine],
+            'store'   => $store,
+            'cargo'   => (int) $PRICELIST[202]['speed'],
+            'presets' => [
+                'economy' => [$speed('pa_v_p_classic', 1), $speed('pa_v_p_brisk', 3), $speed('pa_v_p_fast', 10), $speed('pa_v_p_turbo', 50)],
+                'combat'  => [$fight('pa_v_p_calm', 20, 0, 15, 50000), $fight('pa_v_p_classic', 30, 0, 20, 5000), $fight('pa_v_p_war', 70, 30, 30, 0)],
+            ],
         ];
+    }
 
-        $this->printMessage($LNG['settings_successful'], $redirect_button);
+    protected function saved(array $changed): void
+    {
+        if (($changed['adm_attack'] ?? '1') === '0')
+        {
+            Database::get()->update("UPDATE %%USERS%% SET authattack = '0' WHERE universe = :u;", [':u' => Universe::getEmulated()]);
+        }
+    }
 
+    protected function tabs(): array
+    {
+        global $LNG, $RESLIST, $RESOURCE;
+        $f = static fn (string $name, string $type, string $label, array $opt = []): array => [$name, $type, $LNG[$label] ?? $label, $opt + ['info' => $LNG[$label.'_info'] ?? '']];
+        $sec = $LNG['pa_u_sec'];
+        $hour = $LNG['pa_u_hour'];
+
+        $start = [];
+        $columns = array_keys(Database::get()->selectSingle('SELECT * FROM %%COLONY_SETTINGS%%;') ?: []);
+        foreach (['pa_resources' => [901, 902, 903], 'pa_p_build' => $RESLIST['build'], 'pa_p_fleet' => $RESLIST['fleet'], 'pa_p_defs' => $RESLIST['defense']] as $title => $ids)
+        {
+            $fields = [];
+            foreach ($ids as $id)
+            {
+                if (in_array($RESOURCE[$id].'_start', $columns, true))
+                {
+                    $fields[] = [$RESOURCE[$id].'_start', 'int', $LNG['tech'][$id], ['id' => $id] + ($title === 'pa_p_build' ? ['max' => 255] : [])];
+                }
+            }
+            $start[] = [$LNG[$title].(count(Universe::getAvailableUniverses()) > 1 ? ' · '.$LNG['pa_all_unis'] : ''), $fields, 'elements'];
+        }
+
+        $sizes = [];
+        foreach ([[95, 108], [97, 110], [98, 137], [123, 203], [148, 210], [148, 226], [141, 273], [169, 246], [161, 238], [154, 224], [148, 204], [136, 171], [109, 121], [81, 93], [65, 74]] as $i => [$min, $max])
+        {
+            $sizes[] = ['planet_'.($i + 1).'_field_min', 'int', $LNG['pa_s_position'].' '.($i + 1).' min', ['max' => 65535, 'default' => $min, 'title' => $LNG['pa_s_position'].' '.($i + 1), 'top' => 400]];
+            $sizes[] = ['planet_'.($i + 1).'_field_max', 'int', $LNG['pa_s_position'].' '.($i + 1).' max', ['max' => 65535, 'default' => $max]];
+        }
+
+        $finds = [];
+        foreach (['small' => [100, 300], 'large' => [301, 600], 'vlarge' => [601, 3000]] as $key => [$min, $max])
+        {
+            $name = $LNG['pa_s_find_'.$key];
+            $finds[] = ['expedition_min_darkmatter_'.$key.'_min', 'int', $name.' min', ['default' => $min, 'title' => $name, 'top' => 6000]];
+            $finds[] = ['expedition_min_darkmatter_'.$key.'_max', 'int', $name.' max', ['default' => $max]];
+        }
+
+        return [
+            ['general', 'bi-stars', $LNG['pa_t_general'], [
+                [$LNG['log_universe'], [
+                    $f('uni_name', 'text', 'se_uni_name', ['len' => 30]), $f('lang', 'select', 'se_lang', ['options' => $LNG->getAllowedLangs(false)]), $f('forum_url', 'text', 'se_forum_link', ['len' => 128]),
+                    $f('alliance_create_min_points', 'int', 'se_alliance_create_min_points', ['slide' => '0,100,500,1000,2500,5000,10000,25000,50000,100000']), $f('user_max_notes', 'int', 'pa_s_notes', ['max' => 65535, 'slide' => [0, 200, 5]]), $f('debug', 'bool', 'se_debug_mode'),
+                ]],
+                [$LNG['pa_s_access'], [
+                    $f('reg_closed', 'bool', 'se_reg_closed'), $f('user_valid', 'bool', 'se_verfiy_mail'), $f('game_disable', 'bool', 'se_server_op_close'), $f('close_reason', 'area', 'se_server_status_message'),
+                ]],
+                [$LNG['pa_s_display'], [
+                    $f('show_unlearned_buildings', 'bool', 'se_show_not_learned_buildings'), $f('show_unlearned_ships', 'bool', 'se_show_not_learned_ships'),
+                    $f('show_tech_no_research', 'bool', 'se_show_tech_without_research_center'), $f('show_ships_no_shipyard', 'bool', 'se_show_ships_without_shipyard'),
+                ]],
+            ]],
+            ['economy', 'bi-speedometer', $LNG['pa_t_economy'], [
+                [$LNG['pa_s_speed'], [
+                    $f('game_speed', 'float', 'se_general_speed', ['unit' => '×', 'scale' => 2500, 'min' => 0.1, 'slide' => '0.5,1,1.5,2,3,4,5,7.5,10,15,20,30,50,75,100,250,500,1000']), $f('fleet_speed', 'int', 'se_fleet_speed', ['unit' => '×', 'scale' => 2500, 'min' => 1, 'slide' => '1,2,3,4,5,7,10,15,20,30,50,75,100,250,500,1000']),
+                    $f('resource_multiplier', 'int', 'se_resources_producion_speed', ['unit' => '×', 'min' => 1, 'slide' => '1,2,3,4,5,7,10,15,20,30,50,75,100,250,500,1000']), $f('storage_multiplier', 'int', 'se_storage_producion_speed', ['unit' => '×', 'min' => 1, 'slide' => '1,2,3,4,5,7,10,15,20,30,50,75,100,250,500,1000']),
+                    $f('energySpeed', 'int', 'se_energy_speed', ['unit' => '×', 'min' => 1, 'slide' => '1,2,3,4,5,7,10,15,20,30,50,75,100,250,500,1000']), $f('expedition_speed', 'int', 'se_expedition_speed', ['unit' => '×', 'min' => 1, 'slide' => '1,2,3,4,5,7,10,15,20,30,50,75,100,250,500,1000']),
+                    $f('max_overflow', 'float', 'se_max_overflow', ['unit' => '×', 'min' => 1, 'slide' => [1, 5, 0.1]]),
+                ]],
+                [$LNG['pa_s_income'], [
+                    $f('metal_basic_income', 'int', 'se_metal_production', ['unit' => $hour, 'slide' => '0,5,10,20,30,50,75,100,150,200,300,500,1000']), $f('crystal_basic_income', 'int', 'se_crystal_production', ['unit' => $hour, 'slide' => '0,5,10,20,30,50,75,100,150,200,300,500,1000']), $f('deuterium_basic_income', 'int', 'se_deuterium_production', ['unit' => $hour, 'slide' => '0,5,10,20,30,50,75,100,150,200,300,500,1000']),
+                    $f('collect_mine_time_minutes', 'int', 'cm_time', ['unit' => $LNG['pa_u_min'], 'slide' => [0, 240, 5]]), $f('collect_mines_under_attack', 'bool', 'cm_collect_mines_under_attack'),
+                ]],
+                [$LNG['pa_s_build'], [
+                    $f('max_elements_build', 'int', 'se_max_elements_build', ['min' => 1, 'max' => 255, 'slide' => [1, 30, 1]]), $f('max_elements_tech', 'int', 'se_max_elements_tech', ['min' => 1, 'max' => 255, 'slide' => [1, 30, 1]]), $f('max_elements_ships', 'int', 'se_max_elements_ships', ['min' => 1, 'max' => 255, 'slide' => [1, 30, 1]]),
+                    $f('max_fleet_per_build', 'int', 'se_max_fleet_per_build', ['min' => 1, 'slide' => '1,10,100,1000,10000,100000,1000000,10000000']), $f('min_build_time', 'int', 'se_min_build_time', ['unit' => $sec, 'max' => 127, 'slide' => [0, 60, 1]]), $f('factor_university', 'int', 'se_factor_university', ['unit' => '%', 'max' => 100]),
+                ]],
+                [$LNG['pa_s_trade'], [
+                    $f('darkmatter_cost_trader', 'int', 'se_darkmatter_cost_trader', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('trade_charge', 'float', 'se_trader_charge', ['max' => 100, 'unit' => '%']), $f('trade_allowed_ships', 'ships', 'se_trader_ships'),
+                ]],
+            ]],
+            ['combat', 'bi-shield', $LNG['pa_t_combat'], [
+                [$LNG['pa_s_debris'], [
+                    $f('debris_percentage_fleet', 'int', 'se_ships_cdr', ['unit' => '%', 'max' => 100]), $f('debris_percentage_defense', 'int', 'se_def_cdr', ['unit' => '%', 'max' => 100]),
+                    $f('moon_chance', 'int', 'se_moon_chance', ['unit' => '%', 'max' => 100]), $f('moon_factor', 'float', 'se_moon_factor', ['unit' => '×', 'slide' => [0, 10, 0.1]]), $f('debris_moon', 'bool', 'se_debris_moon'),
+                ]],
+                [$LNG['pa_s_protection'], [
+                    $f('noob_protection', 'bool', 'se_noob_protect'), $f('noob_protection_max_points', 'int', 'se_noob_protect2', ['slide' => '0,500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000']), $f('noob_protection_multiplier', 'int', 'se_noob_protect3', ['unit' => '×', 'slide' => [0, 20, 1]]),
+                    $f('adm_attack', 'bool', 'se_admin_protection'), $f('vmode_min_time', 'float', 'se_vmode_min_time', ['unit' => $LNG['pa_u_days'], 'scale' => 86400, 'slide' => [0, 30, 0.5]]),
+                ]],
+                [$LNG['pa_p_fleet'], [
+                    $f('max_fleets_per_acs', 'int', 'se_max_fleets_per_acs', ['min' => 1, 'max' => 255, 'slide' => [1, 50, 1]]), $f('gate_wait_time', 'float', 'se_gate_wait_time', ['unit' => $LNG['pa_u_min'], 'scale' => 60, 'slide' => [0, 240, 5]]), $f('silo_factor', 'int', 'se_silo_factor', ['unit' => '×', 'min' => 1, 'max' => 255, 'slide' => [1, 10, 1]]),
+                ]],
+            ]],
+            ['planets', 'bi-globe', $LNG['pa_t_planets'], [
+                [$LNG['pa_s_galaxy'], [
+                    $f('max_galaxy', 'int', 'se_max_galaxy', ['min' => 1, 'max' => 255, 'slide' => [1, 20, 1]]), $f('max_system', 'int', 'se_max_system', ['min' => 1, 'max' => 65535, 'slide' => [10, 999, 1]]), $f('max_planets', 'int', 'se_max_planets', ['min' => 1, 'max' => 255, 'slide' => [1, 30, 1]]),
+                    $f('deuterium_cost_galaxy', 'int', 'se_deuterium_cost_galaxy', ['slide' => '0,5,10,25,50,100,250,500,1000']),
+                ]],
+                [$LNG['pa_s_colonies'], [
+                    $f('min_player_planets', 'int', 'se_planets_min', ['max' => 255, 'slide' => [0, 20, 1]]), $f('planets_tech', 'int', 'se_planets_tech', ['max' => 127, 'slide' => [0, 50, 1]]), $f('planets_per_tech', 'float', 'se_planets_per_tech', ['slide' => [0, 3, 0.1]]), $f('planets_officers', 'int', 'se_planets_officers', ['max' => 127, 'slide' => [0, 20, 1]]),
+                ]],
+                [$LNG['pa_s_relocate'], [
+                    $f('relocate_price', 'int', 'rl_price_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,1000,5000,10000,25000,50000,100000,250000']), $f('relocate_next_time', 'int', 'rl_next_time', ['unit' => $LNG['pa_u_hours'], 'max' => 65535, 'slide' => [0, 336, 1]]),
+                    $f('relocate_jump_gate_active', 'int', 'rl_jump_gate_cd_after_relocate', ['unit' => $LNG['pa_u_hours'], 'max' => 65535, 'slide' => [0, 336, 1]]), $f('relocate_move_fleet_directly', 'bool', 'rl_move_fleet_directly'),
+                ]],
+                [$LNG['pa_s_fields'], [$f('initial_fields', 'int', 'se_initial_fields', ['min' => 1, 'max' => 65535, 'slide' => [50, 500, 1]]), $f('planet_factor', 'float', 'se_planet_factor', ['unit' => '×', 'min' => 0.1, 'slide' => [0.1, 5, 0.1]])]],
+                [$LNG['pa_s_sizes'], $sizes, 'range'],
+            ]],
+            ['start', 'bi-flag', $LNG['pa_t_start'], $start],
+            ['expedition', 'bi-compass', $LNG['pa_t_expedition'], [
+                [$LNG['pa_s_events'], [
+                    $f('expedition_allow_resources_find', 'bool', 'es_allow_resources_finding', ['default' => 1]), $f('expedition_allow_ships_find', 'bool', 'es_allow_ships_finding', ['default' => 1]), $f('expedition_allow_darkmatter_find', 'bool', 'es_allow_dm_finding', ['default' => 1]),
+                    $f('expedition_allow_expedition_war', 'bool', 'es_allow_wars', ['default' => 1]), $f('expedition_allow_fleet_loss', 'bool', 'es_allow_fleet_loss', ['default' => 1]), $f('expedition_allow_fleet_delay', 'bool', 'es_allow_fleet_delay', ['default' => 1]),
+                    $f('expedition_allow_fleet_speedup', 'bool', 'es_allow_fleet_speedup', ['default' => 1]), $f('expedition_consider_holdtime', 'bool', 'es_consider_hold_time', ['default' => 1]), $f('expedition_consider_same_coordinate', 'bool', 'es_consider_same_coordinate', ['default' => 1]),
+                ]],
+                [$LNG['es_probabilities'], [
+                    $f('expedition_chances_percent_resources', 'float', 'es_chances_percent_resources', ['unit' => '%', 'max' => 100, 'default' => 32.5]), $f('expedition_chances_percent_ships', 'float', 'es_chances_percent_ships', ['unit' => '%', 'max' => 100, 'default' => 22]),
+                    $f('expedition_chances_percent_darkmatter', 'float', 'es_chances_percent_darkmatter', ['unit' => '%', 'max' => 100, 'default' => 9]), $f('expedition_chances_percent_pirates', 'float', 'es_chances_percent_pirates', ['unit' => '%', 'max' => 100, 'default' => 8.4]),
+                    $f('expedition_factor_resources', 'float', 'es_factor_resources', ['unit' => '×', 'max' => 999, 'default' => 1, 'slide' => [0, 10, 0.1]]), $f('max_dm_missions', 'int', 'se_max_dm_missions', ['min' => 1, 'max' => 255, 'slide' => [1, 20, 1]]),
+                    $f('expedition_factor_ships', 'float', 'es_factor_ships', ['unit' => '×', 'max' => 999, 'default' => 1, 'slide' => [0, 10, 0.1]]),
+                ]],
+                [$LNG['es_darkmatter_yield'], $finds, 'range'],
+            ]],
+            ['bonus', 'bi-gift', $LNG['pa_t_bonus'], [
+                [$LNG['pa_s_login_bonus'], [
+                    $f('darkmatter_start', 'int', 'se_darkmatter_start', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('daily_bonus_dm', 'int', 'se_daily_bonus_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']),
+                    $f('daily_bonus_streak_dm', 'int', 'se_daily_bonus_streak_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('daily_bonus_streak_max', 'int', 'se_daily_bonus_streak_max', ['min' => 1, 'max' => 30, 'slide' => [1, 30, 1]]),
+                ]],
+                [$LNG['se_ref'], [
+                    $f('ref_active', 'bool', 'se_ref_active'), $f('ref_bonus', 'int', 'se_ref_bonus', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('ref_minpoints', 'int', 'se_ref_minpoints', ['slide' => '0,100,500,1000,2500,5000,10000,25000,50000,100000']),
+                ]],
+            ]],
+        ];
     }
 
     // create universe, display
+    /** All universes with name, players and state; create and rename them here */
     public function create(): void
     {
-        $this->assign([
+        $db = Database::get();
+        $rows = $db->select('SELECT c.uni, c.uni_name, c.game_disable,
+            (SELECT COUNT(*) FROM %%USERS%% u WHERE u.universe = c.uni AND u.is_bot = 0) AS players,
+            (SELECT COUNT(*) FROM %%USERS%% u WHERE u.universe = c.uni AND u.is_bot = 0 AND u.onlinetime > :active) AS active
+            FROM %%CONFIG%% c ORDER BY c.uni;', [':active' => TIMESTAMP - 7 * 86400]);
 
+        $this->assign([
+            'universes' => $rows,
+            'saved'     => HTTP::_GP('saved', 0),
+            'root_uni'  => ROOT_UNI,
         ]);
 
         $this->display('page.universe.create.tpl');
+    }
+
+    public function rename(): void
+    {
+        $names = $_POST['uni_name'] ?? [];
+        if (is_array($names))
+        {
+            $db = Database::get();
+            foreach ($names as $uni => $name)
+            {
+                $name = trim(strip_tags((string) $name));
+                if ($name === '' || mb_strlen($name) > 60)
+                {
+                    continue;
+                }
+                $db->update('UPDATE %%CONFIG%% SET uni_name = :name WHERE uni = :uni;', [':name' => $name, ':uni' => (int) $uni]);
+            }
+            ClearCache();
+        }
+
+        HTTP::redirectTo('admin.php?page=universe&mode=create&saved=1');
     }
 
     public function sendCreate(): void
@@ -386,8 +268,37 @@ class ShowUniversePage extends AbstractAdminPage
         // ultimateXnova (they stay TEXT there), so set them explicitly.
         $sql = "INSERT INTO %%CONFIG%% SET `users_amount` = 0, `close_reason` = '', `announcement_text` = '',
         `disclaimer_address` = '', `disclaimer_phone` = '', `disclaimer_mail` = '', `disclaimer_notice` = '';";
-        Database::get()->insert($sql, []);
-        $this->printMessage('new universe created by success');
+        $db = Database::get();
+        $db->insert($sql, []);
+        $universe = (int) $db->lastInsertId();
+
+        // server-wide settings come along, the new universe gets a name of its own
+        $source = Config::get(ROOT_UNI);
+        $set = ['`uni_name` = :uni_name'];
+        $params = [':uni_name' => 'Universum '.$universe, ':uni' => $universe];
+        foreach (Config::getGlobalConfigKeys() as $key)
+        {
+            if (isset($source->$key))
+            {
+                $set[] = '`'.$key.'` = :'.$key;
+                $params[':'.$key] = $source->$key;
+            }
+        }
+        foreach (['theme_color', 'theme_user_choice', 'moduls', 'lang', 'timezone'] as $key)
+        {
+            if (isset($source->$key) && !in_array($key, Config::getGlobalConfigKeys(), true))
+            {
+                $set[] = '`'.$key.'` = :'.$key;
+                $params[':'.$key] = $source->$key;
+            }
+        }
+        $db->update('UPDATE %%CONFIG%% SET '.implode(', ', $set).' WHERE uni = :uni;', $params);
+        ClearCache();
+
+        $this->printMessage(sprintf('Universum %d wurde angelegt.', $universe), [[
+            'url'   => 'admin.php?page=universe&uni='.$universe,
+            'label' => 'Universum '.$universe.' einrichten',
+        ]]);
     }
 
 }

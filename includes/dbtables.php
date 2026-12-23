@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -17,7 +17,7 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-define('DB_VERSION_REQUIRED', 10);
+define('DB_VERSION_REQUIRED', 19);
 define('DB_NAME', $database['databasename']);
 define('DB_PREFIX', $database['tableprefix']);
 
@@ -45,6 +45,8 @@ $dbTableNames = [
     'LOG_FLEETS'             => DB_PREFIX.'log_fleets',
     'LOSTPASSWORD'           => DB_PREFIX.'lostpassword',
     'NEWS'                   => DB_PREFIX.'news',
+    'NEWS_LANG'              => DB_PREFIX.'news_lang',
+    'NEWS_CLOSED'            => DB_PREFIX.'news_closed',
     'NOTES'                  => DB_PREFIX.'notes',
     'MESSAGES'               => DB_PREFIX.'messages',
     'MULTI'                  => DB_PREFIX.'multi',
@@ -59,6 +61,7 @@ $dbTableNames = [
     'TICKETS_CATEGORY'       => DB_PREFIX.'ticket_category',
     'TOPKB'                  => DB_PREFIX.'topkb',
     'TOPKB_USERS'            => DB_PREFIX.'users_to_topkb',
+    'ACCOUNTS'               => DB_PREFIX.'accounts',
     'USERS'                  => DB_PREFIX.'users',
     'USERS_ACS'              => DB_PREFIX.'users_to_acs',
     'USERS_VALID'            => DB_PREFIX.'users_valid',
@@ -74,5 +77,23 @@ $dbTableNames = [
     'COLONY_SETTINGS'        => DB_PREFIX.'colony_settings',
     'GOOGLE_AUTH'            => DB_PREFIX.'google_auth',
     'DISCORD_AUTH'           => DB_PREFIX.'discord_auth',
+    'BOTS'                   => DB_PREFIX.'bots',
+    'BOT_SETTINGS'           => DB_PREFIX.'bot_settings',
+    'STATS_VISITS'           => DB_PREFIX.'stats_visits',
+    'STATS_SEEN'             => DB_PREFIX.'stats_seen',
+    'STATS_SALT'             => DB_PREFIX.'stats_salt',
+    'STATS_REFERRERS'        => DB_PREFIX.'stats_referrers',
+    'STATS_ACTIVE'           => DB_PREFIX.'stats_active',
+    'CHAT_MSG'               => DB_PREFIX.'chat_msg',
+    'CHAT_MUTE'              => DB_PREFIX.'chat_mute',
+    'CHAT_REPORT'            => DB_PREFIX.'chat_report',
+    'CHAT_REACTION'          => DB_PREFIX.'chat_reaction',
+    'CHAT_READ'              => DB_PREFIX.'chat_read',
+    'CHAT_SETTINGS'          => DB_PREFIX.'chat_settings',
+    'CHAT_BOT_QUEUE'         => DB_PREFIX.'chat_bot_queue',
+    'OAUTH_PROVIDERS'        => DB_PREFIX.'oauth_providers',
+    'LOGIN_TOKENS'           => DB_PREFIX.'login_tokens',
+    'SECURITY_SETTINGS'      => DB_PREFIX.'security_settings',
+    'BACKUP_SETTINGS'        => DB_PREFIX.'backup_settings',
 ];
 // MOD-TABLES

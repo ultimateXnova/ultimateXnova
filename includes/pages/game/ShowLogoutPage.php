@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -30,6 +30,7 @@ class ShowLogoutPage extends AbstractGamePage
     public function show(): void
     {
         Session::load()->delete();
-        $this->display('page.logout.default.tpl');
+        // back to the start page, which greets the player with a short notice
+        HTTP::redirectTo('index.php?bye=1');
     }
 }

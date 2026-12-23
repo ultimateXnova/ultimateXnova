@@ -1,18 +1,10 @@
-{block name="title" prepend}{$LNG.lm_research}{/block}
+{block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-<form action="game.php?page=alliance&amp;mode=cancelApply" method="post">
-	<table class="table table-sm fs-12 table-gow">
-	<tr>
-		<th>{$LNG.al_your_request_title}</th>
-	</tr>
-	<tr>
-		<td>{$request_text}</td>
-	</tr>
-	<tr>
-		<td class="d-flex justify-content-center">
-			<input class="btn btn-danger btn-block w-25" type="submit" value="{$LNG.al_continue}">
-		</td>
-	</tr>
-</table>
-</form>
+<div class="ng-aa">
+	<form action="game.php?page=alliance&amp;mode=cancelApply" method="post" class="ng-ally-card">
+		<h2><i class="bi bi-hourglass-split" aria-hidden="true"></i>{$LNG.al_your_request_title}</h2>
+		<p style="margin:0">{$request_text nofilter}</p>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn is-danger"><i class="bi bi-x-lg" aria-hidden="true"></i>{$LNG.al_continue}</button></div>
+	</form>
+</div>
 {/block}

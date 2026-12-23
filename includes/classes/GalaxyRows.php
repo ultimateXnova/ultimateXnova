@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -48,7 +48,7 @@ class GalaxyRows
         global $USER;
 
         $sql = 'SELECT SQL_BIG_RESULT DISTINCT
-		p.galaxy, p.system, p.planet, p.id, p.id_owner, p.name, p.image, p.last_update, p.diameter, p.temp_min, p.destroyed, p.debris_metal, p.debris_crystal, p.id_moon,
+		p.galaxy, p.system, p.planet, p.id, p.id_owner, p.name, p.image, p.last_update, p.diameter, p.temp_min, p.temp_max, p.field_current, p.field_max, p.destroyed, p.debris_metal, p.debris_crystal, p.id_moon,
 		u.id as userid, u.ally_id, u.username, u.onlinetime, u.vacation_mode, u.banaday, u.authlevel, 
 		m.id as m_id, m.diameter as m_diameter, m.name as m_name, m.temp_min as m_temp_min, m.last_update as m_last_update,
 		s.total_points, s.total_rank,
@@ -389,6 +389,12 @@ class GalaxyRows
             'id'              => $this->galaxy_row['id'],
             'name'            => htmlspecialchars($this->galaxy_row['name'], ENT_QUOTES, "UTF-8"),
             'image'           => $this->galaxy_row['image'],
+            'diameter'        => pretty_number($this->galaxy_row['diameter']),
+            'temp_min'        => (int) $this->galaxy_row['temp_min'],
+            'temp_max'        => (int) $this->galaxy_row['temp_max'],
+            'fields'          => (int) $this->galaxy_row['field_current'].' / '.(int) $this->galaxy_row['field_max'],
+            'own'             => (int) $this->galaxy_row['id_owner'] === (int) $GLOBALS['USER']['id'],
+            'main'            => (int) $this->galaxy_row['id'] === (int) $GLOBALS['USER']['id_planet'],
             'phalanx'         => isModuleAvailable(MODULE_PHALANX) && ShowPhalanxPage::allowPhalanx($this->galaxy_row['galaxy'], $this->galaxy_row['system']),
             'incoming_fleets' => $this->getIncomingFleets(1),
         ];

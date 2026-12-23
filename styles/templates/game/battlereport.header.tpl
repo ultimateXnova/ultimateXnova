@@ -13,6 +13,8 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
         {assign var="REV" value="1.0.0.0" nocache}
         <link rel="stylesheet" type="text/css" href="{$dpath}formate.css?v={$REV}">
+        <link rel="stylesheet" href="./styles/theme/nextgen/css/fonts.css">
+        <link rel="stylesheet" href="./styles/theme/nextgen/css/report.css?v=1.0.0.6">
     </head>
 
 <body id="report" class="popup">

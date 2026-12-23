@@ -1,44 +1,111 @@
-<ul id="rules">
-	<li>
-		<h1>1. Accounts</h1>
-		<p>Der Besitzer eines Accounts ist immer der Inhaber der festen E-mail Adresse. Ein Account darf ausschließlich alleine gespielt werden. Eine Ausnahme bildet nur das Sitten. Sollte es notwendig werden, dass der Account eines Anderen überwacht oder in den Urlaubsmodus gesetzt werden muss, so ist der zuständige Operator vorher zu informieren und dessen Genehmigung einzuholen. Für kurzfristiges Sitten unter 12 Stunden reicht eine Meldung an den Operator. Beim Sitten sind sämtliche Flottenbewegungen verboten, lediglich das Saven der Flotte auf Koordinaten des Gesitteten und das Verbauen der Rohstoffe auf dem Planeten, auf dem sie liegen, ist erlaubt. Ein Account darf für höchstens 72h gesittet werden. Bei Ausnahmen muss die Erlaubniss eines Operators vorliegen. Die Weitergabe eines Accounts darf max. alle 3 Monate und ausschliesslich unentgeltlich erfolgen. Ausnamhen beim Operator melden.</p>
-	</li>
-	<li>
-		<h1>2. Multiaccounts</h1>
-		<p>Es ist jedem Spieler nur erlaubt, einen Account pro Universum zu spielen. Falls zwei oder mehrere Accounts üblicherweise, gelegentlich oder dauerhaft vom selben Internetanschluss aus gespielt werden (z.B. Schulen, Universitäten oder Internetcafés), so ist das im Vorhinein einem Admin zu melden. In solchen Fällen ist den betreffenden Accounts jeglicher Flottenkontakt untersagt, während sie den selben Internetanschluss nutzen. Ebenso sind weitere Gemeinsamkeiten untersagt.</p>
-	</li>
-	<li>
-		<h1>3. Pushen</h1>
-		<p>Pushen ist grundsätzlich verboten. Als Pushing werden alle Ressourcen-Lieferungen ohne angemessene Gegenleistung von punktschwächeren Accounts an punktstärkere Accounts gesehen. Ausnahmen müssen im Vorfeld vom Operator genehmigt werden. Eine fehlende Genehmigung kann eine Sperre wegen Pushens nach sich ziehen. Ein Handel muss innerhalb 24 Stunden abgeschlossen oder bei einem Operator angemeldet sein.</p>
-	</li>
-	<li>
-		<h1>4. Bashen</h1>
-		<p>Mehr als 5 Angriffe innerhalb von 24 Stunden auf den gleichen Planeten zählen als Bashen und sind verboten - der Mond zählt als eigenständiger Planet. Angriffe mit Spiosonden oder Interplanetarraketen werden dabei nicht gezählt.</p>
-		<p>Die Bashregel gilt ausschließlich für aktive Spieler. Befinden sich die Parteien im Krieg, so sind weitere Angriffe erlaubt. Der Krieg muss mindestens 24 Stunden vor weiteren Angriffen im Forum erklärt werden (im Thema der Ankündigung müssen beide Allianzen bzw. der Name des kriegserklärenden Einzelspielers in korrekter Schreibweise genannt werden). Eine Kriegserklärung kann ausschließlich an Allianzen gerichtet werden, wobei die Kriegserklärung durch eine Allianz oder eine Einzelperson erfolgen kann.</p>
-		<p>Eine Annahme des Krieges ist nicht erforderlich. Kriege, die offensichtlich nur der massiven Umgehung der Bashregel dienen, sind verboten. Dies zu beurteilen obliegt den zuständigen Moderatoren und Operatoren.</p>
-	</li>
-	<li>
-		<h1>5. Angriffe</h1>
-		<p>Es sind nur 1000 Angriffe pro 24 Stunden erlaubt. Die Anzahl der Raketen pro Angriff ist unabhängig.</p>
-	</li>
-	<li>
-		<h1>6. Bugusing</h1>
-		<p>Bugs und/oder Fehler in der Programmierung auszunutzen ist verboten. Erkannte Bugs sollten so schnell wie möglich per Post im Bugforum, IRC, Email oder ICQ gemeldet werden. Cheaten ist auch verboten.</p>
-	</li>
-	<li>
-		<h1>7. Sprache im Spiel</h1>
-		<p>In allen entsprechenden Universen ist Deutsch/Englisch die offizielle Sprache im Spiel. Verstöße können mit einer Sperrung des Accounts geahndet werden. Fremdsprachliche Ingame- Nachrichten/ Allypages können unter Vorbehalt zu einer Sperrung des Accounts führen.</p>
-	</li>
-	<li>
-		<h1>8. Bedrohungen/Beleidigungen</h1>
-		<p>RL Erpressungen und -Bedrohungen führen zum Ausschluß aus einem oder allen Spiel Bereichen. Als Real-Life-Erpressungen und -bedrohungen werden Ingamenachrichten, Forenbeiträge, IRC-Dialoge in öffentlichen Channels und ICQ-Dialoge gewertet, die eindeutige Absichten signalisieren eine Person ausfindig zu machen und ihr oder einer nahestehenden dritten Person Schaden zuzufügen.</p>
-	</li>
-	<li>
-		<h1>9. Spam und Erotik</h1>
-		<p>Spammen und Fremdwerbung ist verboten. Jeweilige Form von Erotik und Pornografischen Darstellungen ist verboten. Und wird mit einer universumsweiten und lebenslangen Sperre geahndet!</p>
-	</li>
-	<li>
-		<h1>10. Die Regeln</h1>
-		<p>Die Regeln können sich ändern und jeder User ist verpflichtet sich ständig über den Stand zu Informieren!</p>
-	</li>
+<div class="ng-rulebook">
+	<nav class="ng-rule-nav">
+		<a href="#rule-1" onclick="var r=document.getElementById('rule-1');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>01</b>Fair Play</a>
+		<a href="#rule-2" onclick="var r=document.getElementById('rule-2');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>02</b>Dein Konto</a>
+		<a href="#rule-3" onclick="var r=document.getElementById('rule-3');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>03</b>Gemeinsamer Internetanschluss</a>
+		<a href="#rule-4" onclick="var r=document.getElementById('rule-4');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>04</b>Urlaub und Vertretung</a>
+		<a href="#rule-5" onclick="var r=document.getElementById('rule-5');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>05</b>Pushen</a>
+		<a href="#rule-6" onclick="var r=document.getElementById('rule-6');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>06</b>Bashing</a>
+		<a href="#rule-7" onclick="var r=document.getElementById('rule-7');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>07</b>Bugs, Skripte und Cheats</a>
+		<a href="#rule-8" onclick="var r=document.getElementById('rule-8');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>08</b>Umgang miteinander</a>
+		<a href="#rule-9" onclick="var r=document.getElementById('rule-9');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>09</b>Namen</a>
+		<a href="#rule-10" onclick="var r=document.getElementById('rule-10');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>10</b>Echtgeld</a>
+		<a href="#rule-11" onclick="var r=document.getElementById('rule-11');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>11</b>Team und Sanktionen</a>
+		<a href="#rule-12" onclick="var r=document.getElementById('rule-12');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>12</b>Änderungen</a>
+	</nav>
+	<div class="ng-rule-grid">
+		<section class="ng-rule" id="rule-1">
+			<header><span class="ng-rule-no">01</span><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><h2>Fair Play</h2></header>
+			<div class="ng-rule-body">
+<p>ultimateXnova lebt von einem fairen Miteinander. Spiele so, wie du es dir von anderen wünschst. In Grenzfällen entscheidet das Team nach dem Sinn dieser Regeln.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-2">
+			<header><span class="ng-rule-no">02</span><i class="bi bi-person-badge" aria-hidden="true"></i><h2>Dein Konto</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Pro Person ist <b>ein Konto je Universum</b> erlaubt.</li>
+<li>Das Konto gehört der Person, der die hinterlegte E-Mail-Adresse gehört. <b>Gib deine Zugangsdaten nie weiter</b>, auch nicht an das Team.</li>
+<li>Konten dürfen nicht verkauft oder gegen Gegenleistung abgegeben werden. Eine kostenlose Übergabe ist nur nach Absprache mit dem Team erlaubt.</li>
 </ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-3">
+			<header><span class="ng-rule-no">03</span><i class="bi bi-wifi" aria-hidden="true"></i><h2>Gemeinsamer Internetanschluss</h2></header>
+			<div class="ng-rule-body">
+<p>Spielen mehrere Personen über denselben Anschluss (Familie, WG, Schule), meldet das bitte <b>vorab <b>per Ticket</b></b>. Diese Konten dürfen nicht miteinander interagieren: keine Angriffe, Transporte, Handelsgeschäfte oder Flottenstationierungen untereinander.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-4">
+			<header><span class="ng-rule-no">04</span><i class="bi bi-airplane" aria-hidden="true"></i><h2>Urlaub und Vertretung</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Bist du länger weg, nutze den Urlaubsmodus.</li>
+<li>Eine Vertretung (Sitting) ist <b>höchstens 48 Stunden</b> am Stück erlaubt und muss vorher per Ticket gemeldet werden.</li>
+<li>Die Vertretung darf nur bauen, forschen und die Flotte sichern. Angriffe, Transporte zu anderen Spielern und Handel <b>sind verboten</b>.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-5">
+			<header><span class="ng-rule-no">05</span><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h2>Pushen</h2></header>
+			<div class="ng-rule-body">
+<p>Rohstoffe, Schiffe oder andere Vorteile <b>ohne angemessene Gegenleistung</b> an einen stärkeren Spieler abzugeben, ist verboten. Handel ist erlaubt, wenn er fair ist und <b>innerhalb von 24 Stunden</b> abgeschlossen wird. Orientiere dich an den Kursen des Marktes. Ungewöhnliche Geschäfte meldest du vorher per Ticket.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-6">
+			<header><span class="ng-rule-no">06</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i><h2>Bashing</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Ein Ziel darf innerhalb von 24 Stunden <b>höchstens fünfmal</b> angegriffen werden. Planet und Mond gelten als getrennte Ziele.</li>
+<li>Spionage, Raketenangriffe und Expeditionen zählen nicht mit.</li>
+<li>Ausnahme: Zwischen Allianzen im erklärten Krieg gilt die Grenze nicht. Der Krieg muss <b>mindestens 24 Stunden vorher</b> öffentlich angekündigt werden. Kriege, die nur dazu dienen, diese Regel zu umgehen, sind verboten.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-7">
+			<header><span class="ng-rule-no">07</span><i class="bi bi-bug" aria-hidden="true"></i><h2>Bugs, Skripte und Cheats</h2></header>
+			<div class="ng-rule-body">
+<p>Fehler im Spiel meldest du per Ticket und <b>nutzt sie nicht aus</b>. Programme, Skripte oder Browser-Erweiterungen, die das Spiel automatisch bedienen oder dir einen unfairen Vorteil verschaffen, sind verboten.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-8">
+			<header><span class="ng-rule-no">08</span><i class="bi bi-chat-heart" aria-hidden="true"></i><h2>Umgang miteinander</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Bleib <b>respektvoll</b> – im Chat, in Nachrichten, auf Allianzseiten und auf Discord.</li>
+<li>Verboten sind Beleidigungen, Drohungen, Belästigung, Diskriminierung sowie extremistische oder pornografische Inhalte.</li>
+<li>Keine Werbung für andere Spiele oder Seiten und kein Spam.</li>
+<li>Veröffentliche keine persönlichen Daten anderer Personen.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-9">
+			<header><span class="ng-rule-no">09</span><i class="bi bi-tag" aria-hidden="true"></i><h2>Namen</h2></header>
+			<div class="ng-rule-body">
+<p>Spieler-, Planeten- und Allianznamen dürfen nicht beleidigend oder anstößig sein und nicht den Eindruck erwecken, zum Team zu gehören. Das Team kann unpassende Namen ändern.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-10">
+			<header><span class="ng-rule-no">10</span><i class="bi bi-currency-euro" aria-hidden="true"></i><h2>Echtgeld</h2></header>
+			<div class="ng-rule-body">
+<p>Spielinhalte wie Rohstoffe, Dunkle Materie oder Konten dürfen nicht außerhalb des Spiels gegen echtes Geld gehandelt werden. Käufe im Shop gelten nur für das eigene Konto.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-11">
+			<header><span class="ng-rule-no">11</span><i class="bi bi-people" aria-hidden="true"></i><h2>Team und Sanktionen</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Das Team besteht aus Administratoren und Moderatoren. Es fragt dich <b>nie nach deinem Passwort</b>.</li>
+<li>Bei Verstößen kann das Team je nach Schwere verwarnen, Vorteile entziehen, ein Konto zeitweise oder dauerhaft sperren oder löschen.</li>
+<li>Einspruch legst du per Ticket ein, nicht öffentlich im Chat.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-12">
+			<header><span class="ng-rule-no">12</span><i class="bi bi-pencil-square" aria-hidden="true"></i><h2>Änderungen</h2></header>
+			<div class="ng-rule-body">
+<p>Die Regeln können angepasst werden. Wichtige Änderungen kündigen wir in den News an.</p>
+			</div>
+		</section>
+	</div>
+</div>

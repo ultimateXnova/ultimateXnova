@@ -2,7 +2,7 @@
 
 /**
  *  ultimateXnova
- *  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -112,6 +112,7 @@ abstract class AbstractLoginPage
             'recaptchaPublicKey'     => $config->google_recaptcha_public_key,
             'use_recaptcha_on_login' => $config->use_recaptcha_on_login,
             'gameName'               => $config->game_name,
+            'siteUrl'                => PROTOCOL.HTTP_HOST.'/',
             'mailEnable'             => $config->mail_active,
             'reg_close'              => $config->reg_closed,
             'referralEnable'         => $config->ref_active,
@@ -126,6 +127,8 @@ abstract class AbstractLoginPage
             'universeSelect'         => $this->getUniverseSelector(),
             'isMultiUniverse'        => $this->isMultiverse(),
             'page'                   => HTTP::_GP('page', ''),
+            // passing ships in the 3D login background come from the premium 3D package, if installed
+            'login3d_ships'          => is_file(ROOT_PATH.'premium/views3d/models/ship202.mesh') ? 'premium/views3d/models/' : '',
         ]);
     }
 
@@ -186,6 +189,8 @@ abstract class AbstractLoginPage
 
         $this->assign([
             'lang'            => $LNG->getLanguage(),
+            'theme_style'     => ThemeColor::style(0, null, ThemeColor::loginColor()),
+            'premium_views'   => Modules::views(),
             'bodyclass'       => $this->getWindow(),
             'basepath'        => $base_path,
             'isMultiUniverse' => $this->isMultiverse(),

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -356,7 +356,7 @@ class BuildFunctions
 
         foreach (self::$bonus_list as $bonus)
         {
-            $temp = (float) $PRICELIST[$element]['bonus'][$bonus][0];
+            $temp = (float) ($PRICELIST[$element]['bonus'][$bonus][0] ?? 0);
             if (empty($temp))
             {
                 continue;

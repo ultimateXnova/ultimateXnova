@@ -1,7 +1,7 @@
 <?php
 
 /**
- *  Steemnova
+ *  ultimateXnova
  *   by Adam "dotevo" Jordanek 2018
  *
  * For the full copyright and license information, please view the LICENSE
@@ -617,6 +617,8 @@ class ShowMarketPlacePage extends AbstractGamePage
             'flying_fleet_fist' => $flying_fleet_list,
             'resource_history'  => $this->getResourceTradeHistory(),
             'fleet_history'     => $this->getFleetTradeHistory(),
+            'mp_res_count'      => count(array_filter($flying_fleet_list, function ($f) { return (int) $f['type'] === 0; })),
+            'mp_fleet_count'    => count(array_filter($flying_fleet_list, function ($f) { return (int) $f['type'] === 1; })),
         ]);
 
         $this->display('page.marketPlace.default.tpl');

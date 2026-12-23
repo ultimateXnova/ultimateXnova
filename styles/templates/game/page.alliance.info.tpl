@@ -1,120 +1,70 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
-	<table class="table table-gow table-sm fs-12">
-		<tr>
-			<th colspan="2">{$LNG.al_ally_information}</th>
-		</tr>
-		{if $ally_image}
-			<tr>
-				<td colspan="2">
-					<img style="max-width: 1024px;" src="{$ally_image}" alt="{$ally_tag}">
-				</td>
-			</tr>
-		{/if}
-		<tr>
-			<td style="width:50%">{$LNG.al_ally_info_tag}</td>
-			<td style="width:50%">{$ally_tag}</td>
-		</tr>
-		<tr>
-			<td>{$LNG.al_ally_info_name}</td>
-			<td>{$ally_name}</td>
-		</tr>
-		<tr>
-			<td>{$LNG.al_ally_info_members}</td>
-			<td>{$ally_member_scount} / {$ally_max_members}</td>
-		</tr>
+<div class="ng-ah">
+	<section class="ng-ally-card ng-ah-hero">
+		<div class="ng-ah-badge">{if $ally_emblem}{$ally_emblem nofilter}{else}<span class="ng-ah-tagbadge">{$ally_tag}</span>{/if}</div>
+		<div class="ng-ah-id">
+			<span class="ng-ally-tag">{$ally_tag}</span>
+			<h1>{$ally_name}</h1>
+			<div class="ng-ah-meta">
+				<span><i class="bi bi-people" aria-hidden="true"></i>{$LNG.al_ally_info_members}: <b>{$ally_member_scount} / {$ally_max_members}</b></span>
+				{if $ally_web}<a href="{$ally_web}" target="_blank" rel="noopener"><i class="bi bi-globe2" aria-hidden="true"></i>{$LNG.al_web_text}</a>{/if}
+			</div>
+		</div>
 		{if $ally_request}
-			<tr>
-				<td>{$LNG.al_request}</td>
-				{if $ally_request_min_points}
-					<td><a href="game.php?page=alliance&amp;mode=apply&amp;id={$ally_id}">{$LNG.al_click_to_send_request}</a></td>
-				{else}
-					<td>{$ally_request_min_points_info}
-					{/if}
-			</tr>
+		<div class="ng-ah-actions">
+			{if $ally_request_min_points}
+			<a href="game.php?page=alliance&amp;mode=apply&amp;id={$ally_id}" class="is-main"><i class="bi bi-person-plus" aria-hidden="true"></i><span>{$LNG.al_click_to_send_request}</span></a>
+			{else}
+			<p class="ng-aa-muted" style="margin:0;max-width:260px">{$ally_request_min_points_info}</p>
+			{/if}
+		</div>
 		{/if}
-		<tr>
-			<td colspan="2" style="height:100px">
-				{if !empty($ally_description)}{$ally_description}{else}{$LNG.al_description_message}{/if}</td>
-		</tr>
-		{if $ally_web}
-			<tr>
-				<td>{$LNG.al_web_text}</td>
-				<td><a href="{$ally_web}">{$ally_web}</a></td>
-			</tr>
-		{/if}
+	</section>
+
+	{if $ally_image}<div class="ng-ah-banner"><img src="{$ally_image}" alt="{$ally_tag}"></div>{/if}
+
+	<section class="ng-ally-card">
+		<h2><i class="bi bi-file-text" aria-hidden="true"></i>{$LNG.al_ally_information}</h2>
+		<div class="bbcode ng-ah-text">{if !empty($ally_description)}{$ally_description nofilter}{else}<p class="ng-ah-empty">{$LNG.al_description_message}</p>{/if}</div>
+	</section>
+
+	<div class="ng-aa-cols">
+	{if $ally_diplo}
+	<section class="ng-ally-card">
+		<h2><i class="bi bi-flag" aria-hidden="true"></i>{$LNG.al_diplo}</h2>
 		{if $diplomaticData}
-			<tr>
-				<th colspan="2">{$LNG.al_diplo}</th>
-			</tr>
-			<tr>
-				<td colspan="2">
-					{if $diplomaticData}
-						{if !empty($diplomaticData.0)}<b><u>{$LNG.al_diplo_level.0}</u></b><br><br>
-							{foreach item=PaktInfo from=$diplomaticData.0}<a
-								href="?page=alliance&mode=info&amp;id={$PaktInfo.1}">{$PaktInfo.0}</a><br>{/foreach}<br>
-							{/if}
-						{if !empty($diplomaticData.1)}<b><u>{$LNG.al_diplo_level.1}</u></b><br><br>
-							{foreach item=PaktInfo from=$diplomaticData.1}<a
-								href="?page=alliance&mode=info&amp;id={$PaktInfo.1}">{$PaktInfo.0}</a><br>{/foreach}<br>
-							{/if}
-						{if !empty($diplomaticData.2)}<b><u>{$LNG.al_diplo_level.2}</u></b><br><br>
-							{foreach item=PaktInfo from=$diplomaticData.2}<a
-								href="?page=alliance&mode=info&amp;id={$PaktInfo.1}">{$PaktInfo.0}</a><br>{/foreach}<br>
-							{/if}
-						{if !empty($diplomaticData.3)}<b><u>{$LNG.al_diplo_level.3}</u></b><br><br>
-							{foreach item=PaktInfo from=$diplomaticData.3}<a
-								href="?page=alliance&mode=info&amp;id={$PaktInfo.1}">{$PaktInfo.0}</a><br>{/foreach}<br>
-							{/if}
-						{if !empty($diplomaticData.4)}<b><u>{$LNG.al_diplo_level.4}</u></b><br><br>
-							{foreach item=PaktInfo from=$diplomaticData.4}<a
-								href="?page=alliance&mode=info&amp;id={$PaktInfo.1}">{$PaktInfo.0}</a><br>{/foreach}<br>
-							{/if}
-					{else}
-						{$LNG.al_no_diplo}
-					{/if}
-				</td>
-			</tr>
+			{foreach $diplomaticData as $level => $pacts}
+			<h3 class="ng-ah-diplo-h is-{$level}">{$LNG.al_diplo_level.$level}</h3>
+			<div class="ng-ah-chips">{foreach $pacts as $pakt}<a href="?page=alliance&amp;mode=info&amp;id={$pakt.1}">{$pakt.0}</a>{/foreach}</div>
+			{/foreach}
+		{else}
+			<p class="ng-ah-empty"><i class="bi bi-dash-circle" aria-hidden="true"></i>{$LNG.al_no_diplo}</p>
 		{/if}
-		{if !empty($statisticData)}
-			<tr>
-				<th colspan="2">{$LNG.pl_fightstats}</th>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_totalfight}</td>
-				<td>{$statisticData.totalfight|number}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_fightwon}</td>
-				<td>{$statisticData.fightwon|number}{if $statisticData.totalfight}
-					({round($statisticData.fightwon / $statisticData.totalfight * 100, 2)}%){/if}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_fightlose}</td>
-				<td>{$statisticData.fightlose|number}{if $statisticData.totalfight}
-					({round($statisticData.fightlose / $statisticData.totalfight * 100, 2)}%){/if}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_fightdraw}</td>
-				<td>{$statisticData.fightdraw|number}{if $statisticData.totalfight}
-					({round($statisticData.fightdraw / $statisticData.totalfight * 100, 2)}%){/if}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_unitsshot}</td>
-				<td>{$statisticData.unitsshot}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_unitslose}</td>
-				<td>{$statisticData.unitslose}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_dermetal}</td>
-				<td>{$statisticData.dermetal}</td>
-			</tr>
-			<tr>
-				<td>{$LNG.pl_dercrystal}</td>
-				<td>{$statisticData.dercrystal}</td>
-			</tr>
+	</section>
+	{/if}
+
+	{if !empty($statisticData)}
+	<section class="ng-ally-card">
+		<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$statisticData.totalfight|number} {$LNG.pl_fights}</small></h2>
+		{if $statisticData.totalfight}
+		<div class="ng-pc-bar" role="img" aria-label="{$LNG.pl_fightstats}">
+			<i class="is-won" style="width:{round($statisticData.fightwon / $statisticData.totalfight * 100, 2)}%"></i><i class="is-draw" style="width:{round($statisticData.fightdraw / $statisticData.totalfight * 100, 2)}%"></i><i class="is-lost" style="width:{round($statisticData.fightlose / $statisticData.totalfight * 100, 2)}%"></i>
+		</div>
 		{/if}
-	</table>
+		<div class="ng-pc-legend">
+			<span class="is-won"><b>{$statisticData.fightwon|number}</b> {$LNG.pl_fightwon}</span>
+			<span class="is-draw"><b>{$statisticData.fightdraw|number}</b> {$LNG.pl_fightdraw}</span>
+			<span class="is-lost"><b>{$statisticData.fightlose|number}</b> {$LNG.pl_fightlose}</span>
+		</div>
+		<div class="ng-aa-facts ng-pc-facts">
+			<div><span>{$LNG.pl_unitsshot}</span><b>{$statisticData.unitsshot}</b></div>
+			<div><span>{$LNG.pl_unitslose}</span><b>{$statisticData.unitslose}</b></div>
+			<div><span>{$LNG.pl_dermetal}</span><b>{$statisticData.dermetal}</b></div>
+			<div><span>{$LNG.pl_dercrystal}</span><b>{$statisticData.dercrystal}</b></div>
+		</div>
+	</section>
+	{/if}
+	</div>
+</div>
 {/block}

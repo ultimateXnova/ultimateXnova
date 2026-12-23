@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -27,5 +27,8 @@ $database['userpw'] = '%s';
 $database['databasename'] = '%s';
 $database['tableprefix'] = '%s';
 $salt = '%s'; // 22 digits from the alphabet "./0-9A-Za-z"
+
+// address for the cron job of the server, every 5 minutes: https://your-game/cronjob.php?key=...
+defined('CRON_KEY') || define('CRON_KEY', '%s');
 
 //### Do not change beyond here ###//

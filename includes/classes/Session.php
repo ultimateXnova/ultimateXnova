@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -48,14 +48,19 @@ class Session
         ini_set('session.bug_compat_warn', '0');
         ini_set('session.bug_compat_42', '0');
         ini_set('session.cookie_httponly', true);
+        if (!is_dir(CACHE_PATH.'sessions'))
+        {
+            @mkdir(CACHE_PATH.'sessions', 0775, true);
+        }
         ini_set('session.save_path', CACHE_PATH.'sessions');
         ini_set('upload_tmp_dir', CACHE_PATH.'sessions');
 
-        $HTTP_ROOT = MODE === 'INSTALL' ? dirname(HTTP_ROOT) : HTTP_ROOT;
+        // multiverse: one sign-in for every universe, so the cookie lives at the site root, not in uniN/
+        $HTTP_ROOT = MODE === 'INSTALL' ? dirname(HTTP_ROOT) : HTTP_BASE;
 
         session_set_cookie_params(SESSION_LIFETIME, $HTTP_ROOT, null, HTTPS, true);
         session_cache_limiter('nocache');
-        session_name('2Moons');
+        session_name('ultimateXnova');
 
         return true;
     }

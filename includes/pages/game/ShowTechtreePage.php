@@ -1,19 +1,15 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
@@ -30,48 +26,54 @@ class ShowTechtreePage extends AbstractGamePage
     {
         global $RESOURCE, $REQUIREMENTS, $RESLIST, $USER, $PLANET, $LNG;
 
-        $element_ids = array_merge(
-            [0],
-            $RESLIST['build'],
-            [100],
-            $RESLIST['tech'],
-            [200],
-            $RESLIST['fleet'],
-            [400],
-            $RESLIST['defense'],
-            [500],
-            $RESLIST['missile'],
-            [600],
-            $RESLIST['officers']
-        );
-
-        $tech_tree_list = [];
-        foreach ($element_ids as $c_id)
-        {
-            if (!isset($RESOURCE[$c_id]))
+        // category => element ids; the labels are the group headings of the tech language file
+        $groups = [
+            0   => $RESLIST['build'],
+            100 => $RESLIST['tech'],
+            200 => $RESLIST['fleet'],
+            400 => $RESLIST['defense'],
+            500 => $RESLIST['missile'],
+            600 => $RESLIST['officers'],
+        ];
+        $level = function ($id) use ($PLANET, $USER, $RESOURCE) {
+            $key = $RESOURCE[$id] ?? null;
+            if ($key === null)
             {
-                $tech_tree_list[$c_id] = $c_id;
+                return 0;
             }
-            else
-            {
-                $requirements_list = [];
-                if (isset($REQUIREMENTS[$c_id]))
-                {
-                    foreach ($REQUIREMENTS[$c_id] as $require_id => $red_count)
-                    {
-                        $requirements_list[$require_id] = [
-                            'count' => $red_count,
-                            'own'   => isset($PLANET[$RESOURCE[$require_id]]) ? $PLANET[$RESOURCE[$require_id]] : $USER[$RESOURCE[$require_id]],
-                        ];
-                    }
-                }
+            return (int) ($PLANET[$key] ?? $USER[$key] ?? 0);
+        };
 
-                $tech_tree_list[$c_id] = $requirements_list;
+        $nodes = [];
+        $cats = [];
+        foreach ($groups as $cat => $ids)
+        {
+            $cats[] = ['id' => $cat, 'name' => $LNG['tech'][$cat] ?? (string) $cat];
+            foreach ($ids as $id)
+            {
+                if (!isset($RESOURCE[$id]))
+                {
+                    continue;
+                }
+                $req = [];
+                foreach ($REQUIREMENTS[$id] ?? [] as $rid => $need)
+                {
+                    $req[] = [(int) $rid, (int) $need, $level($rid)];
+                }
+                $nodes[] = [
+                    'id'    => (int) $id,
+                    'cat'   => $cat,
+                    'name'  => $LNG['tech'][$id] ?? (string) $id,
+                    'level' => $level($id),
+                    'req'   => $req,
+                ];
             }
         }
 
         $this->assign([
-            'tech_tree_list' => $tech_tree_list,
+            'tree_nodes' => $nodes,
+            'tree_cats'  => $cats,
+            'tree_cat'   => (int) HTTP::_GP('cat', 100),
         ]);
 
         $this->display('page.techTree.default.tpl');

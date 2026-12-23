@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -38,7 +38,9 @@ class SQLDumper
 
     private function canNative($command)
     {
-        return function_exists('shell_exec') && function_exists('escapeshellarg') && shell_exec("which " . $command) !== "";
+        // shell_exec() returns null when "which" finds nothing
+        return function_exists('shell_exec') && function_exists('escapeshellarg')
+            && trim((string) shell_exec('which '.escapeshellarg($command).' 2>/dev/null')) !== '';
     }
 
     private function nativeDumpToFile($dbTables, $filePath)
@@ -58,8 +60,8 @@ class SQLDumper
         }
 
         $dbTables = array_map('escapeshellarg', $dbTables);
-        $sqlDump = shell_exec("mysqldump --host=".escapeshellarg($database['host'])." --port=".((int) $database['port'])." --user=".escapeshellarg($database['user'])." ".$passwordArgument." --no-create-db --order-by-primary --add-drop-table --comments --complete-insert --hex-blob ".escapeshellarg($database['databasename'])." ".implode(' ', $dbTables)." 2>&1 1> ".$filePath);
-        if (strlen($sqlDump) !== 0) #mysqldump error
+        $sqlDump = shell_exec("mysqldump --host=".escapeshellarg($database['host'])." --port=".((int) $database['port'])." --user=".escapeshellarg($database['user'])." ".$passwordArgument." --no-create-db --order-by-primary --add-drop-table --comments --complete-insert --hex-blob ".escapeshellarg($database['databasename'])." ".implode(' ', $dbTables)." 2>&1 1> ".escapeshellarg($filePath));
+        if (trim((string) $sqlDump) !== '') // mysqldump error (no output means success)
         {
             throw new Exception($sqlDump);
         }
@@ -76,7 +78,7 @@ class SQLDumper
         $integerTypes = ['tinyint', 'smallint', 'mediumint', 'int', 'bigint', 'decimal', 'float', 'double', 'real'];
         $gameVersion = Config::get()->version;
         $fp = fopen($filePath, 'w');
-        fwrite($fp, "-- MySQL dump | 2Moons dumper v{$gameVersion}
+        fwrite($fp, "-- MySQL dump | ultimateXnova dumper v{$gameVersion}
 --
 -- Host: {$database['host']}    Database: {$database['databasename']}
 -- ------------------------------------------------------

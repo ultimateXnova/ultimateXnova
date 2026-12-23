@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -68,7 +68,48 @@ function getFactors(array $USER, $Type = 'basic', int $time = 0): array
         }
     }
 
+    // premium modules (timed item boosters) add to the factors
+    foreach (Modules::fire('user.factors', $USER, $time) as $add)
+    {
+        foreach (is_array($add) ? $add : [] as $key => $value)
+        {
+            if (isset($factor[$key]))
+            {
+                $factor[$key] += $value;
+            }
+        }
+    }
+
     return $factor;
+}
+
+/** Queue length of a player: the universe limit (0 = no limit) plus slots that premium items add */
+function queueLimit(int $base, array $user, string $queue): int
+{
+    if ($base <= 0)
+    {
+        return 0;
+    }
+    foreach (Modules::fire('queue.extra', $user, $queue) as $extra)
+    {
+        $base += (int) $extra;
+    }
+
+    return $base;
+}
+
+/** Why a fleet may not fly to a player right now (a premium planet shield, a cloak), or '' */
+function fleetBlocked(array $user, int $target_user_id, int $mission): string
+{
+    foreach (Modules::fire('fleet.block', $user, $target_user_id, $mission) as $reason)
+    {
+        if (is_string($reason) && $reason !== '')
+        {
+            return $reason;
+        }
+    }
+
+    return '';
 }
 
 function userStatus(array $data, array $noob_protection = []): array
@@ -404,42 +445,76 @@ function makebr($text): string
     return (version_compare(PHP_VERSION, "5.3.0", ">=")) ? nl2br($text, false) : strtr($text, ["\r\n" => $BR, "\r" => $BR, "\n" => $BR]);
 }
 
+/** Level a feature (messages, chat, ally_join, ally_found) needs that the user lacks; 0 = allowed */
+function featureLockedLevel(array $user, string $feature): int
+{
+    $need = 0;
+    foreach (Modules::fire('feature.level', $user, $feature) as $level) {
+        $need = max($need, (int) $level);
+    }
+
+    return $need;
+}
+
+/** Level protection: a player with at least LEVEL_GUARD_FACTOR times the level and LEVEL_GUARD_GAP levels more may not attack the other, nor the weaker the stronger */
+const LEVEL_GUARD_FACTOR = 2;
+const LEVEL_GUARD_GAP = 10;
+
+function levelGuard(array $owner_player, array $target_player): array
+{
+    $none = ['LevelNoob' => false, 'LevelStrong' => false, 'OwnLevel' => 0, 'TargetLevel' => 0];
+    if (!defined('MODULE_ACHIEVEMENTS') || !class_exists('AchievementService', false) || !isModuleAvailable(MODULE_ACHIEVEMENTS))
+    {
+        return $none;
+    }
+    $owner_id = (int) ($owner_player['id'] ?? 0);
+    $target_id = (int) ($target_player['userid'] ?? $target_player['id_owner'] ?? $target_player['id'] ?? 0);
+    if ($owner_id <= 0 || $target_id <= 0 || $owner_id === $target_id)
+    {
+        return $none;
+    }
+    $own = AchievementService::userLevel($owner_id);
+    $target = AchievementService::userLevel($target_id);
+
+    return [
+        'LevelNoob'   => $own >= $target * LEVEL_GUARD_FACTOR && $own - $target >= LEVEL_GUARD_GAP,
+        'LevelStrong' => $target >= $own * LEVEL_GUARD_FACTOR && $target - $own >= LEVEL_GUARD_GAP,
+        'OwnLevel'    => $own,
+        'TargetLevel' => $target,
+    ];
+}
+
 function CheckNoobProtec(
     array $owner_player,
     array $target_player,
     array $player
 ): array {
     $config = Config::get();
-    if (
-        $config->noob_protection == 0
-        || $config->noob_protection_max_points == 0
-        || $config->noob_protection_multiplier == 0
-        || $player['banaday'] > TIMESTAMP
-        || $player['onlinetime'] < TIMESTAMP - INACTIVE
-    ) {
-        return ['NoobPlayer' => false, 'StrongPlayer' => false];
+    $result = ['NoobPlayer' => false, 'StrongPlayer' => false, 'PointsNoob' => false, 'PointsStrong' => false, 'LevelNoob' => false, 'LevelStrong' => false, 'OwnLevel' => 0, 'TargetLevel' => 0];
+    // banned and inactive players have no protection
+    if (($player['banaday'] ?? 0) > TIMESTAMP
+        || ($player['onlinetime'] ?? TIMESTAMP) < TIMESTAMP - INACTIVE)
+    {
+        return $result;
     }
 
-    return [
-        'NoobPlayer' => (
-            /* WAHR:
-                Wenn Spieler mehr als 25000 Punkte hat UND
-                Wenn ZielSpieler weniger als 80% der Punkte des Spieler hat.
-                ODER weniger als 5.000 hat.
-            */
-            // Addional Comment: Letzteres ist eigentlich sinnfrei, bitte testen.a
-            ($target_player['total_points'] <= $config->noob_protection_max_points) // Default: 25.000
-            && ($owner_player['total_points'] > $target_player['total_points'] * $config->noob_protection_multiplier)
-        ),
-        'StrongPlayer' => (
-            /* WAHR:
-                Wenn Spieler weniger als 5000 Punkte hat UND
-                Mehr als das funfache der eigende Punkte hat
-            */
-            ($owner_player['total_points'] < $config->noob_protection_max_points) // Default: 5.000
-            && ($owner_player['total_points'] * $config->noob_protection_multiplier < $target_player['total_points'])
-        ),
-    ];
+    if ($config->noob_protection != 0
+        && $config->noob_protection_max_points != 0
+        && $config->noob_protection_multiplier != 0)
+    {
+        // target below the point limit and the attacker has more than multiplier times its points
+        $result['PointsNoob'] = ($target_player['total_points'] <= $config->noob_protection_max_points)
+            && ($owner_player['total_points'] > $target_player['total_points'] * $config->noob_protection_multiplier);
+        // attacker below the point limit and the target has more than multiplier times its points
+        $result['PointsStrong'] = ($owner_player['total_points'] < $config->noob_protection_max_points)
+            && ($owner_player['total_points'] * $config->noob_protection_multiplier < $target_player['total_points']);
+    }
+
+    $result = array_merge($result, levelGuard($owner_player, $target_player));
+    $result['NoobPlayer'] = $result['PointsNoob'] || $result['LevelNoob'];
+    $result['StrongPlayer'] = $result['PointsStrong'] || $result['LevelStrong'];
+
+    return $result;
 }
 
 function shortly_number($number, $decial = null): string
@@ -478,10 +553,20 @@ function floatToString($number, $Pro = 0, $output = false): string
     return $output ? str_replace(",", ".", sprintf("%." . $Pro . "f", $number)) : sprintf("%." . $Pro . "f", $number);
 }
 
-function isModuleAvailable(int $id): bool
+function isModuleAvailable(int $id, int $universe = 0): bool
 {
-    // global $USER;
-    $modules = explode(';', Config::get()->moduls);
+    // premium modules need their package in premium/
+    if (!Modules::installed($id))
+    {
+        return false;
+    }
+    if (Modules::isCore($id))
+    {
+        return true;
+    }
+
+    // server modules are set once for all universes
+    $modules = explode(';', Config::get(Modules::isGlobal($id) ? ROOT_UNI : $universe)->moduls);
 
     if (!isset($modules[$id]))
     {
@@ -543,10 +628,15 @@ function ClearCache(): void
     $config->version	= $version[0].'.'.$version[1].'.'.$REV;
     */
 
+    // Keep the version shown in the game in step with the installed files (install/VERSION),
+    // instead of turning e.g. 1.8.2 into 1.8.git.
     $config = Config::get();
-    $version = explode('.', $config->version);
-    $config->version = $version[0] . '.' . $version[1] . '.' . 'git';
-    $config->save();
+    $version_file = ROOT_PATH . 'install/VERSION';
+    if (is_file($version_file))
+    {
+        $config->version = trim(file_get_contents($version_file));
+        $config->save();
+    }
 }
 
 function allowedTo(string $side): bool
@@ -554,7 +644,7 @@ function allowedTo(string $side): bool
     global $USER;
 
     return ($USER['authlevel'] == AUTH_ADM
-    || (isset($USER['rights']) && $USER['rights'][$side] == 1));
+    || (is_array($USER['rights'] ?? null) && (int) ($USER['rights'][$side] ?? 0) === 1));
 }
 
 function isactiveDMExtra($extra, $time): bool
@@ -597,34 +687,26 @@ function clearGIF(): void
     exit;
 }
 
-/*
- * Handler for exceptions
+/**
+ * Writes an error to includes/error.log and files it as a team-only support ticket.
+ * Used by the error page, by fatal errors at shutdown and by background jobs that catch
+ * their own errors. With $throttle the same error adds at most one ticket answer per
+ * 15 minutes (the log still gets every occurrence).
  *
- * @param object
- * @return Exception
+ * @return array{ref: string, ticket: int, game: string}
  */
-function exceptionHandler($exception): void
+function reportError(Throwable $exception, string $context = '', bool $throttle = false): array
 {
-    /** @var $exception ErrorException|Exception */
-
-    if (!headers_sent())
+    static $busy = false;
+    $ref = 'UXN-' . strtoupper(implode('-', str_split(bin2hex(random_bytes(4)), 4)));
+    $result = ['ref' => $ref, 'ticket' => 0, 'game' => 'ultimateXnova'];
+    if ($busy)
     {
-        if (!class_exists('HTTP', false))
-        {
-            require_once('includes/classes/HTTP.php');
-        }
-
-        HTTP::sendHeader('HTTP/1.1 503 Service Unavailable');
+        // an error while reporting an error: only the PHP log
+        error_log($ref . ' ' . $exception->getMessage());
+        return $result;
     }
-
-    if (method_exists($exception, 'getSeverity'))
-    {
-        $errno = $exception->getSeverity();
-    }
-    else
-    {
-        $errno = E_USER_ERROR;
-    }
+    $busy = true;
 
     $errorType = [
         E_ERROR             => 'ERROR',
@@ -639,125 +721,233 @@ function exceptionHandler($exception): void
         E_USER_WARNING      => 'USER WARNING',
         E_USER_NOTICE       => 'USER NOTICE',
         E_RECOVERABLE_ERROR => 'RECOVERABLE ERROR',
-        E_DEPRECATED        => 'DEPRECATED ERROR',
+        E_DEPRECATED        => 'DEPRECATED',
+        E_USER_DEPRECATED   => 'DEPRECATED',
     ];
+    $type = $exception instanceof ErrorException
+        ? ($errorType[$exception->getSeverity()] ?? 'ERROR')
+        : get_class($exception);
 
-    if (file_exists(ROOT_PATH . 'install/VERSION'))
-    {
-        $VERSION = file_get_contents(ROOT_PATH . 'install/VERSION') . ' (FILE)';
-    }
-    else
-    {
-        $VERSION = 'UNKNOWN';
-    }
-    $gameName = '-';
-
+    $VERSION = file_exists(ROOT_PATH . 'install/VERSION') ? trim(file_get_contents(ROOT_PATH . 'install/VERSION')) . ' (FILE)' : 'UNKNOWN';
     if (MODE !== 'INSTALL')
     {
         try
         {
             $config = Config::get();
-            $gameName = $config->game_name;
+            $result['game'] = $config->game_name;
             $VERSION = $config->version;
         }
-        catch (ErrorException $e)
+        catch (Throwable $e)
         {
         }
     }
 
-    $DIR = MODE == 'INSTALL' ? '..' : '.';
-    ob_start();
-    echo '<!DOCTYPE html>
-    <head>
-	<title>' . $gameName . ' - Error</title>
-	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-	<link rel="stylesheet" type="text/css" href="' . $DIR . '/styles/resource/css/base/boilerplate.css?v=' . $VERSION . '">
-	<link rel="stylesheet" type="text/css" href="' . $DIR . '/styles/resource/css/base/jquery.css?v=' . $VERSION . '">
-	<link rel="stylesheet" type="text/css" href="' . $DIR . '/styles/theme/formate.css?v=' . $VERSION . '">
-	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
-	<script type="text/javascript">
-	var ServerTimezoneOffset = -3600;
-	var serverTime 	= new Date(2012, 2, 12, 14, 43, 36);
-	var startTime	= serverTime.getTime();
-	var localTime 	= serverTime;
-	var localTS 	= startTime;
-	var Gamename	= document.title;
-	var Ready		= "Fertig";
-	var Skin		= "' . $DIR . '/styles/theme/";
-	var Lang		= "de";
-	var head_info	= "Information";
-	var auth		= 3;
-	var days 		= ["So","Mo","Di","Mi","Do","Fr","Sa"]
-	var months 		= ["Jan","Feb","Mar","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"] ;
-	var tdformat	= "[M] [D] [d] [H]:[i]:[s]";
-	var queryString	= "";
-    var relativeTime = Math.floor(Date.now() / 1000);
+    $clean = static fn (string $text): string => str_replace([ROOT_PATH, '\\'], ['/', '/'], $text);
+    $message = strip_tags($exception->getMessage());
+    $url = PHP_SAPI === 'cli' ? 'CLI ' . implode(' ', $_SERVER['argv'] ?? []) : PROTOCOL . HTTP_HOST . preg_replace('/([?&](?:key|k|token|code|state)=)[^&]*/', '$1…', $_SERVER['REQUEST_URI'] ?? '');
 
-    setInterval(function() {
-	if(relativeTime < Math.floor(Date.now() / 1000)) {
-	    serverTime.setSeconds(serverTime.getSeconds()+1);
-	    relativeTime++;
-	}
-    }, 1);
-	</script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/jquery.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/jquery.ui.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/jquery.cookie.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/jquery.fancybox.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/jquery.validationEngine.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/base/tooltip.js?v=2123"></script>
-	<script type="text/javascript" src="' . $DIR . '/scripts/game/base.js?v=2123"></script>
-    </head>
-    <body id="overview" class="full">
-    <table class="">
-        <tr>
-            <th>Unknown error</th>
-        </tr>
-        <tr>
-		<td class="left">
-			<b>Message: </b>' . $exception->getMessage() . '<br>
-			<b>File: </b>' . $exception->getFile() . '<br>
-			<b>Line: </b>' . $exception->getLine() . '<br>
-			<b>URL: </b>' . PROTOCOL . HTTP_HOST . $_SERVER['REQUEST_URI'] . '<br>
-			<b>PHP-Version: </b>' . PHP_VERSION . '<br>
-			<b>PHP-API: </b>' . php_sapi_name() . '<br>
-			<b>2Moons Version: </b>' . $VERSION . '<br>
-			<b>Debug Backtrace:</b><br>' . makebr(htmlspecialchars($exception->getTraceAsString())) . '
-		</td>
-	</tr>
-    </table>
-    </body>
-    </html>';
-
-    echo str_replace(['\\', ROOT_PATH, substr(ROOT_PATH, 0, 15)], ['/', '/', 'FILEPATH '], ob_get_clean());
-
-    $errorText = date("[d-M-Y H:i:s]", TIMESTAMP) . ' ' . $errorType[$errno] . ': "' . strip_tags($exception->getMessage()) . "\"\r\n";
-    $errorText .= 'File: ' . $exception->getFile() . ' | Line: ' . $exception->getLine() . "\r\n";
-    $errorText .= 'URL: ' . PROTOCOL . HTTP_HOST . $_SERVER['REQUEST_URI'] . ' | Version: ' . $VERSION . "\r\n";
-    $errorText .= "Stack trace:\r\n";
-    $errorText .= str_replace(ROOT_PATH, '/', htmlspecialchars(str_replace('\\', '/', $exception->getTraceAsString()))) . "\r\n";
+    $errorText = date('[d-M-Y H:i:s]') . ' ' . $ref . ' ' . $type . ($context !== '' ? ' [' . $context . ']' : '') . ': "' . $message . "\"\r\n";
+    $errorText .= 'File: ' . $clean($exception->getFile()) . ' | Line: ' . $exception->getLine() . "\r\n";
+    $errorText .= 'URL: ' . $url . ' | Version: ' . $VERSION . "\r\n";
+    $errorText .= 'PHP: ' . PHP_VERSION . ' (' . php_sapi_name() . ")\r\n";
+    $errorText .= "Stack trace:\r\n" . $clean($exception->getTraceAsString()) . "\r\n";
 
     if (is_writable('includes/error.log'))
     {
         file_put_contents('includes/error.log', $errorText, FILE_APPEND);
     }
 
-    /* Debug via Support Ticket */
     global $USER;
-    if (isset($USER))
+    if (MODE !== 'INSTALL')
     {
-        $ErrSource = $USER['id'];
-        $ErrName = $USER['username'];
+        try
+        {
+            require_once 'includes/classes/SupportTickets.php';
+            $result['ticket'] = (new SupportTickets())->logError(
+                $type . ($context !== '' ? ' [' . $context . ']' : ''),
+                $message,
+                $clean($exception->getFile()) . ':' . $exception->getLine(),
+                $ref,
+                $errorText,
+                isset($USER['id']) ? (int) $USER['id'] : 0,
+                isset($USER['username']) ? (string) $USER['username'] : '',
+                $throttle
+            );
+        }
+        catch (Throwable $e)
+        {
+            // database unavailable: the entry in error.log is all we have
+        }
     }
-    else
+
+    $busy = false;
+    return $result;
+}
+
+/**
+ * Fatal errors (out of memory, time limit, parse errors) skip the error handler:
+ * they are picked up here at shutdown and shown and reported like any other error.
+ */
+function fatalErrorHandler(): void
+{
+    $error = error_get_last();
+    if ($error === null || !in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true))
     {
-        $ErrSource = 1;
-        $ErrName = 'System';
+        return;
     }
-    require 'includes/classes/SupportTickets.php';
-    $ticketObj = new SupportTickets();
-    $ticketID = $ticketObj->createTicket($ErrSource, '1', $errorType[$errno]);
-    $ticketObj->createAnswer($ticketID, $ErrSource, $ErrName, $errorType[$errno], $errorText, 0);
+
+    // a little room to write the report when the memory limit was the cause
+    @ini_set('memory_limit', '-1');
+    exceptionHandler(new ErrorException($error['message'], 0, $error['type'], $error['file'], $error['line']));
+}
+
+/*
+ * Handler for exceptions
+ *
+ * @param object
+ * @return Exception
+ */
+function exceptionHandler($exception): void
+{
+    /** @var $exception Throwable */
+    // no error inside the error handling may end up here again
+    restore_error_handler();
+
+    if (!headers_sent())
+    {
+        if (!class_exists('HTTP', false))
+        {
+            require_once 'includes/classes/HTTP.php';
+        }
+
+        HTTP::sendHeader('HTTP/1.1 503 Service Unavailable');
+        HTTP::sendHeader('Cache-Control: no-store');
+    }
+
+    $report = reportError($exception);
+    $ref = $report['ref'];
+    $ticketId = $report['ticket'];
+    $gameName = $report['game'];
+
+    global $USER;
+    $isStaff = isset($USER['authlevel']) && $USER['authlevel'] > AUTH_USR;
+
+    // AJAX calls get a short line instead of a full page
+    $isAjax = !empty($_REQUEST['ajax'])
+        || strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
+
+    $lang = 'en';
+    if (isset($GLOBALS['LNG']) && is_object($GLOBALS['LNG']) && method_exists($GLOBALS['LNG'], 'getLanguage'))
+    {
+        $lang = $GLOBALS['LNG']->getLanguage();
+    }
+    elseif (stripos($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 'de') === 0)
+    {
+        $lang = 'de';
+    }
+    $t = $lang === 'de' ? [
+        'title' => 'Da ist etwas schiefgelaufen',
+        'text'  => 'Bei dieser Aktion ist ein unerwarteter Fehler aufgetreten. Das Team wurde automatisch benachrichtigt. Bitte versuche es in einem Moment noch einmal.',
+        'code'  => 'Fehlercode',
+        'hint'  => 'Nenne diesen Code, wenn du dich an den Support wendest.',
+        'back'  => 'Zurück',
+        'home'  => 'Zur Übersicht',
+        'staff' => 'Ticket öffnen',
+        'copy'  => 'Kopieren',
+        'done'  => 'Kopiert',
+        'short' => 'Ein Fehler ist aufgetreten. Fehlercode: %s',
+    ] : [
+        'title' => 'Something went wrong',
+        'text'  => 'An unexpected error occurred while processing this action. The team has been notified automatically. Please try again in a moment.',
+        'code'  => 'Error code',
+        'hint'  => 'Please mention this code when contacting support.',
+        'back'  => 'Back',
+        'home'  => 'To the overview',
+        'staff' => 'Open ticket',
+        'copy'  => 'Copy',
+        'done'  => 'Copied',
+        'short' => 'An error occurred. Error code: %s',
+    ];
+
+    while (ob_get_level() > 0)
+    {
+        ob_end_clean();
+    }
+
+    if ($isAjax)
+    {
+        if (!headers_sent())
+        {
+            HTTP::sendHeader('Content-Type: text/plain; charset=UTF-8');
+        }
+        echo sprintf($t['short'], $ref);
+        return;
+    }
+
+    $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+    $DIR = MODE == 'INSTALL' ? '..' : '.';
+    $home = isset($USER['id']) ? 'game.php' : 'index.php';
+    $staffLink = ($isStaff && $ticketId > 0)
+        ? '<a class="err-btn" href="admin.php?page=support&amp;mode=view&amp;id=' . $ticketId . '">' . $e($t['staff']) . '</a>'
+        : '';
+
+    echo '<!DOCTYPE html>
+<html lang="' . $e($lang) . '">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>' . $e($gameName) . ' – ' . $e($t['title']) . '</title>
+<link rel="stylesheet" href="' . $DIR . '/styles/theme/nextgen/css/fonts.css">
+<link rel="shortcut icon" href="' . $DIR . '/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;color:#e8e8e8;
+ font-family:"Source Sans 3",Rajdhani,system-ui,sans-serif;
+ background:#07080a url("' . $DIR . '/styles/resource/images/login/background.jpg") center/cover fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(7,8,10,.55),rgba(7,8,10,.92))}
+.err{position:relative;width:min(520px,100%);padding:34px 32px 28px;text-align:center;
+ background:linear-gradient(165deg,rgba(30,32,38,.92),rgba(8,9,12,.95));border:1px solid rgba(255,128,0,.35);
+ clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.err::before{content:"";position:absolute;left:18px;right:0;top:0;height:1px;background:linear-gradient(90deg,rgb(255,128,0),rgba(255,128,0,0))}
+.err img{width:150px;height:auto;margin-bottom:18px}
+.err-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;
+ border:1px solid rgba(255,128,0,.5);color:rgb(255,128,0);font:700 30px Rajdhani,sans-serif;box-shadow:0 0 24px rgba(255,128,0,.25)}
+h1{margin:0 0 10px;font:700 1.6rem Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+p{margin:0 0 20px;line-height:1.5;color:#c9c9c9}
+.err-code{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;
+ background:rgba(0,0,0,.45);border:1px dashed rgba(255,128,0,.55)}
+.err-code span{font:700 .72rem Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.err-code code{font:700 1.15rem ui-monospace,Consolas,monospace;letter-spacing:.08em;color:rgb(255,170,80);user-select:all}
+.err-code button{border:0;background:none;color:#9a9a9a;cursor:pointer;font:700 .72rem Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.err-code button:hover{color:#fff}
+.err-hint{font-size:.85rem;color:#8d8d8d;margin-bottom:24px}
+.err-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.err-btn{display:inline-block;padding:10px 20px;font:700 .85rem Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+ color:#fff;text-decoration:none;border:1px solid rgba(255,128,0,.45);background:rgba(255,128,0,.08);
+ clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .2s,border-color .2s}
+.err-btn:hover,.err-btn:focus-visible{background:rgba(255,128,0,.25);border-color:rgb(255,128,0);outline:none}
+.err-btn.is-main{background:linear-gradient(180deg,rgb(255,140,20),rgb(214,96,0));border-color:rgb(255,150,40)}
+</style>
+</head>
+<body>
+<main class="err" role="alert">
+ <img src="' . $DIR . '/styles/resource/images/ultimatexnova.svg" alt="' . $e($gameName) . '">
+ <div class="err-icon" aria-hidden="true">!</div>
+ <h1>' . $e($t['title']) . '</h1>
+ <p>' . $e($t['text']) . '</p>
+ <div class="err-code"><span>' . $e($t['code']) . '</span><code id="errRef">' . $e($ref) . '</code>
+  <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' . $e($ref) . '\').then(()=>{this.textContent=\'' . $e($t['done']) . '\'})">' . $e($t['copy']) . '</button></div>
+ <div class="err-hint">' . $e($t['hint']) . '</div>
+ <div class="err-actions">
+  <a class="err-btn" href="javascript:history.back()">' . $e($t['back']) . '</a>
+  <a class="err-btn is-main" href="' . $home . '">' . $e($t['home']) . '</a>
+  ' . $staffLink . '
+ </div>
+</main>
+</body>
+</html>';
 }
 /*
  *
@@ -781,7 +971,7 @@ function errorHandler($errno, $errstr, $errfile, $errline): bool
         $libs = DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'libs' . DIRECTORY_SEPARATOR;
         if (strpos(str_replace('/', DIRECTORY_SEPARATOR, $errfile), $libs) === false)
         {
-            error_log('Deprecated: ' . $errstr . ' in ' . $errfile . ' on line ' . $errline);
+            reportError(new ErrorException($errstr, 0, $errno, $errfile, $errline), 'deprecated', true);
         }
 
         return true;

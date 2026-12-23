@@ -1,0 +1,111 @@
+<div class="ng-rulebook">
+	<nav class="ng-rule-nav">
+		<a href="#rule-1" onclick="var r=document.getElementById('rule-1');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>01</b>Fair bleibn</a>
+		<a href="#rule-2" onclick="var r=document.getElementById('rule-2');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>02</b>Dei Konto</a>
+		<a href="#rule-3" onclick="var r=document.getElementById('rule-3');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>03</b>Gmoasamer Internetanschluss</a>
+		<a href="#rule-4" onclick="var r=document.getElementById('rule-4');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>04</b>Brotzeitmodus und Vertretung</a>
+		<a href="#rule-5" onclick="var r=document.getElementById('rule-5');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>05</b>Pushen (Zuaschiabn)</a>
+		<a href="#rule-6" onclick="var r=document.getElementById('rule-6');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>06</b>Bashing (Dauerwatschn)</a>
+		<a href="#rule-7" onclick="var r=document.getElementById('rule-7');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>07</b>Bugs, Skripte und Schummeln</a>
+		<a href="#rule-8" onclick="var r=document.getElementById('rule-8');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>08</b>Wia ma mitanand umgeht</a>
+		<a href="#rule-9" onclick="var r=document.getElementById('rule-9');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>09</b>Nama</a>
+		<a href="#rule-10" onclick="var r=document.getElementById('rule-10');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>10</b>Echts Geld</a>
+		<a href="#rule-11" onclick="var r=document.getElementById('rule-11');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>11</b>Team und Strafn</a>
+		<a href="#rule-12" onclick="var r=document.getElementById('rule-12');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>12</b>Änderunga</a>
+	</nav>
+	<div class="ng-rule-grid">
+		<section class="ng-rule" id="rule-1">
+			<header><span class="ng-rule-no">01</span><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><h2>Fair bleibn</h2></header>
+			<div class="ng-rule-body">
+<p>ultimateXnova lebt davo, dass ma fair mitanand umgeht – wia an am guadn Stammtisch. Spui so, wiast as dir vo de andern aa wünschn dadst. In Grenzfäll entscheidt s Team nach dem Sinn vo dene Regln.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-2">
+			<header><span class="ng-rule-no">02</span><i class="bi bi-person-badge" aria-hidden="true"></i><h2>Dei Konto</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Pro Person is <b>oa Konto pro Universum</b> erlaubt. Oana, oa Konto – wia oa Maß pro Hand.</li>
+<li>S Konto ghört dem, dem de hinterlegte E-Mail-Adress ghört. <b>Gib deine Zugangsdatn nia weida</b>, a ned ans Team.</li>
+<li>Konten derfn ned verkafft oder gegen a Gegenleistung hergebn werdn – a ned gegen a Kistn Bier. A kostnlose Übergab is nur nach Absprach mitm Team erlaubt.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-3">
+			<header><span class="ng-rule-no">03</span><i class="bi bi-wifi" aria-hidden="true"></i><h2>Gmoasamer Internetanschluss</h2></header>
+			<div class="ng-rule-body">
+<p>Spuin mehrere Leit übern selbn Anschluss (Familie, WG, Schui), meldts des bitte <b>vorab <b>per Ticket</b></b>. De Konten derfn nix mitanand z doa habn: koane Watschn, Transporte, Handelsgschäfte oder Flottnstationierungen untereinander – a ned unter Geschwister.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-4">
+			<header><span class="ng-rule-no">04</span><i class="bi bi-airplane" aria-hidden="true"></i><h2>Brotzeitmodus und Vertretung</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Bist länger weg (z. B. auf da Wiesn), nimm an Brotzeitmodus her.</li>
+<li>A Vertretung (Sitting) is <b>höchstens 48 Stund</b> am Stück erlaubt und muass vorher per Ticket gmeldt werdn.</li>
+<li>D Vertretung derf nur baun, tüftln und d Flottn in Sicherheit bringa. Watschn, Transporte zu andere Spezln und Handel <b>san verbotn</b>.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-5">
+			<header><span class="ng-rule-no">05</span><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h2>Pushen (Zuaschiabn)</h2></header>
+			<div class="ng-rule-body">
+<p>Rohstoffe, Schiffe oder andere Vorteile <b>ohne a ogmessne Gegenleistung</b> an an stärkern Spezl herzgebn, is verbotn. Handel is erlaubt, wenn er fair is und <b>innerhalb vo 24 Stund</b> abgschlossn werd. Richt di nach de Kurse vom Viktualienmarkt. Ungwöhnliche Gschäfte meldst vorher per Ticket.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-6">
+			<header><span class="ng-rule-no">06</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i><h2>Bashing (Dauerwatschn)</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>A Ziel derf innerhalb vo 24 Stund <b>höchstens fünfmoi</b> ogriffn werdn. Planet und Mond geltn ois getrennte Ziele. Irgendwann is a gnua mit de Watschn.</li>
+<li>Spechtln, Raketnangriffe und Ausflüg zähln ned mit.</li>
+<li>Ausnahm: Zwischn Stammtischn im erklärtn Kriag gilt de Grenz ned. Da Kriag muass <b>mindestens 24 Stund vorher</b> öffentlich ogkündigt werdn. Kriag, de nur dazua do san, de Regl z umgeh, san verbotn.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-7">
+			<header><span class="ng-rule-no">07</span><i class="bi bi-bug" aria-hidden="true"></i><h2>Bugs, Skripte und Schummeln</h2></header>
+			<div class="ng-rule-body">
+<p>Fehler im Spui meldst per Ticket und <b>nutzt s ned aus</b>. Programme, Skripte oder Browser-Erweiterungen, de s Spui automatisch bedienan oder dir an unfairn Vorteil verschaffa, san verbotn. Gschummelt werd ned – ned amoi beim Schafkopfa.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-8">
+			<header><span class="ng-rule-no">08</span><i class="bi bi-chat-heart" aria-hidden="true"></i><h2>Wia ma mitanand umgeht</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>Bleib <b>anständig</b> – im Ratsch, in Nachrichtn, auf Stammtisch-Seitn und auf Discord.</li>
+<li>Verbotn san Beleidigungen, Drohungen, Belästigung, Diskriminierung sowie extremistische oder pornografische Inhalte. Da Grantler derf grantln, aber ned beleidign.</li>
+<li>Koa Werbung fia andere Spui oder Seitn und koa Spam.</li>
+<li>Veröffentlich koane persönlichn Datn vo andere Leit.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-9">
+			<header><span class="ng-rule-no">09</span><i class="bi bi-tag" aria-hidden="true"></i><h2>Nama</h2></header>
+			<div class="ng-rule-body">
+<p>Spezl-, Planetn- und Stammtisch-Nama derfn ned beleidigend oder anstößig sei und ned so doa, ois ghörat ma zum Team. S Team ko unpassende Nama ändern.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-10">
+			<header><span class="ng-rule-no">10</span><i class="bi bi-currency-euro" aria-hidden="true"></i><h2>Echts Geld</h2></header>
+			<div class="ng-rule-body">
+<p>Spuiinhalte wia Rohstoffe, Dunkles oder Konten derfn ned außerhalb vom Spui gegen echts Geld ghandelt werdn. Wos im Kramerladen kafft werd, gilt nur fia s eigne Konto.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-11">
+			<header><span class="ng-rule-no">11</span><i class="bi bi-people" aria-hidden="true"></i><h2>Team und Strafn</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>S Team besteht aus Administratorn und Moderatorn. Es fragt di <b>nia nach deim Passwort</b>.</li>
+<li>Bei Verstöß ko s Team je nach Schwere verwarna, Vorteile wegnehma, a Konto zeitweis oder dauerhaft sperrn oder löschn.</li>
+<li>Einspruch legst per Ticket ei, ned öffentlich im Ratsch.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-12">
+			<header><span class="ng-rule-no">12</span><i class="bi bi-pencil-square" aria-hidden="true"></i><h2>Änderunga</h2></header>
+			<div class="ng-rule-body">
+<p>D Regln kenna ogpasst werdn. Wichtige Änderunga kündign mia in de Neiigkeitn o.</p>
+			</div>
+		</section>
+	</div>
+</div>

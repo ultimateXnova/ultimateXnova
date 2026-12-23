@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -163,6 +163,12 @@ class ShowFleetStep2Page extends AbstractGamePage
             'planet'              => $PLANET['planet'],
             'type'                => $PLANET['planet_type'],
             'mission_selector'    => $mission_output['MissionSelector'],
+            'fl_from_coords'      => '['.$PLANET['galaxy'].':'.$PLANET['system'].':'.$PLANET['planet'].'] '.$PLANET['name'],
+            'fl_to_coords'        => '['.(int) $target_galaxy.':'.(int) $target_system.':'.(int) $target_planet.']',
+            'fl_to_type'          => (int) $target_type,
+            'mission_icons'       => [1 => 'bi-lightning-charge', 2 => 'bi-people', 3 => 'bi-box-seam', 4 => 'bi-house-door', 5 => 'bi-shield-check',
+                6 => 'bi-eye', 7 => 'bi-flag', 8 => 'bi-recycle', 9 => 'bi-radioactive', 10 => 'bi-rocket', 11 => 'bi-stars',
+                15 => 'bi-compass', 16 => 'bi-shop', 17 => 'bi-arrow-left-right'],
             'stay_selector'       => $mission_output['StayBlock'],
             'exchange'            => $mission_output['Exchange'],
             'fl_dm_alert_message' => sprintf(

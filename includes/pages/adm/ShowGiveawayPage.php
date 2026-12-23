@@ -1,25 +1,12 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
- *
- * For the full copyright and license information, please view the LICENSE
- *
- * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/ultimateXnova/ultimateXnova
+ *  ultimateXnova
+ *  Presents for all players of the universe
  */
 
-/**
- *
- */
+require_once 'includes/classes/PlayerAdmin.php';
+
 class ShowGiveawayPage extends AbstractAdminPage
 {
     public function __construct()
@@ -27,93 +14,80 @@ class ShowGiveawayPage extends AbstractAdminPage
         parent::__construct();
     }
 
-    public function show(): void
+    /** title => ids; the first two are kept with the player, the others on the planet */
+    private static function groups(): array
     {
         global $RESLIST;
 
-        $this->assign([
-            'reslist' => $RESLIST,
-        ]);
+        return ['pa_resources' => array_merge($RESLIST['resstype'][1], $RESLIST['resstype'][3]), 'pa_p_fleet' => $RESLIST['fleet'], 'pa_p_defs' => $RESLIST['defense'],
+            'pa_p_build' => $RESLIST['build'], 'pa_p_tech' => $RESLIST['tech'], 'pa_officers' => $RESLIST['officers']];
+    }
 
-        $this->display("page.giveaway.default.tpl");
+    public function show(): void
+    {
+        global $LNG;
+        $groups = [];
+        foreach (self::groups() as $title => $ids)
+        {
+            $groups[] = ['label' => $LNG[$title], 'items' => array_map(static fn ($id): array => ['id' => $id, 'name' => $LNG['tech'][$id]], $ids)];
+        }
+        $this->assign(['groups' => $groups]);
+        $this->display('page.giveaway.default.tpl');
     }
 
     public function send(): void
     {
         global $LNG, $RESOURCE, $RESLIST;
-
-        $planet = HTTP::_GP('planet', 0);
-        $moon = HTTP::_GP('moon', 0);
-        $main_planet = HTTP::_GP('mainplanet', 0);
-        $no_inactive = HTTP::_GP('no_inactive', 0);
-
-        if (!$planet
-            && !$moon)
+        self::requirePost();
+        $url = 'admin.php?page=giveaway';
+        $types = array_keys(array_filter(['1' => self::post('planet') === '1', '3' => self::post('moon') === '1']));
+        if ($types === [])
         {
-            $this->printMessage($LNG['ga_selectplanettype']);
+            $this->done($LNG['ga_selectplanettype'], $url, false);
         }
-
-        $planet_in = [];
-
-        if ($planet)
+        $give = [];
+        foreach (array_merge(...array_values(self::groups())) as $id)
         {
-            $planet_in[] = "'1'";
+            $amount = (int) max(0, round((float) str_replace(['.', ' ', ','], '', self::post('element_'.$id))));
+            if ($amount > 0)
+            {
+                $give[$id] = $amount;
+            }
         }
-
-        if ($moon)
+        if ($give === [])
         {
-            $planet_in[] = "'3'";
+            $this->done($LNG['pa_err_amount'], $url, false);
         }
-
-        $data = [];
-
-        $data_ids = array_merge(
-            $RESLIST['resstype'][1],
-            $RESLIST['resstype'][3],
-            $RESLIST['build'],
-            $RESLIST['tech'],
-            $RESLIST['fleet'],
-            $RESLIST['defense'],
-            $RESLIST['officers']
-        );
-
-        $log_old = [];
-        $log_new = [];
-
-        foreach ($data_ids as $c_id)
+        $where = ' p.universe = :uni AND p.destroyed = 0 AND p.planet_type IN ('.implode(', ', array_map(static fn ($t): string => "'".(int) $t."'", $types)).')'
+            .(self::post('home') === '1' ? ' AND p.id = u.id_planet' : '')
+            .(self::post('active') === '1' ? ' AND u.onlinetime > '.(TIMESTAMP - INACTIVE) : '')
+            .(self::post('bots') === '1' ? '' : ' AND u.is_bot = 0');
+        // research, officers and dark matter belong to the player and count once
+        $own = array_merge($RESLIST['tech'], $RESLIST['officers'], $RESLIST['resstype'][3]);
+        $sets = ['p' => [], 'u' => []];
+        $fields = 0;
+        foreach ($give as $id => $amount)
         {
-            $amount = max(0, round(HTTP::_GP('element_'.$c_id, 0.0)));
-            $data[] = $RESOURCE[$c_id]." = ".$RESOURCE[$c_id]." + ".$amount;
-
-            $log_old[$c_id] = 0;
-            $log_new[$c_id] = $amount;
+            $sets[in_array($id, $own) ? 'u' : 'p'][] = '`'.$RESOURCE[$id].'` = `'.$RESOURCE[$id].'` + '.$amount;
+            $fields += in_array($id, $RESLIST['build']) ? $amount : 0;
         }
-
-        $sql = "UPDATE %%PLANETS%% p INNER JOIN %%USERS%% u ON p.id_owner = u.id";
-
-        if ($main_planet == true)
+        if ($fields > 0)
         {
-            $sql .= " AND p.id = u.id_planet";
+            $sets['p'][] = 'field_current = field_current + '.$fields;
         }
-
-        if ($no_inactive == true)
+        $db = Database::get();
+        $params = [':uni' => Universe::getEmulated()];
+        $players = (int) $db->selectSingle('SELECT COUNT(DISTINCT u.id) AS c FROM %%PLANETS%% p INNER JOIN %%USERS%% u ON u.id = p.id_owner WHERE'.$where.';', $params, 'c');
+        if ($sets['p'] !== [])
         {
-            $sql .= " AND u.onlinetime > ".(TIMESTAMP - INACTIVE);
+            $db->update('UPDATE %%PLANETS%% p INNER JOIN %%USERS%% u ON u.id = p.id_owner SET '.preg_replace('/`(\w+)`/', 'p.`$1`', str_replace('field_current', '`field_current`', implode(', ', $sets['p']))).' WHERE'.$where.';', $params);
         }
-
-        $sql .= " SET ".implode(', ', $data)." WHERE p.universe = :universe AND p.planet_type IN (".implode(',', $planet_in).")";
-
-        Database::get()->update($sql, [
-            ':universe' => Universe::getEmulated(),
-        ]);
-
-        $log = new Log(4);
-        $log->target = 0;
-        $log->old = $log_old;
-        $log->new = $log_new;
-        $log->save();
-
-        $this->printMessage($LNG['ga_success']);
+        if ($sets['u'] !== [])
+        {
+            $db->update('UPDATE %%USERS%% x INNER JOIN (SELECT DISTINCT u.id FROM %%PLANETS%% p INNER JOIN %%USERS%% u ON u.id = p.id_owner WHERE'.$where.') g ON g.id = x.id SET '
+                .preg_replace('/`(\w+)`/', 'x.`$1`', implode(', ', $sets['u'])).';', $params);
+        }
+        PlayerAdmin::log(4, 0, [], $give);
+        $this->done(sprintf($LNG['pa_gift_done'], pretty_number($players)), $url);
     }
-
 }

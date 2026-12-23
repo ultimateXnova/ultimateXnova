@@ -1,6 +1,6 @@
 <div class="left">
 <h2>Supporto informativo al multi-universo</h2>
-<p>2Moons può supportare multiuniversi sani, è necessario configurare il server Web in base alla richiesta.</p>
+<p>ultimateXnova può supportare multiuniversi sani, è necessario configurare il server Web in base alla richiesta.</p>
 <p>Puoi scoprire cosa può supportare il tuo server nel pulsante "Informazioni". Se non sei sicuro, è meglio chiedere agli amici della tua società di hosting.</p>
 <h3>Apache</h3>
 <p>Se esegui un server Apache, devi ritirare solo le righe 48-51 nel file .htacces nei caratteri di spedizione principali (rimuovere il percorso).<br>

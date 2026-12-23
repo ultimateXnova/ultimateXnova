@@ -1,23 +1,20 @@
 <?php
 /**
-* UltimateXnova
-* basato su 2moons di Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * Per informazioni complete su copyright e licenza, consultare la LICENZA
+ * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @pacchetto UltimateXnova
- * @autore Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Fortunato
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licenza MIT
- * @versione 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @author Dany92 (Italian translation)
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
-// 2Moons - Copyright (C) 2010-2012 J�n Kropke
+// Copyright (C) 2010-2012 J�n Kropke
 
 // Titolo del sito
 $LNG['siteTitleIndex'] = "Home";
@@ -79,6 +76,12 @@ $LNG['loginInfo'] = "Con il login accetto %s.";
 $LNG['loginWelcome'] = "Benvenuto in %s";
 $LNG['loginServerDesc'] = "%s è un gioco di strategia spaziale basato su testo. Conquista pianeti, costruisci la tua flotta e combatti contro altri giocatori. <br><b>OpenSource e Free2Play!</b>";
 $LNG['auth_google_btn_text'] = "Continue with Google.";
+$LNG['loginRememberMe'] = 'Ricordami';
+$LNG['loginOr'] = 'oppure';
+$LNG['loginShowPassword'] = 'Mostra password';
+$LNG['registerSectionAccount'] = 'Dati di accesso';
+$LNG['registerSectionSecurity'] = 'Sicurezza dell\'account';
+$LNG['auth_discord_btn_text'] = 'Continua con Discord';
 
 // Registrati
 $LNG['registerFacebookAccount'] = "Account Facebook";
@@ -222,3 +225,78 @@ $LNG['disclamerLabelPhone'] = "Numero di telefono:";
 $LNG['disclamerLabelMail'] = "E-mail di supporto:";
 $LNG['disclamerLabelNotice'] = "Ulteriori informazioni";
 $LNG['bh_no_battles'] = "There are no battles yet.";
+
+// ---- translations added 2026-12 ----
+$LNG['registerPrivacyDesc'] = 'Ho letto e preso atto di: %s.';
+$LNG['login_bye_title'] = 'Disconnesso, a presto!';
+$LNG['login_bye_text'] = 'La tua sessione è terminata.';
+$LNG['imprintProvider'] = 'Informazioni ai sensi del § 5 DDG';
+$LNG['imprintContact'] = 'Contatto';
+$LNG['imprintMail'] = 'E-mail';
+$LNG['imprintPhone'] = 'Telefono';
+$LNG['imprintRegister'] = 'Registro & fisco';
+$LNG['imprintRegisterEntry'] = 'Iscrizione al registro';
+$LNG['imprintVat'] = 'Partita IVA (§ 27a UStG)';
+$LNG['imprintResponsible'] = 'Responsabile ai sensi del § 18 (2) MStV';
+$LNG['imprintDispute'] = 'Risoluzione delle controversie dei consumatori';
+$LNG['imprintDisputeText'] = 'Non siamo disposti né obbligati a partecipare a procedure di risoluzione delle controversie davanti a un organismo di conciliazione per i consumatori.';
+$LNG['imprintMissing'] = 'Queste informazioni verranno aggiunte a breve.';
+$LNG['siteTitlePrivacy'] = 'Privacy';
+$LNG['privacyTitle'] = 'Informativa sulla privacy';
+$LNG['privacyController'] = 'Titolare del trattamento (art. 4 (7) GDPR)';
+$LNG['privacyContact'] = 'Contatto per questioni di privacy';
+$LNG['privacyUpdated'] = 'Ultimo aggiornamento';
+$LNG['privacyMissing'] = 'I dati del titolare del trattamento verranno aggiunti a breve.';
+$LNG['consentTitle'] = 'Cookie & privacy';
+$LNG['consentText'] = 'Usiamo solo cookie tecnicamente necessari per il login. Nessun tracciamento e nessuna pubblicità.';
+$LNG['consentTextStats'] = 'Usiamo cookie necessari per il login. Con il tuo consenso usiamo anche Google Analytics per migliorare il sito.';
+$LNG['consentMore'] = 'Scopri di più';
+$LNG['consentOk'] = 'Ho capito';
+$LNG['consentAll'] = 'Accetta tutti';
+$LNG['consentEssential'] = 'Solo necessari';
+$LNG['privacy_sections']['overview'][0] = 'bi-shield-lock';
+$LNG['privacy_sections']['overview'][1] = 'In breve';
+$LNG['privacy_sections']['overview'][2] = 'Trattiamo solo i dati necessari per far funzionare il gioco. Non vendiamo dati, non mostriamo pubblicità e non usiamo servizi di tracciamento o di analisi.';
+$LNG['privacy_sections']['hosting'][0] = 'bi-hdd-network';
+$LNG['privacy_sections']['hosting'][1] = 'Hosting e log del server';
+$LNG['privacy_sections']['hosting'][2] = 'Quando apri le nostre pagine, il server tratta dati tecnicamente necessari: indirizzo IP, data e ora, pagina richiesta, browser e sistema operativo. Questo mantiene il servizio sicuro e stabile (art. 6 (1) (f) GDPR). I log del server vengono cancellati al più tardi dopo 14 giorni, salvo che servano per indagare su un incidente di sicurezza.';
+$LNG['privacy_sections']['account'][0] = 'bi-person-vcard';
+$LNG['privacy_sections']['account'][1] = 'Account di gioco';
+$LNG['privacy_sections']['account'][2] = 'Per la registrazione salviamo il tuo nome utente, l\'indirizzo e-mail, la password (solo come hash sicuro), la lingua, la data di registrazione e l\'indirizzo IP al login, oltre ai tuoi dati di gioco: pianeti, flotte, ricerche, messaggi, alleanza e punti. La base giuridica è l\'esecuzione del contratto d\'uso (art. 6 (1) (b) GDPR). Usiamo gli indirizzi IP anche per individuare account multipli e abusi (art. 6 (1) (f) GDPR).';
+$LNG['privacy_sections']['chat'][0] = 'bi-chat-dots';
+$LNG['privacy_sections']['chat'][1] = 'Chat e messaggi';
+$LNG['privacy_sections']['chat'][2] = 'La chat e i messaggi nel gioco vengono salvati affinché i destinatari possano leggerli. I messaggi segnalati possono essere visionati dai moderatori per verificare violazioni delle regole (art. 6 (1) (b) e (f) GDPR). Quando il collegamento con Discord è attivo, i messaggi della chat globale vengono inviati con i nomi utente al nostro server Discord.';
+$LNG['privacy_sections']['cookies'][0] = 'bi-cookie';
+$LNG['privacy_sections']['cookies'][1] = 'Cookie e archiviazione locale';
+$LNG['privacy_sections']['cookies'][2] = 'Impostiamo solo cookie tecnicamente necessari: un cookie di sessione per il login e, se scegli "ricordami", un cookie che riconosce il tuo dispositivo. Impostazioni come la disposizione della barra dei menu vengono conservate nell\'archiviazione locale del tuo browser. Anche la tua scelta nell\'avviso sui cookie viene salvata lì. Per questo non è richiesto alcun consenso (§ 25 (2) n. 2 TDDDG).';
+$LNG['privacy_sections']['mail'][0] = 'bi-envelope';
+$LNG['privacy_sections']['mail'][1] = 'E-mail';
+$LNG['privacy_sections']['mail'][2] = 'Inviamo e-mail per la registrazione, il ripristino della password, i link di accesso e gli avvisi importanti sull\'account. Ricevi newsletter solo se non le hai disattivate nelle opzioni, e puoi annullare l\'iscrizione in qualsiasi momento.';
+$LNG['privacy_sections']['security'][0] = 'bi-key';
+$LNG['privacy_sections']['security'][1] = 'Accesso a due fattori e tramite terzi';
+$LNG['privacy_sections']['security'][2] = 'Se attivi l\'accesso a due fattori, salviamo la chiave segreta in forma crittografata. Se accedi tramite un servizio terzo come Discord, riceviamo da esso il tuo identificativo, il tuo nome ed eventualmente il tuo indirizzo e-mail. Si applica anche l\'informativa sulla privacy del fornitore.';
+$LNG['privacy_sections']['cdn'][0] = 'bi-cloud-arrow-down';
+$LNG['privacy_sections']['cdn'][1] = 'Librerie esterne';
+$LNG['privacy_sections']['cdn'][2] = 'Alcune librerie (Bootstrap, icone) vengono caricate dalla rete di distribuzione di contenuti jsDelivr, che riceve il tuo indirizzo IP. Abbiamo un legittimo interesse a una distribuzione rapida e affidabile (art. 6 (1) (f) GDPR).';
+$LNG['privacy_sections']['stats'][0] = 'bi-graph-up';
+$LNG['privacy_sections']['stats'][1] = 'Statistiche dei visitatori senza cookie';
+$LNG['privacy_sections']['stats'][2] = 'Contiamo le visite alle nostre pagine pubbliche con un nostro metodo, sul nostro server. Per contare un visitatore una sola volta al giorno, creiamo un checksum a partire dall\'indirizzo IP, dall\'identificativo del browser e da un valore casuale che cambia ogni giorno. L\'indirizzo IP non viene salvato; il valore casuale e i checksum vengono cancellati il giorno successivo, quindi non è possibile risalire alle singole persone. Salviamo anche il nome del sito da cui provieni. Nel gioco contiamo le pagine visualizzate per giocatore e giorno per valutare l\'attività; questi dati vengono cancellati dopo 180 giorni. La base giuridica è il nostro legittimo interesse a migliorare il servizio (art. 6 (1) (f) GDPR).';
+$LNG['privacy_sections']['recaptcha'][0] = 'bi-robot';
+$LNG['privacy_sections']['recaptcha'][1] = 'Google reCAPTCHA';
+$LNG['privacy_sections']['recaptcha'][2] = 'Per proteggerci dalle registrazioni automatiche usiamo Google reCAPTCHA (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda). Il tuo indirizzo IP e dati del browser, tra gli altri, vengono inviati a Google, anche negli USA. La base giuridica è il nostro legittimo interesse a prevenire gli abusi (art. 6 (1) (f) GDPR).';
+$LNG['privacy_sections']['storage'][0] = 'bi-hourglass-split';
+$LNG['privacy_sections']['storage'][1] = 'Conservazione';
+$LNG['privacy_sections']['storage'][2] = 'Conserviamo i tuoi dati finché esiste il tuo account. Se elimini il tuo account o resta inattivo a lungo, i dati dell\'account vengono cancellati dopo il periodo indicato nel gioco. Restano salvi gli obblighi legali di conservazione.';
+$LNG['privacy_sections']['rights'][0] = 'bi-person-check';
+$LNG['privacy_sections']['rights'][1] = 'I tuoi diritti';
+$LNG['privacy_sections']['rights'][2] = 'Hai diritto di accesso (art. 15), rettifica (art. 16), cancellazione (art. 17), limitazione del trattamento (art. 18), portabilità dei dati (art. 20) e di opposizione al trattamento basato su legittimi interessi (art. 21 GDPR). Contattaci all\'indirizzo indicato sopra. Puoi anche presentare reclamo a un\'autorità di controllo per la protezione dei dati (art. 77 GDPR).';
+$LNG['privacy_sections']['minors'][0] = 'bi-people';
+$LNG['privacy_sections']['minors'][1] = 'Minori';
+$LNG['privacy_sections']['minors'][2] = 'Per usare il gioco devi avere almeno 16 anni oppure il consenso dei tuoi genitori (art. 8 GDPR).';
+$LNG['news_close'] = 'Chiudi';
+$LNG['news_cat_general'] = 'Generale';
+$LNG['news_cat_update'] = 'Aggiornamento';
+$LNG['news_cat_event'] = 'Evento';
+$LNG['news_cat_maintenance'] = 'Manutenzione';
+$LNG['news_cat_community'] = 'Comunità';
+$LNG['news_all'] = 'Tutte';

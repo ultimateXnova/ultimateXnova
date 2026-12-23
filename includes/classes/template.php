@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -31,6 +31,35 @@ class template extends Smarty
         $this->smartySettings();
     }
 
+    // relative to the theme path ($dpath): gebaeude3d/ID.webp, else gebaeude/ID.gif (officers .jpg)
+    public static function elementImage($id): string
+    {
+        static $has = null, $ver = 0;
+        if ($has === null) {
+            $has = [];
+            foreach (glob(__DIR__ . '/../../styles/theme/nextgen/gebaeude3d/*.webp') ?: [] as $f) {
+                $has[(int) basename($f, '.webp')] = true;
+                $ver = max($ver, (int) filemtime($f)); // new pictures must not wait for the browser cache
+            }
+        }
+        $id = (int) $id;
+        // resources always use the icons of the resource bar
+        static $res = [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'];
+        if (isset($res[$id])) {
+            return 'img/res/' . $res[$id] . '.webp';
+        }
+        if (isset($has[$id])) {
+            return 'gebaeude3d/' . $id . '.webp?v=' . $ver;
+        }
+        return 'gebaeude/' . $id . ($id >= 600 && $id <= 699 ? '.jpg' : '.gif');
+    }
+
+    public static function elementImageIds(): array
+    {
+        self::elementImage(0);
+        return array_map('intval', array_map(fn($f) => basename($f, '.webp'), glob(__DIR__ . '/../../styles/theme/nextgen/gebaeude3d/*.webp') ?: []));
+    }
+
     private function smartySettings()
     {
         require_once './includes/libs/Smarty/libs/plugins/modifier.number_format.php';
@@ -41,6 +70,8 @@ class template extends Smarty
         $this->registerPlugin("modifier", "number", "smarty_modifier_number_format");
         $this->registerPlugin("modifier", "json", "smarty_modifier_json");
         $this->registerPlugin("modifier", "time", "smarty_modifier_time");
+        // element image: the 3D render when one exists, the classic picture otherwise
+        $this->registerPlugin("modifier", "ngimg", [self::class, 'elementImage']);
 
         $this->setForceCompile(false);
         $this->setMergeCompiledIncludes(true);
@@ -141,7 +172,7 @@ class template extends Smarty
             if ($this->getTemplateVars('bg_img') === null)
             {
                 $this->assign_vars([
-                    'bg_img' => !empty($USER['bg_img']) ? $USER['bg_img'] : 'mars',
+                    'bg_img' => (string) ($USER['bg_img'] ?? ''),
                 ]);
             }
         }

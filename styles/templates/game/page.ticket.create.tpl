@@ -1,34 +1,18 @@
 {block name="title" prepend}{$LNG.ti_create_head} - {$LNG.lm_support}{/block}
 {block name="content"}
-<form action="game.php?page=ticket&mode=send" method="post" id="form">
-<input type="hidden" name="id" value="0">
-<table class="table table-gow table-sm fs-12">
-	<tr>
-		<th colspan="2">{$LNG.ti_create_head}</th>
-	</tr>
-	<tr>
-		<td colspan="2" class="left">{$LNG.ti_create_info}</td>
-	</tr>
-	<tr>
-		<td style="width:30%"><label for="category">{$LNG.ti_category}</label></td>
-		<td style="width:70%"><select id="category" name="category">{html_options options=$category_list}</select></td>
-	</tr>
-	<tr>
-		<td><label for="subject">{$LNG.ti_subject}</label></td>
-		<td><input class="validate[required]" type="text" id="subject" name="subject" size="40" maxlength="255"></td>
-	</tr>
-	<tr>
-		<td><label for="message">{$LNG.ti_message}</label></td>
-		<td><textarea class="validate[required]" id="message" name="message" row="60" cols="8" style="height:100px;"></textarea></td>
-	</tr>
-	<tr>
-		<td colspan="2"><input type="submit" value="{$LNG.ti_submit}"></td>
-	</tr>
-</table>
-</form>
-<script>
-$(document).ready(function() {
-$("#form").validationEngine('attach');
-});
-</script>
+<div class="ng-aa">
+	<header class="ng-aa-head">
+		<a class="ng-aa-back" href="game.php?page=ticket"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>{$LNG.lm_support}</span></a>
+		<h1><i class="bi bi-life-preserver" aria-hidden="true"></i>{$LNG.ti_create_head}</h1>
+	</header>
+	<form action="game.php?page=ticket&amp;mode=send" method="post" id="form" class="ng-ally-card">
+		<input type="hidden" name="id" value="0">
+		<div class="ng-aa-grid">
+			<label><span>{$LNG.ti_category}</span><select id="category" name="category">{html_options options=$category_list}</select></label>
+			<label class="ng-ti-subject"><span>{$LNG.ti_subject}</span><input type="text" id="subject" name="subject" maxlength="255" required></label>
+			<label class="is-wide"><span>{$LNG.ti_message}</span><textarea id="message" name="message" rows="8" required></textarea></label>
+		</div>
+		<div class="ng-aa-save"><button type="submit" class="ng-aa-btn"><i class="bi bi-send" aria-hidden="true"></i>{$LNG.ti_submit}</button></div>
+	</form>
+</div>
 {/block}

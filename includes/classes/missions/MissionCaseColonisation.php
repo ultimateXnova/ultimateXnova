@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -108,7 +108,7 @@ class MissionCaseColonisation extends MissionFunctions implements Mission
                         $this->_fleet['fleet_end_planet'],
                         $this->_fleet['fleet_universe'],
                         $this->_fleet['fleet_owner'],
-                        $LNG['fcp_colony'],
+                        '',
                         false,
                         $sender_user['authlevel']
                     );

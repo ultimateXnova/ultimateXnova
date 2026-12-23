@@ -1,206 +1,74 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-/**
- *
- */
-class ShowServerPage extends AbstractAdminPage
+require_once 'includes/pages/adm/AbstractSettingsPage.php';
+
+/** Settings that count for every universe */
+class ShowServerPage extends AbstractSettingsPage
 {
+    protected string $address = 'server';
+    protected int $log_target = 0;
+
     public function __construct()
     {
         parent::__construct();
     }
 
-    public function show(): void
+    protected function tabs(): array
     {
         global $LNG;
+        $f = static fn (string $name, string $type, string $label, array $opt = []): array => [$name, $type, $LNG[$label] ?? $label, $opt + ['info' => $LNG[$label.'_info'] ?? '']];
+        $days = $LNG['pa_u_days'];
 
-        $config = Config::get(Universe::getEmulated());
-
-        $time_zones = get_timezone_selector();
-
-        $this->assign([
-            'del_oldstuff'                 => $config->del_oldstuff,
-            'del_user_manually'            => $config->del_user_manually,
-            'del_user_automatic'           => $config->del_user_automatic,
-            'del_user_sendmail'            => $config->del_user_sendmail,
-            'sendmail_inactive'            => $config->sendmail_inactive,
-            'ttf_file'                     => $config->ttf_file,
-            'game_name'                    => $config->game_name,
-            'mail_active'                  => $config->mail_active,
-            'mail_use'                     => $config->mail_use,
-            'smail_path'                   => $config->smail_path,
-            'smtp_host'                    => $config->smtp_host,
-            'smtp_port'                    => $config->smtp_port,
-            'smtp_user'                    => $config->smtp_user,
-            'smtp_pass'                    => $config->smtp_pass,
-            'smtp_sendmail'                => $config->smtp_sendmail,
-            'smtp_ssl'                     => $config->smtp_ssl,
-            'google_recaptcha_private_key' => $config->google_recaptcha_private_key,
-            'google_recaptcha_public_key'  => $config->google_recaptcha_public_key,
-            'google_recaptcha_active'      => $config->google_recaptcha_active,
-            'ga_active'                    => $config->ga_active,
-            'ga_key'                       => $config->ga_key,
-            'timezone'                     => $config->timezone,
-            'dst'                          => $config->dst,
-            'message_delete_behavior'      => $config->message_delete_behavior,
-            'message_delete_days'          => $config->message_delete_days,
-            'use_recaptcha_on_login'       => $config->use_recaptcha_on_login,
-            'use_recaptcha_on_register'    => $config->use_recaptcha_on_register,
-            'use_recaptcha_on_admin_login' => $config->use_recaptcha_on_admin_login,
-            'password_recover_type'        => $config->password_recover_type,
-            'Selector'                     => [
-                'timezone'                => $time_zones,
-                'mail'                    => $LNG['se_mail_sel'],
-                'encry'                   => ['' => $LNG['se_smtp_ssl_1'], 'ssl' => $LNG['se_smtp_ssl_2'], 'tls' => $LNG['se_smtp_ssl_3']],
-                'message_delete_behavior' => [0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']],
-            ],
-        ]);
-
-        $this->display('page.server.default.tpl');
-
+        return [
+            ['general', 'bi-hdd-network', $LNG['pa_t_general'], [
+                [$LNG['pa_s_game'], [
+                    $f('game_name', 'text', 'se_game_name', ['len' => 30]), $f('timezone', 'select', 'se_timzone', ['options' => get_timezone_selector()]),
+                    $f('ga_active', 'bool', 'pa_s_ga'), $f('ga_key', 'text', 'se_google_key', ['len' => 42]),
+                ]],
+                [$LNG['pa_s_cleanup'], [
+                    $f('del_oldstuff', 'int', 'se_del_oldstuff', ['unit' => $days, 'max' => 255]), $f('message_delete_behavior', 'select', 'se_message_delete_behavior', ['options' => [0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']]]),
+                    $f('message_delete_days', 'int', 'se_message_delete_days', ['unit' => $days, 'max' => 255]), $f('del_user_manually', 'int', 'se_del_user_manually', ['unit' => $days, 'max' => 255]),
+                    $f('del_user_automatic', 'int', 'se_del_user_automatic', ['unit' => $days, 'max' => 255]), $f('del_user_sendmail', 'int', 'se_del_user_sendmail', ['unit' => $days, 'max' => 255]),
+                ]],
+                [$LNG['pa_s_stats'], [
+                    $f('stat_settings', 'int', 'cs_point_per_resources_used', ['unit' => $LNG['cs_resources'], 'min' => 1]), $f('stat', 'select', 'cs_points_to_zero', ['options' => [0 => $LNG['cs_no'], 1 => $LNG['cs_yes'], 2 => $LNG['cs_no_view']]]),
+                    $f('stat_level', 'select', 'cs_access_lvl', ['options' => [1 => $LNG['rank_1'], 2 => $LNG['rank_2'], 3 => $LNG['rank_3']]]),
+                ]],
+            ]],
+            ['mail', 'bi-envelope-at', $LNG['pa_t_mail'], [
+                [$LNG['pa_t_mail'], [
+                    $f('mail_active', 'bool', 'se_mail_active'), $f('mail_use', 'select', 'se_mail_use', ['options' => [0 => $LNG['se_mail_sel_0'], 1 => $LNG['se_mail_sel_1'], 2 => $LNG['se_mail_sel_2']]]), $f('smtp_sendmail', 'text', 'se_smtp_sendmail', ['len' => 64]),
+                ]],
+                ['SMTP', [
+                    $f('smtp_host', 'text', 'se_smtp_host', ['len' => 64]), $f('smtp_ssl', 'select', 'se_smtp_ssl', ['options' => ['' => $LNG['se_smtp_ssl_1'], 'ssl' => $LNG['se_smtp_ssl_2'], 'tls' => $LNG['se_smtp_ssl_3']]]),
+                    $f('smtp_port', 'int', 'se_smtp_port', ['max' => 32767]), $f('smtp_user', 'text', 'se_smtp_user', ['len' => 64]), $f('smtp_pass', 'secret', 'se_smtp_pass', ['len' => 32]),
+                ]],
+            ]],
+            ['recaptcha', 'bi-shield-check', 'reCAPTCHA', [
+                ['reCAPTCHA', [
+                    $f('google_recaptcha_active', 'bool', 'se_recaptcha_active'), $f('google_recaptcha_public_key', 'text', 'se_recaptcha_public', ['len' => 42]), $f('google_recaptcha_private_key', 'secret', 'se_recaptcha_private', ['len' => 42]),
+                    $f('use_recaptcha_on_login', 'bool', 'pa_s_captcha_login'), $f('use_recaptcha_on_register', 'bool', 'pa_s_captcha_register'),
+                ]],
+            ]],
+            ['imprint', 'bi-file-earmark-text', $LNG['pa_t_imprint'], [
+                [$LNG['pa_t_imprint'], [
+                    $f('disclaimer_name', 'text', 'se_disclaimerName'), $f('disclaimer_address', 'area', 'se_disclaimerAddress', ['len' => 512]), $f('disclaimer_phone', 'text', 'se_disclaimerPhone'), $f('disclaimer_mail', 'text', 'se_disclaimerMail'),
+                    $f('disclaimer_responsible', 'area', 'se_disclaimerResponsible', ['len' => 512]), $f('disclaimer_register', 'text', 'se_disclaimerRegister'), $f('disclaimer_vat', 'text', 'se_disclaimerVat', ['len' => 64]), $f('disclaimer_notice', 'area', 'se_disclaimerNotice', ['len' => 20000]),
+                ], 'wide'],
+            ]],
+        ];
     }
-
-    public function saveSettings(): void
-    {
-        global $LNG;
-
-        $config = Config::get(Universe::getEmulated());
-
-        $config_before = [
-            'ttf_file'                     => $config->ttf_file,
-            'game_name'                    => $config->game_name,
-            'mail_active'                  => $config->mail_active,
-            'mail_use'                     => $config->mail_use,
-            'smail_path'                   => $config->smail_path,
-            'smtp_host'                    => $config->smtp_host,
-            'smtp_port'                    => $config->smtp_port,
-            'smtp_user'                    => $config->smtp_user,
-            'smtp_pass'                    => $config->smtp_pass,
-            'smtp_ssl'                     => $config->smtp_ssl,
-            'smtp_sendmail'                => $config->smtp_sendmail,
-            'ga_active'                    => $config->ga_active,
-            'ga_key'                       => $config->ga_key,
-            'google_recaptcha_active'      => $config->google_recaptcha_active,
-            'google_recaptcha_public_key'  => $config->google_recaptcha_public_key,
-            'google_recaptcha_private_key' => $config->google_recaptcha_private_key,
-            'use_recaptcha_on_login'       => $config->use_recaptcha_on_login,
-            'use_recaptcha_on_register'    => $config->use_recaptcha_on_register,
-            'use_recaptcha_on_admin_login' => $config->use_recaptcha_on_admin_login,
-            'del_oldstuff'                 => $config->del_oldstuff,
-            'del_user_manually'            => $config->del_user_manually,
-            'del_user_automatic'           => $config->del_user_automatic,
-            'del_user_sendmail'            => $config->del_user_sendmail,
-            'sendmail_inactive'            => $config->sendmail_inactive,
-            'timezone'                     => $config->timezone,
-            'dst'                          => $config->dst,
-            'close_reason'                 => $config->close_reason,
-            'message_delete_behavior'      => $config->message_delete_behavior,
-            'message_delete_days'          => $config->message_delete_days,
-            'password_recover_type'        => $config->password_recover_type,
-        ];
-
-        $google_recaptcha_active = isset($_POST['google_recaptcha_active']) && $_POST['google_recaptcha_active'] == 'on' ? 1 : 0;
-        $ga_active = isset($_POST['ga_active']) && $_POST['ga_active'] == 'on' ? 1 : 0;
-        $sendmail_inactive = isset($_POST['sendmail_inactive']) && $_POST['sendmail_inactive'] == 'on' ? 1 : 0;
-        $mail_active = isset($_POST['mail_active']) && $_POST['mail_active'] == 'on' ? 1 : 0;
-
-        $ttf_file = HTTP::_GP('ttf_file', '');
-        $close_reason = HTTP::_GP('close_reason', '', true);
-        $game_name = HTTP::_GP('game_name', '', true);
-        $google_recaptcha_private_key = HTTP::_GP('google_recaptcha_private_key', '');
-        $google_recaptcha_public_key = HTTP::_GP('google_recaptcha_public_key', '');
-        $use_recaptcha_on_login = (HTTP::_GP('use_recaptcha_on_login', 'off') == 'on') ? 1 : 0;
-        $use_recaptcha_on_register = (HTTP::_GP('use_recaptcha_on_register', 'off') == 'on') ? 1 : 0;
-        $use_recaptcha_on_admin_login = (HTTP::_GP('use_recaptcha_on_admin_login', 'off') == 'on') ? 1 : 0;
-        $ga_key = HTTP::_GP('ga_key', '', true);
-        $mail_use = HTTP::_GP('mail_use', 0);
-        $smail_path = HTTP::_GP('smail_path', '');
-        $smtp_host = HTTP::_GP('smtp_host', '', true);
-        $smtp_port = HTTP::_GP('smtp_port', 0);
-        $smtp_user = HTTP::_GP('smtp_user', '', true);
-        $smtp_sendmail = HTTP::_GP('smtp_sendmail', '', true);
-        $smtp_pass = HTTP::_GP('smtp_pass', '', true);
-        $smtp_ssl = HTTP::_GP('smtp_ssl', '');
-        $del_oldstuff = HTTP::_GP('del_oldstuff', 0);
-        $del_user_manually = HTTP::_GP('del_user_manually', 0);
-        $del_user_automatic = HTTP::_GP('del_user_automatic', 0);
-        $del_user_sendmail = HTTP::_GP('del_user_sendmail', 0);
-        $timezone = HTTP::_GP('timezone', '');
-        $dst = HTTP::_GP('dst', 0);
-        $message_delete_behavior = HTTP::_GP('message_delete_behavior', 0);
-        $message_delete_days = HTTP::_GP('message_delete_days', 0);
-        $password_recover_type = HTTP::_GP('password_recover_type', '2');
-
-        $config_after = [
-            'ttf_file'                     => $ttf_file,
-            'game_name'                    => $game_name,
-            'mail_active'                  => $mail_active,
-            'mail_use'                     => $mail_use,
-            'smail_path'                   => $smail_path,
-            'smtp_host'                    => $smtp_host,
-            'smtp_port'                    => $smtp_port,
-            'smtp_user'                    => $smtp_user,
-            'smtp_pass'                    => $smtp_pass,
-            'smtp_ssl'                     => $smtp_ssl,
-            'smtp_sendmail'                => $smtp_sendmail,
-            'ga_active'                    => $ga_active,
-            'ga_key'                       => $ga_key,
-            'google_recaptcha_active'      => $google_recaptcha_active,
-            'google_recaptcha_public_key'  => $google_recaptcha_public_key,
-            'google_recaptcha_private_key' => $google_recaptcha_private_key,
-            'del_oldstuff'                 => $del_oldstuff,
-            'del_user_manually'            => $del_user_manually,
-            'del_user_automatic'           => $del_user_automatic,
-            'del_user_sendmail'            => $del_user_sendmail,
-            'sendmail_inactive'            => $sendmail_inactive,
-            'timezone'                     => $timezone,
-            'dst'                          => $dst,
-            'close_reason'                 => $close_reason,
-            'message_delete_behavior'      => $message_delete_behavior,
-            'message_delete_days'          => $message_delete_days,
-            'use_recaptcha_on_login'       => $use_recaptcha_on_login,
-            'use_recaptcha_on_register'    => $use_recaptcha_on_register,
-            'use_recaptcha_on_admin_login' => $use_recaptcha_on_admin_login,
-            'password_recover_type'        => $password_recover_type,
-        ];
-
-        foreach ($config_after as $key => $value)
-        {
-            $config->$key = $value;
-        }
-        $config->save();
-
-        $log = new Log(3);
-        $log->target = 0;
-        $log->old = $config_before;
-        $log->new = $config_after;
-        $log->save();
-
-        $redirect_button = [];
-        $redirect_button[] = [
-            'url'   => 'admin.php?page=server&mode=show',
-            'label' => $LNG['uvs_back'],
-        ];
-
-        $this->printMessage($LNG['settings_successful'], $redirect_button);
-
-    }
-
 }

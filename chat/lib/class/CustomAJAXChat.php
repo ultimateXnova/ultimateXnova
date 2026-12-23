@@ -3,7 +3,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -112,8 +112,8 @@ class CustomAJAXChat extends AJAXChat
 		$this->setConfig('langDefault', false, DEFAULT_LANG);
 		$this->setConfig('allowGuestLogins', false, false);
 		$this->setConfig('showChannelMessages', false, false);
-		$this->setConfig('styleDefault', false, '2Moons');
-		$this->setConfig('styleAvailable', false, array('2Moons'));
+		$this->setConfig('styleDefault', false, 'ultimateXnova');
+		$this->setConfig('styleAvailable', false, array('ultimateXnova'));
 	}
 	
 	function initCustomSession()

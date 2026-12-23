@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -16,6 +16,7 @@
  * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
+
 
 class ShowIndexPage extends AbstractLoginPage
 {
@@ -55,11 +56,12 @@ class ShowIndexPage extends AbstractLoginPage
     {
         global $LNG, $config;
 
-        $referral_id = HTTP::_GP('ref', 0);
+        $ref = (string) HTTP::_GP('ref', '', true);
 
-        if (!empty($referral_id))
+        if ($ref !== '')
         {
-            $this->redirectTo('index.php?page=register&referralID='.$referral_id);
+            $referral_id = Referral::resolve($ref, Universe::current());
+            $this->redirectTo('index.php?page=register'.($referral_id > 0 ? '&referralID='.$referral_id : ''));
         }
 
         $code = HTTP::_GP('code', 0);
@@ -116,14 +118,69 @@ class ShowIndexPage extends AbstractLoginPage
 
         $this->assign([
             'code'                   => $login_code,
+            'logged_out'             => HTTP::_GP('bye', 0) == 1,
+            'login_news'             => array_map(static fn ($n) => ['text' => News::html((string) $n['text'])] + $n, News::forLogin()),
             'use_recaptcha_on_login' => $config->use_recaptcha_on_login,
             'mem_email'              => $mem_email,
             'mem_pass'               => $mem_pass,
             'mem_token_valid'        => $mem_token_valid,
             'mem_token_sel'          => $mem_token_sel,
             'mem_uni_id'             => $mem_uni_id,
+            'google_auth_enabled'    => $this->isGoogleAuthConfigured(),
+            'discord_auth_enabled'   => $this->isDiscordAuthConfigured(),
+            // more sign-in providers come from the premium package "oauth"
+            'oauth_providers'        => class_exists('OAuthLogin', false) ? array_map(fn ($p) => ['name' => $p['name'], 'icon' => $p['icon']], array_diff_key(OAuthLogin::enabled(), array_flip(OAuthLogin::LEGACY))) : [],
+            'mail_link_enabled'      => (int) Config::get()->mail_active === 1,
         ]);
 
         $this->display('page.index.default.tpl');
+    }
+
+    // The login buttons are only shown once the admin has entered the credentials,
+    // using the same checks as ShowGoogleAuthPage/ShowDiscordAuthPage::show().
+    private function isGoogleAuthConfigured(): bool
+    {
+        if (class_exists('OAuthLogin', false))
+        {
+            return OAuthLogin::config('google') !== null;
+        }
+
+        if (!isModuleAvailable(MODULE_AUTH_GOOGLE)
+            || !class_exists('Google_Client'))
+        {
+            return false;
+        }
+
+        $auth_info = Database::get()->selectSingle(
+            "SELECT client_id, client_secret, callback_url FROM %%GOOGLE_AUTH%% LIMIT 1;"
+        );
+
+        return $auth_info
+            && !empty($auth_info['client_id'])
+            && !empty($auth_info['client_secret'])
+            && !empty($auth_info['callback_url']);
+    }
+
+    private function isDiscordAuthConfigured(): bool
+    {
+        if (class_exists('OAuthLogin', false))
+        {
+            return OAuthLogin::config('discord') !== null;
+        }
+
+        if (!isModuleAvailable(MODULE_AUTH_DISCORD))
+        {
+            return false;
+        }
+
+        $auth_info = Database::get()->selectSingle(
+            "SELECT client_id, client_secret, redirect_url, callback_url FROM %%DISCORD_AUTH%% LIMIT 1;"
+        );
+
+        return $auth_info
+            && !empty($auth_info['client_id'])
+            && !empty($auth_info['client_secret'])
+            && !empty($auth_info['redirect_url'])
+            && !empty($auth_info['callback_url']);
     }
 }

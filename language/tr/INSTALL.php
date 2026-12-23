@@ -2,125 +2,107 @@
 
 /**
  *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
  *
- * For the full copyright and license information, please view the LICENSE
+ * Texts of the setup.
  *
  * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/ultimateXnova
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-// Turkce'ye Ibrahim Senyer tarafindan cevirilmistir. Butun Haklari saklidir (C) 2013
-// ultimateXnova - Copyright (C) 2010-2012 Slaver
-// Translated into Turkish by Ibraihm Senyer . All rights reversed (C) 2013
-// ultimateXnova - Copyright (C) 2010-2012 Slaver
-
-$LNG['back'] = 'Geri';
-$LNG['continue'] = 'Devam Et';
-$LNG['continueUpgrade'] = 'Güncelleştir!';
-$LNG['login'] = 'Giriş';
-
-$LNG['menu_intro'] = 'Tanıtım';
-$LNG['menu_install'] = 'Kurulum';
-$LNG['menu_license'] = 'Lisans';
-$LNG['menu_upgrade'] = 'Güncelle';
-
-$LNG['title_install'] = 'Kurulum';
-
-$LNG['intro_lang'] = 'Dil';
-$LNG['intro_install'] = 'Kuruluma git';
-$LNG['intro_welcome'] = 'Hoşgeldin yeni ultimateXnova Kullanıcısı!';
-$LNG['intro_text'] = 'ultimateXnova en iyi ogame projelerinden birisidir.<br> ultimateXnova gerek kullanim kolayligi, gerek kod esnekligi, dinamizmi, kod kalitesi ve islevleri ile goz almaktadir. Her zaman sizin beklentilerinizden daha iyi olmaya calistik. <br><br> Kurulumdaki direktifler kurulum esnasinda size rehberlik edecektir. Her sorun ve problemde, bize danismak icin kesinlikle tereddut etmeyin!<br><br>The ultimateXnova bir acik kod uygulamasidir ve GNU GPL v3 lisanslidir. Lisans hakkinda bilgi edinmek icin asagidaki "Lisans" linkine tiklayabilirsiniz.  <br><br> Kurulum islemine baslamadan once sisteminiz ultimateXnova kurmak icin gerekli ozelliklere sahip olup olmadigi test edilecektir. ';
-$LNG['intro_upgrade_head'] = 'Sisteminizde ultimateXnova mevcut kurulu mu?';
-$LNG['intro_upgrade_text'] = '<p>Sisteminizde ultimateXnova kurulu, kolay bir guncelleme istermisiniz?</p><p>Buraya tiklayarak sisteminizin eski veritabanini bir kac tiklama ile guncelleyebilirsiniz.!</p>';
-
-$LNG['upgrade_success'] = 'Güncelleme başarı ile tamamlandı. Veritabanınız şu an sürüm %s için uygun.';
-$LNG['upgrade_nothingtodo'] = 'Herhangi bir eylem gerekmiyor. Veritabanı sürüm %s için uygun.';
-$LNG['upgrade_back'] = 'Geri';
-$LNG['upgrade_intro_welcome'] = 'Veritabanı güncellemeye hoşgeldiniz!';
-$LNG['upgrade_available'] = 'Veritabanınız için gerekli güncellemeler! Veritabanınızın şu anki sürümü %s ve sürüm %s güncellenebilir.<br><br Lütfen aşagıdaki menüden ilk SQL güncellemesini tıklayınız:';
-$LNG['upgrade_notavailable'] = 'Mevcut sürüm %s zaten son versiyon.';
-$LNG['upgrade_required_rev'] = 'Güncelleme programı versiyon  r2579 (ultimateXnova v1. 7) yada üst versiyonlari icin uygulanabilir.';
-
-$LNG['licence_head'] = 'Lisans Koşulları';
-$LNG['licence_desc'] = 'Lütfen asagidaki lisans koşullarını iyice okuyunuz.';
-$LNG['licence_accept'] = 'ultimateXnova kurulumuna devam etmek icin, lisans şartlarini kabul etmeniz gerekmektedir. ';
-$LNG['licence_need_accept'] = 'Eğer kuruluma devam etmek istiyorsanız lisans koşullarını kabul etmelisiniz.';
-
-$LNG['req_head'] = 'Sistem Gereksinimleri';
-$LNG['req_desc'] = 'Kuruluma baslamadan önce, ultimateXnova sistemin kurulum icin uygun olup olmadigini test edecek. Sonuçları dikkatlice okumanız tavsiye edilir ve bütün testleri geçmeden bir sonraki adıma geçmeyiniz';
-$LNG['reg_yes'] = 'Evet';
-$LNG['reg_no'] = 'Hayır';
-$LNG['reg_found'] = 'Bulundu';
-$LNG['reg_not_found'] = 'Bulunamadı';
-$LNG['reg_writable'] = 'Kaydedilebilir';
-$LNG['reg_not_writable'] = 'Kaydedilemez';
-$LNG['reg_file'] = 'Dosya &raquo;%s&laquo; Kaydedilebilir mi?';
-$LNG['reg_dir'] = 'Klasör &raquo;%s&laquo; Kaydedilebilir mi?';
-$LNG['req_php_need'] = 'Mevcut script dili/versiyonu &raquo;PHP&laquo;';
-$LNG['req_php_need_desc'] = '<strong>Gereken:</strong> — PHP ultimateXnova yazılım dilidir. Bu sebeple, bütün fonksiyonlarin tam çalısabilmesi için mevcut PHP versiyonu 5.2.5 yada üstü olması gereklidir. ';
-$LNG['reg_gd_need'] = 'Yuklu GD PHP Script var mı? &raquo;gdlib&laquo;';
-$LNG['reg_gd_desc'] = '<strong>Opsiyonel</strong> — Grafik işleme kütüphanesi &raquo;gdlib&laquo; sistemdeki dinamik resimlerin oluşturma işinden sorumludur. Bu olmadan sistemdeki bazı fonksiyonlar calişmayabilir.';
-$LNG['reg_mysqli_active'] = 'Extension support &raquo;MySQLi&laquo;';
-$LNG['reg_mysqli_desc'] = '<strong>Gereken</strong> — PHP de MYSQL icin destek olmali. Eğer girilen hiç bir veritabanı uygun değilse domain sağlayıcınız ile görüşmeli yada PHP dosyalarını gözden geçirmelisiniz.';
-$LNG['reg_json_need'] = ' &raquo;JSON&laquo; uzantısı uygun mu?';
-$LNG['reg_iniset_need'] = 'PHP fonksiyonu &raquo;ini_set&laquo; uygun mu?';
-$LNG['reg_global_need'] = 'Globallerin kaydi aktif mi?';
-$LNG['reg_global_desc'] = 'ultimateXnova globaller aktif olsun ya da olmasın çalışacaktır. Ama, eğer mümkünse güvenlik önlemleri için bunu inaktif yapmanız önerilir.';
-$LNG['req_ftp_head'] = 'FTP bilgilerini giriniz';
-$LNG['req_ftp_desc'] = 'FTP bilgilerinizi giriniz ve ultimateXnova otomatik olarak problemleri düzeltsin. Alternatif olarak, kendiniz yetki verebilirsiniz.';
-$LNG['req_ftp_host'] = 'Domain Adi(HostName)';
-$LNG['req_ftp_username'] = 'Kullanıcı Adı';
-$LNG['req_ftp_password'] = 'Şifre';
-$LNG['req_ftp_dir'] = 'ultimateXnova klasörü';
-$LNG['req_ftp_send'] = 'Gönder';
-$LNG['req_ftp_error_data'] = 'Verilen bilgiler ile FTP sunucusuna bağlanılamadı. Görev başarısız oldu.';
-$LNG['req_ftp_error_dir'] = 'Girdiğiniz dizin yanlış ya da mevcut degil.';
-
-$LNG['step1_head'] = 'Kurulum veritabanını konfigure et';
-$LNG['step1_desc'] = 'ultimateXnova sisteminize kurululabilir. Simdi, veritabanina baglanmak icin asagidaki bilgileri girmelisiniz. Eger gerekli bilgileri bilmiyorsaniz, domain (alan) saglayiciniz ile irtibata geciniz yada ultimateXnova forumlarindaki direktifleri okuyunuz.';
-$LNG['step1_mysql_server'] = 'Veritabanı sunucusu (SQL Server)';
-$LNG['step1_mysql_port'] = 'Veritabanı-Port';
-$LNG['step1_mysql_dbuser'] = 'Veritabanı-Kullanıcı adı';
-$LNG['step1_mysql_dbpass'] = 'Veritabanı-Şifre';
-$LNG['step1_mysql_dbname'] = 'Veritabanı';
-$LNG['step1_mysql_prefix'] = 'Veritabanı prefix eki: (Değiştirmeniz gerekmez)';
-
-$LNG['step2_prefix_invalid'] = 'Prefix eki sadece alfanumerik karakterlerden olusur ve son karakter altcizgi ( _ ) olmalidir. ';
-$LNG['step2_db_no_dbname'] = 'Veritabano adı girmediniz.';
-$LNG['step2_db_too_long'] = 'Prefiks eki cok uzun. En fazla 36 hane olabilir.';
-$LNG['step2_db_con_fail'] = 'Veritabanına baglanirken hata olustu. Detaylar : ';
-$LNG['step2_conf_op_fail'] = "config.php yazılamadı!";
-$LNG['step2_conf_create'] = 'config.php başarıyla oluştu!';
-$LNG['step2_config_exists'] = 'config.php zaten mevcut!';
-$LNG['step2_db_done'] = 'Başarı ile veritabananına bağlandı!';
-
-$LNG['step3_head'] = 'Veritabanı dosyaları oluşturuluyor';
-$LNG['step3_desc'] = 'ultimateXnova veritabanı için mevcut tablolar yaratıldı ve varsayılan değerler yüklendi. Bir sonraki işleme geçip kurulumu tamamlamak için;';
-$LNG['step3_db_error'] = 'Veritabanı tabloları oluşturulamadı:';
-
-$LNG['step4_head'] = 'Admin Hesabı';
-$LNG['step4_desc'] = 'Kurulum sihirbazi şimdi sizin için admin hesabı yaratacak. Aşağıya kullanıcı adı, şifre ve mail adresinizi yazınız.';
-$LNG['step4_admin_name'] = 'Admin-kullanıcı adı:';
-$LNG['step4_admin_name_desc'] = '3-20 karakter arası kullanıcı adı giriniz.';
-$LNG['step4_admin_pass'] = 'Admin şifresi:';
-$LNG['step4_admin_pass_desc'] = '6-30 karakter arasi şifre giriniz';
-$LNG['step4_admin_mail'] = 'E-mail adresi:';
-
-$LNG['step6_head'] = 'Kurulum başaru ile tamamlandı!';
-$LNG['step6_desc'] = 'ultimateXnova sisteminize başarı ile kuruldu';
-$LNG['step6_info_head'] = 'ultimateXnova kullanılmaya hazır!';
-$LNG['step6_info_additional'] = 'Aşağıdaki butona tikladığınızda ultimateXnova admin sayfasına yönlendirileceksiniz. ultimateXnova admin araçlarını buradan inceleyebilirsiniz.<br/><br/><strong> &raquo;includes/ENABLE_INSTALL_TOOL&laquo; dosyasini silmeyi unutmayiniz. Eger bu dosya sisteminizde kalirsa baska birisinin oyunu tekrar kurmasina izin vererek kurulumunuzu buyuk riske atarsiniz!</strong>';
-
-$LNG['sql_close_reason'] = 'Oyun şuanda kapalı';
-$LNG['sql_welcome'] = 'ultimateXnova\'a hoşgeldiniz';
-$LNG['reg_pdo_active'] = 'PDO Aktif';
-$LNG['reg_pdo_desc'] = 'PHP Veri Nesneleri (PDO) eklentisi, PHP\'deki veritabanlarına erişmek için hafif ve tutarli bir arayüz tanımlar. PDO arayüzü tanımı bulunan her veritabanı sürücüsü, veritabanina özgü özellikleri sıradan eklenti işlevleri olarak ifade edebilir.';
-$LNG['step8_need_fields'] = 'Zorunlu alanları doldurmadınız. Lütfen geri giderek bütün alanları doldurunuz!';
+$LNG['ins_title'] = 'Kurulum';
+$LNG['ins_language'] = 'Dil';
+$LNG['ins_step_start'] = 'Başlangıç';
+$LNG['ins_step_server'] = 'Sunucu';
+$LNG['ins_step_database'] = 'Veritabanı';
+$LNG['ins_step_features'] = 'Özellikler';
+$LNG['ins_step_admin'] = 'Yönetici';
+$LNG['ins_step_done'] = 'Bitti';
+$LNG['ins_step_of'] = 'Adım %1$d / %2$d';
+$LNG['ins_left'] = '%d adım kaldı';
+$LNG['ins_left_last'] = 'son adım';
+$LNG['ins_next'] = 'Devam';
+$LNG['ins_back'] = 'Geri';
+$LNG['ins_retry'] = 'Yeniden kontrol et';
+$LNG['ins_welcome'] = 'Hoş geldin';
+$LNG['ins_version'] = 'Sürüm %s';
+$LNG['ins_begin'] = 'Kurulumu başlat';
+$LNG['ins_licence'] = '%s lisanslı özgür yazılım';
+$LNG['ins_server_ok'] = 'Her şey hazır';
+$LNG['ins_server_bad'] = 'Lütfen kırmızı maddeleri düzelt.';
+$LNG['ins_min'] = 'en az %s';
+$LNG['ins_missing'] = 'eksik';
+$LNG['ins_missing_optional'] = 'eksik ama zorunlu değil';
+$LNG['ins_writable'] = 'yazılabilir';
+$LNG['ins_not_writable'] = 'yazılamıyor';
+$LNG['ins_ext_pdo_mysql'] = 'Veritabanı';
+$LNG['ins_ext_mbstring'] = 'Özel karakterler';
+$LNG['ins_ext_gd'] = 'Resimler';
+$LNG['ins_ext_curl'] = 'Harici hizmetler';
+$LNG['ins_ext_openssl'] = 'Şifreleme';
+$LNG['ins_db_host'] = 'Sunucu';
+$LNG['ins_db_port'] = 'Port';
+$LNG['ins_db_user'] = 'Kullanıcı';
+$LNG['ins_db_password'] = 'Şifre';
+$LNG['ins_db_name'] = 'Veritabanı adı';
+$LNG['ins_db_prefix'] = 'Tablo ön eki';
+$LNG['ins_db_go'] = 'Tabloları oluştur';
+$LNG['ins_busy'] = 'Bir saniye…';
+$LNG['ins_show'] = 'Şifreyi göster';
+$LNG['ins_err_fields'] = 'Lütfen tüm alanları doldur.';
+$LNG['ins_err_prefix'] = 'Ön ek yalnızca harf, rakam ve _ içerebilir ve bir harfle başlamalıdır.';
+$LNG['ins_err_connect'] = 'Veritabanına bağlanılamadı';
+$LNG['ins_err_used'] = 'Bu veritabanında bu ön eke sahip tablolar zaten var.';
+$LNG['ins_err_config'] = 'includes/config.php yazılamıyor.';
+$LNG['ins_err_tables'] = 'Tablolar oluşturulamadı';
+$LNG['ins_err_name'] = 'Kullanıcı adı 3 ila 20 karakter olmalı, özel karakter içermemeli.';
+$LNG['ins_err_mail'] = 'Lütfen geçerli bir e-posta adresi gir.';
+$LNG['ins_base'] = 'Temel sürümde var';
+$LNG['ins_base_build'] = 'Binalar, araştırma, tersane ve savunma';
+$LNG['ins_base_fleet'] = 'Filolar, savaşlar ve keşifler';
+$LNG['ins_base_galaxy'] = 'Galaksi, koloniler ve aylar';
+$LNG['ins_base_alliance'] = 'İttifaklar ve arkadaşlar';
+$LNG['ins_base_command'] = 'Komuta merkezi';
+$LNG['ins_base_simulator'] = 'Savaş simülatörü';
+$LNG['ins_base_trade'] = 'Tüccar ve subaylar';
+$LNG['ins_base_multiverse'] = 'Tek hesapla birden çok evren';
+$LNG['ins_base_mobile'] = 'Mobil görünüm ve anlık bildirimler';
+$LNG['ins_base_login'] = 'İki adımlı giriş';
+$LNG['ins_base_admin'] = 'İstatistik ve yedekli yönetim merkezi';
+$LNG['ins_base_languages'] = '12 dil';
+$LNG['ins_premium'] = 'Premium modüller';
+$LNG['ins_premium_there'] = 'kurulu';
+$LNG['ins_premium_more'] = 'Daha fazlası: ultimatexnova.de';
+$LNG['ins_admin_name'] = 'Kullanıcı adı';
+$LNG['ins_admin_mail'] = 'E-posta';
+$LNG['ins_admin_go'] = 'Hesap oluştur';
+$LNG['ins_done_head'] = 'Evrenin hazır';
+$LNG['ins_done_admin'] = 'Yönetim merkezi';
+$LNG['ins_done_game'] = 'Oyuna git';
+$LNG['ins_key_gone'] = 'Kurulum artık kilitli.';
+$LNG['ins_key_left'] = 'Lütfen şimdi %s dosyasını sil.';
+$LNG['ins_locked'] = 'Kurulum kilitli';
+$LNG['ins_locked_other'] = 'Şu anda başka bir tarayıcıya ait. Bu dosyayı sil ve yeniden boş olarak oluştur:';
+$LNG['ins_err_admin'] = 'Hesap oluşturulamadı';
+$LNG['ins_err_login'] = 'Ad veya şifre yanlış ya da hesap yönetici değil.';
+$LNG['ins_locked_how'] = 'Açmak için bu boş dosyayı oluştur:';
+$LNG['ins_update'] = 'Veritabanını güncelle';
+$LNG['ins_update_none'] = 'Veritabanı güncel';
+$LNG['ins_update_done'] = 'Veritabanı güncellendi';
+$LNG['ins_update_backup'] = 'Önce bir yedek alınır.';
+$LNG['ins_update_go'] = 'Şimdi güncelle';
+$LNG['ins_update_skipped'] = '%d komut atlandı, ayrıntılar includes/error.log içinde.';
+$LNG['ins_update_failed'] = 'Güncelleme başarısız oldu';
+$LNG['ins_announcement'] = 'ultimateXnova\'ya hoş geldin, v';
+$LNG['ins_closed'] = 'Oyun şu anda kapalı';
+$LNG['ins_mod_views3d'] = '3D görünümler';
+$LNG['ins_mod_immersive'] = 'Sürükleyici mod';
+$LNG['ins_mod_achievements'] = 'Seviyeler ve başarımlar';
+$LNG['ins_mod_chat'] = 'Sohbet';
+$LNG['ins_mod_discord'] = 'Discord bağlantısı';
+$LNG['ins_mod_bots'] = 'Botlar';
+$LNG['ins_mod_booster'] = 'Güçlendiriciler';
+$LNG['ins_mod_coupons'] = 'Kuponlar';
+$LNG['ins_mod_newsletter'] = 'Bülten';
+$LNG['ins_mod_oauth'] = 'Sosyal giriş';
+$LNG['ins_mod_stealth'] = 'Gizli mod';

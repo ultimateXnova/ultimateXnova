@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -49,7 +49,7 @@ function calculateIPMAttack(
     {
         if ($element == 0)
         {
-            throw new Exception("Unknown error. Please report this error on tracker.2moons.cc. Debuginforations:<br><br>" .
+            throw new Exception("Unknown error. Please report this error on https://github.com/ultimateXnova/ultimateXnova/issues. Debuginforations:<br><br>" .
             serialize(
                 [$target_shield_tech, $sender_military_tech, $missiles, $target_defensive, $primary_target, $defense_missiles]
             ));

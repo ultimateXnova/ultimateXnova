@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -71,6 +71,16 @@ class ShowMessagesPage extends AbstractGamePage
         $MessCategory = HTTP::_GP('messcat', 100);
         $messagePage = HTTP::_GP('page', 1);
         $messageIDs = HTTP::_GP('messageID', []);
+        // Keys are the message ids and go into IN (...): only plain numbers
+        $clean_ids = [];
+        foreach ((array) $messageIDs as $message_key => $message_value)
+        {
+            if (ctype_digit((string) $message_key) && is_numeric($message_value))
+            {
+                $clean_ids[(int) $message_key] = (int) $message_value;
+            }
+        }
+        $messageIDs = $clean_ids;
 
         $redirectUrl = 'game.php?page=messages&category='.$MessCategory.'&side='.$messagePage;
 
@@ -107,7 +117,7 @@ class ShowMessagesPage extends AbstractGamePage
         switch ($action)
         {
             case 'readall':
-                $sql = "UPDATE %%MESSAGES%% SET message_unread = 0 WHERE message_owner = :userID;";
+                $sql = "UPDATE %%MESSAGES%% SET message_unread = 0 WHERE message_owner = :userID AND message_type NOT IN (0, 3, 15);";
                 $db->update($sql, [
                     ':userID' => $USER['id'],
                 ]);
@@ -140,7 +150,7 @@ class ShowMessagesPage extends AbstractGamePage
             case 'deleteall':
                 if (Config::get()->message_delete_behavior == 1)
                 {
-                    $sql = "UPDATE %%MESSAGES%% SET message_deleted = :timestamp WHERE message_owner = :userID;";
+                    $sql = "UPDATE %%MESSAGES%% SET message_deleted = :timestamp WHERE message_owner = :userID AND message_type NOT IN (0, 3, 15);";
                     $db->update($sql, [
                         ':timestamp' => TIMESTAMP,
                         ':userID'    => $USER['id'],
@@ -148,7 +158,7 @@ class ShowMessagesPage extends AbstractGamePage
                 }
                 else
                 {
-                    $sql = "DELETE FROM %%MESSAGES%% WHERE message_owner = :userID;";
+                    $sql = "DELETE FROM %%MESSAGES%% WHERE message_owner = :userID AND message_type NOT IN (0, 3, 15);";
                     $db->delete($sql, [
                         ':userID' => $USER['id'],
                     ]);
@@ -245,6 +255,11 @@ class ShowMessagesPage extends AbstractGamePage
 
         $text = makebr($text);
 
+        if (($level = featureLockedLevel($USER, 'messages')) > 0)
+        {
+            $this->sendJSON(sprintf($LNG['lvl_locked'], $level));
+        }
+
         $session = Session::load();
 
         if (empty($receiverID) || empty($text) || !isset($session->messageToken) || $session->messageToken != md5($USER['id'].'|'.$receiverID))
@@ -286,6 +301,11 @@ class ShowMessagesPage extends AbstractGamePage
             $this->printMessage($LNG['mg_receiver_block_pm']);
         }
 
+        if (($level = featureLockedLevel($USER, 'messages')) > 0)
+        {
+            $this->printMessage(sprintf($LNG['lvl_locked'], $level));
+        }
+
         Session::load()->messageToken = md5($USER['id'].'|'.$receiverID);
 
         $this->assign([
@@ -299,10 +319,23 @@ class ShowMessagesPage extends AbstractGamePage
 
     public function show(): void
     {
+        // the messages page is gone: every message is a card in the command centre, players talk in the chat
+        $map = [0 => 'spy', 3 => 'battle', 15 => 'expedition', 4 => 'fleet', 5 => 'fleet', 99 => 'build', 1 => 'system', 2 => 'system', 50 => 'system'];
+        $this->redirectTo('game.php?page=command&f='.($map[HTTP::_GP('category', -1)] ?? 'all'));
+    }
+
+    /** the old messages page, kept for reference; not reachable any more */
+    private function legacyShow(): void
+    {
         global $LNG, $USER;
 
         $messageCategory = HTTP::_GP('category', -1);
         $messagePage = HTTP::_GP('side', 1);
+
+        // spy, combat and expedition reports are shown in the command centre
+        if (in_array((int) $messageCategory, CommandCenter::TYPES, true)) {
+            $this->redirectTo('game.php?page=command');
+        }
 
         $db = Database::get();
 
@@ -370,6 +403,10 @@ class ShowMessagesPage extends AbstractGamePage
             $Total[$CategoryRow['message_type']] = $CategoryRow['count'];
         }
 
+        foreach (CommandCenter::TYPES as $report_type) {
+            unset($TitleColor[$report_type], $UnRead[$report_type], $Total[$report_type]);
+        }
+
         $UnRead[100] = array_sum($UnRead);
         $Total[100] = array_sum($Total);
 
@@ -418,7 +455,7 @@ class ShowMessagesPage extends AbstractGamePage
             if ($messageCategory == 100)
             {
                 $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%%
-          WHERE message_owner = :userId AND message_deleted IS NULL;";
+          WHERE message_owner = :userId AND message_deleted IS NULL AND message_type NOT IN (0, 3, 15);";
 
                 $MessageCount = $db->selectSingle($sql, [
                     ':userId' => $USER['id'],
@@ -429,7 +466,7 @@ class ShowMessagesPage extends AbstractGamePage
 
                 $sql = "SELECT message_id, message_time, message_from, message_subject, message_sender, message_type, message_unread, message_text
                   FROM %%MESSAGES%%
-                  WHERE message_owner = :userId AND message_deleted IS NULL
+                  WHERE message_owner = :userId AND message_deleted IS NULL AND message_type NOT IN (0, 3, 15)
                   ORDER BY message_time DESC
                   LIMIT :offset, :limit";
 
@@ -467,9 +504,19 @@ class ShowMessagesPage extends AbstractGamePage
             }
         }
 
+        // battle reports get a button for the 3D replay (premium module views3d), also in older messages
+        $replay = isset(Modules::views()['battle_replay']);
+
         foreach ($MessageResult as $MessageRow)
         {
             $MessagesID[] = $MessageRow['message_id'];
+            // reports from the old game point to a page that no longer exists
+            $MessageRow['message_text'] = preg_replace('/game\.php\?page=raport&(?:amp;)?raport=([a-f0-9]{32})/', 'report.php?page=report&amp;id=$1', (string) $MessageRow['message_text']);
+            if ($replay && (int) $MessageRow['message_type'] === 3
+                && preg_match('/(?:page=raport&(?:amp;)?raport|page=report&(?:amp;)?id)=([a-f0-9]{32})/', (string) $MessageRow['message_text'], $m))
+            {
+                $MessageRow['message_text'] .= '<a class="ng-br-msg" href="report.php?page=report&amp;mode=replay&amp;id='.$m[1].'" target="_blank" rel="noopener"><i class="bi bi-play-circle-fill"></i> '.$LNG['br_open'].'</a>';
+            }
 
             $MessageList[] = [
                 'id'      => $MessageRow['message_id'],
@@ -497,6 +544,7 @@ class ShowMessagesPage extends AbstractGamePage
             'MessageCount' => $MessageCount,
             'MessageList'  => $MessageList,
             'CategoryList' => $CategoryList,
+            'ngMsgIco'     => [0 => 'eye', 1 => 'person', 2 => 'people', 3 => 'bullseye', 4 => 'gear', 5 => 'box-seam', 15 => 'rocket-takeoff', 50 => 'controller', 99 => 'cone-striped', 100 => 'inboxes', 999 => 'send'],
             'messagePage'  => $messagePage,
             'maxPage'      => $maxPage,
         ]);

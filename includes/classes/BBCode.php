@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -19,7 +19,7 @@
 
 class BBCode
 {
-    public static function parse(string $text): string
+    public static function parse(?string $text): string
     {
         if (!isset($text))
         {

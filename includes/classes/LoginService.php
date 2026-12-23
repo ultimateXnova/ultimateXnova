@@ -6,9 +6,15 @@ require_once('./includes/enums/Login.class.php');
 class LoginService
 {
     private $referral_id = 0;
-    private $validation_id = 0;
+    public $validation_id = 0;
     private $validation_key = 0;
     public $verify_url = '';
+
+    /** Set by OAuth logins (google, discord, github, ...) before register() */
+    public ?string $external_method = null;
+
+    /** Language key of the broken password rule, see SecureLogin::passwordProblem() */
+    public string $password_problem = '';
     public $login_id = 0;
 
     private function isRegisterDisabled(): bool
@@ -91,12 +97,15 @@ class LoginService
             return Register::mail_too_long;
         }
 
-        if (strlen($password) < 6)
+        // Rules from the admin centre (Sicherheit): length, letters and digits, common passwords
+        require_once 'includes/classes/SecureLogin.php';
+        $this->password_problem = SecureLogin::passwordProblem((string) $password, (string) $user_name, (string) $email);
+        if ($this->password_problem !== '')
         {
             return Register::pass_too_short;
         }
 
-        if (strlen($password) > 20)
+        if (strlen($password) > 128)
         {
             return Register::pass_too_long;
         }
@@ -152,7 +161,8 @@ class LoginService
         // 1x special
         $result .= $symbols[random_int(0, strlen($symbols) - 1)];
 
-        $password = $result;
+        // plus 16 random hex characters, so it passes any length rule
+        $password = bin2hex(random_bytes(8)).$result;
     }
 
     private function setRulesAsChecked(&$rules_checked): void
@@ -160,39 +170,21 @@ class LoginService
         $rules_checked = 1;
     }
 
-    private function existsUserNameInDB($user_name, $universe): bool
+    private function existsUserNameInDB($user_name): bool
     {
-
-        $sql = "SELECT (
-				SELECT COUNT(*)
-				FROM %%USERS%%
-				WHERE universe = :universe
-				AND username = :userName
-			) + (
-				SELECT COUNT(*)
-				FROM %%USERS_VALID%%
-				WHERE universe = :universe
-				AND username = :userName
-			) as count;";
-
-        $count = Database::get()->selectSingle($sql, [
-            ':universe' => $universe,
-            ':userName' => $user_name,
-        ]);
-
-        if ($count === false)
-        {
-            throw new Exception('db error');
-        }
-
-        return (((int) $count['count']) ?? 0) > 0;
+        return Accounts::nameTaken((string) $user_name);
     }
 
+    /**
+     * Also counts players of other universes: accounts are shared by e-mail, so a second sign-up
+     * with the same address would join that account without its password. Players of an account
+     * join further universes in the game.
+     */
     private function existsEmailInDB($email, $universe): bool
     {
         $sql = "SELECT COUNT(*) as count
         FROM %%USERS%%
-		WHERE universe = :universe
+		WHERE (universe = :universe OR account_id > 0)
 		AND (email = :email OR email_2 = :email);";
 
         $count = Database::get()->selectSingle($sql, [
@@ -259,7 +251,7 @@ class LoginService
         return true;
     }
 
-    private function setReferralID($id, $universe): void
+    private function setReferralID($id): void
     {
         if (Config::get()->ref_active != 1
             || $id === 0)
@@ -268,12 +260,11 @@ class LoginService
             return;
         }
 
-        $sql = "SELECT COUNT(*) as state FROM %%USERS%% 
-        WHERE id = :referral_id AND universe = :universe;";
+        $sql = "SELECT COUNT(*) as state FROM %%USERS%%
+        WHERE id = :referral_id;";
 
         $count = Database::get()->selectSingle($sql, [
             ':referral_id' => $id,
-            ':universe'    => $universe,
         ]);
 
         if ($count === false)
@@ -286,6 +277,13 @@ class LoginService
         {
             $this->referral_id = $id;
         }
+    }
+
+    /** the real address of the registration (also for the recruiting check) */
+    private static function regIp(): string
+    {
+        require_once 'includes/classes/SecureLogin.php';
+        return SecureLogin::clientIp();
     }
 
     private function saveToValidationTable(
@@ -320,12 +318,12 @@ class LoginService
             ':password'                    => PlayerUtil::cryptPassword($password),
             ':email'                       => $email,
             ':timestamp'                   => TIMESTAMP,
-            ':ip'                          => Session::getClientIp(),
+            ':ip'                          => self::regIp(),
             ':language'                    => $language,
             ':universe'                    => $universe,
             ':referral_id'                 => $this->referral_id,
             ':external_auth_uid'           => null,
-            ':external_auth_method'        => null,
+            ':external_auth_method'        => $this->external_method,
             ':user_secret_question_id'     => $user_secret_question_id,
             ':user_secret_question_answer' => $user_secret_question_answer,
         ]);
@@ -386,7 +384,7 @@ class LoginService
         global $LNG;
         $config = Config::get();
         $password = 'password';
-        require './includes/classes/Mail.php';
+        require_once 'includes/classes/Mail.php';
         $MailRAW = $LNG->getTemplate('email_vaild_reg');
         $MailContent = str_replace([
             '{USERNAME}',
@@ -436,11 +434,11 @@ class LoginService
                 $user_secret_question_answer
             );
 
-            do
+            // the form for new external players sends the chosen name along
+            while ((string) $user_name === '' || str_starts_with((string) $user_name, 'userext_') && $this->existsUserNameInDB($user_name))
             {
                 $this->createUserName($user_name);
             }
-            while ($this->existsUserNameInDB($user_name, $universe));
 
             $this->createPassword($password);
             $this->setRulesAsChecked($rules_checked);
@@ -463,7 +461,7 @@ class LoginService
             return $result;
         }
 
-        if ($this->existsUserNameInDB($user_name, $universe))
+        if ($this->existsUserNameInDB($user_name))
         {
             return Register::username_exists_in_db;
         }
@@ -484,7 +482,7 @@ class LoginService
             return Register::recaptcha_error;
         }
 
-        $this->setReferralID($referral_id, $universe);
+        $this->setReferralID($referral_id);
 
         $this->saveToValidationTable(
             $user_name,
@@ -540,7 +538,9 @@ class LoginService
                 $data['msg'] = $LNG['reg_err_7'];
                 break;
             case Register::pass_too_short:
-                $data['msg'] = sprintf($LNG['reg_err_8'], 6);
+                $data['msg'] = $this->password_problem === 'pw_rule_length' || $this->password_problem === ''
+                    ? sprintf($LNG['reg_err_8'], (int) SecureLogin::settings()['pw_min_len'])
+                    : $LNG[$this->password_problem];
                 break;
             case Register::pass_too_long:
                 $data['msg'] = $LNG['reg_err_9'];
@@ -601,7 +601,8 @@ class LoginService
             return Login::password_empty;
         }
 
-        if (!in_array($universe, Universe::getAvailableUniverses()))
+        // 0 = no universe chosen: the player is sent to the universe played last
+        if ((int) $universe !== 0 && !in_array($universe, Universe::getAvailableUniverses()))
         {
             return Login::wrong_universe;
         }
@@ -618,26 +619,35 @@ class LoginService
         $mem_email,
         $external_auth
     ) {
-        $sql = "SELECT id, email, password
-        FROM %%USERS%%
-        WHERE email = :email AND universe = :universe;";
+        // universe 0: no choice on the login form, take the player that was online last
+        // (only universes that are open, so a closed one never wins)
+        $auto = (int) $universe === 0;
+        $unis = implode(',', array_map('intval', Universe::getAvailableUniverses())) ?: '0';
+        $where_uni = $auto ? 'universe IN ('.$unis.') ORDER BY onlinetime DESC LIMIT 1' : 'universe = :universe';
+        $params = $auto ? [] : [':universe' => $universe];
 
-        $login_data = Database::get()->selectSingle($sql, [
-            ':email'    => $email,
-            ':universe' => $universe,
-        ]);
+        $login_data = Database::get()->selectSingle("SELECT id, email, password FROM %%USERS%% WHERE email = :email AND ".$where_uni.";",
+            $params + [':email' => $email]);
 
         // ultimateXnova: allow login with the username as well
         if (empty($login_data) && $external_auth !== true)
         {
-            $sql = "SELECT id, email, password
-            FROM %%USERS%%
-            WHERE username = :user_name AND universe = :universe;";
+            $login_data = Database::get()->selectSingle("SELECT id, email, password FROM %%USERS%% WHERE username = :user_name AND ".$where_uni.";",
+                $params + [':user_name' => $email]);
+        }
 
-            $login_data = Database::get()->selectSingle($sql, [
-                ':user_name' => $email,
-                ':universe'  => $universe,
-            ]);
+        // ultimateXnova: central account; no player in this universe -> the one played last
+        if (empty($login_data))
+        {
+            $account = Accounts::byLogin((string) $email);
+            if (!empty($account))
+            {
+                $login_data = Database::get()->selectSingle('SELECT id, email, password FROM %%USERS%%
+                    WHERE account_id = :a AND universe IN ('.$unis.') ORDER BY universe = :u DESC, onlinetime DESC LIMIT 1;', [
+                    ':a' => (int) $account['id'],
+                    ':u' => (int) $universe,
+                ]);
+            }
         }
 
         if (empty($login_data))

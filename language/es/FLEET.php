@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -215,3 +215,39 @@ $LNG['type_planet_3'] = 'Luna';
 
 $LNG['sys_transfer_mess_owner'] = $LNG['sys_tran_mess_owner'];
 $LNG['sys_transfer_mess_user'] = $LNG['sys_tran_mess_user'];
+
+// ---- translations added 2026-12 ----
+$LNG['sys_expe_found_ress_logbook_1'] = 'Entrada del diario de a bordo del primer oficial: Usamos todo el espacio libre, pero aun así no pudimos llevarnos todos los recursos encontrados.';
+$LNG['sys_expe_found_ress_logbook_2'] = 'Entrada del diario de a bordo del primer oficial: ¡Si tuviéramos unas cuantas naves de carga más! Ahora tendremos que dejar atrás montones de recursos.';
+$LNG['sys_expe_found_ress_logbook_3'] = 'Entrada del diario de a bordo del primer oficial: Ya tiramos todo lo que no necesitamos de verdad, pero aun así no logramos hacer sitio para todos los recursos encontrados.';
+$LNG['sys_expe_found_ress_logbook_4'] = 'Entrada del diario de a bordo del primer oficial: Incluso tras convertir la cafetería y todas las salas de descanso en almacenes, seguimos sin poder transportar todos los recursos encontrados.';
+$LNG['sys_expe_found_ships_logbook_1'] = 'Entrada del diario del oficial de máquinas: ¡Si hubiéramos traído algunas naves más, habría sido fácil llevarnos algunas de esas bellezas!';
+$LNG['sys_expe_found_ships_logbook_2'] = 'Entrada del diario del oficial de máquinas: Por desgracia, no teníamos capacidad para traer de vuelta todas las naves descubiertas en nuestra misión.';
+$LNG['sys_expe_found_ships_logbook_3'] = 'Entrada del diario del oficial de máquinas: Por desgracia, no tenemos capacidad suficiente para traer de vuelta todas las naves encontradas.';
+$LNG['sys_expe_depleted_not_1'] = 'Entrada del diario del oficial de comunicaciones: Parece que esta parte del universo aún no ha sido explorada.';
+$LNG['sys_expe_depleted_not_2'] = 'Entrada del diario del oficial de comunicaciones: Es genial ser los primeros en viajar por un sector inexplorado.';
+$LNG['sys_expe_depleted_min_1'] = 'Entrada del diario del oficial de comunicaciones: Parece que ningún humano ha estado antes en esta parte de la galaxia.';
+$LNG['sys_expe_depleted_min_2'] = 'Entrada del diario del oficial de comunicaciones: Encontramos restos de antiguas naves espaciales. No somos los primeros aquí.';
+$LNG['sys_expe_depleted_min_3'] = 'Anotación en el diario del oficial de comunicaciones: Casi chocamos con otra flota de expedición. No creía que hubiera otros por aquí.';
+$LNG['sys_expe_depleted_med_1'] = 'Entrada del diario del oficial de comunicaciones: Encontramos pruebas de la presencia de varias flotas de expedición en la zona. Regresamos a casa.';
+$LNG['sys_expe_depleted_med_2'] = 'Entrada del diario del oficial de comunicaciones: Establecimos un contacto por radio amistoso con otras expediciones de este sector.';
+$LNG['sys_expe_depleted_med_3'] = 'Entrada del diario del oficial de comunicaciones: Celebramos el éxito de la expedición con la tripulación de otra flota de expedición que estaba de camino en el mismo sector. No tienen nada nuevo que contar.';
+$LNG['sys_expe_depleted_max_1'] = 'Entrada del diario del oficial de comunicaciones: Si nos sintiéramos en peligro, podríamos regresar con todas las demás expediciones que vuelan por aquí.';
+$LNG['sys_expe_depleted_max_2'] = 'Entrada del diario del oficial de comunicaciones: Si esto sigue así, tendremos que colocar boyas de navegación para gestionar todo este tráfico.';
+$LNG['sys_expe_depleted_max_3'] = 'Entrada del diario del oficial de comunicaciones: Quizá sería más útil abrir aquí una tienda de recuerdos que enviar otra expedición más.';
+$LNG['sys_trade_mess_back'] = 'Una de tus flotas comerciales regresa sin éxito al planeta %s %s.';
+$LNG['type_mission_16'] = 'Comerciar';
+$LNG['type_mission_17'] = 'Transferir';
+$LNG['sys_report_support'] = 'apoyo';
+$LNG['sys_report_units'] = 'unidades';
+$LNG['sys_spy_player'] = 'Jugador';
+$LNG['sys_spy_level'] = 'Nivel';
+$LNG['sys_spy_rank'] = 'Rango';
+$LNG['sys_spy_points'] = 'puntos';
+$LNG['sys_spy_probes'] = 'Tus sondas';
+$LNG['sys_spy_tech'] = 'Tecnología de espionaje';
+$LNG['sys_spy_you'] = 'tú';
+$LNG['sys_spy_target'] = 'objetivo';
+$LNG['sys_spy_by'] = 'Espiado por';
+$LNG['sys_spy_probe_count'] = 'sondas';
+$LNG['sys_spy_kill_chance'] = 'Probabilidad de derribo';

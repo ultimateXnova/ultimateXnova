@@ -21,9 +21,14 @@
 					secretQuestionAnswer: $('#secretQuestionAnswer').val(),
 					language: $('#language option:selected').val(),
 					rules: $('#rules').is(':checked') ? 1 : 0,
+					privacy: $('#privacy').is(':checked') ? 1 : 0,
 					referralID : $('#referralID').val(),
 					universe: $('#universe').val(),
 					g_recaptcha_response: recaptchaResponse,
+					// fields added by premium packages
+					extra: $('[data-register-extra]').map(function () {
+						return this.name + '=' + (this.type === 'checkbox' ? (this.checked ? 1 : 0) : encodeURIComponent(this.value));
+					}).get().join('&'),
 				},
 				success: function(data) {
 					var dataParsed = jQuery.parseJSON(data);
@@ -35,13 +40,10 @@
 							grecaptcha.reset();
 						}
 
-						$('#registerButton').before(
-							"<span class='alert alert-danger fs-6 py-1 my-1'>" + dataParsed.msg +
-							"</span>")
+						$('#registerButton').before($("<div class='alert ng-alert' role='alert'></div>").html(dataParsed.msg))
 
 					}else if (dataParsed.status == 'success') {
-						$('#registerButton').before("<span class='alert alert-success fs-6 py-1 my-1'>" +
-							dataParsed.msg + "</span>")
+						$('#registerButton').before($("<div class='alert ng-alert ng-alert-success' role='status'></div>").html(dataParsed.msg))
 					}else if (dataParsed.status == 'redirect') {
 						location.href = dataParsed.url;
 					}
@@ -56,126 +58,110 @@
 	}
 </script>
 <div class="box-border dark-blur-bg box-shadow-large register-container">
-<h1 class="login-heading">{$LNG.siteTitleRegister}</h1>
-	<form style="" id="registerForm" method="post" action="index.php?page=register" data-action="index.php?page=register">
+	<h1 class="login-heading">{$LNG.siteTitleRegister}</h1>
+	<form id="registerForm" class="ng-form" method="post" action="index.php?page=register" data-action="index.php?page=register" novalidate
+		onsubmit="registerSubmit('{$recaptchaEnable}', '{$use_recaptcha_on_register}', '{$referral_data.id}'); return false;">
 		<input type="hidden" value="send" name="mode">
 		<input id="referralID" type="hidden" value="{$referral_data.id}" name="referralID">
-		{if $isMultiUniverse}
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="universe">{$LNG.universe}</label>
-			<select style="text-indent:5px;" class="bg-dark text-white form-select d-flex align-items-center my-2 fs-6 w-100 mx-0 px-0" name="universe" id="universe">
-			{html_options options=$universeSelect selected=$UNI}
-			</select>
-		</div>
+
+		{if $isMultiUniverse && !$uni_later}
+			<div class="ng-form-row">
+				<label class="ng-label" for="universe">{$LNG.universe}</label>
+				<select class="ng-input" name="universe" id="universe">
+					{html_options options=$universeSelect selected=$UNI}
+				</select>
+			</div>
 		{else}
-			<input type="hidden" name="universe" id="universe" value="{$UNI}">
-		{/if}
-		{if !empty($error.uni)}
-			<span class="error errorUni"></span>
+			<input type="hidden" name="universe" id="universe" value="{$register_uni}">
 		{/if}
 
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="username">{$LNG.registerUsername}</label>
-			<input type="text" class="bg-dark text-white form-control d-flex align-items-center my-2 mx-0 px-0 fs-6 w-100"
-				name="username" id="username" maxlenght="32">
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			{if !empty($error.username)}
-			<span class="error errorUsername"></span>
-			{/if}
-			<span class="fs-6 my-2 text-start w-100 text-secondary">{$LNG.registerUsernameDesc}</span>
-		</div>
+		<fieldset class="ng-fieldset">
+			<legend class="ng-legend"><i class="bi bi-person-badge" aria-hidden="true"></i>{$LNG.registerSectionAccount}</legend>
+			<div class="ng-grid">
+				<div class="ng-form-row">
+					<label class="ng-label" for="username">{$LNG.registerUsername}</label>
+					<div class="ng-field">
+						<i class="bi bi-person" aria-hidden="true"></i>
+						<input type="text" class="ng-input" name="username" id="username" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false">
+					</div>
+					<small class="ng-hint">{$LNG.registerUsernameDesc}</small>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="email">{$LNG.registerEmail}</label>
+					<div class="ng-field">
+						<i class="bi bi-envelope" aria-hidden="true"></i>
+						<input type="email" class="ng-input" name="email" id="email" autocomplete="email">
+					</div>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="password">{$LNG.registerPassword}</label>
+					<div class="ng-field">
+						<i class="bi bi-lock" aria-hidden="true"></i>
+						<input type="password" class="ng-input" name="password" id="password" autocomplete="new-password">
+						<button type="button" class="ng-field-toggle" aria-label="{$LNG.loginShowPassword}" title="{$LNG.loginShowPassword}"
+							onclick="var p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.firstElementChild.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';">
+							<i class="bi bi-eye" aria-hidden="true"></i>
+						</button>
+					</div>
+					<small class="ng-hint">{$register_password_desc}</small>
+				</div>
+				{if count($languages) > 1}
+					<div class="ng-form-row">
+						<label class="ng-label" for="language">{$LNG.registerLanguage}</label>
+						<select class="ng-input" name="lang" id="language">
+							{html_options options=$languages selected=$lang}
+						</select>
+					</div>
+				{/if}
+			</div>
+		</fieldset>
 
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="password">{$LNG.registerPassword}</label>
-			<input type="password"
-				class="bg-dark text-white form-control d-flex align-items-center my-2 mx-0 px-0 fs-6 w-100" name="password"
-				id="password">
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			{if !empty($error.password)}<span class="error errorPassword"></span>{/if}
-			<span class="inputDesc">{$register_password_desc}</span>
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="email">{$LNG.registerEmail}</label>
-			<input type="email" class="bg-dark text-white form-control d-flex align-items-center my-2 mx-0 px-0 fs-6 w-100"
-				name="email" id="email">
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			{if !empty($error.email)}<span class="error errorEmail"></span>{/if}
-			<span class="inputDesc">{$LNG.registerEmailDesc}</span>
-		</div>
+		<fieldset class="ng-fieldset">
+			<legend class="ng-legend"><i class="bi bi-shield-lock" aria-hidden="true"></i>{$LNG.registerSectionSecurity}</legend>
+			<div class="ng-grid">
+				<div class="ng-form-row">
+					<label class="ng-label" for="secretQuestion">{$LNG.registerSecretQuestionText}</label>
+					<select id="secretQuestion" class="ng-input" name="secretQuestion">
+						{foreach $LNG.registerSecretQuestionArray as $id => $currentQuestion}
+							<option value="{$id}">{$currentQuestion}</option>
+						{/foreach}
+					</select>
+				</div>
+				<div class="ng-form-row">
+					<label class="ng-label" for="secretQuestionAnswer">{$LNG.registerSecretQuestionAnswerText}</label>
+					<div class="ng-field">
+						<i class="bi bi-key" aria-hidden="true"></i>
+						<input id="secretQuestionAnswer" type="text" class="ng-input" name="secretQuestionAnswer" autocomplete="off">
+					</div>
+				</div>
+			</div>
+		</fieldset>
 
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="secretQuestion">{$LNG.registerSecretQuestionText}</label>
-			<select id="secretQuestion" style="text-indent:5px;"
-				class="bg-dark text-white form-select d-flex align-items-center my-2 fs-6 w-100 mx-0 px-0"
-				name="secretQuestion">
-				{foreach $LNG.registerSecretQuestionArray as $id => $currentQuestion}
-				<option value="{$id}">{$currentQuestion}</option>
-				{/foreach}
-			</select>
-		</div>
-
-
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100"
-				for="secretQuestionAnswer">{$LNG.registerSecretQuestionAnswerText}</label>
-			<input id="secretQuestionAnswer" type="text"
-				class="bg-dark text-white form-control d-flex align-items-center my-2 mx-0 px-0 fs-6 w-100"
-				name="secretQuestionAnswer">
-		</div>
-
-
-		{if count($languages) > 1}
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="language">{$LNG.registerLanguage}</label>
-				<select style="text-indent:5px;"
-					class="bg-dark text-white form-select d-flex align-items-center my-2 fs-6 w-100 mx-0 px-0" name="lang"
-					id="language">
-				{html_options options=$languages selected=$lang}
-			</select>
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			{if !empty($error.language)}
-				<span class="error errorLanguage"></span>
-			{/if}
-			<div class="clear"></div>
-		</div>
-		{/if}
 		{if !empty($referral_data.name)}
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100" for="language">{$LNG.registerReferral}</label>
-				<span class="text">{$referral_data.name}</span>
-		</div>
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			{if !empty($error.language)}<span class="error errorLanguage"></span>{/if}
-			<div class="clear"></div>
-		</div>
-		{/if}
-		{if $recaptchaEnable && $use_recaptcha_on_register}
-		<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2">
-			<label class="fs-6 my-2 text-start w-100">{$LNG.registerCaptcha}</label>
-		</div>
-			<div class="form-group d-flex flex-md-row flex-column justify-content-md-between align-items-center my-2"
-				id="captchaRow">
-				<div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
-				<div class="clear"></div>
-		</div>
+			<div class="ng-form-row">
+				<span class="ng-label">{$LNG.registerReferral}</span>
+				<span>{$referral_data.name}</span>
+			</div>
 		{/if}
 
-		<div class="form-group d-flex flex-row justify-content-md-start align-items-center my-2">
+		{if $recaptchaEnable && $use_recaptcha_on_register}
+			<div class="ng-form-row" id="captchaRow">
+				<span class="ng-label">{$LNG.registerCaptcha}</span>
+				<div class="g-recaptcha ng-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
+			</div>
+		{/if}
+
+		{$register_extra nofilter}
+		<label class="ng-check ng-check-rules" for="rules">
 			<input type="checkbox" name="rules" id="rules" value="">
-			{if !empty($error.rules)}
-				<span class="error errorRules"></span>
-			{/if}
-			<span class="fs-6 px-2">{$register_rules_desc}</span>
-		</div>
-		<div class="form-group d-flex flex-column justify-content-md-between align-items-center my-2">
-			<button id="registerButton" type="button"
-				onclick="registerSubmit(activeRecaptcha = '{$recaptchaEnable}', use_recaptcha_on_register = '{$use_recaptcha_on_register}', referralID = '{$referral_data.id}');"
-				class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white">{$LNG.buttonRegister}</button>
-		</div>
+			<span>{$register_rules_desc}</span>
+		</label>
+		<label class="ng-check ng-check-privacy" for="privacy">
+			<input type="checkbox" name="privacy" id="privacy" value="">
+			<span>{$register_privacy_desc}</span>
+		</label>
+
+		<button id="registerButton" type="submit" class="ng-btn ng-btn-primary w-100">{$LNG.buttonRegister}</button>
 	</form>
 </div>
 {/block}

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -202,6 +202,9 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
 
         $fleet_into_debris = Config::get($this->_fleet['fleet_universe'])->debris_percentage_fleet;
         $def_into_debris = Config::get($this->_fleet['fleet_universe'])->debris_percentage_defense;
+
+        require_once 'includes/classes/missions/functions/reportParties.php';
+        $parties = reportParties($fleet_attack, $fleet_defend, $target_planet);
 
         $combat_result = calculateAttack(
             $fleet_attack,
@@ -545,6 +548,8 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
                     $LNG['tech'][902],
                     pretty_number($debris[902])
                 );
+                // who fought, right under the title
+                $message = preg_replace('~</tr>~', '</tr>'.reportPartiesRows($parties, $LNG), $message, 1);
 
                 PlayerUtil::sendMessage(
                     $user_id,

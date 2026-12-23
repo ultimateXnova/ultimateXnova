@@ -1,65 +1,31 @@
-<tr>
-	<th style="width:60px;">{$LNG.st_position}</th>
-	<th>{$LNG.st_player}</th>
-	<th>&nbsp;</th>
-	<th class="text-center">{$LNG.st_alliance}</th>
-	<th class="text-end">{$LNG.st_points}</th>
-</tr>
-{foreach name=RangeList item=RangeInfo from=$RangeList}
-<tr>
-	<td><a  data-bs-toggle="tooltip"
-	data-bs-placement="left"
-	data-bs-html="true" title="{if $RangeInfo.ranking == 0}<span style='color:#87CEEB'>*</span>{elseif $RangeInfo.ranking < 0}<span style='color:red'>-{$RangeInfo.ranking}</span>{elseif $RangeInfo.ranking > 0}<span style='color:green'>+{$RangeInfo.ranking}</span>{/if}">{$RangeInfo@iteration + $range - 1}</a></td>
-	<td>
-		<a class="hover-underline hover-pointer color-white
-		{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}
-		{foreach $RangeInfo.class as $class}
-		galaxy-short-{$class} galaxy-short
-		{break}
-		{/foreach}
-		{/if}" href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name}');"{if $RangeInfo.id == $CUser_id} style="color:lime"{/if}>{$RangeInfo.name}&nbsp;</a>{if $RangeInfo.is_leader}<a style="color:yellow"  data-bs-toggle="tooltip"
-	data-bs-placement="left"
-	data-bs-html="true" title="
-	<table>
-		<thead>
-			<tr>
-				<th colspan='2' style='text-align:center;'>{$RangeInfo.ally_owner_range}</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td class='transparent'>{$RangeInfo.allyname}</td>
-			</tr>
-		</tbody>
-	</table>"><i class="fas fa-trophy"></i></a>
-	{/if}
-	{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}
-	{foreach $RangeInfo.class as $class}
-	<span class="galaxy-short-{$class} galaxy-short">({$ShortStatus.$class})</span>
-	{break}
+<table class="ng-stats-table">
+	<thead><tr>
+		<th class="is-rank">{$LNG.st_position}</th>
+		<th>{$LNG.st_player}</th>
+		<th>{$LNG.st_alliance}</th>
+		<th class="is-num">{$LNG.st_points}</th>
+		<th class="is-act"></th>
+	</tr></thead>
+	<tbody>
+	{foreach name=RangeList item=RangeInfo from=$RangeList}
+	{$pos = $RangeInfo@iteration + $range - 1}
+	<tr class="{if $RangeInfo.id == $CUser_id}is-me{/if}{if $pos <= 3} is-top is-top{$pos}{/if}">
+		<td class="is-rank">
+			<span class="ng-rank">{$pos}</span>
+			{if $RangeInfo.ranking > 0}<span class="ng-move is-up" title="+{$RangeInfo.ranking}"><i class="bi bi-caret-up-fill"></i>{$RangeInfo.ranking}</span>
+			{elseif $RangeInfo.ranking < 0}<span class="ng-move is-down" title="{$RangeInfo.ranking}"><i class="bi bi-caret-down-fill"></i>{0 - $RangeInfo.ranking}</span>
+			{else}<span class="ng-move"><i class="bi bi-dash"></i></span>{/if}
+		</td>
+		<td>
+			<a class="ng-stats-name{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}{foreach $RangeInfo.class as $class} galaxy-short-{$class}{break}{/foreach}{/if}" href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name|escape:'javascript'}');">{$RangeInfo.name}</a>
+			{if !empty($RangeInfo.level)}<span class="ng-stats-lvl" title="{$LNG.st_level} {$RangeInfo.level}"><small>{$LNG.st_level_short}</small>{$RangeInfo.level}</span>{/if}
+			{if $RangeInfo.is_leader}<i class="bi bi-star-fill ng-stats-leader" data-bs-toggle="tooltip" title="{$RangeInfo.ally_owner_range|default:$LNG.st_alliance|escape} – {$RangeInfo.allyname|escape}"></i>{/if}
+			{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}{foreach $RangeInfo.class as $class}<span class="ng-pill galaxy-short-{$class}">{$ShortStatus.$class}</span>{break}{/foreach}{/if}
+		</td>
+		<td>{if $RangeInfo.allyid != 0}<a class="ng-stats-ally{if $RangeInfo.allyid == $CUser_ally} is-mine{/if}" href="game.php?page=alliance&amp;mode=info&amp;id={$RangeInfo.allyid}">{$RangeInfo.allyname}</a>{else}<span class="ng-muted">–</span>{/if}</td>
+		<td class="is-num">{$RangeInfo.points}</td>
+		<td class="is-act">{if $RangeInfo.id != $CUser_id}<button type="button" class="ng-icon-btn" onclick="return Dialog.PM({$RangeInfo.id});" data-bs-toggle="tooltip" title="{$LNG.st_write_message}" aria-label="{$LNG.st_write_message}"><i class="bi bi-envelope"></i></button>{/if}</td>
+	</tr>
 	{/foreach}
-	{/if}
-</td>
-	<td class="text-center">
-		{if $RangeInfo.id != $CUser_id}
-		<a href="#" onclick="return Dialog.PM({$RangeInfo.id});">
-			<img src="{$dpath}img/m.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title="{$LNG.st_write_message}" alt="{$LNG.st_write_message}">
-		</a>
-		{/if}
-	</td>
-	<td class="text-center color-blue">
-		{if $RangeInfo.allyid != 0}
-		<a class="hover-underline hover-pointer" href="game.php?page=alliance&amp;mode=info&amp;id={$RangeInfo.allyid}">
-			{if $RangeInfo.allyid == $CUser_ally}
-			<span class="color-blue">{$RangeInfo.allyname}</span>
-			{else}
-			{$RangeInfo.allyname}
-			{/if}
-		</a>
-		{else}-{/if}
-	</td>
-	<td class="text-end">
-		{$RangeInfo.points}
-	</td>
-</tr>
-{/foreach}
+	</tbody>
+</table>

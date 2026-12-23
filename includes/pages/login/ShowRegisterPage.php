@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -39,10 +39,9 @@ class ShowRegisterPage extends AbstractLoginPage
         {
             $db = Database::get();
 
-            $sql = "SELECT username FROM %%USERS%% WHERE id = :referralID AND universe = :universe;";
+            $sql = "SELECT username FROM %%USERS%% WHERE id = :referralID;";
             $referral_account_name = $db->selectSingle($sql, [
                 ':referralID' => $referral_id,
-                ':universe'   => Universe::current(),
             ], 'username');
 
             if (!empty($referral_account_name))
@@ -51,12 +50,18 @@ class ShowRegisterPage extends AbstractLoginPage
             }
         }
 
+        // with the multiverse the universe is picked on the first visit; sign up in the current or the first open one
+        $open = array_values(array_filter(Universe::getAvailableUniverses(), static fn ($uni) => (int) Config::get($uni)->reg_closed === 0));
         $this->assign([
+            'uni_later'                 => Multiverse::enabled(),
+            'register_uni'              => in_array(Universe::current(), $open) || $open === [] ? Universe::current() : $open[0],
             'use_recaptcha_on_register' => $config->use_recaptcha_on_register,
             'referral_data'             => $referral_data,
             'account_name'              => $account_name,
             'register_password_desc'    => sprintf($LNG['registerPasswordDesc'], 6),
+            'register_extra'            => Modules::html('register.fields'),
             'register_rules_desc'       => sprintf($LNG['registerRulesDesc'], '<a href="index.php?page=rules">'.$LNG['menu_rules'].'</a>'),
+            'register_privacy_desc'     => sprintf($LNG['registerPrivacyDesc'], '<a href="index.php?page=privacy" target="_blank" rel="noopener">'.$LNG['privacyTitle'].'</a>'),
         ]);
 
         $this->display('page.register.default.tpl');
@@ -75,6 +80,13 @@ class ShowRegisterPage extends AbstractLoginPage
         $universe = HTTP::_GP('universe', ROOT_UNI);
         $external_auth = false;
 
+        // the privacy policy must be acknowledged before an account is created
+        if ((int) HTTP::_GP('privacy', 0) !== 1)
+        {
+            global $LNG;
+            $this->sendJSON(['status' => 'fail', 'msg' => $LNG['registerErrorPrivacy']]);
+        }
+
         $service_obj = new LoginService();
 
         $result = $service_obj->register(
@@ -91,6 +103,11 @@ class ShowRegisterPage extends AbstractLoginPage
         );
 
         $data = $service_obj->getJsonDataByResult($result);
+        // extra fields of premium packages (sent as one query string)
+        parse_str((string) HTTP::_GP('extra', '', true), $extra);
+        Modules::fire('register.sent', mb_strtolower(trim($email)), in_array($result, [
+            Register::register_success_no_verify, Register::register_success_verify_with_mail, Register::register_success_verify_with_mail_existing,
+        ], true), $extra);
 
         $this->sendJSON($data);
     }

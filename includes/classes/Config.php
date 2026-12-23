@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -28,13 +28,17 @@ class Config
         'cron_lock', 'google_recaptcha_active', 'google_recaptcha_public_key',
         'google_recaptcha_private_key', 'mail_active', 'mail_use', 'smtp_host',
         'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_ssl', 'smtp_sendmail',
-        'smail_path', 'ga_active', 'ga_key',
+        'smail_path', 'ga_active', 'ga_key', 'login_theme_color',
         'chat_closed', 'chat_allowchan', 'chat_allowmes', 'chat_allowdelmes',
         'chat_logmessage', 'chat_nickchange', 'chat_botname', 'chat_channelname',
         'chat_socket_active', 'chat_socket_host', 'chat_socket_ip', 'chat_socket_port',
         'chat_socket_chatid', 'ttf_file', 'sendmail_inactive', 'del_user_sendmail',
         'del_user_automatic', 'del_oldstuff', 'del_user_manually', 'ref_max_referals',
-        'disclaimer_address', 'disclaimer_phone', 'disclaimer_mail', 'disclaimer_notice'];
+        'disclaimer_address', 'disclaimer_phone', 'disclaimer_mail', 'disclaimer_notice',
+        'disclaimer_name', 'disclaimer_responsible', 'disclaimer_register', 'disclaimer_vat',
+        // set on the server page, so they apply to every universe
+        'timezone', 'dst', 'password_recover_type', 'message_delete_behavior', 'message_delete_days',
+        'use_recaptcha_on_login', 'use_recaptcha_on_register', 'use_recaptcha_on_admin_login'];
 
     public static function getGlobalConfigKeys(): array
     {
@@ -90,8 +94,26 @@ class Config
         $this->config_data = $data;
     }
 
+    /** The game version comes from includes/version.php, not from the database */
+    public static function gameVersion(): ?string
+    {
+        static $version = false;
+        if ($version === false)
+        {
+            $file = (defined('ROOT_PATH') ? ROOT_PATH : dirname(__DIR__, 2).'/').'includes/version.php';
+            $version = is_file($file) ? trim((string) (include $file)) : '';
+        }
+
+        return $version !== '' ? $version : null;
+    }
+
     public function __get(string $key): string
     {
+        if ($key === 'version' && ($file_version = self::gameVersion()) !== null)
+        {
+            return $file_version;
+        }
+
         if (!isset($this->config_data[$key]))
         {
             throw new UnexpectedValueException(sprintf("Unknown configuration key %s!", $key));
@@ -146,7 +168,7 @@ class Config
                 {
                     if ($universeId != $this->config_data['uni'])
                     {
-                        $config = Config::get();
+                        $config = Config::get($universeId);
                         $config->$columnName = $this->config_data[$columnName];
                         $config->save(['noGlobalSave' => true]);
                     }

@@ -25,6 +25,7 @@ class ShowFleetTableSettingsPage extends AbstractGamePage
         Database::get()->update($sql, [
             ':userId' => $USER['id'],
         ]);
+        Accounts::share((int) $USER['id']);
 
         $this->sendJSON($result);
     }

@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -218,3 +218,39 @@ $LNG['sys_transfer_mess_user'] = $LNG['sys_tran_mess_user'];
 
 // Translated into Polish by Sirgomo . All rights reversed (C) 2012
 // Edited by TheRavikin. All rights resteemed (C) 2018
+
+// ---- translations added 2026-12 ----
+$LNG['sys_expe_found_ress_logbook_1'] = 'Wpis z dziennika pierwszego oficera: Wykorzystaliśmy całe wolne miejsce, ale i tak nie mogliśmy zabrać wszystkich znalezionych surowców.';
+$LNG['sys_expe_found_ress_logbook_2'] = 'Wpis z dziennika pierwszego oficera: Gdybyśmy tylko mieli kilka transporterów więcej! Teraz musimy zostawić mnóstwo surowców.';
+$LNG['sys_expe_found_ress_logbook_3'] = 'Wpis z dziennika pierwszego oficera: Wyrzuciliśmy już wszystko, czego naprawdę nie potrzebujemy, ale wciąż nie mamy dość miejsca na wszystkie znalezione surowce.';
+$LNG['sys_expe_found_ress_logbook_4'] = 'Wpis z dziennika pierwszego oficera: Nawet po zamianie stołówki i wszystkich salonów w magazyny nie możemy przewieźć wszystkich znalezionych surowców.';
+$LNG['sys_expe_found_ships_logbook_1'] = 'Wpis z dziennika oficera maszynowego: Gdybyśmy zabrali więcej statków, łatwo moglibyśmy przyprowadzić kilka z tych piękności!';
+$LNG['sys_expe_found_ships_logbook_2'] = 'Wpis z dziennika oficera maszynowego: Niestety nie mieliśmy dość miejsca, aby sprowadzić wszystkie statki odkryte podczas misji.';
+$LNG['sys_expe_found_ships_logbook_3'] = 'Wpis z dziennika oficera maszynowego: Niestety nie mamy wystarczającej pojemności, aby sprowadzić wszystkie znalezione statki.';
+$LNG['sys_expe_depleted_not_1'] = 'Wpis z dziennika oficera łączności: Wygląda na to, że ta część wszechświata nie została jeszcze zbadana.';
+$LNG['sys_expe_depleted_not_2'] = 'Wpis z dziennika oficera łączności: Wspaniale być pierwszymi, którzy przemierzają niezbadany sektor.';
+$LNG['sys_expe_depleted_min_1'] = 'Wpis z dziennika oficera łączności: Wygląda na to, że żaden człowiek nie był wcześniej w tej części galaktyki.';
+$LNG['sys_expe_depleted_min_2'] = 'Wpis z dziennika oficera łączności: Znaleźliśmy szczątki starożytnych statków kosmicznych. Nie jesteśmy tu pierwsi.';
+$LNG['sys_expe_depleted_min_3'] = 'Uzupełnienie dziennika oficera łączności: Prawie zderzyliśmy się z inną flotą ekspedycyjną. Nie sądziłem, że będą tu inni.';
+$LNG['sys_expe_depleted_med_1'] = 'Wpis z dziennika oficera łączności: Znaleźliśmy dowody na obecność wielu flot ekspedycyjnych w tym obszarze. Wracamy do domu.';
+$LNG['sys_expe_depleted_med_2'] = 'Wpis z dziennika oficera łączności: Nawiązaliśmy przyjazny kontakt radiowy z innymi ekspedycjami w tym sektorze.';
+$LNG['sys_expe_depleted_med_3'] = 'Wpis z dziennika oficera łączności: Świętowaliśmy zakończenie ekspedycji z załogą innej floty ekspedycyjnej, która przelatywała przez ten sam sektor. Nie mają nic nowego do zgłoszenia.';
+$LNG['sys_expe_depleted_max_1'] = 'Wpis z dziennika oficera łączności: Gdyby groziło nam niebezpieczeństwo, moglibyśmy wrócić razem z innymi ekspedycjami, które tu latają.';
+$LNG['sys_expe_depleted_max_2'] = 'Wpis z dziennika oficera łączności: Jeśli tak dalej pójdzie, będziemy musieli rozmieścić boje nawigacyjne, by opanować ten ruch.';
+$LNG['sys_expe_depleted_max_3'] = 'Wpis z dziennika oficera łączności: Może lepiej otworzyć tu sklep z pamiątkami, niż wysyłać kolejną ekspedycję.';
+$LNG['sys_trade_mess_back'] = 'Jedna z twoich flot handlowych wraca bez powodzenia na planetę %s %s.';
+$LNG['type_mission_16'] = 'Handel';
+$LNG['type_mission_17'] = 'Transfer';
+$LNG['sys_report_support'] = 'wsparcie';
+$LNG['sys_report_units'] = 'jednostek';
+$LNG['sys_spy_player'] = 'Gracz';
+$LNG['sys_spy_level'] = 'Poziom';
+$LNG['sys_spy_rank'] = 'Ranking';
+$LNG['sys_spy_points'] = 'punkty';
+$LNG['sys_spy_probes'] = 'Twoje sondy';
+$LNG['sys_spy_tech'] = 'Technologia szpiegowska';
+$LNG['sys_spy_you'] = 'ty';
+$LNG['sys_spy_target'] = 'cel';
+$LNG['sys_spy_by'] = 'Szpiegowany przez';
+$LNG['sys_spy_probe_count'] = 'sondy';
+$LNG['sys_spy_kill_chance'] = 'Szansa zestrzelenia';

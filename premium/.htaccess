@@ -1,0 +1,4 @@
+# Premium packages: scripts, models and images may be loaded, PHP and templates never directly
+<FilesMatch "\.(php|tpl|sql|md|json|lp\.src)$">
+    Require all denied
+</FilesMatch>

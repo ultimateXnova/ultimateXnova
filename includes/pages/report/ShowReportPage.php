@@ -1,18 +1,16 @@
 <?php
 
 /**
- *  2Moons
- *   by Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
  * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @package 2Moons
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
  * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/jkroepke/2Moons
+ * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 class ShowReportPage extends AbstractReportPage
@@ -114,12 +112,168 @@ class ShowReportPage extends AbstractReportPage
         $combat_report = $this->BCWrapperPreRev2321($combat_report);
 
         $this->assign([
-            'Raport'    => $combat_report,
+            'Raport'    => $this->tableRounds($combat_report),
+            'embed'     => (int) HTTP::_GP('embed', 0) === 1,
             'Info'      => $info,
+            'hall'      => true,
+            'viewer'    => '',
+            'replayUrl' => '',
             'pageTitle' => $LNG['lm_topkb'],
         ]);
 
         $this->display('shared.mission.raport.tpl');
+    }
+
+    /**
+     * One table per player and round: every ship the player started with, its count now, what it lost
+     * in this round and its combat values (a ship that is gone keeps the values it started with)
+     */
+    private function tableRounds(array $report): array
+    {
+        $first = $report['rounds'][0] ?? null;
+        if (!is_array($first))
+        {
+            return $report;
+        }
+        foreach ($report['rounds'] as $r => $round)
+        {
+            $sum = ['attacker' => 0, 'defender' => 0];
+            foreach (['attacker', 'defender'] as $side)
+            {
+                foreach (($round[$side] ?? []) as $i => $player)
+                {
+                    $rows = [];
+                    $alive = 0;
+                    foreach (($first[$side][$i]['ships'] ?? []) as $id => $start)
+                    {
+                        $now = $player['ships'][$id] ?? null;
+                        $count = (float) ($now[0] ?? 0);
+                        $before = $r > 0 ? (float) ($report['rounds'][$r - 1][$side][$i]['ships'][$id][0] ?? 0) : $count;
+                        $alive += $count > 0 ? 1 : 0;
+                        $sum[$side] += $count;
+                        $rows[] = [
+                            'id'     => $id,
+                            'count'  => $count,
+                            'lost'   => max(0, $before - $count),
+                            'weapon' => $now[1] ?? $start[1] ?? 0,
+                            'shield' => $now[2] ?? $start[2] ?? 0,
+                            'armour' => $now[3] ?? $start[3] ?? 0,
+                        ];
+                    }
+                    $report['rounds'][$r][$side][$i]['rows'] = $rows;
+                    $report['rounds'][$r][$side][$i]['alive'] = $alive;
+                }
+            }
+            // units left per side, shown on the round timeline
+            $report['rounds'][$r]['sum'] = ['a' => $sum['attacker'], 'd' => $sum['defender']];
+        }
+
+        return $report;
+    }
+
+    /** 3D replay of a battle (premium module views3d) */
+    public function replay(): void
+    {
+        global $LNG;
+
+        $views = Modules::views();
+        if (!isset($views['battle_replay']))
+        {
+            $this->redirectTo('report.php?page=report&id='.rawurlencode((string) HTTP::_GP('id', '')));
+        }
+
+        $rid = HTTP::_GP('id', '');
+        $report_data = Database::get()->selectSingle('SELECT raport FROM %%RW%% WHERE rid = :reportID;', [':reportID' => $rid]);
+        if (empty($report_data))
+        {
+            $this->printMessage($LNG['sys_raport_not_found']);
+        }
+
+        $combat_report = $this->BCWrapperPreRev2321(unserialize($report_data['raport']));
+        $rounds = [];
+        $ids = [];
+        $side_names = ['attacker' => [], 'defender' => []];
+        foreach ($combat_report['rounds'] ?? [] as $round)
+        {
+            $out = ['a' => [], 'd' => [], 'info' => isset($round['info']) ? array_map(static fn ($v) => $v === null ? null : (float) $v, $round['info']) : null];
+            foreach (['attacker' => 'a', 'defender' => 'd'] as $key => $side)
+            {
+                foreach ($round[$key] ?? [] as $player)
+                {
+                    $name = $combat_report['players'][$player['userID']]['name'] ?? '';
+                    $side_names[$key][$name] = true;
+                    foreach ($player['ships'] ?? [] as $element_id => $ship)
+                    {
+                        $out[$side][$element_id] = ($out[$side][$element_id] ?? 0) + (int) $ship[0];
+                        $ids[$element_id] = true;
+                    }
+                }
+            }
+            $out['a'] = (object) $out['a'];
+            $out['d'] = (object) $out['d'];
+            $rounds[] = $out;
+        }
+        // units that did not survive the first round still need their ids (from the first round they are listed)
+        $names = [];
+        foreach (array_keys($ids) as $element_id)
+        {
+            $names[$element_id] = $LNG['tech'][$element_id] ?? (string) $element_id;
+        }
+
+        $koords = $combat_report['koords'] ?? [0, 0, 0, 1];
+        // the base of the defender: real planet type, a standard set of buildings (their levels stay private)
+        $planet_type = (int) ($koords[3] ?? 1);
+        $planet_image = (string) Database::get()->selectSingle('SELECT image FROM %%PLANETS%% WHERE galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;', [':g' => (int) $koords[0], ':s' => (int) $koords[1], ':p' => (int) $koords[2], ':t' => $planet_type], 'image');
+        $base_type = $planet_type == 3 ? 'mond' : preg_replace('/planet.*$/', '', $planet_image);
+        $base_levels = $planet_type == 3
+            ? [41 => 5, 42 => 4, 43 => 2, 14 => 6, 21 => 4, 22 => 3, 23 => 3, 24 => 2]
+            : [1 => 20, 2 => 18, 3 => 14, 4 => 22, 6 => 8, 12 => 5, 14 => 10, 15 => 3, 21 => 8, 22 => 6, 23 => 6, 24 => 5, 31 => 8, 33 => 2, 34 => 2, 44 => 1];
+        $base_defense = [];
+        foreach ($rounds[0]['d'] ?? [] as $element_id => $amount)
+        {
+            if ($element_id >= 400 && $element_id < 500) $base_defense[$element_id] = (float) $amount;
+        }
+        $result = (string) ($combat_report['result'] ?? 'w');
+        $js = ROOT_PATH.'premium/views3d/js/battle3d.js';
+        // plunder per resource: after a won attack the transporters land at the storages and load it
+        $steal = [];
+        foreach ([901, 902, 903] as $res)
+        {
+            $steal[$res] = (float) ($combat_report['steal'][$res] ?? 0);
+            $names[$res] = $LNG['tech'][$res] ?? (string) $res;
+        }
+
+        $this->assign([
+            'replay_data'        => ['rounds' => $rounds, 'result' => $result, 'steal' => (object) $steal, 'base' => [
+                'type'       => in_array($base_type, ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'], true) ? $base_type : 'trocken',
+                'site'       => PlayerUtil::landscape((int) $koords[0], (int) $koords[1], (int) $koords[2], $planet_type),
+                'levels'     => $base_levels,
+                'ships'      => (object) [],
+                'defense'    => (object) $base_defense,
+                'attack'     => ['debris' => 0, 'force' => false],
+                'incoming'   => 0,
+                'production' => ['metal' => 1, 'crystal' => 1, 'deuterium' => 1],
+            ]],
+            'replay_names'       => (object) $names,
+            'replay_txt'         => ['round' => $LNG['br_round'], 'approach' => $LNG['br_approach'], 'attShot' => $LNG['br_att_shot'], 'defShot' => $LNG['br_def_shot'], 'over' => $LNG['br_over'], 'plunder' => $LNG['br_plunder'] ?? 'Plunder', 'play' => $LNG['br_play'], 'pause' => $LNG['br_pause']],
+            'replay_title'       => '['.(int) $koords[0].':'.(int) $koords[1].':'.(int) $koords[2].']',
+            'replay_att'         => implode(', ', array_filter(array_keys($side_names['attacker']), 'strlen')),
+            'replay_def'         => implode(', ', array_filter(array_keys($side_names['defender']), 'strlen')),
+            'replay_rid'         => $rid,
+            'replay_as'          => in_array(HTTP::_GP('as', ''), ['a', 'd'], true) ? HTTP::_GP('as', '') : '',
+            'replay_embed'       => (int) HTTP::_GP('embed', 0) === 1,
+            'replay_result'      => $result,
+            'replay_result_text' => $result === 'a' ? $LNG['br_won_a'] : ($result === 'r' ? $LNG['br_won_d'] : $LNG['br_draw']),
+            'replay_lost'        => [pretty_number((float) ($combat_report['units'][0] ?? 0)), pretty_number((float) ($combat_report['units'][1] ?? 0))],
+            'replay_debris'      => pretty_number((float) array_sum($combat_report['debris'] ?? [])),
+            'replay_loot'        => (float) array_sum($combat_report['steal'] ?? []),
+            'replay_loot_text'   => pretty_number((float) array_sum($combat_report['steal'] ?? [])),
+            'replay_rev'         => is_file($js) ? filemtime($js) : 1,
+            'lang'               => $LNG->getLanguage(),
+        ]);
+        $this->assign(['LNG' => $LNG], false);
+        $this->tplObj->display($views['battle_replay']);
+        exit;
     }
 
     public function show(): void
@@ -166,9 +320,17 @@ class ShowReportPage extends AbstractReportPage
         );
         $combat_report = $this->BCWrapperPreRev2321($combat_report);
 
+        $embed = (int) HTTP::_GP('embed', 0) === 1;
+        // whose side the report is read from (set by the command centre): only changes the result line
+        $as = in_array(HTTP::_GP('as', ''), ['a', 'd'], true) ? HTTP::_GP('as', '') : '';
         $this->assign([
-            'Raport'    => $combat_report,
+            'Raport'    => $this->tableRounds($combat_report),
+            'embed'     => $embed,
+            'hall'      => false,
+            'viewer'    => $as,
+            'Info'      => ['', ''],
             'pageTitle' => $LNG['sys_mess_attack_report'],
+            'replayUrl' => isset(Modules::views()['battle_replay']) ? 'report.php?page=report&mode=replay&id='.rawurlencode($rid).($embed ? '&embed=1' : '').($as ? '&as='.$as : '') : '',
         ]);
 
         $this->display('shared.mission.raport.tpl');

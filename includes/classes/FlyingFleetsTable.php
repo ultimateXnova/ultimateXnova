@@ -2,7 +2,7 @@
 
 /**
 *  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
+*  based on work by Jan-Otto Kröpke 2009-2016
  *
  * For the full copyright and license information, please view the LICENSE
  *
@@ -203,6 +203,66 @@ class FlyingFleetsTable
             'text'       => $event_string,
             'returntime' => $time,
             'resttime'   => $rest,
+        ] + $this->eventCard($fleet_row, $fleet_state);
+    }
+
+    // structured data for the fleet cards (top bar, overview, fleet page) and the flight lines in the galaxy
+    private function eventCard(array $f, int $state): array
+    {
+        global $LNG;
+        $own = $f['fleet_owner'] == $this->user_id;
+        $mission = (int) $f['fleet_mission'];
+        $kind = $own ? 'own' : (in_array($mission, [1, 2, 6, 9, 10]) ? 'hostile' : 'friendly');
+        $icons = [1 => 'bi-bullseye', 2 => 'bi-people', 3 => 'bi-box-seam', 4 => 'bi-house-down', 5 => 'bi-shield',
+            6 => 'bi-eye', 7 => 'bi-flag', 8 => 'bi-recycle', 9 => 'bi-radioactive', 10 => 'bi-rocket',
+            11 => 'bi-gem', 15 => 'bi-compass', 16 => 'bi-shop', 17 => 'bi-shop'];
+        $ships = [];
+        foreach (explode(';', (string) $f['fleet_array']) as $part)
+        {
+            if (strpos($part, ',') === false) { continue; }
+            list($id, $count) = explode(',', $part);
+            if ((int) $count > 0) { $ships[] = ['id' => (int) $id, 'name' => $LNG['tech'][(int) $id] ?? $id, 'count' => pretty_number($count)]; }
+        }
+        // the leg this event belongs to: outward, holding at the target, or back home
+        if ($state == 0)     { $from = (int) $f['start_time']; $to = (int) $f['fleet_start_time']; }
+        elseif ($state == 2) { $from = (int) $f['fleet_start_time']; $to = (int) $f['fleet_end_stay']; }
+        else                 { $from = (int) max($f['fleet_end_stay'], $f['fleet_start_time']); $to = (int) $f['fleet_end_time']; }
+        $res = [];
+        foreach (['metal' => 901, 'crystal' => 902, 'deuterium' => 903] as $key => $rid)
+        {
+            if ($f['fleet_resource_'.$key] > 0) { $res[] = ['key' => $key, 'name' => $LNG['tech'][$rid], 'amount' => pretty_number($f['fleet_resource_'.$key])]; }
+        }
+        $deep = $mission == 15;
+        // premium modules add controls to the player's own fleet cards (fleet boost)
+        $extra = '';
+        if ($own)
+        {
+            foreach (Modules::fire('fleet.card', $f, $state) as $html)
+            {
+                $extra .= is_string($html) ? $html : '';
+            }
+        }
+        return [
+            'extra'      => $extra,
+            'id'         => (int) $f['fleet_id'],
+            'mission'    => $mission,
+            'mission_name' => $LNG['type_mission_'.$mission] ?? '',
+            'icon'       => $icons[$mission] ?? 'bi-rocket-takeoff',
+            'state'      => $state,
+            'kind'       => $kind,
+            'from'       => ['g' => (int) $f['fleet_start_galaxy'], 's' => (int) $f['fleet_start_system'], 'p' => (int) $f['fleet_start_planet'], 't' => (int) $f['fleet_start_type'], 'name' => (string) ($f['own_planetname'] ?? '')],
+            'to'         => ['g' => (int) $f['fleet_end_galaxy'], 's' => (int) $f['fleet_end_system'], 'p' => (int) $f['fleet_end_planet'], 't' => (int) $f['fleet_end_type'], 'name' => $deep ? ($LNG['gx_deep'] ?? '') : (string) ($f['target_planetname'] ?? '')],
+            'ships'      => $ships,
+            'amount'     => pretty_number($f['fleet_amount']),
+            'res'        => $res,
+            'leg_from'   => $from,
+            'leg_to'     => $to,
+            't_send'     => (int) $f['start_time'],
+            't_arrive'   => (int) $f['fleet_start_time'],
+            't_stay'     => (int) $f['fleet_end_stay'],
+            't_back'     => (int) $f['fleet_end_time'],
+            'has_return' => $own && !in_array($mission, [10, 17]) && !($mission == 4 && $f['fleet_mess'] == 0),
+            'returnable' => $own && $state != 1 && $f['fleet_mess'] != 1 && !$f['fleet_no_m_return'] && $mission != 10,
         ];
     }
 

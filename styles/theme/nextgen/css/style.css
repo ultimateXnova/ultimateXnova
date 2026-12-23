@@ -1,3 +1,12 @@
+:root {
+    /* key colour of the interface, overwritten per universe or player (ThemeColor) */
+    --ng-a: 255, 128, 0;
+    --ng-a-l: 255, 150, 40;
+    --ng-a-s: 255, 170, 80;
+    --ng-a-d: 168, 78, 4;
+    --ng-a-dd: 62, 24, 0;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -10,8 +19,10 @@ html, body {
     font-family: var(--main-font-family);
    background-color: rgba(0,0,0,0);
 }
+/* dark behind everything: iPhone Safari tints its top and bottom bars with this colour */
+html { background-color: #05070c; color-scheme: dark; }
 html {
-	background-image:url("../img/background/mars.webp");
+	background-image:url("../img/background/deep_space.webp");
 	background-size: cover;
     background-position: center center;
     background-attachment: fixed;
@@ -126,7 +137,7 @@ header {
 }
 .uk-navbar-nav .uk-active {
     color: #fff;
-    text-shadow: 0 0 8px rgba(255, 128, 0, 0.6);
+    text-shadow: 0 0 8px rgba(var(--ng-a), 0.6);
   }
   /* .top-bar */
 .top-bar .uk-navbar-nav > li > a {

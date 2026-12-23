@@ -1,24 +1,21 @@
 <?php
 /**
-* UltimateXnova
-* basato su 2moons di Jan-Otto Kröpke 2009-2016
+ *  ultimateXnova
  *
- * Per informazioni complete su copyright e licenza, consultare la LICENZA
+ * For the full copyright and license information, please view the LICENSE
+ * and licenses/NOTICE.md
  *
- * @pacchetto UltimateXnova
- * @autore Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Fortunato
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licenza MIT
- * @versione 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
+ * @package ultimateXnova
+ * @author Pfahli
+ * @author Dany92 (Italian translation)
+ * @copyright 2024-2026 Pfahli (https://github.com/Pfahli)
+ * @licence MIT
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
 
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
-// 2Moons - Copyright (C) 2010-2012 Schiavista
+// Copyright (C) 2010-2012 Schiavista
 
 
 
@@ -31,3 +28,6 @@ $LNG['ub_defenses'] = 'Difese';
 $LNG['ub_fights'] = 'Battaglie';
 $LNG['ub_quote'] = 'Citazione';
 $LNG['ub_rank'] = 'Posizione';
+
+// ---- translations added 2026-12 ----
+$LNG['ub_wins'] = 'Vittorie';

@@ -1,182 +1,131 @@
 <?php
 
 /**
-*  ultimateXnova
-*  based on 2moons by Jan-Otto Kröpke 2009-2016
- *
- * For the full copyright and license information, please view the LICENSE
- *
- * @package ultimateXnova
- * @author Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2009 Lucky
- * @copyright 2016 Jan-Otto Kröpke <slaver7@gmail.com>
- * @copyright 2022 Koray Karakuş <koraykarakus@yahoo.com>
- * @copyright 2024 Pfahli (https://github.com/Pfahli)
- * @licence MIT
- * @version 1.8.x Koray Karakuş <koraykarakus@yahoo.com>
- * @link https://github.com/ultimateXnova/ultimateXnova
+ *  ultimateXnova
+ *  Support tickets: list, conversation, answer
  */
+
+require_once 'includes/classes/PlayerAdmin.php';
+require_once 'includes/classes/SupportTickets.php';
 
 class ShowSupportPage extends AbstractAdminPage
 {
-    private $ticketObj;
+    /** filter => [text, colour, condition] */
+    private const STATES = [0 => ['ti_status_open', 'is-warn'], 1 => ['ti_status_answer', 'is-info'], 2 => ['ti_status_closed', 'is-muted']];
 
     public function __construct()
     {
         parent::__construct();
-
-        require('includes/classes/SupportTickets.php');
-        $this->ticketObj = new SupportTickets();
-        // 2Moons 1.7TO1.6 PageClass Wrapper
-        $ACTION = HTTP::_GP('mode', 'show');
-        if (is_callable([$this, $ACTION]))
-        {
-            $this->{$ACTION}();
-        }
-        else
-        {
-            $this->show();
-        }
     }
 
     public function show(): void
     {
-        global $USER, $LNG;
-
+        global $LNG;
         $db = Database::get();
-
-        $sql = "SELECT t.*, u.username, COUNT(a.ticket_id) as answer FROM
-		%%TICKETS%% as t INNER JOIN %%TICKETS_ANSWER%% as a USING (ticket_id)
-		INNER JOIN %%USERS%% as u ON u.id = t.owner_id WHERE t.universe = :universe
-		GROUP BY a.ticket_id ORDER BY t.ticket_id DESC;";
-
-        $ticket_result = $db->select($sql, [
-            ':universe' => Universe::getEmulated(),
-        ]);
-
-        $ticket_list = [];
-
-        foreach ($ticket_result as &$c_ticket)
+        $filters = ['open' => [$LNG['ti_status_open'], 't.status = 0 AND t.category_id <> 99'], 'answered' => [$LNG['ti_status_answer'], 't.status = 1 AND t.category_id <> 99'],
+            'errors' => [$LNG['pa_f_errors'], 't.status < 2 AND t.category_id = 99'], 'closed' => [$LNG['ti_status_closed'], 't.status = 2'], 'all' => [$LNG['pa_all'], '1 = 1']];
+        $search = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
+        $from = ' FROM %%TICKETS%% t LEFT JOIN %%USERS%% u ON u.id = t.owner_id WHERE t.universe = :uni';
+        $params = [':uni' => Universe::getEmulated()];
+        if ($search !== '')
         {
-            $c_ticket['time'] = _date($LNG['php_tdformat'], $c_ticket['time'], $USER['timezone']);
-
-            $ticket_list[$c_ticket['ticket_id']] = $c_ticket;
+            $from .= " AND CONCAT_WS(' ', CONCAT('#', t.ticket_id), u.username, t.subject) LIKE :q";
+            $params[':q'] = '%'.addcslashes($search, '%_\\').'%';
         }
-        unset($c_ticket);
-
-        $this->assign([
-            'ticketList' => $ticket_list,
-        ]);
-
+        $counts = $db->selectSingle('SELECT '.implode(', ', array_map(static fn (string $k, array $f): string => 'COALESCE(SUM('.$f[1].'), 0) AS `'.$k.'`', array_keys($filters), $filters)).$from.';', $params);
+        $filter = HTTP::_GP('f', '');
+        $filter = isset($filters[$filter]) ? $filter : 'open';
+        $total = (int) $counts[$filter];
+        $pages = max(1, (int) ceil($total / PlayerAdmin::PER_PAGE));
+        $page = min(max(1, HTTP::_GP('p', 1)), $pages);
+        $categories = (new SupportTickets())->getCategoryList(true);
+        $rows = [];
+        foreach ($db->select('SELECT t.*, u.username, (SELECT COUNT(*) FROM %%TICKETS_ANSWER%% a WHERE a.ticket_id = t.ticket_id) AS n, (SELECT MAX(a.time) FROM %%TICKETS_ANSWER%% a WHERE a.ticket_id = t.ticket_id) AS last'
+            .$from.' AND '.$filters[$filter][1].' ORDER BY last DESC, t.ticket_id DESC LIMIT '.(($page - 1) * PlayerAdmin::PER_PAGE).', '.PlayerAdmin::PER_PAGE.';', $params) as $row)
+        {
+            $rows[] = [
+                'id' => (int) $row['ticket_id'], 'subject' => self::esc($row['subject']), 'player' => self::esc($row['username'] ?? '–'), 'player_id' => (int) $row['owner_id'], 'answers' => max(0, (int) $row['n'] - 1),
+                'category' => self::esc($categories[$row['category_id']] ?? ''), 'state' => $LNG[self::STATES[(int) $row['status']][0] ?? 'ti_status_open'], 'class' => self::STATES[(int) $row['status']][1] ?? '',
+                'last' => $this->when($row['last']), 'ago' => $this->ago($row['last']),
+            ];
+        }
+        $chips = [];
+        foreach ($filters as $key => [$label])
+        {
+            $chips[] = ['key' => $key, 'label' => $label, 'count' => (int) $counts[$key]];
+        }
+        $this->assign(['rows' => $rows, 'chips' => $chips, 'filter' => $filter, 'q' => self::esc($search), 'total' => sprintf($LNG['pa_total'], pretty_number($total)),
+            'pager' => self::pager(['page' => 'support', 'f' => $filter, 'q' => $search], $page, $pages)]);
         $this->display('page.ticket.default.tpl');
     }
 
-    public function send(): void
+    private function ticket(int $id): array
     {
-        global $USER, $LNG;
-
-        $db = Database::get();
-
-        $ticket_id = HTTP::_GP('id', 0);
-        $message = HTTP::_GP('message', '', true);
-        $change = HTTP::_GP('change_status', 0);
-
-        $sql = "SELECT owner_id, subject, status 
-        FROM %%TICKETS%% WHERE ticket_id = :ticket_id;";
-
-        $ticket_detail = $db->selectSingle($sql, [
-            ':ticket_id' => $ticket_id,
-        ]);
-
-        $status = ($change ? ($ticket_detail['status'] <= 1 ? 2 : 1) : 1);
-
-        if (!$change
-            && empty($message))
+        global $LNG;
+        $ticket = Database::get()->selectSingle('SELECT t.*, u.username FROM %%TICKETS%% t LEFT JOIN %%USERS%% u ON u.id = t.owner_id WHERE t.ticket_id = :id AND t.universe = :uni;', [':id' => $id, ':uni' => Universe::getEmulated()]);
+        if (!$ticket)
         {
-            HTTP::redirectTo('admin.php?page=support&mode=view&id='.$ticket_id);
+            $this->done(sprintf($LNG['ti_not_exist'], $id), 'admin.php?page=support', false);
         }
 
-        $subject = "RE: ".$ticket_detail['subject'];
-
-        if ($change
-            && $status == 1)
-        {
-            $this->ticketObj->createAnswer($ticket_id, $USER['id'], $USER['username'], $subject, $LNG['ti_admin_open'], $status);
-        }
-
-        if (!empty($message))
-        {
-            $this->ticketObj->createAnswer($ticket_id, $USER['id'], $USER['username'], $subject, $message, $status);
-        }
-
-        if ($change
-            && $status == 2)
-        {
-            $this->ticketObj->createAnswer($ticket_id, $USER['id'], $USER['username'], $subject, $LNG['ti_admin_close'], $status);
-        }
-
-        $subject = sprintf($LNG['sp_answer_message_title'], $ticket_id);
-        $text = sprintf($LNG['sp_answer_message'], $ticket_id);
-
-        PlayerUtil::sendMessage(
-            $ticket_detail['owner_id'],
-            $USER['id'],
-            $USER['username'],
-            4,
-            $subject,
-            $text,
-            TIMESTAMP,
-            null,
-            1,
-            Universe::getEmulated()
-        );
-
-        HTTP::redirectTo('admin.php?page=support');
+        return $ticket;
     }
 
     public function view(): void
     {
-        global $USER, $LNG;
-
-        $db = Database::get();
-
-        $ticket_id = HTTP::_GP('id', 0);
-
-        $sql = "SELECT a.*, t.category_id, t.status FROM %%TICKETS_ANSWER%% as a
-		INNER JOIN %%TICKETS%% as t USING(ticket_id) WHERE a.ticket_id = :ticket_id
-		ORDER BY a.answer_id;";
-
-        $answer_result = $db->select($sql, [
-            ':ticket_id' => $ticket_id,
-        ]);
-
-        $answer_list = [];
-
-        $ticket_status = 0;
-        foreach ($answer_result as &$c_answer)
+        global $LNG;
+        $ticket = $this->ticket(HTTP::_GP('id', 0));
+        $answers = [];
+        foreach (Database::get()->select('SELECT * FROM %%TICKETS_ANSWER%% WHERE ticket_id = :id ORDER BY answer_id;', [':id' => $ticket['ticket_id']]) as $row)
         {
-
-            if (empty($ticket_status))
-            {
-                $ticket_status = $c_answer['status'];
-            }
-
-            $c_answer['time'] = _date($LNG['php_tdformat'], $c_answer['time'], $USER['timezone']);
-            $c_answer['message'] = BBCode::parse($c_answer['message']);
-
-            $answer_list[$c_answer['answer_id']] = $c_answer;
+            $answers[] = ['name' => self::esc($row['owner_name']), 'own' => (int) $row['owner_id'] !== (int) $ticket['owner_id'], 'time' => $this->when($row['time']), 'ago' => $this->ago($row['time']), 'text' => BBCode::parse($row['message'])];
         }
-        unset($c_answer);
-
-        $category_list = $this->ticketObj->getCategoryList();
-
+        $status = (int) $ticket['status'];
         $this->assign([
-            'ticketID'      => $ticket_id,
-            'ticket_status' => $ticket_status,
-            'categoryList'  => $category_list,
-            'answerList'    => $answer_list,
+            'ticket' => ['id' => (int) $ticket['ticket_id'], 'subject' => self::esc($ticket['subject']), 'player' => self::esc($ticket['username'] ?? '–'), 'player_id' => (int) $ticket['owner_id'],
+                'category' => self::esc((new SupportTickets())->getCategoryList(true)[$ticket['category_id']] ?? ''), 'state' => $LNG[self::STATES[$status][0] ?? 'ti_status_open'], 'class' => self::STATES[$status][1] ?? '', 'closed' => $status === 2],
+            'answers' => $answers, 'may_players' => allowedTo('ShowPlayersPage'),
         ]);
-
         $this->display('page.ticket.view.tpl');
+    }
+
+    public function send(): void
+    {
+        global $LNG, $USER;
+        self::requirePost();
+        $ticket = $this->ticket((int) self::post('id'));
+        $id = (int) $ticket['ticket_id'];
+        $text = htmlspecialchars(self::post('message'), ENT_QUOTES, 'UTF-8', false);
+        $turn = self::post('turn') === '1';
+        $url = 'admin.php?page=support&mode=view&id='.$id;
+        if ($text === '' && !$turn)
+        {
+            $this->done($LNG['pa_err_text'], $url, false);
+        }
+        $service = new SupportTickets();
+        $was_closed = (int) $ticket['status'] === 2;
+        $status = $turn ? ($was_closed ? 1 : 2) : 1;
+        $subject = mb_substr('RE: '.$ticket['subject'], 0, 255);
+        $say = static function (string $message) use ($service, $id, $USER, $subject, $status): void {
+            $service->createAnswer($id, (int) $USER['id'], $USER['username'], $subject, $message, $status);
+        };
+        if ($turn && $was_closed)
+        {
+            $say($LNG['ti_admin_open']);
+        }
+        if ($text !== '')
+        {
+            $say($text);
+        }
+        if ($turn && !$was_closed)
+        {
+            $say($LNG['ti_admin_close']);
+        }
+        // error reports are written by the game, nobody waits for an answer
+        if ((int) $ticket['category_id'] !== SupportTickets::ERROR_CATEGORY)
+        {
+            PlayerUtil::sendMessage((int) $ticket['owner_id'], (int) $USER['id'], $USER['username'], 4, sprintf($LNG['sp_answer_message_title'], $id), sprintf($LNG['sp_answer_message'], $id), TIMESTAMP, null, 1, Universe::getEmulated());
+        }
+        $this->done($LNG['pa_saved'], $status === 2 ? 'admin.php?page=support' : $url);
     }
 }

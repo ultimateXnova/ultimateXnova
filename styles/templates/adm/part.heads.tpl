@@ -1,0 +1,1 @@
+<tr>{foreach $heads as $head}<th{if $head.2} class="is-sorted" aria-sort="{if $head.2 == 'asc'}ascending{else}descending{/if}"{/if}>{if $head.1}<a href="{$head.1|escape}">{$head.0} <i class="bi {if $head.2 == 'asc'}bi-caret-up-fill{elseif $head.2 == 'desc'}bi-caret-down-fill{else}bi-chevron-expand{/if}" aria-hidden="true"></i></a>{else}{$head.0}{/if}</th>{/foreach}</tr>

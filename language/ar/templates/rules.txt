@@ -1,0 +1,111 @@
+<div class="ng-rulebook">
+	<nav class="ng-rule-nav">
+		<a href="#rule-1" onclick="var r=document.getElementById('rule-1');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>01</b>اللعب النظيف</a>
+		<a href="#rule-2" onclick="var r=document.getElementById('rule-2');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>02</b>حسابك</a>
+		<a href="#rule-3" onclick="var r=document.getElementById('rule-3');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>03</b>اتصال إنترنت مشترك</a>
+		<a href="#rule-4" onclick="var r=document.getElementById('rule-4');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>04</b>العطلات ورعاية الحساب</a>
+		<a href="#rule-5" onclick="var r=document.getElementById('rule-5');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>05</b>تحويل الموارد (Pushing)</a>
+		<a href="#rule-6" onclick="var r=document.getElementById('rule-6');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>06</b>الهجمات المتكررة (Bashing)</a>
+		<a href="#rule-7" onclick="var r=document.getElementById('rule-7');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>07</b>الأخطاء والسكربتات والغش</a>
+		<a href="#rule-8" onclick="var r=document.getElementById('rule-8');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>08</b>الاحترام</a>
+		<a href="#rule-9" onclick="var r=document.getElementById('rule-9');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>09</b>الأسماء</a>
+		<a href="#rule-10" onclick="var r=document.getElementById('rule-10');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>10</b>الأموال الحقيقية</a>
+		<a href="#rule-11" onclick="var r=document.getElementById('rule-11');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>11</b>الفريق والعقوبات</a>
+		<a href="#rule-12" onclick="var r=document.getElementById('rule-12');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.classList.remove('is-hit');void r.offsetWidth;r.classList.add('is-hit');}return false;"><b>12</b>التغييرات</a>
+	</nav>
+	<div class="ng-rule-grid">
+		<section class="ng-rule" id="rule-1">
+			<header><span class="ng-rule-no">01</span><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><h2>اللعب النظيف</h2></header>
+			<div class="ng-rule-body">
+<p>تزدهر ultimateXnova باللعب النظيف. العب بالطريقة التي تحب أن يلعب بها الآخرون. وفي الحالات الملتبسة يقرر الفريق وفقًا لروح هذه القواعد.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-2">
+			<header><span class="ng-rule-no">02</span><i class="bi bi-person-badge" aria-hidden="true"></i><h2>حسابك</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>يحق لكل شخص امتلاك <b>حساب واحد في كل كون</b>.</li>
+<li>يعود الحساب إلى مالك عنوان بريده الإلكتروني. <b>لا تشارك بيانات تسجيل الدخول أبدًا</b>، ولا حتى مع الفريق.</li>
+<li>لا يجوز بيع الحسابات أو التنازل عنها مقابل أي شيء. ولا يُسمح بتسليم حساب مجانًا إلا بعد الاتفاق على ذلك مع الفريق.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-3">
+			<header><span class="ng-rule-no">03</span><i class="bi bi-wifi" aria-hidden="true"></i><h2>اتصال إنترنت مشترك</h2></header>
+			<div class="ng-rule-body">
+<p>إذا كان عدة أشخاص يلعبون من الاتصال نفسه (العائلة، سكن مشترك، المدرسة)، فيُرجى الإبلاغ عن ذلك <b>بتذكرة مسبقًا</b>. يجب ألا تتفاعل هذه الحسابات فيما بينها: لا هجمات ولا عمليات نقل ولا تداولات ولا تمركز أساطيل بينها.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-4">
+			<header><span class="ng-rule-no">04</span><i class="bi bi-airplane" aria-hidden="true"></i><h2>العطلات ورعاية الحساب</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>إذا كنت ستغيب لفترة أطول، فاستخدم وضع العطلة.</li>
+<li>يُسمح برعاية الحساب لمدة <b>48 ساعة كحد أقصى</b> متواصلة، ويجب الإبلاغ عنها <b>بتذكرة</b> مسبقًا.</li>
+<li>لا يجوز لراعي الحساب سوى البناء والبحث وتأمين الأسطول. ولا يُسمح بالهجمات ولا بالنقل إلى لاعبين آخرين ولا بالتداول.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-5">
+			<header><span class="ng-rule-no">05</span><i class="bi bi-arrow-left-right" aria-hidden="true"></i><h2>تحويل الموارد (Pushing)</h2></header>
+			<div class="ng-rule-body">
+<p>يُمنع منح موارد أو سفن أو مزايا أخرى للاعب أقوى <b>دون مقابل عادل</b>. يُسمح بالتداولات إذا كانت عادلة وأُنجزت <b>خلال 24 ساعة</b>. استرشد بأسعار السوق. وأبلغ عن الصفقات غير المعتادة بتذكرة مسبقًا.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-6">
+			<header><span class="ng-rule-no">06</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i><h2>الهجمات المتكررة (Bashing)</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>يجوز مهاجمة الهدف <b>خمس مرات كحد أقصى</b> خلال 24 ساعة. ويُعدّ الكوكب والقمر هدفين منفصلين.</li>
+<li>لا يُحتسب التجسس ولا الهجمات الصاروخية ولا البعثات الاستكشافية.</li>
+<li>استثناء: لا ينطبق الحد بين التحالفات في حرب مُعلنة. يجب إعلان الحرب علنًا <b>قبل 24 ساعة على الأقل</b>. والحروب التي لا تهدف إلا إلى التحايل على هذه القاعدة <b>ممنوعة</b>.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-7">
+			<header><span class="ng-rule-no">07</span><i class="bi bi-bug" aria-hidden="true"></i><h2>الأخطاء والسكربتات والغش</h2></header>
+			<div class="ng-rule-body">
+<p>أبلغ عن الأخطاء بتذكرة و<b>لا تستغلها</b>. يُمنع استخدام البرامج أو السكربتات أو إضافات المتصفح التي تلعب اللعبة تلقائيًا أو تمنحك ميزة غير عادلة.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-8">
+			<header><span class="ng-rule-no">08</span><i class="bi bi-chat-heart" aria-hidden="true"></i><h2>الاحترام</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>حافظ على <b>الاحترام</b> – في الدردشة والرسائل وصفحات التحالف وعلى Discord.</li>
+<li>تُمنع الإهانات والتهديدات والمضايقات والتمييز والمحتوى المتطرف أو الإباحي.</li>
+<li>لا إعلانات لألعاب أو مواقع أخرى ولا رسائل مزعجة.</li>
+<li>لا تنشر البيانات الشخصية للآخرين.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-9">
+			<header><span class="ng-rule-no">09</span><i class="bi bi-tag" aria-hidden="true"></i><h2>الأسماء</h2></header>
+			<div class="ng-rule-body">
+<p>يجب ألا تكون أسماء اللاعبين والكواكب والتحالفات مسيئة، ويجب ألا توحي بأنك تنتمي إلى الفريق. ويحق للفريق تغيير الأسماء غير المناسبة.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-10">
+			<header><span class="ng-rule-no">10</span><i class="bi bi-currency-euro" aria-hidden="true"></i><h2>الأموال الحقيقية</h2></header>
+			<div class="ng-rule-body">
+<p>لا يجوز تداول محتوى اللعبة مثل الموارد أو المادة المظلمة أو الحسابات مقابل أموال حقيقية خارج اللعبة. والمشتريات من المتجر مخصصة لحسابك أنت فقط.</p>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-11">
+			<header><span class="ng-rule-no">11</span><i class="bi bi-people" aria-hidden="true"></i><h2>الفريق والعقوبات</h2></header>
+			<div class="ng-rule-body">
+<ul>
+<li>يتألف الفريق من المسؤولين والمشرفين. <b>لن يطلبوا منك كلمة مرورك أبدًا</b>.</li>
+<li>بحسب درجة الخطورة، يجوز للفريق توجيه تحذير أو سحب مزايا أو إيقاف حساب أو حذفه.</li>
+<li>قدّم اعتراضك بتذكرة، وليس علنًا في الدردشة.</li>
+</ul>
+			</div>
+		</section>
+		<section class="ng-rule" id="rule-12">
+			<header><span class="ng-rule-no">12</span><i class="bi bi-pencil-square" aria-hidden="true"></i><h2>التغييرات</h2></header>
+			<div class="ng-rule-body">
+<p>قد تتغير هذه القواعد. ونعلن عن التغييرات المهمة في الأخبار.</p>
+			</div>
+		</section>
+	</div>
+</div>
