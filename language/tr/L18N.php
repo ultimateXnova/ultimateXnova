@@ -27,8 +27,8 @@ setlocale(LC_NUMERIC, 'C');
 
 //SERVER GENERALS
 $LNG['dir'] = 'ltr';
-$LNG['week_day'] = ['Pazar', 'Pazartesi', 'Sali', 'Carsamba', 'Persembe', 'Cuma', 'Cumartesi']; # Start with Sun!
-$LNG['months'] = ['Ocak', 'Subat', 'Mart', 'Nisan', 'Mayis', 'Haziran', 'Temmuz', 'Agustos', 'Eylul', 'Ekim', 'Kasim', 'Aralik'];
+$LNG['week_day'] = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+$LNG['months'] = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 $LNG['js_tdformat'] = '[d] [M] [D] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
@@ -82,3 +82,44 @@ $LNG['timezones'] = [
     '13'    => '[UTC + 13] Tonga Time, Phoenix Islands Time',
     '14'    => '[UTC + 14] Line Island Time',
 ];
+
+$LNG['timezones']['-12'] = '[UTC - 12] Baker Adası Saati';
+$LNG['timezones']['-11'] = '[UTC - 11] Niue Saati, Samoa Standart Saati';
+$LNG['timezones']['-10'] = '[UTC - 10] Hawaii-Aleut Standart Saati, Cook Adaları Saati';
+$LNG['timezones']['-9.5'] = '[UTC - 9:30] Markiz Adaları Saati';
+$LNG['timezones']['-9'] = '[UTC - 9] Alaska Standart Saati, Gambier Adaları Saati';
+$LNG['timezones']['-8'] = '[UTC - 8] Pasifik Standart Saati';
+$LNG['timezones']['-7'] = '[UTC - 7] Dağ Standart Saati';
+$LNG['timezones']['-6'] = '[UTC - 6] Merkezi Standart Saat';
+$LNG['timezones']['-5'] = '[UTC - 5] Doğu Standart Saati';
+$LNG['timezones']['-4.5'] = '[UTC - 4:30] Venezuela Standart Saati';
+$LNG['timezones']['-4'] = '[UTC - 4] Atlantik Standart Saati';
+$LNG['timezones']['-3.5'] = '[UTC - 3:30] Newfoundland Standart Saati';
+$LNG['timezones']['-3'] = '[UTC - 3] Amazon Standart Saati, Orta Grönland Saati';
+$LNG['timezones']['-2'] = '[UTC - 2] Fernando de Noronha Saati, Güney Georgia &amp; Güney Sandwich Adaları Saati';
+$LNG['timezones']['-1'] = '[UTC - 1] Azorlar Standart Saati, Yeşil Burun Saati, Doğu Grönland Saati';
+$LNG['timezones'][0] = '[UTC] Batı Avrupa Saati, Greenwich Ortalama Saati';
+$LNG['timezones'][1] = '[UTC + 1] Orta Avrupa Saati, Batı Afrika Saati';
+$LNG['timezones'][2] = '[UTC + 2] Doğu Avrupa Saati, Orta Afrika Saati';
+$LNG['timezones'][3] = '[UTC + 3] Moskova Standart Saati, Doğu Afrika Saati';
+$LNG['timezones']['3.5'] = '[UTC + 3:30] İran Standart Saati';
+$LNG['timezones'][4] = '[UTC + 4] Körfez Standart Saati, Samara Standart Saati';
+$LNG['timezones']['4.5'] = '[UTC + 4:30] Afganistan Saati';
+$LNG['timezones'][5] = '[UTC + 5] Pakistan Standart Saati, Yekaterinburg Standart Saati';
+$LNG['timezones']['5.5'] = '[UTC + 5:30] Hindistan Standart Saati, Sri Lanka Saati';
+$LNG['timezones']['5.75'] = '[UTC + 5:45] Nepal Saati';
+$LNG['timezones'][6] = '[UTC + 6] Bangladeş Saati, Butan Saati, Novosibirsk Standart Saati';
+$LNG['timezones']['6.5'] = '[UTC + 6:30] Cocos Adaları Saati, Myanmar Saati';
+$LNG['timezones'][7] = '[UTC + 7] Hindiçin Saati, Krasnoyarsk Standart Saati';
+$LNG['timezones'][8] = '[UTC + 8] Çin Standart Saati, Avustralya Batı Standart Saati, İrkutsk Standart Saati';
+$LNG['timezones']['8.75'] = '[UTC + 8:45] Güneydoğu Batı Avustralya Standart Saati';
+$LNG['timezones'][9] = '[UTC + 9] Japonya Standart Saati, Kore Standart Saati, Çita Standart Saati';
+$LNG['timezones']['9.5'] = '[UTC + 9:30] Avustralya Orta Standart Saati';
+$LNG['timezones'][10] = '[UTC + 10] Avustralya Doğu Standart Saati, Vladivostok Standart Saati';
+$LNG['timezones']['10.5'] = '[UTC + 10:30] Lord Howe Standart Saati';
+$LNG['timezones'][11] = '[UTC + 11] Solomon Adaları Saati, Magadan Standart Saati';
+$LNG['timezones']['11.5'] = '[UTC + 11:30] Norfolk Adası Saati';
+$LNG['timezones'][12] = '[UTC + 12] Yeni Zelanda Saati, Fiji Saati, Kamçatka Standart Saati';
+$LNG['timezones']['12.75'] = '[UTC + 12:45] Chatham Adaları Saati';
+$LNG['timezones'][13] = '[UTC + 13] Tonga Saati, Phoenix Adaları Saati';
+$LNG['timezones'][14] = '[UTC + 14] Line Adaları Saati';

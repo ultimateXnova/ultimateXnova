@@ -13,7 +13,7 @@ $LNG['siteTitleScreens'] = 'Capture d\'écran';
 $LNG['siteTitleBanList'] = 'Bannis';
 $LNG['siteTitleBattleHall'] = 'Hall of Fame';
 $LNG['siteTitleRules'] = 'Règles';
-$LNG['siteTitleNews'] = 'News';
+$LNG['siteTitleNews'] = 'Actualités';
 $LNG['siteTitleDisclaimer'] = 'Contacter un administrateur';
 $LNG['siteTitleLostPassword'] = 'Mot de passe perdu ?';
 /* ------------------------------------------------------------------------------------------ */
@@ -57,7 +57,7 @@ $LNG['registerPassword'] = 'Mot de passe';
 $LNG['registerPasswordDesc'] = 'Le mot de passe doit comporter au moins %s caractéres.';
 $LNG['registerPasswordReplay'] = 'Répéter le mot de passe';
 $LNG['registerPasswordReplayDesc'] = 'S\'il vous plaît entrez une seconde fois le mot de passe.';
-$LNG['registerEmail'] = 'E-Mail';
+$LNG['registerEmail'] = 'E-mail';
 $LNG['registerEmailDesc'] = 'Entrer votre adresse e-Mail s\'il vous plaît!';
 $LNG['registerEmailReplay'] = 'Répéter l\'adresse e-Mail';
 $LNG['registerEmailReplayDesc'] = 'S\'il vous plaît entrez une seconde fois l\'adresse e-Mail!';
@@ -85,7 +85,7 @@ $LNG['registerErrorMailExist'] = 'L\'adresse e-mail est dèjà enregistrè!';
 $LNG['registerErrorRules'] = 'Vous devez accepter les règles!';
 $LNG['registerErrorCaptcha'] = 'Le code de sècuritè est incorrect!';
 
-$LNG['registerMailVerifyTitle'] = 'Activation de l\'enregistrement sur le jeu: %s';
+$LNG['registerMailVerifyTitle'] = 'Active ton compte sur %s';
 $LNG['registerMailVerifyError'] = 'Impossible d\'envoyer l\'e-Mail: %s';
 
 $LNG['reg_complete_mail_title'] = 'Bienvenue sur %s!';
@@ -102,9 +102,9 @@ $LNG['verify_no_user_found'] = 'Requête invalide!';
 $LNG['verify_success'] = 'Le login "%s" est actif!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'Si vous avez oublié votre mot de passe, vous devez spécifier le login et l\'adresse e-Mail que vous avez renseigné lors de la création de votre compte.';
+$LNG['passwordInfo'] = 'Saisis ton nom d\'utilisateur et ton adresse e-mail. Nous t\'enverrons un lien.';
 $LNG['passwordUsername'] = 'login';
-$LNG['passwordMail'] = 'E-Mail';
+$LNG['passwordMail'] = 'E-mail';
 $LNG['passwordCaptcha'] = 'Code de sécurité';
 $LNG['passwordSubmit'] = 'Envoyer';
 $LNG['passwordErrorUsernameEmpty'] = 'Vous n\'avez pas spécifié le login!';
@@ -112,12 +112,12 @@ $LNG['passwordErrorMailEmpty'] = 'Vous avez spécifié une adresse électronique
 $LNG['passwordErrorUnknown'] = 'Votre compte n\'a pas pu être trouvé avec les donnéces fournies (veuillez contrôller les champs renseignécs).';
 $LNG['passwordErrorOnePerDay'] = 'Le mot de passe de ce compte a été demandé 24 heures avant. Vous ne pouvez donc pas demander de mot de passe pour ce compte pendant les prochaines 24 heures.';
 
-$LNG['passwordValidMailTitle'] = 'J\'ai oublié mon mot de passe: %s';
+$LNG['passwordValidMailTitle'] = 'Nouveau mot de passe pour %s';
 $LNG['passwordValidMailSend'] = 'Vous recevrez sous peu un e-mail contenant des informations complémentaires.';
 
 $LNG['passwordValidInValid'] = 'Requête invalide!';
 $LNG['passwordChangedMailSend'] = 'Vous recevrez sous peu un e-mail contenant votre mot de passe.';
-$LNG['passwordChangedMailTitle'] = 'Votre nouveau mot de passe: %s';
+$LNG['passwordChangedMailTitle'] = 'Ton nouveau mot de passe pour %s';
 
 $LNG['passwordBack'] = 'Retour';
 $LNG['passwordNext'] = 'Suivant';
@@ -235,7 +235,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Cookies et stockage local';
 $LNG['privacy_sections']['cookies'][2] = 'Nous ne plaçons que des cookies techniquement nécessaires : un cookie de session pour la connexion et, si vous choisissez « Se souvenir de moi », un cookie qui reconnaît votre appareil. Les réglages comme la disposition de la barre de menu sont conservés dans le stockage local de votre navigateur. Votre choix dans le bandeau cookies y est aussi enregistré. Aucun consentement n\'est requis pour cela (§ 25 (2) n° 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'E-mails';
-$LNG['privacy_sections']['mail'][2] = 'Nous envoyons des e-mails pour l\'inscription, la réinitialisation du mot de passe, les liens de connexion et les avis importants concernant votre compte. Vous recevez des newsletters uniquement si vous ne les avez pas désactivées dans les options, et vous pouvez vous désabonner à tout moment.';
+$LNG['privacy_sections']['mail'][2] = 'Nous envoyons des e-mails pour l\'inscription, la réinitialisation du mot de passe, les liens de connexion et les avis importants concernant votre compte. Vous recevez des actualités uniquement si vous ne les avez pas désactivées dans les options, et vous pouvez vous désabonner à tout moment.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'Double authentification et connexion via des tiers';
 $LNG['privacy_sections']['security'][2] = 'Si vous activez la connexion à deux facteurs, nous enregistrons la clé secrète de façon chiffrée. Si vous vous connectez via un tiers comme Discord, nous recevons de sa part votre identifiant, votre nom et éventuellement votre adresse e-mail. La politique de confidentialité du fournisseur s\'applique également.';
@@ -264,3 +264,8 @@ $LNG['news_cat_event'] = 'Événement';
 $LNG['news_cat_maintenance'] = 'Maintenance';
 $LNG['news_cat_community'] = 'Communauté';
 $LNG['news_all'] = 'Tout';
+
+$LNG['registerErrorPrivacy'] = 'Confirme que tu as lu la politique de confidentialité.';
+$LNG['meta_title'] = 'ultimateXnova | Stratégie spatiale dans ton navigateur';
+$LNG['meta_desc'] = 'Jeu de stratégie spatiale gratuit sur navigateur : développe tes planètes, construis des flottes, combats avec des alliances. Sur PC et mobile.';
+$LNG['nav_close'] = 'Fermer';

@@ -48,7 +48,7 @@ $LNG['buttonScreenshot'] = 'Imagenes del Juego';
 $LNG['buttonLostPassword'] = 'Recuperar contraseña?';
 
 // Start
-$LNG['gameInformations'] = "Un juego de estrategia espacial en tiempo real.\nJuega junto con cientos de jugadores.\nNada de descarga, s&oacute;lo se requiere un navegador est&aacute;ndar.\nRegistro Gratuito";
+$LNG['gameInformations'] = "Un juego de estrategia espacial en tiempo real.\nJuega junto con cientos de jugadores.\nNada de descarga, sólo se requiere un navegador estándar.\nRegistro Gratuito";
 
 // Login
 $LNG['loginHeader'] = 'Iniciar Sesión';
@@ -67,7 +67,7 @@ $LNG['registerPassword'] = 'Contraseña';
 $LNG['registerPasswordDesc'] = 'La Contraseña debe tener por lo menos %s caracteres de longitud.';
 $LNG['registerPasswordReplay'] = 'Repetir Contraseña';
 $LNG['registerPasswordReplayDesc'] = 'Por Favor ingrese la misma contraseña.';
-$LNG['registerEmail'] = 'E-Mail';
+$LNG['registerEmail'] = 'Correo';
 $LNG['registerEmailDesc'] = 'Por Favor introduce tu direccion de E-Mail (Necesaria para confirmacion de cuenta)!';
 $LNG['registerEmailReplay'] = 'Repetir E-Mail';
 $LNG['registerEmailReplayDesc'] = 'Por favor, introduzca su dirección de correo electrónico de nuevo para confirmación de seguridad!';
@@ -95,7 +95,7 @@ $LNG['registerErrorMailExist'] = 'La dirección de E-Mail ya esta en uso!';
 $LNG['registerErrorRules'] = 'Tienes que aceptar las Reglas!';
 $LNG['registerErrorCaptcha'] = 'El Codigo de seguridad no es correcto!';
 
-$LNG['registerMailVerifyTitle'] = 'La activación del registro en el juego: %s';
+$LNG['registerMailVerifyTitle'] = 'Activa tu cuenta en %s';
 $LNG['registerMailVerifyError'] = 'Fallo en el envio del mail: %s';
 
 $LNG['reg_complete_mail_title'] = 'Bienvenido a %s!';
@@ -112,9 +112,9 @@ $LNG['verify_no_user_found'] = 'Solicitud no válida!';
 $LNG['verify_success'] = 'El Usuario "%s" ha sido activado!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'Si ha olvidado su contraseña, debe especificar el nombre de usuario y la dirección de E-Mail que consta en su cuenta.';
+$LNG['passwordInfo'] = 'Introduce tu nombre de usuario y tu correo electrónico. Te enviaremos un enlace.';
 $LNG['passwordUsername'] = 'Usuario';
-$LNG['passwordMail'] = 'E-Mail';
+$LNG['passwordMail'] = 'Correo';
 $LNG['passwordCaptcha'] = 'Codigo de Seguridad';
 $LNG['passwordSubmit'] = 'Enviar';
 $LNG['passwordErrorUsernameEmpty'] = 'No has especificado el nombre de usuario!';
@@ -122,12 +122,12 @@ $LNG['passwordErrorMailEmpty'] = 'Ha introducido una dirección de e-mail descon
 $LNG['passwordErrorUnknown'] = 'No se pudo encontrar con los datos de la cuenta.';
 $LNG['passwordErrorOnePerDay'] = 'Contraseña para esta cuenta de usuario solicitada en las últimas 24. Sólo se puede solicitar la contraseña para esta cuenta de usuario cada 24 horas. ';
 
-$LNG['passwordValidMailTitle'] = 'Olvidó su contraseña en el juego: %s';
+$LNG['passwordValidMailTitle'] = 'Nueva contraseña para %s';
 $LNG['passwordValidMailSend'] = 'Recibirás un correo electrónico en breve con información adicional.';
 
 $LNG['passwordValidInValid'] = 'Solicitud no valida!';
 $LNG['passwordChangedMailSend'] = 'Recibirás un correo electrónico en breve con tu nueva contraseña.';
-$LNG['passwordChangedMailTitle'] = 'Nueva contraseña en el juego: %s';
+$LNG['passwordChangedMailTitle'] = 'Tu nueva contraseña para %s';
 
 $LNG['passwordBack'] = 'Anterior';
 $LNG['passwordNext'] = 'Siguiente';
@@ -245,7 +245,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Cookies y almacenamiento local';
 $LNG['privacy_sections']['cookies'][2] = 'Solo usamos cookies técnicamente necesarias: una cookie de sesión para el inicio de sesión y, si eliges "recordarme", una cookie que reconoce tu dispositivo. Ajustes como la disposición de la barra de menú se guardan en el almacenamiento local de tu navegador. Tu elección en el aviso de cookies también se guarda allí. Para ello no se requiere consentimiento (§ 25 (2) n.º 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'Correos electrónicos';
-$LNG['privacy_sections']['mail'][2] = 'Enviamos correos para el registro, el restablecimiento de contraseña, enlaces de inicio de sesión y avisos importantes de la cuenta. Solo recibes boletines si no los has desactivado en la configuración, y puedes darte de baja en cualquier momento.';
+$LNG['privacy_sections']['mail'][2] = 'Enviamos correos para el registro, el restablecimiento de contraseña, enlaces de inicio de sesión y avisos importantes de la cuenta. Solo recibes novedades si no los has desactivado en la configuración, y puedes darte de baja en cualquier momento.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'Inicio de sesión en dos pasos y con terceros';
 $LNG['privacy_sections']['security'][2] = 'Si activas el inicio de sesión en dos pasos, almacenamos la clave secreta cifrada. Si inicias sesión a través de un tercero como Discord, recibimos de él tu identificador, tu nombre y, en su caso, tu dirección de correo. También se aplica la política de privacidad del proveedor.';
@@ -274,3 +274,8 @@ $LNG['news_cat_event'] = 'Evento';
 $LNG['news_cat_maintenance'] = 'Mantenimiento';
 $LNG['news_cat_community'] = 'Comunidad';
 $LNG['news_all'] = 'Todas';
+
+$LNG['registerErrorPrivacy'] = 'Confirma que has leído la política de privacidad.';
+$LNG['meta_title'] = 'ultimateXnova | Estrategia espacial en tu navegador';
+$LNG['meta_desc'] = 'Juego gratis de estrategia espacial en tu navegador: desarrolla planetas, construye flotas y lucha con alianzas. En PC y móvil.';
+$LNG['nav_close'] = 'Cerrar';

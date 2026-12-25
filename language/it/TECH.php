@@ -17,39 +17,6 @@
 // Copyright (C) 2010-2012 Schiavista
 
 
-$LNG['shortNames'] = array (
-202 => 'Carico leggero',
-203 => 'Carico pesante',
-204 => 'Caccia leggero',
-205 => 'Combattente pesante',
-206 => 'Incrociatore',
-207 => 'Corazzata',
-208 => 'Nave coloniale',
-209 => 'Riciclatore',
-210 => 'Sonda Spia',
-211 => 'Pianeta bombardiere',
-212 => 'Satellite solare',
-213 => 'Star Fighter',
-214 => 'Fortezza da battaglia',
-215 => 'Incrociatore da battaglia',
-216 => 'Luna Nera',
-217 => 'Trasportatore di battaglia',
-218 => 'Avatar',
-219 => 'Riciclatore di battaglie',
-220 => 'Collezionista di materia oscura',
-
-401 => 'Lanciamissili',
-402 => 'Torretta laser leggera',
-403 => 'Torretta laser pesante',
-404 => 'Cannone di Gauss',
-405 => 'Cannone a ioni',
-406 => 'Cannone al plasma',
-407 => 'Cupola scudo piccola',
-408 => 'Cupola scudo grande',
-409 => 'Scudo atmosferico',
-410 => 'Cannone gravitonico',
-411 => 'Piattaforma di difesa orbitale',
-);
 
 $LNG['bonus'] = array(
 'Attacco' => 'Attacco',
@@ -413,3 +380,5 @@ $LNG['bonus']['Energy'] = 'Produzione di energia';
 $LNG['bonus']['FleetSlots'] = 'Slot flotta';
 $LNG['bonus']['Planets'] = 'Pianeti';
 $LNG['bonus']['Expedition'] = 'Spedizioni';
+
+$LNG['tech'][213] = 'Caccia stellare';

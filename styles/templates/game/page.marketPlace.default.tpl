@@ -18,8 +18,8 @@
 		<label class="ng-mp-field">
 			<span>{$LNG.market_ship}</span>
 			<select id="shipT">
-				<option value="1">{$LNG.shortNames[202]}</option>
-				<option value="2" selected>{$LNG.shortNames[203]}</option>
+				<option value="1">{$LNG.tech.202}</option>
+				<option value="2" selected>{$LNG.tech.203}</option>
 			</select>
 		</label>
 		<div class="ng-mp-field ng-mp-ratio">

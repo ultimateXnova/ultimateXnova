@@ -18,39 +18,6 @@
  */
 //SHORT NAMES FOR COMBAT REPORTS
 
-$LNG['shortNames'] = [
-    202 => 'M. Transporter',
-    203 => 'D. Transporter',
-    204 => 'L. Myśliwiec',
-    205 => 'C. Myśliwiec',
-    206 => 'Krążownik',
-    207 => 'Okręt Wojenny',
-    208 => 'Statek Kolonizacyjny',
-    209 => 'Recykler',
-    210 => 'Sonda Szpiegowska',
-    211 => 'Bombowiec',
-    212 => 'Satelita słoneczny',
-    213 => 'Niszczyciel',
-    214 => 'Gwiazda śmierci',
-    215 => 'Pancernik',
-    216 => 'Dark Moon',
-    217 => 'Giga Transporter',
-    218 => 'Avatar',
-    219 => 'Gigarecykler',
-    220 => 'Inter. DM-Collector',
-
-    401 => 'Wyrzutnia Rakiet',
-    402 => 'L. Laser',
-    403 => 'C. Laser',
-    404 => 'Działo Gaussa',
-    405 => 'Działo Jonowe',
-    406 => 'Wyrzutnia Plazmy',
-    407 => 'M. Osłona',
-    408 => 'D. Osłona',
-    409 => 'Giga Osłona',
-    410 => 'Działo Grawitonowe',
-    411 => 'Orb. Plat.Obr',
-];
 
 $LNG['bonus'] = [
     'Attack'          => 'Atak',
@@ -118,8 +85,8 @@ $LNG['tech'] = [
     199 => 'Rozwój Grawitonów',
 
     200 => 'Statki',
-    202 => 'Mały Tranporter',
-    203 => 'Duży Tranporter',
+    202 => 'Mały Transporter',
+    203 => 'Duży Transporter',
     204 => 'Lekki Myśliwiec',
     205 => 'Ciężki Myśliwiec',
     206 => 'Krążownik',
@@ -132,11 +99,11 @@ $LNG['tech'] = [
     213 => 'Niszczyciel',
     214 => 'Gwiazda śmierci',
     215 => 'Pancernik',
-    216 => 'Dark Moon',
-    217 => 'Star Freighter',
+    216 => 'Czarny Księżyc',
+    217 => 'Gwiezdny Frachtowiec',
     218 => 'Avatar',
     219 => 'Giga-Recycler',
-    220 => 'Inter. DM-Collector',
+    220 => 'Kolektor Ciemnej Materii',
 
     400 => 'Obrona Planetarna',
     401 => 'Wyrzutnia Rakiet',
@@ -147,7 +114,7 @@ $LNG['tech'] = [
     406 => 'Wyrzutnia Plazmy',
     407 => 'Mała Osłona',
     408 => 'Duża Osłona',
-    409 => 'Atmospheric Shield',
+    409 => 'Osłona Atmosferyczna',
     410 => 'Działo Grawitonowe',
     411 => 'Orbitalna Platforma Obronna',
 
@@ -352,7 +319,7 @@ $LNG['longDescription'] = [
     213 => 'Niszczyciel to wynik wielu lat pracy i rozwoju. Wraz z rozwojem Gwiazd śmierci zdecydowano, iż potrzebne jest coś, co by chociaż troche mogło im się przeciwstawić. Ciężki pancerz, wielorzędowe działa jonowe, gaussa, jak i plazmowe sprawiły, iż jest to jeden z najbardziej przerażających statków, jakie się pojawiły w tym świecie. Niestety, jego rozmiary sprawiają, iż jest strasznie deuterożerny.',
     214 => 'Niszczycielska siła Giazd śmierci nie ma sobie równych! Jest tak duża, że może niszczyć księżyce!',
     215 => 'Najbardziej zaawansowany statek we wszechświecie, szczególnie groźny, kiedy stają naprzeciwko siebie floty. Odpowiednia ilość jest w stanie zadecydować o zwycięstwie. Dzięki poprawie dział laserowych i lepszemu napędowi prawdopodobnie zostanie następcą Okretu wojennego. Niestety jego pojemność jest bardzo ograniczona, chociaż częściowo jest to kompensowane przez niewielkie zużycie paliwa.',
-    216 => 'Dark Moon to w pewnym sensie następca Gwiazdy śmierci. Niestety, kosztem szybkości zatracił możliwość niszczenia księżyców, jak i ustępuje gwieździe siłą ognia.',
+    216 => 'Czarny Księżyc to w pewnym sensie następca Gwiazdy śmierci. Niestety, kosztem szybkości zatracił możliwość niszczenia księżyców, jak i ustępuje gwieździe siłą ognia.',
     217 => 'Powstał dzięki potrzebie transportu większych ładunków, jak również szybszego transportu.',
     218 => 'Można powiedzieć, iż to przedstawiciel koszmaru na tym świecie, niestety strasznie powolny.',
     219 => 'Ogromna ładowność, a dzięki nowym technologiom porusza się znacznie szybciej od standardowego recyklera.',
@@ -405,3 +372,10 @@ $LNG['longDescription'] = [
 
 // Translated into Polish by Sirgomo . All rights reversed (C) 2012
 // Edited by TheRavikin. All rights resteemed (C) 2018
+
+$LNG['tech'][901] = 'Metal';
+$LNG['tech'][903] = 'Deuterium';
+$LNG['tech'][218] = 'Awatar';
+$LNG['tech'][33] = 'Terraformer';
+$LNG['tech'][409] = 'Atmosferyczna Osłona';
+$LNG['tech'][615] = 'Imperator';

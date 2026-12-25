@@ -22,8 +22,8 @@ setlocale(LC_NUMERIC, 'C');
 
 //SERVER GENERALS
 $LNG['dir'] = 'ltr';
-$LNG['week_day'] = ['Nied', 'Pon', 'Wto', 'Śro', 'Czw', 'Pi', 'So']; # Start with So!
-$LNG['months'] = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paz', 'Lis', 'Gru'];
+$LNG['week_day'] = ['Nied', 'Pon', 'Wto', 'Śro', 'Czw', 'Pt', 'Sob'];
+$LNG['months'] = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
 $LNG['js_tdformat'] = '[M] [D] [d] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
@@ -77,3 +77,44 @@ $LNG['timezones'] = [
     '13'    => '[UTC + 13] Tonga Time, Phoenix Islands Time',
     '14'    => '[UTC + 14] Line Island Time',
 ];
+
+$LNG['timezones']['-12'] = '[UTC - 12] Czas Wyspy Baker';
+$LNG['timezones']['-11'] = '[UTC - 11] Czas Niue, czas standardowy Samoa';
+$LNG['timezones']['-10'] = '[UTC - 10] Czas hawajsko-aleucki, czas Wysp Cooka';
+$LNG['timezones']['-9.5'] = '[UTC - 9:30] Czas Markizów';
+$LNG['timezones']['-9'] = '[UTC - 9] Czas alaskański, czas Wysp Gambiera';
+$LNG['timezones']['-8'] = '[UTC - 8] Czas pacyficzny';
+$LNG['timezones']['-7'] = '[UTC - 7] Czas górski';
+$LNG['timezones']['-6'] = '[UTC - 6] Czas centralny';
+$LNG['timezones']['-5'] = '[UTC - 5] Czas wschodni';
+$LNG['timezones']['-4.5'] = '[UTC - 4:30] Czas wenezuelski';
+$LNG['timezones']['-4'] = '[UTC - 4] Czas atlantycki';
+$LNG['timezones']['-3.5'] = '[UTC - 3:30] Czas nowofundlandzki';
+$LNG['timezones']['-3'] = '[UTC - 3] Czas amazoński, czas środkowej Grenlandii';
+$LNG['timezones']['-2'] = '[UTC - 2] Czas Fernando de Noronha, czas Georgii Południowej i Sandwicha Południowego';
+$LNG['timezones']['-1'] = '[UTC - 1] Czas azorski, czas Zielonego Przylądka, czas wschodniej Grenlandii';
+$LNG['timezones'][0] = '[UTC] Czas zachodnioeuropejski, czas Greenwich';
+$LNG['timezones'][1] = '[UTC + 1] Czas środkowoeuropejski, czas zachodnioafrykański';
+$LNG['timezones'][2] = '[UTC + 2] Czas wschodnioeuropejski, czas środkowoafrykański';
+$LNG['timezones'][3] = '[UTC + 3] Czas moskiewski, czas wschodnioafrykański';
+$LNG['timezones']['3.5'] = '[UTC + 3:30] Czas irański';
+$LNG['timezones'][4] = '[UTC + 4] Czas Zatoki Perskiej, czas samarski';
+$LNG['timezones']['4.5'] = '[UTC + 4:30] Czas afgański';
+$LNG['timezones'][5] = '[UTC + 5] Czas pakistański, czas jekaterynburski';
+$LNG['timezones']['5.5'] = '[UTC + 5:30] Czas indyjski, czas Sri Lanki';
+$LNG['timezones']['5.75'] = '[UTC + 5:45] Czas nepalski';
+$LNG['timezones'][6] = '[UTC + 6] Czas Bangladeszu, czas Bhutanu, czas nowosybirski';
+$LNG['timezones']['6.5'] = '[UTC + 6:30] Czas Wysp Kokosowych, czas Mjanmy';
+$LNG['timezones'][7] = '[UTC + 7] Czas indochiński, czas krasnojarski';
+$LNG['timezones'][8] = '[UTC + 8] Czas chiński, czas zachodnioaustralijski, czas irkucki';
+$LNG['timezones']['8.75'] = '[UTC + 8:45] Czas południowo-wschodniej Australii Zachodniej';
+$LNG['timezones'][9] = '[UTC + 9] Czas japoński, czas koreański, czas czytyjski';
+$LNG['timezones']['9.5'] = '[UTC + 9:30] Czas środkowoaustralijski';
+$LNG['timezones'][10] = '[UTC + 10] Czas wschodnioaustralijski, czas władywostocki';
+$LNG['timezones']['10.5'] = '[UTC + 10:30] Czas Lord Howe';
+$LNG['timezones'][11] = '[UTC + 11] Czas Wysp Salomona, czas magadański';
+$LNG['timezones']['11.5'] = '[UTC + 11:30] Czas wyspy Norfolk';
+$LNG['timezones'][12] = '[UTC + 12] Czas nowozelandzki, czas Fidżi, czas kamczacki';
+$LNG['timezones']['12.75'] = '[UTC + 12:45] Czas Wysp Chatham';
+$LNG['timezones'][13] = '[UTC + 13] Czas Tonga, czas Wysp Feniks';
+$LNG['timezones'][14] = '[UTC + 14] Czas Line Islands';

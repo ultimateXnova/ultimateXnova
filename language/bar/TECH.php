@@ -14,36 +14,6 @@
  */
 
 // ---- translations added 2026-12 ----
-$LNG['shortNames'][202] = 'Kl. Bierlaster';
-$LNG['shortNames'][203] = 'Gr. Bierlaster';
-$LNG['shortNames'][204] = 'L. Jaga';
-$LNG['shortNames'][205] = 'S. Jaga';
-$LNG['shortNames'][206] = 'Kreizer';
-$LNG['shortNames'][207] = 'Schlachtschiff';
-$LNG['shortNames'][208] = 'Umzugskarrn';
-$LNG['shortNames'][209] = 'Wertstoff-Laster';
-$LNG['shortNames'][210] = 'Spechtl-Sonde';
-$LNG['shortNames'][211] = 'Bomber';
-$LNG['shortNames'][212] = 'Sonnaschirm-Sat.';
-$LNG['shortNames'][213] = 'Zammhauer';
-$LNG['shortNames'][214] = 'Weißwurscht-Stern';
-$LNG['shortNames'][215] = 'Schlachtkreizer';
-$LNG['shortNames'][216] = 'Schwarze Brezn';
-$LNG['shortNames'][217] = 'Evo. Bierlaster';
-$LNG['shortNames'][218] = 'Avatar';
-$LNG['shortNames'][219] = 'Giga-Wertstoffhof';
-$LNG['shortNames'][220] = 'Inter. Dunkles-Sammler';
-$LNG['shortNames'][401] = 'Raketnwerfer';
-$LNG['shortNames'][402] = 'L. Laser-Kanonl';
-$LNG['shortNames'][403] = 'S. Laser-Kanonl';
-$LNG['shortNames'][404] = 'Gauß-Kanon';
-$LNG['shortNames'][405] = 'Ionen-Kanonl';
-$LNG['shortNames'][406] = 'Plasma-Werfer';
-$LNG['shortNames'][407] = 'Kl. Schildkuppl';
-$LNG['shortNames'][408] = 'Gr. Schildkuppl';
-$LNG['shortNames'][409] = 'Riesn-Schildkuppl';
-$LNG['shortNames'][410] = 'Graviton-Kanon';
-$LNG['shortNames'][411] = 'Orb. VaPla';
 $LNG['bonus']['Attack'] = 'Watschn';
 $LNG['bonus']['Defensive'] = 'Vadeidigung';
 $LNG['bonus']['Shield'] = 'Schuid';
@@ -362,3 +332,6 @@ $LNG['longDescription'][902] = 'Kristoi brauchts fia d Herstellung vo feinelektr
 $LNG['longDescription'][903] = 'Weißbier is schwerer Wasserstoff. De größtn Vorräte liegn drunt am Meeresgrund. Drum brauchts zum Braun vo Weißbier an Haufa Saft. Weißbier is da Sprit fia d Raumschiffe und werd fia fast olle Tüftleien, fia an Blick in d Galaxie und fian Scan mit da Guckerl-Phalanx braucht. Fia d Spezln bleibt leider nix übrig.';
 $LNG['longDescription'][911] = 'Saft brauchts zum Gwinna vo jedem Rohstoff. Ma sagt, mit Unmengen an Saft kannt ma d Schwerkraft beeinflussn und so zerstörerische Waffn baun. Gschafft hods aber bis heit kaum oana.';
 $LNG['longDescription'][921] = 'Dunkles is de geheimnisvollste, seltenste und kostbarste Ressource im ganzn Universum. Damit konnst unter anderem legendäre Offiziere vo früher anwerbn oder gierige Standlbesitzer herholn. Anders ois de normaln Ressourcen ko ma Dunkles (no) ned abbaun, und es is interplanetar verfügbar – koana woaß warum. Ma woaß a ned, woher s Dunkle kimmt und wia ma s herstellt, aber Wissnschaftler woin beobacht habn, dass ab und zua a bestimmte Menge oafach so auftaucht. Wia a Maß, de plötzlich vor dir am Tisch steht. Mysteriös...';
+
+$LNG['tech'][218] = 'Avatar';
+$LNG['tech'][613] = 'Allgemein';

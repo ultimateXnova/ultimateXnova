@@ -16,11 +16,11 @@
 // Site Title
 $LNG['siteTitleIndex'] = 'Indeks';
 $LNG['siteTitleRegister'] = 'Rejestracja';
-$LNG['siteTitleScreens'] = 'Screenshots';
+$LNG['siteTitleScreens'] = 'Zrzuty ekranu';
 $LNG['siteTitleBanList'] = 'Pręgierz';
 $LNG['siteTitleBattleHall'] = 'Hala sław';
 $LNG['siteTitleRules'] = 'Regulamin';
-$LNG['siteTitleNews'] = 'News';
+$LNG['siteTitleNews'] = 'Aktualności';
 $LNG['siteTitleDisclaimer'] = 'Kontakt';
 $LNG['siteTitleLostPassword'] = 'Reset hasła';
 
@@ -36,7 +36,7 @@ $LNG['menu_register'] = 'Rejestracja';
 
 // Universe select
 $LNG['chose_a_uni'] = 'Wybór Universum';
-$LNG['universe'] = 'Universum';
+$LNG['universe'] = 'Wszechświat';
 $LNG['uni_closed'] = ' (Zamknięte)';
 
 // Button
@@ -52,7 +52,7 @@ $LNG['gameInformations'] = "Gra online strategiczno-ekonomiczna czasu rzeczywist
 $LNG['loginHeader'] = 'Zaloguj';
 $LNG['loginUsername'] = 'Nazwa użytkownika';
 $LNG['loginPassword'] = 'Hasło';
-$LNG['loginButton'] = 'Login';
+$LNG['loginButton'] = 'Logowanie';
 $LNG['loginInfo'] = 'Logując się akceptujesz %s.';
 $LNG['loginWelcome'] = 'Witaj na %s';
 $LNG['loginServerDesc'] = '%s to gra online, gdzie stajesz naprzeciw innych graczy, <strong>jednocześnie</strong> próbując zostać najlepszym. Wszystko, czego potrzebujesz do gry, to zwykła przeglądarka.';
@@ -93,7 +93,7 @@ $LNG['registerErrorMailExist'] = 'Taki e-mail jest już używany!';
 $LNG['registerErrorRules'] = 'Musisz zaakceptować regulamin!';
 $LNG['registerErrorCaptcha'] = 'Podałeś zły kod!';
 
-$LNG['registerMailVerifyTitle'] = 'Musisz potwierdzić rejestrację: %s';
+$LNG['registerMailVerifyTitle'] = 'Aktywuj konto w %s';
 $LNG['registerMailVerifyError'] = 'Błąd przy wysyłaniu e-maila: %s';
 
 $LNG['reg_complete_mail_title'] = 'Witaj na %s!';
@@ -110,7 +110,7 @@ $LNG['verify_no_user_found'] = 'Niepoprawne zapytanie!';
 $LNG['verify_success'] = 'Użytkownik "%s" został aktywowany!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'Jeśli zapomniałeś hasła, musisz podać nazwę użytkownika i adres e-mail, użyty podczas rejestracji lub aktywny w profilu.';
+$LNG['passwordInfo'] = 'Podaj nazwę użytkownika i adres e-mail. Wyślemy ci link.';
 $LNG['passwordUsername'] = 'Nazwa użytkownika';
 $LNG['passwordMail'] = 'e-mail';
 $LNG['passwordCaptcha'] = 'Kod';
@@ -120,12 +120,12 @@ $LNG['passwordErrorMailEmpty'] = 'Nie podałeś adresu e-mail!';
 $LNG['passwordErrorUnknown'] = 'Nie można znaleźć użytkownika o takim adresie e-mail lub nazwie użytkownika.';
 $LNG['passwordErrorOnePerDay'] = 'W ciągu ostatnich 24h zostało zmienione hasło użytkownika. Pamiętaj, że hasło możesz zmienić raz na dobę';
 
-$LNG['passwordValidMailTitle'] = 'Przypomnienie hasła dla strony: %s';
+$LNG['passwordValidMailTitle'] = 'Nowe hasło do %s';
 $LNG['passwordValidMailSend'] = 'Otrzymasz maila z informacjami, co dalej.';
 
 $LNG['passwordValidInValid'] = 'Niepoprawne zapytanie!';
 $LNG['passwordChangedMailSend'] = 'Wkrótce otrzymasz e-maila z nowym hasłem.';
-$LNG['passwordChangedMailTitle'] = 'Nowe hasło: %s';
+$LNG['passwordChangedMailTitle'] = 'Twoje nowe hasło do %s';
 
 $LNG['passwordBack'] = 'Wróć';
 $LNG['passwordNext'] = 'Dalej';
@@ -242,7 +242,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Pliki cookie i pamięć lokalna';
 $LNG['privacy_sections']['cookies'][2] = 'Ustawiamy wyłącznie technicznie niezbędne pliki cookie: plik cookie sesji do logowania oraz, jeśli wybierzesz "zapamiętaj mnie", plik cookie rozpoznający twoje urządzenie. Ustawienia, takie jak układ paska menu, są zapisywane w pamięci lokalnej przeglądarki. Tam zapisywany jest też twój wybór w informacji o plikach cookie. Nie wymaga to zgody (§ 25 ust. 2 pkt 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'E-maile';
-$LNG['privacy_sections']['mail'][2] = 'Wysyłamy e-maile przy rejestracji, resetowaniu hasła, z linkami do logowania i z ważnymi informacjami o koncie. Newslettery otrzymujesz tylko, jeśli nie wyłączyłeś ich w opcjach, i możesz się z nich w każdej chwili wypisać.';
+$LNG['privacy_sections']['mail'][2] = 'Wysyłamy e-maile przy rejestracji, resetowaniu hasła, z linkami do logowania i z ważnymi informacjami o koncie. Nowości otrzymujesz tylko, jeśli nie wyłączyłeś ich w opcjach, i możesz się z nich w każdej chwili wypisać.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'Logowanie dwuskładnikowe i przez zewnętrznych dostawców';
 $LNG['privacy_sections']['security'][2] = 'Jeśli włączysz logowanie dwuskładnikowe, przechowujemy tajny klucz w postaci zaszyfrowanej. Jeśli logujesz się przez zewnętrznego dostawcę, np. Discord, otrzymujemy od niego twój identyfikator, nazwę i ewentualnie adres e-mail. Obowiązuje także polityka prywatności dostawcy.';
@@ -271,3 +271,8 @@ $LNG['news_cat_event'] = 'Wydarzenie';
 $LNG['news_cat_maintenance'] = 'Konserwacja';
 $LNG['news_cat_community'] = 'Społeczność';
 $LNG['news_all'] = 'Wszystkie';
+
+$LNG['registerErrorPrivacy'] = 'Potwierdź, że znasz politykę prywatności.';
+$LNG['meta_title'] = 'ultimateXnova | Kosmiczna strategia w przeglądarce';
+$LNG['meta_desc'] = 'Darmowa kosmiczna strategia w przeglądarce: rozwijaj planety, buduj floty, walcz z sojuszami. Na PC i telefonie.';
+$LNG['nav_close'] = 'Zamknij';

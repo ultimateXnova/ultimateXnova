@@ -158,7 +158,7 @@ $LNG['sys_expe_attack_2_3_2'] = 'Una asociación de gran cantidad de naves crist
 $LNG['sys_expe_attack_2_3_3'] = 'Tuvimos dificultades pronunciando el dialecto de la raza alienígena correctamente. Nuestro diplomático dijo \'Fuego!\' en lugar de \'Paz!\'';
 $LNG['sys_expe_found_ships_nothing'] = '- No habían naves que se pudieran reparar.';
 $LNG['sys_expe_attackname_1'] = 'Piratas';
-$LNG['sys_expe_attackname_2'] = 'Aliens';
+$LNG['sys_expe_attackname_2'] = 'Alienígenas';
 $LNG['sys_expe_back_home'] = 'Tu expedición regresó al hangar de una expedición.<br>Han traído %s %s, %s %s, %s %s y %s %s .';
 $LNG['sys_expe_back_home_without_dm'] = 'Tu expedición regresó al hangar de una expedición.';
 $LNG['sys_expe_back_home_with_dm'] = 'Tu expedición regresó al hangar.<br>Encontraron %s(%s) de naves desguazadas y deformadas <br>El %s se pudo recuperar.';
@@ -202,7 +202,7 @@ $LNG['type_mission_6'] = 'Espiar';
 $LNG['type_mission_7'] = 'Colonizar';
 $LNG['type_mission_8'] = 'Reciclar';
 $LNG['type_mission_9'] = 'Destruir';
-$LNG['type_mission_11'] = 'Investigación DM';
+$LNG['type_mission_11'] = 'Búsqueda de materia oscura';
 $LNG['type_mission_15'] = 'Expedición';
 
 $LNG['type_planet_short_1'] = 'P';

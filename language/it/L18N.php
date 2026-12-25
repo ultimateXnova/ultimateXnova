@@ -21,8 +21,8 @@ setlocale(LC_NUMERIC, 'C');
 
 //SERVER GENERALS
 $LNG['dir']         	= 'ltr';
-$LNG['week_day']		= array('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'); # Start with Sun!
-$LNG['months']			= array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+$LNG['week_day']		= ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+$LNG['months']			= ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
 $LNG['js_tdformat']		= '[M] [D] [d] [H]:[i]:[s]';
 $LNG['php_timeformat']	= 'H:i:s';
 $LNG['php_dateformat']	= 'd. M Y';
@@ -76,3 +76,7 @@ $LNG['timezones']		= array(
 	'13'	=> '[UTC + 13] Tonga Time, Phoenix Islands Time',
 	'14'	=> '[UTC + 14] Line Island Time',
 );
+
+$LNG['timezones'][0] = '[UTC] Ora dell’Europa occidentale, Greenwich Mean Time';
+$LNG['timezones'][1] = '[UTC + 1] Ora dell’Europa centrale, ora dell’Africa occidentale';
+$LNG['timezones'][2] = '[UTC + 2] Ora dell’Europa orientale, ora dell’Africa centrale';

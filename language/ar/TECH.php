@@ -14,36 +14,6 @@
  */
 
 // ---- translations added 2026-12 ----
-$LNG['shortNames'][202] = 'سفينة شحن صغيرة';
-$LNG['shortNames'][203] = 'سفينة شحن كبيرة';
-$LNG['shortNames'][204] = 'مقاتلة خفيفة';
-$LNG['shortNames'][205] = 'مقاتلة ثقيلة';
-$LNG['shortNames'][206] = 'طراد';
-$LNG['shortNames'][207] = 'سفينة حربية';
-$LNG['shortNames'][208] = 'سفينة استعمار';
-$LNG['shortNames'][209] = 'سفينة إعادة التدوير';
-$LNG['shortNames'][210] = 'مسبار تجسس';
-$LNG['shortNames'][211] = 'قاذفة';
-$LNG['shortNames'][212] = 'قمر صناعي شمسي';
-$LNG['shortNames'][213] = 'مدمرة';
-$LNG['shortNames'][214] = 'نجم الموت';
-$LNG['shortNames'][215] = 'طراد المعركة';
-$LNG['shortNames'][216] = 'القمر الأسود';
-$LNG['shortNames'][217] = 'ناقلة قتالية';
-$LNG['shortNames'][218] = 'أفاتار';
-$LNG['shortNames'][219] = 'سفينة إعادة تدوير قتالية';
-$LNG['shortNames'][220] = 'جامع المادة المظلمة';
-$LNG['shortNames'][401] = 'منصة إطلاق الصواريخ';
-$LNG['shortNames'][402] = 'برج ليزر خفيف';
-$LNG['shortNames'][403] = 'برج ليزر ثقيل';
-$LNG['shortNames'][404] = 'مدفع غاوس';
-$LNG['shortNames'][405] = 'مدفع أيوني';
-$LNG['shortNames'][406] = 'مدفع بلازما';
-$LNG['shortNames'][407] = 'قبة درع صغيرة';
-$LNG['shortNames'][408] = 'قبة درع كبيرة';
-$LNG['shortNames'][409] = 'درع جوي';
-$LNG['shortNames'][410] = 'مدفع الغرافيتون';
-$LNG['shortNames'][411] = 'منصة الدفاع المدارية';
 $LNG['bonus']['Attack'] = 'الهجوم';
 $LNG['bonus']['Defensive'] = 'الدفاع';
 $LNG['bonus']['Shield'] = 'الدرع';

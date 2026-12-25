@@ -20,39 +20,6 @@
 // Translated into English by QwataKayean . All rights reversed (C) 2012
 // Copyright (C) 2010-2012 Slaver
 
-$LNG['shortNames'] = [
-    202 => 'Light Cargo',
-    203 => 'Heavy Cargo',
-    204 => 'Light Fighter',
-    205 => 'Heavy Fighter',
-    206 => 'Cruiser',
-    207 => 'Battleship',
-    208 => 'Colony Ship',
-    209 => 'Recycler',
-    210 => 'Spy Probe',
-    211 => 'Planet Bomber',
-    212 => 'Solar Satellite',
-    213 => 'Star Fighter',
-    214 => 'Battle Fortress',
-    215 => 'Battle Cruiser',
-    216 => 'Black Moon',
-    217 => 'Battle Transporter',
-    218 => 'Avatar',
-    219 => 'Battle Recycler',
-    220 => 'Dark Matter Collector',
-
-    401 => 'Missile Launcher',
-    402 => 'Light Laser Turret',
-    403 => 'Heavy Laser Turret',
-    404 => 'Gauss Cannon',
-    405 => 'Ion Cannon',
-    406 => 'Plasma Cannon',
-    407 => 'Small Shield Dome',
-    408 => 'Large Shield Dome',
-    409 => 'Atmospheric Shield',
-    410 => 'Gravitons Cannon',
-    411 => 'Orbital Defence Platform',
-];
 
 $LNG['bonus'] = [
     'Attack'          => 'Attack',

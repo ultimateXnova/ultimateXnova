@@ -21,7 +21,7 @@
 // Site Title
 $LNG['siteTitleIndex'] = 'Página Inicial';
 $LNG['siteTitleRegister'] = 'Registar';
-$LNG['siteTitleScreens'] = 'Screenshots';
+$LNG['siteTitleScreens'] = 'Capturas de ecrã';
 $LNG['siteTitleBanList'] = 'Muro da Vergonha';
 $LNG['siteTitleBattleHall'] = 'Muro da Batalha';
 $LNG['siteTitleRules'] = 'Regras';
@@ -53,23 +53,23 @@ $LNG['buttonLostPassword'] = 'Perdeste a Password?';
 $LNG['gameInformations'] = "Um jogo de estratégia em tempo real.\nJogo com centenas de imperadores.\nNenhum download, requer apenas um navegador padrão.\nInscrição gratuita";
 
 // Login
-$LNG['loginHeader'] = 'Login';
+$LNG['loginHeader'] = 'Entrar';
 $LNG['loginUsername'] = 'Username';
-$LNG['loginPassword'] = 'Password';
-$LNG['loginButton'] = 'Login';
+$LNG['loginPassword'] = 'Palavra-passe';
+$LNG['loginButton'] = 'Entrar';
 $LNG['loginInfo'] = 'Com o login eu aceito os %s.';
 $LNG['loginWelcome'] = 'Bem-vindo ao %s';
 $LNG['loginServerDesc'] = '%s é um jogo de estratégia espacial com milhares de jogadores a jogar juntos <strong>ao mesmo tempo</strong> a tentar ser o melhor do Universo. Tudo que precisas para o jogo é um navegador padrão.';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Conta de Facebook';
-$LNG['registerUsername'] = 'Username';
+$LNG['registerUsername'] = 'Nome do jogador';
 $LNG['registerUsernameDesc'] = 'O Username deve ser no mínimo 3 e máximo de 25 caracteres e pontos e pode consistir em números, letras, sublinhados e espaços';
-$LNG['registerPassword'] = 'Password';
+$LNG['registerPassword'] = 'Palavra-passe';
 $LNG['registerPasswordDesc'] = 'A Password deve ter pelo menos %s caracteres.';
 $LNG['registerPasswordReplay'] = 'Repetir Password';
 $LNG['registerPasswordReplayDesc'] = 'Por favor, digita a mesma password.';
-$LNG['registerEmail'] = 'E-Mail';
+$LNG['registerEmail'] = 'E-mail';
 $LNG['registerEmailDesc'] = 'Por favor, digita o teu endereço de E-Mail!';
 $LNG['registerEmailReplay'] = 'Repetir E-Mail';
 $LNG['registerEmailReplayDesc'] = 'Por favor, insere o teu endereço de e-mail mais uma vez!';
@@ -97,42 +97,42 @@ $LNG['registerErrorMailExist'] = 'O endereço de E-Mail já está registado!';
 $LNG['registerErrorRules'] = 'Tens que aceitar as regras!';
 $LNG['registerErrorCaptcha'] = 'O código de segurança está errado!';
 
-$LNG['registerMailVerifyTitle'] = 'Aktivierung der Registrierung auf der Website: %s';
-$LNG['registerMailVerifyError'] = 'Fehler beim Versenden der Mail: %s';
+$LNG['registerMailVerifyTitle'] = 'Ativa a tua conta em %s';
+$LNG['registerMailVerifyError'] = 'Erro ao enviar o e-mail: %s';
 
-$LNG['reg_complete_mail_title'] = 'Welcome to %s!';
+$LNG['reg_complete_mail_title'] = 'Bem-vindo a %s!';
 
 $LNG['registerSendComplete'] = 'Thank you for the registration. You must check your email (Attention with the SPAM) with further information.';
 
-$LNG['reg_welcome_msg_sender'] = 'Administrator';
-$LNG['reg_welcome_msg_subject'] = 'Welcome';
-$LNG['reg_welcome_msg_text'] = 'Welcome to %s! First build a solar power plant,because energy is needed for the production of raw materials. To build one, left click in the menu on "buildings". Then build the 4th Building from the top. </br> When you have energy, you can begin to build mines. Go to buildings on the menu and build a metal mine, followed by a crystal mine. </br></br>In order to be able to build ships you need to have a shipyard. To see what is needed to unlock that building you can take a look at "Technologies" at the left menu.</br>If you more questions you can look at the beginnersguide, our forum or open a support ticket. </br></br> The team wishes you much fun exploring the universe!';
+$LNG['reg_welcome_msg_sender'] = 'Administrador';
+$LNG['reg_welcome_msg_subject'] = 'Bem-vindo';
+$LNG['reg_welcome_msg_text'] = 'Bem-vindo a %s! Constrói primeiro uma central solar, porque a produção de recursos precisa de energia. Para isso, clica em "Edifícios" no menu.</br>Quando tiveres energia, podes começar a construir minas: primeiro uma mina de metal, depois uma mina de cristal.</br></br>Para construir naves precisas de um hangar. O que é necessário para o desbloquear está no menu, em "Tecnologias".</br>Se tiveres dúvidas, abre um pedido de ajuda.</br></br>A equipa deseja-te muita diversão a explorar o universo!';
 
 //Verify
 
-$LNG['verify_no_user_found'] = 'Invalid Request!';
-$LNG['verify_success'] = 'The username "%s" has enabled!';
+$LNG['verify_no_user_found'] = 'Pedido inválido!';
+$LNG['verify_success'] = 'O utilizador "%s" foi ativado!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'If you have forgotten your password, you must specify the user name and the E-Mail address that you have entered in your account.';
-$LNG['passwordUsername'] = 'Username';
-$LNG['passwordMail'] = 'E-Mail';
+$LNG['passwordInfo'] = 'Indica o teu nome de utilizador e o teu e-mail. Enviaremos uma ligação.';
+$LNG['passwordUsername'] = 'Nome de utilizador';
+$LNG['passwordMail'] = 'E-mail';
 $LNG['passwordCaptcha'] = 'Security code';
-$LNG['passwordSubmit'] = 'Submit';
+$LNG['passwordSubmit'] = 'Enviar';
 $LNG['passwordErrorUsernameEmpty'] = 'You have no specified the Username!';
-$LNG['passwordErrorMailEmpty'] = 'You have specified an unknown email address!';
-$LNG['passwordErrorUnknown'] = 'It could not be found with the account data.';
-$LNG['passwordErrorOnePerDay'] = 'Password for this user account in the last 24 hours previously requested. You can only request the password for this user account in  next 24 hours. ';
+$LNG['passwordErrorMailEmpty'] = 'Indicaste um endereço de e-mail desconhecido!';
+$LNG['passwordErrorUnknown'] = 'Não foi encontrada nenhuma conta com estes dados.';
+$LNG['passwordErrorOnePerDay'] = 'A palavra-passe desta conta já foi pedida nas últimas 24 horas. Só podes voltar a pedi-la daqui a 24 horas.';
 
-$LNG['passwordValidMailTitle'] = 'Forgot my password on the website: %s';
-$LNG['passwordValidMailSend'] = 'You will receive an email shortly with further information.';
+$LNG['passwordValidMailTitle'] = 'Nova palavra-passe para %s';
+$LNG['passwordValidMailSend'] = 'Em breve vais receber um e-mail com mais informações.';
 
-$LNG['passwordValidInValid'] = 'Invalid Request!';
-$LNG['passwordChangedMailSend'] = 'You will receive an email shortly with your new password.';
-$LNG['passwordChangedMailTitle'] = 'New password on the website: %s';
+$LNG['passwordValidInValid'] = 'Pedido inválido!';
+$LNG['passwordChangedMailSend'] = 'Em breve vais receber um e-mail com a tua nova palavra-passe.';
+$LNG['passwordChangedMailTitle'] = 'A tua nova palavra-passe para %s';
 
-$LNG['passwordBack'] = 'Back';
-$LNG['passwordNext'] = 'Next';
+$LNG['passwordBack'] = 'Voltar';
+$LNG['passwordNext'] = 'Seguinte';
 
 //case default
 $LNG['login_error_1'] = "E-mail não inserido!";
@@ -146,7 +146,7 @@ $LNG['rulesHeader'] = 'Rules';
 //NEWS
 $LNG['news_overview'] = 'News';
 $LNG['news_from'] = 'On %s bt %s';
-$LNG['news_does_not_exist'] = 'No news available!';
+$LNG['news_does_not_exist'] = 'Não há notícias!';
 
 //Impressum
 $LNG['disclamerLabelAddress'] = 'Game Address:';
@@ -159,7 +159,7 @@ $LNG['registerSectionAccount'] = 'Dados de acesso';
 $LNG['registerSectionSecurity'] = 'Segurança da conta';
 $LNG['auth_google_btn_text'] = 'Continuar com Google';
 $LNG['auth_discord_btn_text'] = 'Continuar com Discord';
-$LNG['disclamerLabelNotice'] = 'More information';
+$LNG['disclamerLabelNotice'] = 'Mais informações';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'E-mail / Nome de usuário';
@@ -246,7 +246,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Cookies e armazenamento local';
 $LNG['privacy_sections']['cookies'][2] = 'Definimos apenas cookies tecnicamente necessários: um cookie de sessão para o login e, se você escolher "lembrar de mim", um cookie que reconhece seu dispositivo. Configurações como o layout da barra de menu são guardadas no armazenamento local do seu navegador. Sua escolha no aviso de cookies também é guardada lá. Isso não exige consentimento (§ 25 (2) n.º 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'E-mails';
-$LNG['privacy_sections']['mail'][2] = 'Enviamos e-mails para registro, redefinição de senha, links de login e avisos importantes da conta. Você só recebe newsletters se não as tiver desativado nas configurações, e pode cancelar a inscrição a qualquer momento.';
+$LNG['privacy_sections']['mail'][2] = 'Enviamos e-mails para registro, redefinição de senha, links de login e avisos importantes da conta. Você só recebe novidades se não as tiver desativado nas configurações, e pode cancelar a inscrição a qualquer momento.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'Login em dois fatores e por terceiros';
 $LNG['privacy_sections']['security'][2] = 'Se você ativar o login em dois fatores, armazenamos a chave secreta de forma criptografada. Se você entrar por um terceiro como o Discord, recebemos dele seu identificador, seu nome e possivelmente seu e-mail. A política de privacidade do provedor também se aplica.';
@@ -275,3 +275,8 @@ $LNG['news_cat_event'] = 'Evento';
 $LNG['news_cat_maintenance'] = 'Manutenção';
 $LNG['news_cat_community'] = 'Comunidade';
 $LNG['news_all'] = 'Todas';
+
+$LNG['registerErrorPrivacy'] = 'Confirma que leste a política de privacidade.';
+$LNG['meta_title'] = 'ultimateXnova | Estratégia espacial no teu navegador';
+$LNG['meta_desc'] = 'Jogo grátis de estratégia espacial no navegador: desenvolve planetas, constrói frotas, luta com alianças. No PC e telemóvel.';
+$LNG['nav_close'] = 'Fechar';

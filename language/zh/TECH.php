@@ -14,36 +14,6 @@
  */
 
 // ---- translations added 2026-12 ----
-$LNG['shortNames'][202] = '小型运输舰';
-$LNG['shortNames'][203] = '大型运输舰';
-$LNG['shortNames'][204] = '轻型战斗机';
-$LNG['shortNames'][205] = '重型战斗机';
-$LNG['shortNames'][206] = '巡洋舰';
-$LNG['shortNames'][207] = '战列舰';
-$LNG['shortNames'][208] = '殖民船';
-$LNG['shortNames'][209] = '回收船';
-$LNG['shortNames'][210] = '间谍探测器';
-$LNG['shortNames'][211] = '轰炸机';
-$LNG['shortNames'][212] = '太阳能卫星';
-$LNG['shortNames'][213] = '驱逐舰';
-$LNG['shortNames'][214] = '死星';
-$LNG['shortNames'][215] = '战斗巡洋舰';
-$LNG['shortNames'][216] = '黑月';
-$LNG['shortNames'][217] = '战斗运输舰';
-$LNG['shortNames'][218] = '化身';
-$LNG['shortNames'][219] = '战斗回收船';
-$LNG['shortNames'][220] = '暗物质收集器';
-$LNG['shortNames'][401] = '火箭发射器';
-$LNG['shortNames'][402] = '轻型激光炮塔';
-$LNG['shortNames'][403] = '重型激光炮塔';
-$LNG['shortNames'][404] = '高斯炮';
-$LNG['shortNames'][405] = '离子炮';
-$LNG['shortNames'][406] = '等离子炮';
-$LNG['shortNames'][407] = '小型护盾罩';
-$LNG['shortNames'][408] = '大型护盾罩';
-$LNG['shortNames'][409] = '大气护盾';
-$LNG['shortNames'][410] = '引力子炮';
-$LNG['shortNames'][411] = '轨道防御平台';
 $LNG['bonus']['Attack'] = '攻击';
 $LNG['bonus']['Defensive'] = '防御';
 $LNG['bonus']['Shield'] = '护盾';

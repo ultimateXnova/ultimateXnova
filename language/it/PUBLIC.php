@@ -40,7 +40,7 @@ $LNG['menu_register'] = "Registrazione";
 
 // Seleziona l'universo
 $LNG['chose_a_uni'] = "Scegli l'Universo";
-$LNG['universe'] = 'Universe';
+$LNG['universe'] = 'Universo';
 $LNG['universo'] = "Universo";
 $LNG['uni_closed'] = " (chiuso)";
 
@@ -58,14 +58,14 @@ $LNG['login_error_2'] = "La password non è stata inserita!";
 $LNG['login_error_3'] = "Utente non trovato!";
 $LNG['login_error_4'] = "ReCaptcha non è corretto!";
 $LNG['login_error_5'] = "La password inserita è sbagliata!";
-$LNG['log_err_0'] = "id is unset.";
+$LNG['log_err_0'] = 'ID non impostato.';
 $LNG['log_err_1'] = "Wrong csrf, refresh the page and try again.";
-$LNG['log_err_2'] = "Password is empty.";
-$LNG['log_err_3'] = "Mail is empty.";
-$LNG['log_err_4'] = "Login data not found !";
-$LNG['log_err_5'] = "Wrong data, verification is failed.";
-$LNG['log_err_6'] = "Login captcha is wrong.";
-$LNG['log_suc_1'] = "Success.";
+$LNG['log_err_2'] = 'La password è vuota.';
+$LNG['log_err_3'] = 'E-mail / nome utente vuoto.';
+$LNG['log_err_4'] = 'Dati di accesso non trovati!';
+$LNG['log_err_5'] = 'Dati errati, verifica fallita.';
+$LNG['log_err_6'] = 'Il captcha di accesso è errato.';
+$LNG['log_suc_1'] = 'Fatto.';
 
 $LNG['login_email'] = "Indirizzo e-mail";
 $LNG['loginHeader'] = "Accedi";
@@ -75,7 +75,7 @@ $LNG['loginButton'] = "Accedi";
 $LNG['loginInfo'] = "Con il login accetto %s.";
 $LNG['loginWelcome'] = "Benvenuto in %s";
 $LNG['loginServerDesc'] = "%s è un gioco di strategia spaziale basato su testo. Conquista pianeti, costruisci la tua flotta e combatti contro altri giocatori. <br><b>OpenSource e Free2Play!</b>";
-$LNG['auth_google_btn_text'] = "Continue with Google.";
+$LNG['auth_google_btn_text'] = 'Continua con Google.';
 $LNG['loginRememberMe'] = 'Ricordami';
 $LNG['loginOr'] = 'oppure';
 $LNG['loginShowPassword'] = 'Mostra password';
@@ -105,24 +105,24 @@ $LNG['registerRulesDesc'] = "Sono d'accordo con %s";
 
 $LNG['registerBack'] = "Indietro";
 $LNG['registerNext'] = "Avanti";
-$LNG['reg_err_1'] = 'Game is disabled, you cannot register at the moment.';
+$LNG['reg_err_1'] = 'Il gioco è disattivato, al momento non puoi registrarti.';
 $LNG['reg_err_2'] = "La registrazione in questo universo è chiusa.!";
 $LNG['reg_err_3'] = "Hai selezionato una domanda segreta sbagliata!";
 $LNG['reg_err_4'] = "La risposta alla domanda segreta non può essere vuota!";
 $LNG['reg_err_5'] = "La risposta alla domanda segreta non può essere più lunga di 64 caratteri!";
-$LNG['reg_err_6'] = 'You must enter an username!';
+$LNG['reg_err_6'] = 'Devi inserire un nome utente!';
 $LNG['reg_err_7'] = "Il tuo nome utente deve essere composto da numeri, lettere, spazi, _, -, . soltanto!";
 $LNG['reg_err_8'] = "La password deve contenere almeno %s caratteri!";
-$LNG['reg_err_9'] = 'The password is too long';
+$LNG['reg_err_9'] = 'La password è troppo lunga.';
 $LNG['reg_err_10'] = "Indirizzo e-mail non valido!";
-$LNG['reg_err_11'] = 'E-mail cannot be empty.';
-$LNG['reg_err_12'] = 'E-mail is too long.';
+$LNG['reg_err_11'] = 'L’e-mail non può essere vuota.';
+$LNG['reg_err_12'] = 'L’e-mail è troppo lunga.';
 $LNG['reg_err_13'] = "Devi accettare le regole!";
 $LNG['reg_err_14'] = 'Wrong csrf, refresh the page and try again.';
 $LNG['reg_err_15'] = "Il nome utente è già in uso!";
 $LNG['reg_err_16'] = "L'indirizzo e-mail è già registrato!";
-$LNG['reg_err_17'] = 'Wrong recaptcha';
-$LNG['reg_err_18'] = 'Modified or wrong universe input by form, please refresh the page and try again';
+$LNG['reg_err_17'] = 'reCAPTCHA errato.';
+$LNG['reg_err_18'] = 'Universo non valido nel modulo, ricarica la pagina e riprova.';
 
 $LNG['registerErrorUniClosed'] = "La registrazione in questo universo è chiusa.!";
 $LNG['registerErrorUsernameEmpty'] = "Devi inserire un nome utente!";
@@ -136,9 +136,9 @@ $LNG['registerErrorMailSame'] = "Hai specificato 2 indirizzi email diversi!";
 $LNG['registerErrorMailExist'] = "L'indirizzo e-mail è già registrato!";
 $LNG['registerErrorRules'] = "Devi accettare le regole!";
 $LNG['registerErrorCaptcha'] = "Il codice di sicurezza non è corretto!";
-$LNG['reg_suc_1'] = 'Thank you for the registration. Check your email to verify your account.';
-$LNG['reg_suc_2'] = 'Your account is waiting for verification, new mail has been sent!';
-$LNG['registerMailVerifyTitle'] = "Attivazione della registrazione sul gioco: %s";
+$LNG['reg_suc_1'] = 'Grazie per la registrazione. Controlla l’e-mail per verificare il tuo account.';
+$LNG['reg_suc_2'] = 'Il tuo account è in attesa di verifica, è stata inviata una nuova e-mail!';
+$LNG['registerMailVerifyTitle'] = 'Attiva il tuo account su %s';
 $LNG['registerMailVerifyError'] = "Impossibile inviare la mail: %s";
 $LNG['reg_complete_mail_title'] = "Benvenuto in %s!";
 $LNG['reg_welcome_msg_sender'] = "Amministratore";
@@ -191,7 +191,7 @@ $LNG['vertifyAdminMessage'] = "Il nome utente \"%s\" è stato abilitato!";
 
 
 //Password dimenticata
-$LNG['passwordInfo'] = "Se hai dimenticato la password, devi specificare il nome utente e l'indirizzo e-mail che hai inserito nel tuo account.";
+$LNG['passwordInfo'] = 'Inserisci il tuo nome utente e la tua e-mail. Ti invieremo un link.';
 $LNG['passwordUsername'] = "Nome utente";
 $LNG['passwordMail'] = "E-mail";
 $LNG['passwordCaptcha'] = "Codice di sicurezza";
@@ -201,12 +201,12 @@ $LNG['passwordErrorMailEmpty'] = "Hai specificato un indirizzo email sconosciuto
 $LNG['passwordErrorUnknown'] = "Impossibile trovarlo con i dati dell'account.";
 $LNG['passwordErrorOnePerDay'] = "Password per questo account utente nelle ultime 24 ore precedentemente richiesta. Puoi richiedere la password per questo account utente solo nelle prossime 24 ore. ";
 
-$LNG['passwordValidMailTitle'] = "Ho dimenticato la password nel gioco: %s";
+$LNG['passwordValidMailTitle'] = 'Nuova password per %s';
 $LNG['passwordValidMailSend'] = "Riceverai a breve un'e-mail con ulteriori informazioni.";
 
 $LNG['passwordValidInValid'] = "Richiesta non valida!";
 $LNG['passwordChangedMailSend'] = "Riceverai a breve un'e-mail con la tua nuova password.";
-$LNG['passwordChangedMailTitle'] = "Nuova password per il gioco: %s";
+$LNG['passwordChangedMailTitle'] = 'La tua nuova password per %s';
 
 $LNG['passwordBack'] = "Indietro";
 $LNG['passwordNext'] = "Avanti";
@@ -224,7 +224,7 @@ $LNG['disclamerLabelAddress'] = "Indirizzo del gioco:";
 $LNG['disclamerLabelPhone'] = "Numero di telefono:";
 $LNG['disclamerLabelMail'] = "E-mail di supporto:";
 $LNG['disclamerLabelNotice'] = "Ulteriori informazioni";
-$LNG['bh_no_battles'] = "There are no battles yet.";
+$LNG['bh_no_battles'] = 'Ancora nessuna battaglia.';
 
 // ---- translations added 2026-12 ----
 $LNG['registerPrivacyDesc'] = 'Ho letto e preso atto di: %s.';
@@ -271,7 +271,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Cookie e archiviazione locale';
 $LNG['privacy_sections']['cookies'][2] = 'Impostiamo solo cookie tecnicamente necessari: un cookie di sessione per il login e, se scegli "ricordami", un cookie che riconosce il tuo dispositivo. Impostazioni come la disposizione della barra dei menu vengono conservate nell\'archiviazione locale del tuo browser. Anche la tua scelta nell\'avviso sui cookie viene salvata lì. Per questo non è richiesto alcun consenso (§ 25 (2) n. 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'E-mail';
-$LNG['privacy_sections']['mail'][2] = 'Inviamo e-mail per la registrazione, il ripristino della password, i link di accesso e gli avvisi importanti sull\'account. Ricevi newsletter solo se non le hai disattivate nelle opzioni, e puoi annullare l\'iscrizione in qualsiasi momento.';
+$LNG['privacy_sections']['mail'][2] = 'Inviamo e-mail per la registrazione, il ripristino della password, i link di accesso e gli avvisi importanti sull\'account. Ricevi novità solo se non le hai disattivate nelle opzioni, e puoi annullare l\'iscrizione in qualsiasi momento.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'Accesso a due fattori e tramite terzi';
 $LNG['privacy_sections']['security'][2] = 'Se attivi l\'accesso a due fattori, salviamo la chiave segreta in forma crittografata. Se accedi tramite un servizio terzo come Discord, riceviamo da esso il tuo identificativo, il tuo nome ed eventualmente il tuo indirizzo e-mail. Si applica anche l\'informativa sulla privacy del fornitore.';
@@ -300,3 +300,9 @@ $LNG['news_cat_event'] = 'Evento';
 $LNG['news_cat_maintenance'] = 'Manutenzione';
 $LNG['news_cat_community'] = 'Comunità';
 $LNG['news_all'] = 'Tutte';
+
+$LNG['registerErrorPrivacy'] = 'Conferma di aver letto l’informativa sulla privacy.';
+$LNG['meta_title'] = 'ultimateXnova | Strategia spaziale nel browser';
+$LNG['meta_desc'] = 'Gioco di strategia spaziale gratuito nel browser: sviluppa pianeti, costruisci flotte, combatti con le alleanze. Su PC e telefono.';
+$LNG['verify_success'] = 'L’utente "%s" è stato attivato!';
+$LNG['nav_close'] = 'Chiudi';

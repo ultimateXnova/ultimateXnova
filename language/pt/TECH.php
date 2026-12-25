@@ -19,39 +19,6 @@
 
 // Nomes para Relatório de Combate
 
-$LNG['shortNames'] = [
-    202 => 'Cg.Pequeno',
-    203 => 'Cg.Grande',
-    204 => 'Caça L.',
-    205 => 'Caça P.',
-    206 => 'Cruzador',
-    207 => 'N.Batalha',
-    208 => 'N. Colonização',
-    209 => 'Reciclador',
-    210 => 'Sonda',
-    211 => 'Bombardeiro.',
-    212 => 'Sat.Solar',
-    213 => 'Destruidor',
-    214 => 'E. da Morte',
-    215 => 'Intercetor',
-    216 => "E.Destruidora",
-    217 => 'Cargueiro Armado',
-    218 => 'Avatar',
-    219 => 'Reciclador de Batalha',
-    220 => 'Sondador de MN',
-
-    401 => "L.Misseis.",
-    402 => "Laser L.",
-    403 => "Laser P.",
-    404 => "C.Gauss",
-    405 => "C.Iões",
-    406 => "C.Plasma",
-    407 => "P.Escudo",
-    408 => "G.Escudo",
-    409 => 'E.Atmosférico',
-    410 => 'C.Gravitação',
-    411 => 'S.Orbital',
-];
 
 $LNG['bonus'] = [
     'Attack'          => 'Ataque',
@@ -98,7 +65,7 @@ $LNG['tech'] = [
     40 => 'Edifícios especiais',
     41 => 'Base lunar',
     42 => 'Sensor Phalanx',
-    43 => 'P. de Salto Quântico',
+    43 => 'Portal de Salto Quântico',
 
     100 => 'Pesquisas',
     106 => 'Tecnologia de Espionagem',
@@ -140,7 +107,7 @@ $LNG['tech'] = [
     217 => 'Cargueiro Armado',
     218 => 'Avatar',
     219 => 'Reciclador de Batalha',
-    220 => 'Sondador de MN',
+    220 => 'Sondador de Matéria Negra',
 
     400 => 'Sistemas de Defesa',
     401 => 'Lançador de Mísseis',
@@ -149,11 +116,11 @@ $LNG['tech'] = [
     404 => 'Canhão de Gauss',
     405 => 'Canhão de Iões',
     406 => 'Canhão de Plasma',
-    407 => 'P. Escudo Planetário',
-    408 => 'G. Escudo Planetário',
+    407 => 'Pequeno Escudo Planetário',
+    408 => 'Grande Escudo Planetário',
     409 => 'Escudo Atmosférico',
     410 => 'Canhão de Gravitação',
-    411 => 'S. Orbital de Defesa',
+    411 => 'Sistema Orbital de Defesa',
 
     500 => 'Misseis',
     502 => 'Míssil de Interceção',
@@ -278,7 +245,7 @@ $LNG['shortDescription'] = [
     605 => 'O construtor tem o seu DNA alterado, apenas um destes homens seria capaz de construir uma cidade num curto periodo de tempo.',
     606 => 'Os cientistas sao uma especie de clã concorrente aos tecnocratas. Especializam-se na evolução da tecnologia.',
     607 => 'O armazenamento faz parte da irmandade do planeta Hsac. O seu lema era ganhar o maximo, o que implica aumentar a capacidade de armazenamento. Desde então a tecnica de armazenamento tem evoluido.',
-    608 => 'O ministro da defesa e um membro exercito imperial. Concentrado no seu trabalho é capaz de construir uma defesa formidável num curto periodo de tempo.<br><br><font color="red">-%s%% no tempo de construção de defesas.',
+    608 => 'O ministro da defesa e um membro exercito imperial. Concentrado no seu trabalho é capaz de construir uma defesa formidável num curto periodo de tempo.',
     609 => 'O guardião é um membro do exército imperial e tem como objetivo fazer evoluir as defesas de um planeta.',
     610 => 'O espião é uma personagem enigmática. Nunca ninguem viu a sua verdadeira face, a unica maneira de isso acontecer seria sendo morto.',
     611 => 'O comandante faz parte do exército imperial e especializou-se na arte de coordenar as frotas. O seu cérebro e capaz de calcular um grande número de trajectorias.',
@@ -389,7 +356,7 @@ $LNG['longDescription'] = [
     605 => 'O construtor tem o seu DNA alterado, apenas um destes homens seria capaz de construir uma cidade num curto periodo de tempo.',
     606 => 'Os cientistas sao uma especie de clã concorrente aos tecnocratas. Especializam-se na evolução da tecnologia.',
     607 => 'O armazenamento faz parte da irmandade do planeta Hsac. O seu lema era ganhar o maximo, o que implica aumentar a capacidade de armazenamento. Desde então a tecnica de armazenamento tem evoluido.',
-    608 => 'O ministro da defesa e um membro exercito imperial. Concentrado no seu trabalho é capaz de construir uma defesa formidável num curto periodo de tempo.<br><br><font color="red">-%s%% no tempo de construção de defesas.',
+    608 => 'O ministro da defesa e um membro exercito imperial. Concentrado no seu trabalho é capaz de construir uma defesa formidável num curto periodo de tempo.',
     609 => 'O guardião é um membro do exército imperial e tem como objetivo fazer evoluir as defesas de um planeta.',
     610 => 'O espião é uma personagem enigmática. Nunca ninguem viu a sua verdadeira face, a unica maneira de isso acontecer seria sendo morto.',
     611 => 'O comandante faz parte do exército imperial e especializou-se na arte de coordenar as frotas. O seu cérebro e capaz de calcular um grande número de trajectorias.',
@@ -414,3 +381,17 @@ $LNG['longDescription'] = [
     921 => 'Dark Matter is a very mysterious resource. Nobody really knows where it comes from. Sometimes it just appears out of nowhere and sometimes it is even found in old ships. Some even say that it doesn\'t exist, but it has been proven otherwise. You can use Dark Matter to hire the most experienced officers in the universe.',
     //PLACEHOLDER MISSING TRANSLATION PREVENTING BUG
 ];
+
+$LNG['tech'][901] = 'Metal';
+$LNG['tech'][605] = 'Construtor';
+$LNG['tech'][613] = 'Geral';
+$LNG['shortDescription'][902] = 'O cristal é o principal recurso para construir circuitos eletrónicos e formar certas ligas.';
+$LNG['shortDescription'][911] = 'É necessária energia para produzir qualquer recurso.';
+$LNG['longDescription'][901] = 'O metal é o principal recurso para edifícios e naves. É o recurso mais barato, mas também o mais necessário. Produzir metal é o que gasta menos energia. Quanto maiores as minas, mais fundo escavam.';
+$LNG['longDescription'][902] = 'O cristal é o principal recurso para construir circuitos eletrónicos e formar certas ligas. É produzido em minas subterrâneas, onde a matéria-prima se torna logo em circuitos.';
+$LNG['longDescription'][903] = 'O deutério encontra-se no mar mais profundo. É um dos recursos mais raros do universo. Como é preciso chegar ao fundo do mar para o obter, é o recurso mais caro.';
+$LNG['longDescription'][911] = 'É necessária energia para produzir qualquer recurso.';
+$LNG['longDescription'][921] = 'A Matéria Negra é um recurso muito misterioso. Ninguém sabe ao certo de onde vem. Por vezes surge do nada e por vezes é encontrada em naves antigas. Há quem diga que não existe, mas provou-se o contrário. Com ela podes contratar os oficiais mais experientes do universo.';
+$LNG['shortDescription'][901] = 'O metal é o principal recurso para edifícios e naves. É o recurso mais barato, mas também o mais necessário. Produzir metal é o que gasta menos energia. Quanto maiores as minas, mais fundo escavam.';
+$LNG['shortDescription'][903] = 'O deutério encontra-se no mar mais profundo. É um dos recursos mais raros do universo. Como é preciso chegar ao fundo do mar para o obter, é o recurso mais caro.';
+$LNG['shortDescription'][921] = 'A Matéria Negra é um recurso muito misterioso. Ninguém sabe ao certo de onde vem. Por vezes surge do nada e por vezes é encontrada em naves antigas. Há quem diga que não existe, mas provou-se o contrário. Com ela podes contratar os oficiais mais experientes do universo.';

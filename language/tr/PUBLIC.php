@@ -21,13 +21,13 @@
 // Site Title
 $LNG['siteTitleIndex'] = 'Ana Sayfa';
 $LNG['siteTitleRegister'] = 'Kayıt Ol';
-$LNG['siteTitleScreens'] = 'Ekran Goruntuleri';
+$LNG['siteTitleScreens'] = 'Ekran Görüntüleri';
 $LNG['siteTitleBanList'] = 'Banlananlar';
-$LNG['siteTitleBattleHall'] = 'En Buyuk Savaslar';
+$LNG['siteTitleBattleHall'] = 'En Büyük Savaşlar';
 $LNG['siteTitleRules'] = 'Kurallar';
 $LNG['siteTitleNews'] = 'Haberler';
-$LNG['siteTitleDisclaimer'] = 'Iletisim';
-$LNG['siteTitleLostPassword'] = 'Sifremi Unuttum?';
+$LNG['siteTitleDisclaimer'] = 'İletişim';
+$LNG['siteTitleLostPassword'] = 'Şifremi Unuttum?';
 
 // Menu
 $LNG['forum'] = 'Forum';
@@ -35,22 +35,22 @@ $LNG['menu_index'] = 'Anasayfa';
 $LNG['menu_news'] = 'Haberler';
 $LNG['menu_rules'] = 'Kurallar';
 $LNG['menu_banlist'] = 'Banlananlar';
-$LNG['menu_battlehall'] = 'En Buyuk Savaslar';
-$LNG['menu_disclamer'] = 'Iletisim';
+$LNG['menu_battlehall'] = 'En Büyük Savaşlar';
+$LNG['menu_disclamer'] = 'İletişim';
 $LNG['menu_register'] = 'Kayıt';
 
 // Universe select
-$LNG['chose_a_uni'] = 'Evreni Seciniz';
+$LNG['chose_a_uni'] = 'Evreni Seçiniz';
 $LNG['universe'] = 'Evren';
 $LNG['uni_closed'] = ' (Offline)';
 
 // Button
 $LNG['buttonRegister'] = 'Kayıt Ol!';
-$LNG['buttonScreenshot'] = 'Ekran Goruntuleri';
-$LNG['buttonLostPassword'] = 'Sifremi Unuttum?';
+$LNG['buttonScreenshot'] = 'Ekran Görüntüleri';
+$LNG['buttonLostPassword'] = 'Şifremi Unuttum?';
 
 // Start
-$LNG['gameInformations'] = "Gercek zamanli uzay strateji oyunu.\nBuyuk bir rekabet seni bekliyor.\nTek ihtiyacin internet.Herhan gibi bir browser ile oynayabilirsin. Internet Explorer, Mozilla, Chrome\nUcretsiz Kayıt";
+$LNG['gameInformations'] = "Gerçek zamanlı uzay strateji oyunu.\nBüyük bir rekabet seni bekliyor.\nTek ihtiyacın internet.Herhan gibi bir browser ile oynayabilirsin. Internet Explorer, Mozilla, Chrome\nÜcretsiz Kayıt";
 
 // Login
 $LNG['login_error_1'] = "E-posta adresi girilmedi !";
@@ -64,82 +64,82 @@ $LNG['loginHeader'] = 'Giriş';
 $LNG['loginUsername'] = 'Kullanıcı Adı';
 $LNG['loginPassword'] = 'Şifre';
 $LNG['loginButton'] = 'Giriş';
-$LNG['loginInfo'] = 'Giriş yaparak tüm %si kabul etmis oluyorsunuz.';
-$LNG['loginWelcome'] = ' %s hosgeldiniz ';
-$LNG['loginServerDesc'] = '%s tam zamanli bir uzay strateji oyunu. Yuzlerce oyuncunun <strong>ayni anda beraber oynayabildigi</strong> ve ellerinden geleni yaptigi bir oyun. Tek ihtiyacin olan herhangi bir web tarayicisi.';
+$LNG['loginInfo'] = 'Giriş yaparak tüm %si kabul etmiş oluyorsunuz.';
+$LNG['loginWelcome'] = ' %s hoşgeldiniz ';
+$LNG['loginServerDesc'] = '%s tam zamanlı bir uzay strateji oyunu. Yüzlerce oyuncunun <strong>aynı anda beraber oynayabildiği</strong> ve ellerinden geleni yaptığı bir oyun. Tek ihtiyacın olan herhangi bir web tarayıcısı.';
 
 // Register
-$LNG['registerFacebookAccount'] = 'Facebook Hesabi';
-$LNG['registerUsername'] = 'Kullanici Adi';
-$LNG['registerUsernameDesc'] = 'Kullanici adi 3 ila 25 karakter arasinda olmalidir ayrica sadece rakam, harf,tire (-) ve altcizgi (_) kullanilabilir. ';
-$LNG['registerPassword'] = 'Sifre';
-$LNG['registerPasswordDesc'] = 'Sifre en az %s karakterden olusmalidir.';
-$LNG['registerPasswordReplay'] = 'Tekrar sifre';
-$LNG['registerPasswordReplayDesc'] = 'Lurfen sifrenizi tekrar giriniz';
-$LNG['registerEmail'] = 'E-Mail';
-$LNG['registerEmailDesc'] = 'Lutfen e-mail adresinizi yaziniz!';
+$LNG['registerFacebookAccount'] = 'Facebook Hesabı';
+$LNG['registerUsername'] = 'Kullanıcı Adı';
+$LNG['registerUsernameDesc'] = 'Kullanıcı adı 3 ila 25 karakter arasında olmalıdır ayrıca sadece rakam, harf,tire (-) ve altçizgi (_) kullanılabilir. ';
+$LNG['registerPassword'] = 'Şifre';
+$LNG['registerPasswordDesc'] = 'Şifre en az %s karakterden oluşmalıdır.';
+$LNG['registerPasswordReplay'] = 'Tekrar şifre';
+$LNG['registerPasswordReplayDesc'] = 'Lütfen şifrenizi tekrar giriniz';
+$LNG['registerEmail'] = 'E-posta';
+$LNG['registerEmailDesc'] = 'Lütfen e-mail adresinizi yazınız!';
 $LNG['registerEmailReplay'] = 'Tekrar email';
-$LNG['registerEmailReplayDesc'] = 'Guvenlik icin e-mail adrenizi tekrar giriniz.!';
+$LNG['registerEmailReplayDesc'] = 'Güvenlik için e-mail adrenizi tekrar giriniz.!';
 $LNG['registerLanguage'] = 'Dil';
-$LNG['registerReferral'] = 'Oneren:';
-$LNG['registerCaptcha'] = 'Guvenlik kodu';
-$LNG['registerCaptchaDesc'] = 'Lutfen bos alana asagidaki karakterleri giriniz. Buyuk kucuk harf duyarli degildir. ';
-$LNG['registerCaptchaReload'] = 'Yeni Kod Iste.';
+$LNG['registerReferral'] = 'Öneren:';
+$LNG['registerCaptcha'] = 'Güvenlik kodu';
+$LNG['registerCaptchaDesc'] = 'Lütfen boş alana aşağıdaki karakterleri giriniz. Büyük küçük harf duyarlı değildir. ';
+$LNG['registerCaptchaReload'] = 'Yeni Kod İste.';
 $LNG['registerRules'] = 'Kurallar';
 $LNG['registerRulesDesc'] = '%si kabul ediyorum';
 
 $LNG['registerBack'] = 'Geri';
-$LNG['registerNext'] = 'Ileri';
+$LNG['registerNext'] = 'İleri';
 
-$LNG['registerErrorUniClosed'] = 'Bu evren icin kayitlar kapandi.!';
-$LNG['registerErrorUsernameEmpty'] = 'Kullanici adi girmediniz!';
-$LNG['registerErrorUsernameChar'] = 'Kullanici adi sadece rakam, harf,tire (-) ve altcizgi (_) den olusur!';
-$LNG['registerErrorUsernameExist'] = 'Bu kullanici ismi zaten mevcut!';
-$LNG['registerErrorPasswordLength'] = 'Sifre en az %s karakter olmak zorunda';
-$LNG['registerErrorPasswordSame'] = 'Sifreler birbirini tutmuyor!';
-$LNG['registerErrorMailEmpty'] = 'Lutfen e-mail adresini giriniz!';
-$LNG['registerErrorMailInvalid'] = 'E-mail adresini yanlis girdiniz!';
-$LNG['registerErrorMailSame'] = 'Farki 2 email adresi girdiniz!';
-$LNG['registerErrorMailExist'] = 'Bu email zaten kayitli!';
-$LNG['registerErrorRules'] = 'Oyuna baslamadan once kurallari kabul etmelisiniz!';
-$LNG['registerErrorCaptcha'] = 'Guvenlik kodu dogru degil!';
+$LNG['registerErrorUniClosed'] = 'Bu evren için kayıtlar kapandı.!';
+$LNG['registerErrorUsernameEmpty'] = 'Kullanıcı adı girmediniz!';
+$LNG['registerErrorUsernameChar'] = 'Kullanıcı adı sadece rakam, harf,tire (-) ve altçizgi (_) den oluşur!';
+$LNG['registerErrorUsernameExist'] = 'Bu kullanıcı ismi zaten mevcut!';
+$LNG['registerErrorPasswordLength'] = 'Şifre en az %s karakter olmak zorunda';
+$LNG['registerErrorPasswordSame'] = 'Şifreler birbirini tutmuyor!';
+$LNG['registerErrorMailEmpty'] = 'Lütfen e-mail adresini giriniz!';
+$LNG['registerErrorMailInvalid'] = 'E-mail adresini yanlış girdiniz!';
+$LNG['registerErrorMailSame'] = 'Farkı 2 email adresi girdiniz!';
+$LNG['registerErrorMailExist'] = 'Bu email zaten kayıtlı!';
+$LNG['registerErrorRules'] = 'Oyuna başlamadan önce kuralları kabul etmelisiniz!';
+$LNG['registerErrorCaptcha'] = 'Güvenlik kodu doğru değil!';
 
-$LNG['registerMailVerifyTitle'] = 'Activation of registration on the game: %s';
-$LNG['registerMailVerifyError'] = 'Email gondermede basarisiz oldu: %s';
+$LNG['registerMailVerifyTitle'] = '%s hesabını etkinleştir';
+$LNG['registerMailVerifyError'] = 'Email göndermede başarısız oldu: %s';
 
-$LNG['reg_complete_mail_title'] = ' %s dunyasina hosgeldiniz!';
+$LNG['reg_complete_mail_title'] = ' %s dünyasına hoşgeldiniz!';
 
 $LNG['registerSendComplete'] = 'Thank you for the registration. You must check your email (Attention with the SPAM) with further information.';
 
 $LNG['reg_welcome_msg_sender'] = 'Admin';
-$LNG['reg_welcome_msg_subject'] = 'Hosgeldiniz';
-$LNG['reg_welcome_msg_text'] = ' %s dunyasina hosgeldin! Oncelikle solar enerji santrali yapmalisin, cunku hammadde uretimi icin enerjiye ihtiyacin vars. Insa etmek icin soldaki menuden binlara tiklayip,  acilan pencerede yukaridan 4. bina (solar enerji ) binasini inşa et demen lazim </br> Enerjiden sonra madenleri inşa etmeye baslayabilirsin. </br></br> Gemi uretmek icinse tersane yapmalisin. Onun icin de Robot Fabrikasini 2. kademeye getirmelisin.  Hangi binanin hangisini, yada hangi geminin uretilmesi icin nelere ihtiyacin var gormek icin soldaki menuden teknoloji butonuna tiklayip gorebilirsin. </br> Eger sorularin varsa, yeni baslayanlar menusune girebilirsin yada destek bileti gonderebilirsin.  </br></br> Hos ve guzel vakit gecirmen dilegiyle!';
+$LNG['reg_welcome_msg_subject'] = 'Hoşgeldiniz';
+$LNG['reg_welcome_msg_text'] = ' %s dünyasına hoşgeldin! Öncelikle solar enerji santrali yapmalısın, çünkü hammadde üretimi için enerjiye ihtiyacın vars. İnşa etmek için soldaki menüden binlara tıklayıp,  acilan pencerede yukarıdan 4. bina (solar enerji ) binasını inşa et demen lazım </br> Enerjiden sonra madenleri inşa etmeye başlayabilirsin. </br></br> Gemi üretmek içinse tersane yapmalısın. Onun için de Robot Fabrikasını 2. kademeye getirmelisin.  Hangi binanın hangisini, yada hangi geminin üretilmesi için nelere ihtiyacın var görmek için soldaki menüden teknoloji butonuna tıklayıp görebilirsin. </br> Eğer soruların varsa, yeni başlayanlar menüsüne girebilirsin yada destek bileti gönderebilirsin.  </br></br> Hoş ve güzel vakit geçirmen dileğiyle!';
 
 //Verify
 
 $LNG['verify_no_user_found'] = 'Hata!';
-$LNG['verify_success'] = 'Kullanici adi "%s" aktif!';
+$LNG['verify_success'] = 'Kullanıcı adı "%s" aktif!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'Eger sifreni unuttuysan, kullanici adi ve kayitli email adresini saglamalisin.';
-$LNG['passwordUsername'] = 'Kullanici Adi';
-$LNG['passwordMail'] = 'E-Mail';
-$LNG['passwordCaptcha'] = 'Guvenlik Kodu';
-$LNG['passwordSubmit'] = 'Gonder';
-$LNG['passwordErrorUsernameEmpty'] = 'Kullanici adi girmediniz!';
-$LNG['passwordErrorMailEmpty'] = 'Yanlis e-mail adresi girdiniz!';
-$LNG['passwordErrorUnknown'] = 'Girdiginiz bilgiler veri tabaninda mevcut degil.';
-$LNG['passwordErrorOnePerDay'] = 'Bu hesap icin sifre son 24 saat icinde talep edildi. Tekrar sifre talep icin 24 saat beklemeniz gerekmekte ';
+$LNG['passwordInfo'] = 'Kullanıcı adını ve e-posta adresini gir. Sana bir bağlantı göndereceğiz.';
+$LNG['passwordUsername'] = 'Kullanıcı Adı';
+$LNG['passwordMail'] = 'E-posta';
+$LNG['passwordCaptcha'] = 'Güvenlik Kodu';
+$LNG['passwordSubmit'] = 'Gönder';
+$LNG['passwordErrorUsernameEmpty'] = 'Kullanıcı adı girmediniz!';
+$LNG['passwordErrorMailEmpty'] = 'Yanlış e-mail adresi girdiniz!';
+$LNG['passwordErrorUnknown'] = 'Girdiğiniz bilgiler veri tabanında mevcut değil.';
+$LNG['passwordErrorOnePerDay'] = 'Bu hesap için şifre son 24 saat içinde talep edildi. Tekrar şifre talep için 24 saat beklemeniz gerekmekte ';
 
-$LNG['passwordValidMailTitle'] = 'Sifremi unuttum : %s';
-$LNG['passwordValidMailSend'] = 'Email gonderildi.';
+$LNG['passwordValidMailTitle'] = '%s için yeni şifre';
+$LNG['passwordValidMailSend'] = 'Email gönderildi.';
 
-$LNG['passwordValidInValid'] = 'Hatali Islem!';
-$LNG['passwordChangedMailSend'] = 'Yeni sifrenizi mail adresinize gonderdik.';
-$LNG['passwordChangedMailTitle'] = ' %s evrenindeki yeni sifreniz :';
+$LNG['passwordValidInValid'] = 'Hatalı İşlem!';
+$LNG['passwordChangedMailSend'] = 'Yeni şifrenizi mail adresinize gönderdik.';
+$LNG['passwordChangedMailTitle'] = '%s için yeni şifren';
 
 $LNG['passwordBack'] = 'Geri';
-$LNG['passwordNext'] = 'Ileri';
+$LNG['passwordNext'] = 'İleri';
 
 //case default
 
@@ -155,7 +155,7 @@ $LNG['news_does_not_exist'] = 'Yeni haber yok!';
 $LNG['disclamerLabelAddress'] = 'Adres:';
 $LNG['disclamerLabelPhone'] = 'Telefon:';
 $LNG['disclamerLabelMail'] = 'Destek Email:';
-$LNG['disclamerLabelNotice'] = 'Ayrintili bilgi';
+$LNG['disclamerLabelNotice'] = 'Ayrıntılı bilgi';
 
 //Giris Sayfasi
 $LNG['loginRememberMe'] = 'Beni hatırla';
@@ -165,7 +165,7 @@ $LNG['registerSectionAccount'] = 'Giriş bilgileri';
 $LNG['registerSectionSecurity'] = 'Hesap güvenliği';
 $LNG['auth_google_btn_text'] = 'Google ile devam et';
 $LNG['auth_discord_btn_text'] = 'Discord ile devam et';
-$LNG['Browser'] = 'Onerilen browser.';
+$LNG['Browser'] = 'Önerilen browser.';
 
 // ---- translations added 2026-12 ----
 $LNG['log_err_0'] = 'id ayarlanmamış.';
@@ -251,7 +251,7 @@ $LNG['privacy_sections']['cookies'][1] = 'Çerezler ve yerel depolama';
 $LNG['privacy_sections']['cookies'][2] = 'Yalnızca teknik olarak gerekli çerezleri kullanıyoruz: giriş için bir oturum çerezi ve "beni hatırla" seçeneğini seçersen cihazını tanıyan bir çerez. Menü çubuğunun düzeni gibi ayarlar tarayıcının yerel depolamasında tutulur. Çerez bildirimindeki seçimin de orada saklanır. Bunun için onay gerekmez (§ 25 (2) no. 2 TDDDG).';
 $LNG['privacy_sections']['mail'][0] = 'bi-envelope';
 $LNG['privacy_sections']['mail'][1] = 'E-postalar';
-$LNG['privacy_sections']['mail'][2] = 'Kayıt, şifre sıfırlama, giriş bağlantıları ve önemli hesap bildirimleri için e-posta göndeririz. Bültenleri yalnızca ayarlardan kapatmadıysan alırsın ve istediğin zaman abonelikten çıkabilirsin.';
+$LNG['privacy_sections']['mail'][2] = 'Kayıt, şifre sıfırlama, giriş bağlantıları ve önemli hesap bildirimleri için e-posta göndeririz. Haberleri yalnızca ayarlardan kapatmadıysan alırsın ve istediğin zaman abonelikten çıkabilirsin.';
 $LNG['privacy_sections']['security'][0] = 'bi-key';
 $LNG['privacy_sections']['security'][1] = 'İki aşamalı giriş ve üçüncü taraf girişi';
 $LNG['privacy_sections']['security'][2] = 'İki aşamalı girişi etkinleştirirsen gizli anahtarı şifrelenmiş olarak saklarız. Discord gibi bir üçüncü taraf üzerinden giriş yaparsan, ondan kimliğini, adını ve muhtemelen e-posta adresini alırız. Sağlayıcının gizlilik politikası da geçerlidir.';
@@ -280,3 +280,8 @@ $LNG['news_cat_event'] = 'Etkinlik';
 $LNG['news_cat_maintenance'] = 'Bakım';
 $LNG['news_cat_community'] = 'Topluluk';
 $LNG['news_all'] = 'Tümü';
+
+$LNG['registerErrorPrivacy'] = 'Lütfen gizlilik politikasını okuduğunu onayla.';
+$LNG['meta_title'] = 'ultimateXnova | Tarayıcıda uzay stratejisi';
+$LNG['meta_desc'] = 'Tarayıcında ücretsiz uzay strateji oyunu: gezegenlerini geliştir, filolar kur, ittifaklarla savaş. PC’de ve telefonda.';
+$LNG['nav_close'] = 'Kapat';

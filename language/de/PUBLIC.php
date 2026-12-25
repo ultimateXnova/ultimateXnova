@@ -92,7 +92,7 @@ $LNG['registerEmailReplayDesc'] = 'Bitte wiederhole zur Sicherheit die Eingabe d
 $LNG['registerLanguage'] = 'Sprache';
 $LNG['registerReferral'] = 'Geworben von:';
 $LNG['registerCaptcha'] = 'Sicherheitscode';
-$LNG['registerCaptchaDesc'] = 'Bitte gebe die untenstehenden Zeichen ohne Leerstellen in das leere Feld ein. Groß- und Kleinschreibung müssen nicht beachtet werden. Solltest du das Bild auch nach mehrfachem Neuladen nicht entziffern können, wenden Sie sich an den Administrator dieser Seite.';
+$LNG['registerCaptchaDesc'] = 'Bitte gib die untenstehenden Zeichen ohne Leerstellen in das leere Feld ein. Groß- und Kleinschreibung müssen nicht beachtet werden. Solltest du das Bild auch nach mehrfachem Neuladen nicht entziffern können, wende dich an den Administrator dieser Seite.';
 $LNG['registerCaptchaReload'] = 'Captcha neuladen.';
 $LNG['registerRules'] = 'Regeln';
 $LNG['registerRulesDesc'] = 'Ich bin mit den %s einverstanden.';
@@ -127,17 +127,17 @@ $LNG['registerErrorUsernameEmpty'] = 'Du hast keinen Nicknamen eingeben!';
 $LNG['registerErrorUsernameChar'] = 'Im Nickname sind nur Zahlen, Buchstaben, Leerzeichen, _, -, . erlaubt!';
 $LNG['registerErrorUsernameExist'] = 'Der Nickname ist bereits vergeben!';
 $LNG['registerErrorPasswordLength'] = 'Das Passwort muss mindestens %s Zeichen lang sein!';
-$LNG['registerErrorPasswordSame'] = 'Sie haben 2 unterschiedliche Passwörter eingegeben!';
+$LNG['registerErrorPasswordSame'] = 'Du hast 2 unterschiedliche Passwörter eingegeben!';
 $LNG['registerErrorMailEmpty'] = 'Du musst eine E-Mail-Adresse angeben!';
 $LNG['registerErrorMailInvalid'] = 'Ungültige E-Mail-Adresse!';
-$LNG['registerErrorMailSame'] = 'Sie haben 2 unterschiedliche E-Mail-Adressen angegeben!';
+$LNG['registerErrorMailSame'] = 'Du hast 2 unterschiedliche E-Mail-Adressen angegeben!';
 $LNG['registerErrorMailExist'] = 'Die E-Mail-Adresse ist bereits registriert!';
 $LNG['registerErrorRules'] = 'Du musst die Regeln akzeptieren!';
 $LNG['registerPrivacyDesc'] = 'Ich habe die %s gelesen und zur Kenntnis genommen.';
 $LNG['registerErrorPrivacy'] = 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.';
 $LNG['registerErrorCaptcha'] = 'Der Sicherheitscode ist falsch!';
 
-$LNG['registerMailVerifyTitle'] = 'Aktivierung der Registrierung auf der Website: %s';
+$LNG['registerMailVerifyTitle'] = 'Aktiviere dein Konto bei %s';
 $LNG['registerMailVerifyError'] = 'Fehler beim Versenden der Mail: %s';
 
 $LNG['reg_complete_mail_title'] = 'Willkommen bei %s!';
@@ -148,18 +148,18 @@ $LNG['reg_welcome_msg_sender'] = 'Administrator';
 $LNG['reg_welcome_msg_subject'] = 'Willkommen';
 $LNG['reg_welcome_msg_text'] = 'Willkommen bei %s! Baue zuerst ein Solarkraftwerk, denn Energie wird für die spätere Rohstoffproduktion benötigt. Um diese zu bauen, klicke links im Menu auf "Gebäude". Danach baue das 4. Gebäude von oben. Da du nun Energie hast, kannst du anfangen Minen zu bauen. Gehe dazu wieder im Menü auf Gebäude und baue eine Metallmine, danach wieder eine Kristallmine. Um Schiffe bauen zu können musst du zuerst eine Raumschiffswerft gebaut haben. Was dafür benötigt wird findest du links im Menüpunkt Technologie.Schau unter Anomalie Nutze Bonus und Tutorial. Das Team wünscht dir viel Spaß beim Erkunden des Universums!';
 
-$LNG['registerSecretQuestionText'] = "Bitte wählen Sie eine Geheimfrage aus";
-$LNG['registerSecretQuestionAnswerText'] = "Beantworten Sie Ihre geheime Frage";
+$LNG['registerSecretQuestionText'] = "Bitte wähle eine Geheimfrage aus";
+$LNG['registerSecretQuestionAnswerText'] = "Beantworte deine geheime Frage";
 $LNG['registerSecretQuestionArray'] = [
     0 => 'In welcher Stadt bist du geboren ?',
     1 => 'Name deines Lieblings Haustier ?',
-    2 => "Wie lautet der Mädchenname Ihrer Mutter ?",
+    2 => "Wie lautet der Mädchenname deiner Mutter?",
     3 => "Wie heist deine Grundschule ?",
     4 => "Wie heist deine Mittelschule ?",
     5 => "Was war dein erstes Auto ?",
     6 => "Was ist dein Lieblingsessen ?",
 ];
-$LNG['registerSecretQuestionError_1'] = "Sie haben eine falsche Geheimfrage ausgewählt !";
+$LNG['registerSecretQuestionError_1'] = "Du hast eine falsche Geheimfrage ausgewählt!";
 $LNG['registerSecretQuestionError_2'] = "Die Antwort auf die Geheimfrage darf nicht leer sein !";
 $LNG['registerSecretQuestionError_3'] = "Die Antwort auf die Geheimfrage darf nicht länger als 64 Zeichen sein !";
 
@@ -171,22 +171,22 @@ $LNG['verifyAdminMessage'] = 'Der Benutzername "%s" wurde aktiviert!';
 $LNG['bh_no_battles'] = 'Es gibt noch keine Kämpfe.';
 
 //lostpassword
-$LNG['passwordInfo'] = 'Wenn du dein Kennwort vergessen hast, musst du den Benutzernamen und die E-Mail-Adresse angeben, die du in deinem Profil hinterlegt hast. Wenn du die Daten nicht mehr weißt, wende dich an den Gameadministrator.';
-$LNG['passwordUsername'] = 'Benutzernamen';
+$LNG['passwordInfo'] = 'Gib deinen Benutzernamen und deine E-Mail-Adresse an. Wir schicken dir einen Link.';
+$LNG['passwordUsername'] = 'Benutzername';
 $LNG['passwordMail'] = 'E-Mail';
 $LNG['passwordCaptcha'] = 'Sicherheitscode';
 $LNG['passwordSubmit'] = 'Absenden';
 $LNG['passwordErrorUsernameEmpty'] = 'Du hast keinen Benuternamen angegeben!';
 $LNG['passwordErrorMailEmpty'] = 'Du hast keine E-Mail-Adresse angegeben!';
 $LNG['passwordErrorUnknown'] = 'Es könnte kein Benutzterkonto mit den Daten gefunden werden.';
-$LNG['passwordErrorOnePerDay'] = 'Das Kennwort für dieses Benutzerkonto wurde in den letzten 24 Stunden bereits einmal angefordert. Aus Sicherheitsgründen kann das Kennwort eines Benutzers nur einmal pro Tag angefordert werden. Sie können das Kennwort für dieses Benutzerkonto in 24 Stunde(n) erneut anfordern. ';
+$LNG['passwordErrorOnePerDay'] = 'Das Kennwort für dieses Benutzerkonto wurde in den letzten 24 Stunden bereits einmal angefordert. Aus Sicherheitsgründen kann das Kennwort eines Benutzers nur einmal pro Tag angefordert werden. Du kannst das Kennwort für dieses Benutzerkonto in 24 Stunde(n) erneut anfordern. ';
 
-$LNG['passwordValidMailTitle'] = 'Kennwort vergessen auf der Website: %s';
+$LNG['passwordValidMailTitle'] = 'Neues Passwort für %s';
 $LNG['passwordValidMailSend'] = 'Du erhälst in Kürze eine E-Mail mit weiteren Informationen.';
 
 $LNG['passwordValidInValid'] = 'Ungültiger Anfrage!';
 $LNG['passwordChangedMailSend'] = 'Du erhälst in Kürze eine E-Mail mit deinem neuen Kennwort.';
-$LNG['passwordChangedMailTitle'] = 'Neues Kennwort auf der Website: %s';
+$LNG['passwordChangedMailTitle'] = 'Dein neues Passwort für %s';
 
 $LNG['passwordBack'] = 'Zurück';
 $LNG['passwordNext'] = 'Weiter';
@@ -242,7 +242,7 @@ $LNG['privacy_sections'] = [
 	'account' => ['bi-person-vcard', 'Spielkonto', 'Für die Registrierung speichern wir Benutzernamen, E-Mail-Adresse, Passwort (nur als sicherer Hash), Sprache, Registrierungsdatum und die IP-Adresse beim Login. Dazu kommen die Spieldaten: Planeten, Flotten, Forschung, Nachrichten, Allianz und Punkte. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Die IP-Adressen nutzen wir auch, um Mehrfachkonten und Missbrauch zu erkennen (Art. 6 Abs. 1 lit. f DSGVO).'],
 	'chat' => ['bi-chat-dots', 'Chat und Nachrichten', 'Chat- und Ingame-Nachrichten werden gespeichert, damit Empfänger sie lesen können. Gemeldete Nachrichten können von Moderatoren eingesehen werden, um Regelverstöße zu prüfen (Art. 6 Abs. 1 lit. b und f DSGVO). Wenn die Discord-Anbindung aktiv ist, werden Nachrichten aus dem globalen Chat mit Benutzernamen an unseren Discord-Server übertragen.'],
 	'cookies' => ['bi-cookie', 'Cookies und lokaler Speicher', 'Wir setzen nur technisch notwendige Cookies: ein Sitzungs-Cookie für den Login und, wenn du „Angemeldet bleiben“ wählst, ein Cookie zur Wiedererkennung deines Geräts. Einstellungen wie die Belegung der Menüleiste speichern wir im lokalen Speicher deines Browsers. Auch deine Auswahl im Cookie-Hinweis speichern wir dort. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG).'],
-	'mail' => ['bi-envelope', 'E-Mails', 'Wir senden E-Mails für die Registrierung, das Zurücksetzen des Passworts, Anmelde-Links und wichtige Hinweise zum Konto. Newsletter erhältst du nur, wenn du sie in den Einstellungen nicht abgewählt hast; du kannst sie jederzeit abbestellen.'],
+	'mail' => ['bi-envelope', 'E-Mails', 'Wir senden E-Mails für die Registrierung, das Zurücksetzen des Passworts, Anmelde-Links und wichtige Hinweise zum Konto. Neuigkeiten erhältst du nur, wenn du sie in den Einstellungen nicht abgewählt hast; du kannst sie jederzeit abbestellen.'],
 	'security' => ['bi-key', 'Zwei-Faktor-Anmeldung und Anmeldung mit Drittanbietern', 'Wenn du die Zwei-Faktor-Anmeldung einschaltest, speichern wir den geheimen Schlüssel verschlüsselt. Meldest du dich über einen Drittanbieter wie Discord an, erhalten wir von diesem deine Kennung, deinen Namen und gegebenenfalls deine E-Mail-Adresse. Es gelten zusätzlich die Datenschutzbestimmungen des jeweiligen Anbieters.'],
 	'cdn' => ['bi-cloud-arrow-down', 'Externe Bibliotheken', 'Einige Programmbibliotheken (Bootstrap, Icons) laden wir über das Content Delivery Network jsDelivr. Dabei wird deine IP-Adresse an den Betreiber übertragen. Wir haben ein berechtigtes Interesse an einer schnellen und zuverlässigen Auslieferung (Art. 6 Abs. 1 lit. f DSGVO).'],
 	'stats' => ['bi-graph-up', 'Reichweitenmessung ohne Cookies', 'Wir zählen Aufrufe unserer öffentlichen Seiten mit einem eigenen Verfahren auf unserem Server. Um Besucher eines Tages nur einmal zu zählen, bilden wir aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert eine Prüfsumme. Die IP-Adresse wird dabei nicht gespeichert; Zufallswert und Prüfsummen werden am Folgetag gelöscht, sodass kein Rückschluss auf Personen möglich ist. Zusätzlich speichern wir den Namen der Website, von der du gekommen bist. Im Spiel zählen wir pro Spieler und Tag die Seitenaufrufe, um die Aktivität auszuwerten; diese Daten löschen wir nach 180 Tagen. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots (Art. 6 Abs. 1 lit. f DSGVO).'],
@@ -258,3 +258,6 @@ $LNG['news_cat_event'] = 'Event';
 $LNG['news_cat_maintenance'] = 'Wartung';
 $LNG['news_cat_community'] = 'Community';
 $LNG['news_all'] = 'Alle';
+$LNG['meta_title'] = 'ultimateXnova | Weltraum-Strategie im Browser';
+$LNG['meta_desc'] = 'Kostenloses Weltraum-Strategiespiel im Browser: Planeten ausbauen, Flotten bauen, mit Allianzen kämpfen. Am PC und auf dem Handy.';
+$LNG['nav_close'] = 'Schließen';

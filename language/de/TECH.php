@@ -19,39 +19,6 @@
 
 //SHORT NAMES FOR COMBAT REPORTS
 
-$LNG['shortNames'] = [
-    202 => 'Kl. Transporter',
-    203 => 'Gr. Transporter',
-    204 => 'L. Jäger',
-    205 => 'S. Jäger',
-    206 => 'Kreuzer',
-    207 => 'Schlachtschiff',
-    208 => 'Kolonieschiff',
-    209 => 'Recycler',
-    210 => 'Spionagesonde',
-    211 => 'Bomber',
-    212 => 'Solarsatellit',
-    213 => 'Zerstörer',
-    214 => 'Todesstern',
-    215 => 'Schlachtkreuzer',
-    216 => 'Lune Noire',
-    217 => 'Evo. Transporter',
-    218 => 'Avatar',
-    219 => 'Gigarecycler',
-    220 => 'Inter. DM-Sammler',
-
-    401 => 'Raketenwerfer',
-    402 => 'L. Lasergeschütz',
-    403 => 'S. Lasergeschütz',
-    404 => 'Gaußkanone',
-    405 => 'Ionengeschütz',
-    406 => 'Plasmawerfer',
-    407 => 'Kl. Schildkuppel',
-    408 => 'Gr. Schildkuppel',
-    409 => 'Gig. Schildkuppel',
-    410 => 'Gravitonenkanone',
-    411 => 'Orb. VerPla',
-];
 
 $LNG['bonus'] = [
     'Attack'          => 'Angriff',
@@ -133,11 +100,11 @@ $LNG['tech'] = [
     213 => 'Zerstörer',
     214 => 'Todesstern',
     215 => 'Schlachtkreuzer',
-    216 => 'Lune Noire',
-    217 => 'Evolution Transporter',
+    216 => 'Schwarzer Mond',
+    217 => 'Evolutionstransporter',
     218 => 'Avatar',
     219 => 'Gigarecycler',
-    220 => 'Intergalaktischer D. Materiensammler',
+    220 => 'Dunkle-Materie-Sammler',
 
     400 => 'Verteidigungsanlagen',
     401 => 'Raketenwerfer',
@@ -301,7 +268,7 @@ $LNG['longDescription'] = [
     1  => 'Hauptrohstofflieferanten für den Bau tragender Strukturen von Bauwerken und Schiffen. Metall ist der billigste Rohstoff, dafür wird er mehr benötigt als die anderen. Metall braucht zur Herstellung am wenigsten Energie. Je größer die Minen ausgebaut sind, desto tiefer sind sie. Bei den meisten Planeten befindet sich das Metall in großer Tiefe, durch diese tieferen Minen können mehr Metalle abgebaut werden, die Produktion steigt. Gleichzeitig muss für die größere Metallmine mehr Energie zur Verfügung gestellt werden.',
     2  => 'Baut Mineralien ab, die für die Feinelektronik benötigt werden. Sie benötigt jedoch mehr Energie, da sie die Mineralien gleich in nötige Legierungen verarbeitet.',
     3  => 'Deuterium ist schwerer Wasserstoff. Daher sind ähnlich wie bei den Minen die größten Vorräte auf dem Grund des Meeres. Der Ausbau des Synthetisierers sorgt ebenfalls für die Erschließung dieser Deuterium-Tiefenlagerstätten. Deuterium wird als Treibstoff für die Schiffe, für fast alle Forschungen, für einen Blick in die Galaxie sowie für den Sensorphalanx-Scan benötigt.',
-    4  => 'Um die Energie zur Versorgung der Minen und Synthetisierern zu gewährleisten, sind riesige Solarkraftwerkanlagen vonnöten. Je größer die Anlagen ausgebaut sind, desto mehr Oberfläche ist mit photovoltaischen Zellen bedeckt, welche Lichtenergie in elektrische Energie umwandeln. Solarkraftwerke stellen den Grundstock der planetaren Energieversorgung dar.',
+    4  => 'Um die Energie zur Versorgung der Minen und Synthetisierer zu gewährleisten, sind riesige Solarkraftwerkanlagen vonnöten. Je größer die Anlagen ausgebaut sind, desto mehr Oberfläche ist mit photovoltaischen Zellen bedeckt, welche Lichtenergie in elektrische Energie umwandeln. Solarkraftwerke stellen den Grundstock der planetaren Energieversorgung dar.',
     6  => 'Aufgrund der immer zeitaufwendigeren Forschungen, haben sich die klügsten Köpfe der intergalaktischen Forschungsnetzwerke zusammengetan und den TechnoDome entwickelt. Er verkürzt die Forschungszeiten um 8%',
     12 => 'Im Fusionskraftwerk werden Atome miteinander fusioniert, um so mehr Energie zu erzeugen als in dem Solarkraftwerk, allerdings ist es teurer im Bau.',
     14 => 'Roboterfabriken stellen einfache Arbeitskräfte zur Verfügung, die beim Bau der planetaren Infrastruktur eingesetzt werden können. Jede Stufe erhöht damit die Geschwindigkeit des Ausbaus von Gebäuden.',

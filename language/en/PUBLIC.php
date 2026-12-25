@@ -137,7 +137,7 @@ $LNG['registerErrorCaptcha'] = 'The security code is incorrect!'; // still used 
 $LNG['reg_suc_1'] = 'Thank you for the registration. Check your email to verify your account.';
 $LNG['reg_suc_2'] = 'Your account is waiting for verification, new mail has been sent!';
 
-$LNG['registerMailVerifyTitle'] = 'Activation of registration on the game: %s';
+$LNG['registerMailVerifyTitle'] = 'Activate your account at %s';
 $LNG['registerMailVerifyError'] = 'Failed to send mail: %s';
 $LNG['reg_complete_mail_title'] = 'Welcome to %s!';
 
@@ -174,7 +174,7 @@ $LNG['verify_no_user_found'] = 'Invalid Request!';
 $LNG['verifyAdminMessage'] = 'The username "%s" has enabled!';
 
 //lostpassword
-$LNG['passwordInfo'] = 'If you have forgotten your password, you must specify the user name and the E-Mail address that you have entered in your account.';
+$LNG['passwordInfo'] = 'Enter your username and your e-mail address. We will send you a link.';
 $LNG['passwordUsername'] = 'Username';
 $LNG['passwordMail'] = 'E-Mail';
 $LNG['passwordCaptcha'] = 'Security code';
@@ -184,12 +184,12 @@ $LNG['passwordErrorMailEmpty'] = 'You have specified an unknown email address!';
 $LNG['passwordErrorUnknown'] = 'It could not be found with the account data.';
 $LNG['passwordErrorOnePerDay'] = 'Password for this user account in the last 24 hours previously requested. You can only request the password for this user account in  next 24 hours. ';
 
-$LNG['passwordValidMailTitle'] = 'Forgot my password on the game: %s';
+$LNG['passwordValidMailTitle'] = 'New password for %s';
 $LNG['passwordValidMailSend'] = 'You will receive an email shortly with further information.';
 
 $LNG['passwordValidInValid'] = 'Invalid Request!';
 $LNG['passwordChangedMailSend'] = 'You will receive an email shortly with your new password.';
-$LNG['passwordChangedMailTitle'] = 'New password on the game: %s';
+$LNG['passwordChangedMailTitle'] = 'Your new password for %s';
 
 $LNG['passwordBack'] = 'Back';
 $LNG['passwordNext'] = 'Next';
@@ -237,7 +237,7 @@ $LNG['privacy_sections'] = [
 	'account' => ['bi-person-vcard', 'Game account', 'For registration we store your user name, email address, password (only as a secure hash), language, registration date and the IP address at login, plus your game data: planets, fleets, research, messages, alliance and points. The legal basis is the performance of the user agreement (Art. 6 (1) (b) GDPR). We also use IP addresses to detect multiple accounts and abuse (Art. 6 (1) (f) GDPR).'],
 	'chat' => ['bi-chat-dots', 'Chat and messages', 'Chat and in-game messages are stored so recipients can read them. Reported messages may be viewed by moderators to check rule violations (Art. 6 (1) (b) and (f) GDPR). When the Discord bridge is active, messages from the global chat are sent with user names to our Discord server.'],
 	'cookies' => ['bi-cookie', 'Cookies and local storage', 'We only set technically necessary cookies: a session cookie for the login and, if you choose "remember me", a cookie that recognises your device. Settings such as the layout of the menu bar are kept in your browser\'s local storage. Your choice in the cookie notice is stored there too. No consent is required for this (§ 25 (2) no. 2 TDDDG).'],
-	'mail' => ['bi-envelope', 'Emails', 'We send emails for registration, password resets, sign-in links and important account notices. You only receive newsletters unless you turned them off in the settings, and you can unsubscribe at any time.'],
+	'mail' => ['bi-envelope', 'Emails', 'We send emails for registration, password resets, sign-in links and important account notices. We also send news unless you turned that off in the settings, and you can unsubscribe at any time.'],
 	'security' => ['bi-key', 'Two-factor and third-party sign-in', 'If you enable two-factor sign-in, we store the secret key encrypted. If you sign in through a third party such as Discord, we receive your identifier, your name and possibly your email address from it. The provider\'s privacy policy also applies.'],
 	'cdn' => ['bi-cloud-arrow-down', 'External libraries', 'Some libraries (Bootstrap, icons) are loaded from the jsDelivr content delivery network, which receives your IP address. We have a legitimate interest in fast and reliable delivery (Art. 6 (1) (f) GDPR).'],
 	'stats' => ['bi-graph-up', 'Visitor statistics without cookies', 'We count views of our public pages with our own method on our server. To count a visitor only once per day, we create a checksum from the IP address, browser identifier and a random value that changes daily. The IP address is not stored; the random value and checksums are deleted the next day, so no conclusions about individuals are possible. We also store the name of the website you came from. In the game we count page views per player and day to evaluate activity; this data is deleted after 180 days. The legal basis is our legitimate interest in improving the service (Art. 6 (1) (f) GDPR).'],
@@ -256,3 +256,7 @@ $LNG['news_cat_event'] = 'Event';
 $LNG['news_cat_maintenance'] = 'Maintenance';
 $LNG['news_cat_community'] = 'Community';
 $LNG['news_all'] = 'All';
+$LNG['meta_title'] = 'ultimateXnova | Space strategy in your browser';
+$LNG['meta_desc'] = 'Free space strategy game in your browser: develop planets, build fleets, fight with alliances. On PC and phone.';
+$LNG['verify_success'] = 'The username "%s" has been activated!';
+$LNG['nav_close'] = 'Close';

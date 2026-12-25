@@ -139,7 +139,7 @@ class ShowMarketPlacePage extends AbstractGamePage
             $fleet_str = '';
             foreach ($fleet as $name => $amount)
             {
-                $fleet_str .= $LNG['shortNames'][$name].' x'.$amount."\n";
+                $fleet_str .= $LNG['tech'][$name].' x'.$amount."\n";
             }
             $trades[$i]['fleet_str'] = $fleet_str;
         }
@@ -563,7 +563,7 @@ class ShowMarketPlacePage extends AbstractGamePage
             $fleet_str = '';
             foreach ($FROM_fleet as $name => $amount)
             {
-                $fleet_str .= $LNG['shortNames'][$name].' x'.$amount."\n";
+                $fleet_str .= $LNG['tech'][$name].' x'.$amount."\n";
             }
 
             //Level 5 - enemies

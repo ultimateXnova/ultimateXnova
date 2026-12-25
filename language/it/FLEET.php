@@ -16,7 +16,7 @@
 // Tradotto in inglese da QwataKayean. Tutti i diritti invertiti (C) 2012
 // Copyright (C) 2010-2012 Schiavista
 
-$LNG['and'] = 'and';
+$LNG['and'] = 'e';
 $LNG['e'] = 'e';
 
 //------------------------------------------------ -----------------------//
@@ -225,7 +225,7 @@ $LNG['type_mission_6'] = 'Spia';
 $LNG['type_mission_7'] = 'Colonizzazione';
 $LNG['type_mission_8'] = 'Ricicla';
 $LNG['type_mission_9'] = 'Distruggi';
-$LNG['type_mission_11'] = 'Indagine DM';
+$LNG['type_mission_11'] = 'Ricerca di materia oscura';
 $LNG['type_mission_15'] = 'Spedizione';
 $LNG['type_mission_16'] = 'Commercio';
 $LNG['type_mission_17'] = 'Trasferisci';
@@ -246,7 +246,7 @@ $LNG['sys_spy_level'] = 'Livello';
 $LNG['sys_spy_rank'] = 'Posizione';
 $LNG['sys_spy_points'] = 'punti';
 $LNG['sys_spy_probes'] = 'Le tue sonde';
-$LNG['sys_spy_tech'] = 'Tecn. spionaggio';
+$LNG['sys_spy_tech'] = 'Tecnologia di spionaggio';
 $LNG['sys_spy_you'] = 'tu';
 $LNG['sys_spy_target'] = 'obiettivo';
 $LNG['sys_spy_by'] = 'Spiato da';

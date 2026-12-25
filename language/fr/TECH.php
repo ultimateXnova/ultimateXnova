@@ -6,39 +6,6 @@
 // Version 1.1 - Decode accent HTML to UTF-8 format & small spellchecking
 
 //SHORT NAMES FOR COMBAT REPORTS
-$LNG['shortNames'] = [
-    202 => 'Petit transporteur',
-    203 => 'Grand transporteur',
-    204 => 'Chasseur léger',
-    205 => 'Chasseur lourd',
-    206 => 'Croiseur',
-    207 => 'Vaisseau de bataille',
-    208 => 'Vaisseau de colonisation',
-    209 => 'Recycleur',
-    210 => 'Sonde d\'espionnage',
-    211 => 'Bombardier',
-    212 => 'Satellite solaire',
-    213 => 'Destructeur',
-    214 => 'Étoile de la mort',
-    215 => 'Traqueur',
-    216 => 'Lune Noire',
-    217 => 'Transporteur ultime',
-    218 => 'Avatar',
-    219 => 'Recycleur ultime',
-    220 => 'Collectionneur',
-
-    401 => 'Lanceur de missiles',
-    402 => 'Canon laser léger',
-    403 => 'Canon laser lourd',
-    404 => 'Canon de Gauss',
-    405 => 'Artillerie à Ions',
-    406 => 'Lanceur de Plasma',
-    407 => 'Petit Bouclier',
-    408 => 'Grand Bouclier',
-    409 => 'Dôme de Protection',
-    410 => 'Canon à Gravitons',
-    411 => 'Plateforme Orbitale',
-];
 
 $LNG['bonus'] = [
     'Attack'          => 'Attaque',
@@ -175,7 +142,7 @@ $LNG['tech'] = [
     902 => 'Crystal',
     903 => 'Deuterium',
     911 => 'Énergie',
-    921 => 'Matiére Noir',
+    921 => 'Matière noire',
 ];
 
 $LNG['shortDescription'] = [
@@ -254,29 +221,29 @@ $LNG['shortDescription'] = [
     502 => 'Les missiles d\'interception sont utilisés pour détruire les missiles interplanétaires assaillants.',
     503 => 'Les missiles interplanétaires sont utilisés pour détruire les défenses adversaires.',
 
-    601 => 'Le g&eacute;ologue est un expert en astro-min&eacute;ralogie et de cristallographie. Il assiste ses &eacute;quipes dans la m&eacute;tallurgie et de la chimie, comme il prend &eacute;galement en charge les communications interplan&eacute;taires optimisant l\'utilisation et le raffinage de la mati&egrave;re premi&egrave;re le long de l\'empire.',
-    602 => 'L\'amiral est un v&eacute;t&eacute;ran exp&eacute;riment&eacute; et un strat&egrave;ge habile. La bataille la plus difficile est en mesure d\'obtenir une id&eacute;e de la situation et communiquer avec leurs subordonn&eacute;s amiraux. Un sage empereur peut compter sur leur aide pendant les combats.',
-    603 => 'L\'ing&eacute;nieur est un sp&eacute;cialiste de la gestion de l\'&eacute;nergie. En temps de paix, il augmente l\'&eacute;nergie de toutes les colonies.',
-    604 => 'La guilde des technocrates est compos&eacute; de scientifiques g&eacute;nie, et vous les trouverez toujours sur le royaume o&ugrave; toute logique humaine serait d&eacute;fini. Pendant des milliers d\'ann&eacute;es, pas des humains normaux ont jamais d&eacute;chiffr&eacute; le code d\'un technocrate. Le technocrate inspire les chercheurs de l\'empire de sa pr&eacute;sence.',
-    605 => 'Le constructeur a modifi&eacute; leur ADN, un seul de ces hommes peuvent construire toute une ville en peu de temps.',
-    606 => 'Les scientifiques font partie d\'une guilde &agrave; technocrates simultan&eacute;es. Ils se sp&eacute;cialisent dans l\'am&eacute;lioration des technologies.',
-    607 => 'Le stockage est une partie de l\'ancienne confr&eacute;rie de la plan&egrave;te HSAC. Sa devise est de gagner le maximum, ce qui explique pourquoi nous avons besoin &eacute;norme espace de stockage. Ainsi il a mis au point une nouvelle technique de stockage.',
-    608 => 'Le ministre de la D&eacute;fense est un membre de l\'arm&eacute;e imp&eacute;riale. se concentrer sur votre travail vous permet de construire une d&eacute;fense formidable dans un court laps de temps.',
-    609 => 'The Guardian fait partie de l\'arm&eacute;e imp&eacute;riale et son but est de d&eacute;velopper des technologies qui am&eacute;liorent les d&eacute;fenses plan&eacute;taires.',
-    610 => 'L\'espion est un personnage &eacute;nigmatique. Personne n\'a jamais vu son vrai visage, le seul moyen serait tu&eacute;.',
-    611 => 'Le commandant fait partie de l\'arm&eacute;e imp&eacute;riale et a ma&icirc;tris&eacute; l\'art de la gestion de flottes. Son cerveau peut calculer les trajectoires d\'un grand nombre de flottes.',
-    612 => 'Le Destroyer est un membre de l\'arm&eacute;e imp&eacute;riale sans piti&eacute;. Abattre tout ce qui est sur son chemin juste pour le plaisir. Elle d&eacute;veloppe actuellement rien.',
-    613 => 'Le g&eacute;n&eacute;ral est une personne qui a servi pendant de nombreuses ann&eacute;es &agrave; l\'arm&eacute;e imp&eacute;riale. fabricants produisent des vaisseauxs plus rapidement en sa pr&eacute;sence.',
-    614 => 'Le Conqu&eacute;rant est un membre de l\'arm&eacute;e imp&eacute;riale, il a la capacit&eacute; de naviguer dans un type particulier de vaisseau que personne d\'autre ne pouvait le faire ou de d&eacute;coller.',
-    615 => 'Le Empereur plac&eacute; sous son commandement &agrave; la disposition de tous les officiers de l\'empire, en combinant leurs comp&eacute;tences pour dominer l\'univers et &agrave; devenir un adversaire presque invincible.',
+    601 => 'Le géologue est un expert en astro-minéralogie et de cristallographie. Il assiste ses équipes dans la métallurgie et de la chimie, comme il prend également en charge les communications interplanétaires optimisant l\'utilisation et le raffinage de la matière première le long de l\'empire.',
+    602 => 'L\'amiral est un vétéran expérimenté et un stratège habile. La bataille la plus difficile est en mesure d\'obtenir une idée de la situation et communiquer avec leurs subordonnés amiraux. Un sage empereur peut compter sur leur aide pendant les combats.',
+    603 => 'L\'ingénieur est un spécialiste de la gestion de l\'énergie. En temps de paix, il augmente l\'énergie de toutes les colonies.',
+    604 => 'La guilde des technocrates est composé de scientifiques génie, et vous les trouverez toujours sur le royaume où toute logique humaine serait défini. Pendant des milliers d\'années, pas des humains normaux ont jamais déchiffré le code d\'un technocrate. Le technocrate inspire les chercheurs de l\'empire de sa présence.',
+    605 => 'Le constructeur a modifié leur ADN, un seul de ces hommes peuvent construire toute une ville en peu de temps.',
+    606 => 'Les scientifiques font partie d\'une guilde à technocrates simultanées. Ils se spécialisent dans l\'amélioration des technologies.',
+    607 => 'Le stockage est une partie de l\'ancienne confrérie de la planète HSAC. Sa devise est de gagner le maximum, ce qui explique pourquoi nous avons besoin énorme espace de stockage. Ainsi il a mis au point une nouvelle technique de stockage.',
+    608 => 'Le ministre de la Défense est un membre de l\'armée impériale. se concentrer sur votre travail vous permet de construire une défense formidable dans un court laps de temps.',
+    609 => 'The Guardian fait partie de l\'armée impériale et son but est de développer des technologies qui améliorent les défenses planétaires.',
+    610 => 'L\'espion est un personnage énigmatique. Personne n\'a jamais vu son vrai visage, le seul moyen serait tué.',
+    611 => 'Le commandant fait partie de l\'armée impériale et a maîtrisé l\'art de la gestion de flottes. Son cerveau peut calculer les trajectoires d\'un grand nombre de flottes.',
+    612 => 'Le Destroyer est un membre de l\'armée impériale sans pitié. Abattre tout ce qui est sur son chemin juste pour le plaisir. Elle développe actuellement rien.',
+    613 => 'Le général est une personne qui a servi pendant de nombreuses années à l\'armée impériale. fabricants produisent des vaisseauxs plus rapidement en sa présence.',
+    614 => 'Le Conquérant est un membre de l\'armée impériale, il a la capacité de naviguer dans un type particulier de vaisseau que personne d\'autre ne pouvait le faire ou de décoller.',
+    615 => 'Le Empereur placé sous son commandement à la disposition de tous les officiers de l\'empire, en combinant leurs compétences pour dominer l\'univers et à devenir un adversaire presque invincible.',
 
-    701 => 'Augmente la valeur d\'attaque des vaisseaux et des moyens de défense par %s%%. Le bonus n\'est que temporaire.',
-    702 => 'Augmente la valeur des boucliers des vaisseaux et des moyens de défense par %s%%. Le bonus n\'est que temporaire.',
-    703 => 'Réduire le temps de construction des bâtiments par %s%%. Le bonus n\'est que temporaire.',
-    704 => 'Augmente la production des ressources par %s%%. Le bonus n\'est que temporaire.',
-    705 => 'Augente la production d\'énergie par %s%%. Le bonus n\'est que temporaire.',
-    706 => 'Réduit le temps de recherche par %s%%. Le bonus n\'est que temporaire.',
-    707 => 'Réduit le temps de vol des flottes par %s%%. Le bonus n\'est que temporaire. N\'affecte pas les expéditions.',
+    701 => 'Augmente la valeur d\'attaque des vaisseaux et des moyens de défense.',
+    702 => 'Augmente la valeur des boucliers des vaisseaux et des moyens de défense.',
+    703 => 'Réduire le temps de construction des bâtiments.',
+    704 => 'Augmente la production des ressources.',
+    705 => 'Augmente la production d\'énergie.',
+    706 => 'Réduit le temps de recherche.',
+    707 => 'Réduit le temps de vol des flottes. N\'affecte pas les expéditions.',
 
     901 => 'Le métal est la principale ressource nécessaire à la construction des bâtiments et des vaisseaux. C\'est la ressource la moins coûteuse en énergie mais c\'est aussi la plus utilisée. Plus le niveau de la mine augmente, plus la mine est profonde et prend de la place sur la planète.',
     902 => 'Le cristal est la ressource principale dans la fabrication des circuits électroniques et de certains alliages.',
@@ -392,3 +359,7 @@ $LNG['longDescription'] = [
 ',
     921 => 'La matière noire est une ressource mystérieuse. Personne ne sait vraiment d\'où elle vient. Parfois elle apparaît simplement comme venue de nulle part. La matière noire peut être utilisé dans le recrutement des officiers les plus expérimentés de l\'univers.',
 ];
+
+$LNG['tech'][902] = 'Cristal';
+$LNG['tech'][903] = 'Deutérium';
+$LNG['tech'][216] = 'Lune Noire';
