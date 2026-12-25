@@ -1,49 +1,11 @@
 # Changelog
 
-## Unveröffentlicht
+## 2.0.4 (25.12.2026)
 
-### Neues Premium-Modul: Fliegende Händler
-- Ab und zu kommt ein Händler vorbei, landet auf einem der eigenen Planeten und fliegt nach etwa einer Stunde weiter
-- Schiffe gibt es dort mit Rabatt, eigene Schiffe kauft der Händler an; Vorrat und Ankauf sind begrenzt
-- Auch Schiffe anderer Völker sind im Angebot: gleiche Werte, eigenes Aussehen
-- Ein Hinweis mit Countdown begleitet den Spieler auf jeder Seite, vor der Landung und bis zum Abflug
-- In der 3D-Ansicht landet sein Schiff, lädt Waren aus und startet wieder; ein Klick darauf öffnet den Handel
-- Admin: Häufigkeit, Dauer, Ankündigung, Rabatt, Ankaufspreis und Warenmenge je Universum per Regler, Händler auf Knopfdruck
-
-### Behoben
-- Lange Spionageberichte auf Russisch oder Arabisch passten nicht ins Nachrichtenfeld, die Flotte blieb hängen (Datenbank 22)
-
-### Geschwindigkeit
-- Weniger Dateien beim Seitenaufruf: jQuery verkleinert, UIkit-Skripte, Fancybox und Font Awesome im Spiel entfernt, Three.js wird nur noch einmal geladen
-- Planetenbilder in Menüs und Listen als kleine Fassung (`planeten/s/`)
-- 3D-Ansichten: stehende Teile und Lichtpunkte werden zusammen gezeichnet, höchstens 60 bis 75 Bilder pro Sekunde, auf langsamen Geräten mit geringerer Auflösung
-- Tabellen der Module werden je Version nur noch einmal geprüft (`cache/dbsetup.php`), das spart rund 30 Datenbankabfragen je Seite
-- UIkit enthält nur noch die benutzten Regeln (269 KB → 9 KB), Fancybox lädt nur noch auf der Bilderseite
-- 3D-Grafik je Gerät wählbar (Einstellungen → Darstellung): Automatisch, Performance (bis 120 Bilder pro Sekunde), Qualität (30, volle Auflösung), Energiesparen (20, niedrige Auflösung)
-- Die Automatik senkt die Auflösung nicht mehr, wenn nur der Bildschirm langsamer läuft (Stromsparmodus auf dem iPhone), und nimmt sie zurück, wenn es nichts bringt
-- Bootstrap und Bootstrap Icons kommen vom eigenen Server (`styles/resource/bootstrap/`), die benutzten Symbole als kleine Schriftdatei (121 KB → 30 KB)
-- Weltraum-Hintergrund im Spiel ohne das unsichtbare Cockpit, gezeichnete Boden- und Blättertexturen behält der Browser
-- Flottenereignisse ohne Flotte werden gelöscht statt bei jedem Seitenaufruf neu geprüft
-
-### Statistik und App
-- Google Search Console in der Statistik: Klicks, Einblendungen, Klickrate, Position, Suchbegriffe, Seiten, Länder, Geräte und Sitemaps; Zugang über ein Dienstkonto, der Schlüssel liegt verschlüsselt in der Datenbank
-- `/.well-known/assetlinks.json` für eine Android-App, einzutragen unter Server → Allgemein
-- Die Kopfleiste überlappt auf Tablets nicht mehr
-
-### Oberfläche
-- Kampfsimulator neu: alter Röhrenbildschirm mit Pixel-Schiffen, gerechnet mit der echten Kampf-Engine; Siegchance, Verluste, Beute, Trümmer, Mondchance und fehlende Transporter. Er öffnet sich dort, wo ein Angriff beginnt (Flotte, Galaxie, Spionagebericht, Kommandozentrum, Piraten), mit den Werten des letzten Spionageberichts
-- Kampfsimulator: jede Simulation kostet Dunkle Materie (50, im Admin je Universum einstellbar, 0 = gratis); echter Röhrenfilter mit gewölbtem Bild, Leuchtpunkten, Nachleuchten und Rauschen; ausführlicher Eintrag im Wiki mit dem aktuellen Preis
-- Spionageberichte merken sich die Kampftechniken des Ziels für den Simulator
-- Piraten und Mein Volk sind Bereiche des Kommandozentrums (Hook `command.areas`)
-- Die Bauwarteschlange ist zuerst klein, ein Tipp klappt sie auf; Abbrechen ist ein eigener Knopf
-- Immersive Mode auf dem Handy: Seiten sind groß oder unten klein, ohne Ziehen
-- 3D: Die Kamera bleibt über dem Gelände, die Schirme in der Werft zeigen echte Aufträge und Schiffe, ein Klick auf die Flagge öffnet das Kommandozentrum
-- Wiki mit Suche: Grundlagen, Universum, Völker und alle Gebäude, Forschungen, Schiffe und Verteidigungen zum Nachlesen (`page=wiki`, Hook `wiki.sections`); Werte kommen aus den Einstellungen des Universums, Themen und Fragen aus den aktiven Modulen
-- Das Tutorial erklärt weitere Bereiche beim ersten Öffnen: Kommandozentrum, Upgrades, Markt, Schrotthändler, Marktplatz; Module ergänzen eigene Erklärungen (`tour.areas` mit `late`)
-- Glocke in der Kopfleiste: Die neuesten Meldungen aus dem Kommandozentrum auf einen Blick, mit Zähler, Sprung zur Meldung und „Alle gelesen“
-- Das Fenster für neue Erfolge passt auf schmale Bildschirme
-- Ein Klick ins Menü minimiert den offenen Chat
-- Alle zwölf Sprachen sind vollständig übersetzt, auch Admin-Bereich, Module, Push-Mitteilungen und Fehlerseite; Adminseiten der Module übersetzen ihre Texte mit dem Smarty-Modifier `say` (`lang/admin/<sprache>.php` im Modul)
+### Neues Premium-Modul: Völker
+- Jeder Spieler wählt je Universum ein Volk mit eigenen Gebäuden, Stärken und Schwächen; die Wahl gilt für immer
+- Gebäude, Schiffe, Verteidigung und Oberflächenfarbe im Stil des Volkes
+- Admin: eigene Völker mit eigenen Werten je Universum
 
 ### Neues Premium-Modul: Piraten
 - Mutterschiffe ziehen mit Jägern, Kreuzern und Transportern durch die Galaxien und überfallen Planeten in der Nähe, am liebsten volle Lager und angriffslustige Spieler
@@ -55,11 +17,57 @@
 - Admin: Stärke, Häufigkeit, Beute, Vorwarnzeit und Anzahl je Universum per Regler
 - Gegenschlag: Wer das Mutterschiff während eines Überfalls hart genug trifft, bringt die Piraten zum Umkehren. Steht das Mutterschiff auf dem Radar, ist der Überfall ab dem Start zu sehen
 
-### Module
-- Erweiterungen können Schiffe mitbringen, die niemand bauen kann, und Orte außerhalb der Planetenplätze
+### Neues Premium-Modul: Fliegende Händler
+- Ab und zu kommt ein Händler vorbei, landet auf einem der eigenen Planeten und fliegt nach etwa einer Stunde weiter
+- Schiffe gibt es dort mit Rabatt, eigene Schiffe kauft der Händler an; Vorrat und Ankauf sind begrenzt
+- Auch Schiffe anderer Völker sind im Angebot: gleiche Werte, eigenes Aussehen
+- Ein Hinweis mit Countdown begleitet den Spieler auf jeder Seite, vor der Landung und bis zum Abflug
+- In der 3D-Ansicht landet sein Schiff, lädt Waren aus und startet wieder; ein Klick darauf öffnet den Handel
+- Admin: Häufigkeit, Dauer, Ankündigung, Rabatt, Ankaufspreis und Warenmenge je Universum per Regler, Händler auf Knopfdruck
 
-### Einführung
-- Neu freigeschaltete Bereiche wie Labor, Werft oder Chat werden beim ersten Mal gezeigt
+### Chat (Premium)
+- Neu aufgebaut: eigene Nachrichten rechts, im großen Fenster eine Leiste mit Räumen und Unterhaltungen links
+- Nachrichten zitieren, Threads im Allianzchat, Gruppenchats (Freunde sind sofort dabei, andere nehmen die Einladung an)
+- Fünf Reaktionen, die Knöpfe erscheinen beim Darüberfahren oder Antippen
+- Spieler blockieren und wieder freigeben, Nachrichten melden, Löschen für das Team
+- Admin: Zeichenlänge, Nachrichten je Zeitraum, Pause und Wiederholungen einstellbar
+- Discord-Anbindung: legt Kategorie und Kanäle selbst an; Nachrichten verknüpfter Spieler erscheinen unter ihrem Spielnamen im Spiel, ohne Verknüpfung ist der Kanal nur zum Lesen da
+- Bots wählen bevorzugt Völker, die im Universum selten sind
+
+### Oberfläche
+- Umschalter für den Immersive Mode direkt auf jeder 3D-Ansicht, ein Tipp hin und zurück auf derselben Seite
+- Handy: größere Schaltflächen und Eingabefelder, Bereiche mit Symbolen, Rangliste als Karten, lange Menünamen werden nicht mehr abgeschnitten
+- Kampfsimulator neu: alter Röhrenbildschirm mit Pixel-Schiffen, gerechnet mit der echten Kampf-Engine; Siegchance, Verluste, Beute, Trümmer, Mondchance und fehlende Transporter. Er öffnet sich dort, wo ein Angriff beginnt (Flotte, Galaxie, Spionagebericht, Kommandozentrum, Piraten), mit den Werten des letzten Spionageberichts
+- Kampfsimulator: jede Simulation kostet Dunkle Materie (50, im Admin je Universum einstellbar, 0 = gratis); echter Röhrenfilter mit gewölbtem Bild, Leuchtpunkten, Nachleuchten und Rauschen; ausführlicher Eintrag im Wiki mit dem aktuellen Preis
+- Spionageberichte merken sich die Kampftechniken des Ziels für den Simulator
+- Piraten und Mein Volk sind Bereiche des Kommandozentrums (Hook `command.areas`)
+- Die Bauwarteschlange ist zuerst klein, ein Tipp klappt sie auf; Abbrechen ist ein eigener Knopf
+- Immersive Mode auf dem Handy: Seiten sind groß oder unten klein, ohne Ziehen
+- 3D: Die Kamera bleibt über dem Gelände, die Schirme in der Werft zeigen echte Aufträge und Schiffe, ein Klick auf die Flagge öffnet das Kommandozentrum
+- Wiki mit Suche: Grundlagen, Universum, Völker und alle Gebäude, Forschungen, Schiffe und Verteidigungen zum Nachlesen (`page=wiki`, Hook `wiki.sections`); Werte kommen aus den Einstellungen des Universums, Themen und Fragen aus den aktiven Modulen
+- Der Login-Bonus steht im Level-Fenster der Kopfleiste
+- Neues Symbol für die Universen
+- Der Kampfsimulator wird erklärt, sobald Schiffe da sind und ein Angriff geplant wird
+- Das Tutorial erklärt weitere Bereiche beim ersten Öffnen: Kommandozentrum, Upgrades, Markt, Schrotthändler, Marktplatz; Module ergänzen eigene Erklärungen (`tour.areas` mit `late`)
+- Glocke in der Kopfleiste: Die neuesten Meldungen aus dem Kommandozentrum auf einen Blick, mit Zähler, Sprung zur Meldung und „Alle gelesen“
+- Das Fenster für neue Erfolge passt auf schmale Bildschirme
+- Ein Klick ins Menü minimiert den offenen Chat
+- Die Warteschlange lässt sich auch in Werft und Verteidigung minimieren
+
+### Geschwindigkeit
+- Weniger Dateien beim Seitenaufruf: jQuery verkleinert, UIkit-Skripte, Fancybox und Font Awesome im Spiel entfernt, Three.js wird nur noch einmal geladen
+- Planetenbilder in Menüs und Listen als kleine Fassung (`planeten/s/`)
+- 3D-Ansichten: stehende Teile und Lichtpunkte werden zusammen gezeichnet, auch bewegte; so viele Bilder pro Sekunde, wie der Bildschirm zeigt (bis 165), auf langsamen Geräten mit geringerer Auflösung
+- Beim Laden der 3D-Ansichten bleibt die Seite bedienbar
+- Tabellen der Module werden je Version nur noch einmal geprüft (`cache/dbsetup.php`), das spart rund 30 Datenbankabfragen je Seite
+- UIkit enthält nur noch die benutzten Regeln (269 KB → 9 KB), Fancybox lädt nur noch auf der Bilderseite
+- 3D-Grafik je Gerät wählbar (Einstellungen → Darstellung): Automatisch, Performance (bis 165 Bilder pro Sekunde), Qualität (30, volle Auflösung), Energiesparen (20, niedrige Auflösung)
+- Die Automatik senkt die Auflösung nicht mehr, wenn nur der Bildschirm langsamer läuft (Stromsparmodus auf dem iPhone), und nimmt sie zurück, wenn es nichts bringt
+- Bootstrap und Bootstrap Icons kommen vom eigenen Server (`styles/resource/bootstrap/`), die benutzten Symbole als kleine Schriftdatei (121 KB → 30 KB)
+- Weltraum-Hintergrund im Spiel ohne das unsichtbare Cockpit, gezeichnete Boden- und Blättertexturen behält der Browser
+- Flottenereignisse ohne Flotte werden gelöscht statt bei jedem Seitenaufruf neu geprüft
+- Browser und installierte App behalten alle Dateien des Spiels, Seiten laden schneller
+- `ASSET_VERSION` in `includes/constants.php` oder „Cache leeren“ im Admin-Center erneuert die Dateien bei allen Spielern
 
 ### 3D-Ansichten
 - Bäume haben Blätter und Nadeln
@@ -73,26 +81,46 @@
 - Gebäude und Verteidigung teilen sich eine Ansicht, beides ist dort anklickbar
 - Doppelklick auf Schiffswerft oder Labor: Die Kamera fliegt durchs Tor hinein
 - Böden mit Sand, Gras, Schnee, Eis, Staub und Fels, dazu Grasbüschel und Steine
+- Galaxie: Asteroidengürtel aus einzelnen Felsen, Tiefenraum mit Nebel und Wrackteilen
+- Kapseln in den Röhren passen zum Volk
 - Die Landung beginnt erst, wenn Einführungsfenster geschlossen sind
 
-### Login und E-Mails
+### Anmeldung und E-Mails
+- „Eingeloggt bleiben“ hält 30 Tage und auf jedem Gerät einzeln, jeder Besuch verlängert die Zeit
+- Ein neues Passwort meldet alle Geräte ab
 - Ohne 3D zeigt der Login ein Standbild derselben Kabine; breitere Kästen auf großen Bildschirmen
 - Hinweise, Passwort vergessen, Pranger und Ruhmeshalle im Stil des Logins
 - Alle E-Mails in einem Design mit eingebettetem Logo, Knopf und Code-Feld, Texte in allen Sprachen neu
 - Bestätigungsmail bei der Registrierung funktioniert jetzt auch mit SMTP
 - Ohne eingerichteten Mailversand lässt sich ein Passwort nicht mehr ohne Nachweis zurücksetzen
 
-### Anmeldung
-- „Eingeloggt bleiben“ hält 30 Tage und auf jedem Gerät einzeln, jeder Besuch verlängert die Zeit
-- Ein neues Passwort meldet alle Geräte ab
+### Sprachen
+- Alle zwölf Sprachen sind vollständig übersetzt, auch Admin-Bereich, Module, Push-Mitteilungen und Fehlerseite; Adminseiten der Module übersetzen ihre Texte mit dem Smarty-Modifier `say` (`lang/admin/<sprache>.php` im Modul)
+- Deutsch durchgehend per Du, englische Reste übersetzt, Abkürzungen durch ganze Wörter ersetzt, der Markt zeigt volle Schiffsnamen; Türkisch mit richtigen Buchstaben; echte Buchstaben statt HTML-Codes
 
-### Geschwindigkeit
-- Browser und installierte App behalten alle Dateien des Spiels, Seiten laden schneller
-- `ASSET_VERSION` in `includes/constants.php` oder „Cache leeren“ im Admin-Center erneuert die Dateien bei allen Spielern
+### Einführung
+- Neu freigeschaltete Bereiche wie Labor, Werft oder Chat werden beim ersten Mal gezeigt
 
-### Für Module
+### Statistik und App
+- Google Search Console in der Statistik: Klicks, Einblendungen, Klickrate, Position, Suchbegriffe, Seiten, Länder, Geräte und Sitemaps; Zugang über ein Dienstkonto, der Schlüssel liegt verschlüsselt in der Datenbank
+- `/.well-known/assetlinks.json` für eine Android-App, einzutragen unter Server → Allgemein
+- Die Kopfleiste überlappt auf Tablets nicht mehr
+
+### Module
+- Alle Premium-Module mit Bild, im Setup und in der Modulverwaltung
+- „Items & Booster“ ist jetzt ein Modul: Bau-Booster und Flotten-Boost gehören dazu, die Einstellungen liegen auf einer Seite (die Ordner `premium/booster` und `premium/fleetboost` können weg)
+- Neue Tabellen und Felder für den Chat (Datenbank 24)
+- Erweiterungen können Schiffe mitbringen, die niemand bauen kann, und Orte außerhalb der Planetenplätze
 - Eigene Gebäude, Boni, Bilder und Texte aus Premium-Modulen
 - Kennzeichen neben Spielern in Statistik, Spielerkarte und Spielerverwaltung
+
+### Behoben
+- Lange Spionageberichte auf Russisch oder Arabisch passten nicht ins Nachrichtenfeld, die Flotte blieb hängen (Datenbank 22)
+- Die Zahl am Chat-Knopf wird auf dem iPhone nicht mehr abgeschnitten
+- Items ließen sich auf dem Handy nicht kaufen
+- Immersive Mode: Beschreibungstexte waren zusammengedrückt, Hinweise und Karten am Rand abgeschnitten, das Menü „Informationen“ leer
+- Flackernde Flächen in der Garage des Kommandozentrums
+- Datenschutzerklärung: Abschnitt über externe Bibliotheken entfernt, Abschnitt zur Kontolöschung ergänzt
 
 ## 2.0.3 (24.12.2026)
 
@@ -150,7 +178,6 @@
 
 ### Sprachen
 - Fehlende Texte in allen Sprachen ergänzt
-- Deutsch durchgehend per Du, englische Reste übersetzt, Abkürzungen durch ganze Wörter ersetzt, der Markt zeigt volle Schiffsnamen; Türkisch mit richtigen Buchstaben; echte Buchstaben statt HTML-Codes
 - Neue Sprache: Bairisch
 
 ### Oberfläche

@@ -43,6 +43,9 @@
 		(function () {
 			var btn = document.getElementById('ng-uni-btn'), panel = document.getElementById('ng-uni-panel'), timer = 0, pinned = false;
 			if (!btn || !panel) return;
+			// straight in the page: the menu of the Immersive Mode would cut it off
+			document.querySelectorAll('body > .ng-uni-panel').forEach(function (p) { if (p !== panel) p.remove(); });
+			document.body.appendChild(panel);
 			function place() {
 				var r = btn.getBoundingClientRect(), w = panel.offsetWidth;
 				panel.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';

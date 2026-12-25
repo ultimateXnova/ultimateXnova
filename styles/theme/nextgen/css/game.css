@@ -1675,11 +1675,8 @@ tr.ng-row-flash > td {
     position: relative;
 }
 .ng-chat.is-open .ng-chat-panel { display: flex; }
-.ng-chat.is-full { inset: 90px 20px 50px auto; left: max(20px, calc(50% - 520px)); right: max(20px, calc(50% - 520px)); }
-.ng-chat.is-full .ng-chat-panel { width: 100%; height: 100%; }
 .ng-chat-page-spacer { min-height: 70vh; }
 
-.ng-chat-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 12px; border-bottom: 1px solid var(--ng-line); }
 .ng-chat-tabs { display: flex; flex: 1; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .ng-chat-tab {
     position: relative; display: inline-flex; align-items: center; gap: 6px;
@@ -1691,41 +1688,8 @@ tr.ng-row-flash > td {
 .ng-chat-tab.is-active { color: #fff; }
 .ng-chat-tab.is-active::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--ng-accent); box-shadow: 0 0 8px var(--ng-accent); }
 .ng-chat-dot { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--ng-accent); color: #111; font-size: 0.7rem; line-height: 16px; text-align: center; }
-.ng-chat-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; background: none; color: var(--ng-muted); cursor: pointer; }
-.ng-chat-icon:hover { color: var(--ng-accent); }
-.ng-chat.is-full a.ng-chat-icon { display: none; }
 
-.ng-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.ng-chat-log { flex: 1; overflow-y: auto; margin: 0; padding: 8px 10px; list-style: none; scrollbar-width: thin; scrollbar-color: rgba(var(--ng-a), .4) transparent; }
-.ng-chat-msg { position: relative; padding: 5px 8px; margin-bottom: 2px; border-left: 2px solid transparent; }
-.ng-chat-msg:hover { background: rgba(255, 255, 255, 0.04); border-left-color: rgba(var(--ng-a), 0.5); }
-.ng-chat-msg.is-own { border-left-color: rgba(var(--ng-a), 0.35); background: rgba(var(--ng-a), 0.05); }
-.ng-chat-msg.is-deleted .ng-chat-text { font-style: italic; color: var(--ng-muted); }
-.ng-chat-meta { display: flex; align-items: baseline; gap: 8px; font-size: 0.8rem; }
-.ng-chat-name { padding: 0; border: 0; background: none; color: var(--ng-accent); font-weight: 700; cursor: pointer; }
-.ng-chat-name:disabled { cursor: default; color: #ffb56b; }
-.ng-chat-msg.is-discord .ng-chat-name { color: #8ea1ff; }
-.ng-chat-src { padding: 0 5px; border: 1px solid rgba(142, 161, 255, 0.5); color: #8ea1ff; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.ng-chat-meta time { margin-left: auto; color: var(--ng-muted); font-size: 0.75rem; }
-.ng-chat-text { margin: 1px 0 0; color: #e6e6e6; font-family: 'Source Sans 3', Rajdhani, sans-serif; font-size: 0.92rem; line-height: 1.35; word-wrap: break-word; overflow-wrap: anywhere; }
-.ng-chat-tools { position: absolute; top: 3px; right: 46px; display: none; gap: 2px; }
-.ng-chat-msg:hover .ng-chat-tools, .ng-chat-msg:focus-within .ng-chat-tools, .ng-chat-msg.is-picked .ng-chat-tools { display: flex; }
-.ng-chat-tools .is-react, .ng-chat-tools .is-react:hover { color: #fff; }
-.ng-chat-tools .is-react { width: 26px; font-size: 0.86rem; line-height: 1; }
-.ng-chat-tools .is-react:hover { background: rgba(var(--ng-a), 0.28); }
-.ng-chat-rx { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.ng-chat-rx button { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; font-size: 0.76rem; font-weight: 700; color: #e6e6e6; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 11px; cursor: pointer; }
-.ng-chat-rx button:hover { border-color: rgba(var(--ng-a), 0.7); }
-.ng-chat-rx button.is-mine { color: #fff; background: rgba(var(--ng-a), 0.24); border-color: rgba(var(--ng-a), 0.75); }
-@media (hover: none) { .ng-chat-tools button { width: 34px; height: 32px; } .ng-chat-tools .is-react { width: 38px; font-size: 1.05rem; } .ng-chat-rx button { height: 28px; padding: 0 10px; border-radius: 14px; } }
-.ng-chat-tools button { width: 24px; height: 22px; padding: 0; border: 1px solid var(--ng-line); background: rgba(10, 10, 14, 0.9); color: var(--ng-muted); cursor: pointer; }
-.ng-chat-tools button:hover { color: var(--ng-accent); border-color: var(--ng-edge); }
-.ng-chat-tools button.is-danger { color: #ff7d6b; }
-.ng-chat-tools button.is-danger:hover { color: #fff; background: #a5261a; border-color: #ff7d6b; }
 .ng-chat-empty { padding: 20px 6px; color: var(--ng-muted); text-align: center; list-style: none; }
-.ng-chat-dmhead { display: flex; align-items: center; gap: 10px; padding: 2px 0 8px; margin-bottom: 6px; border-bottom: 1px solid var(--ng-line); list-style: none; }
-.ng-chat-dmhead button { border: 0; background: none; color: var(--ng-accent); cursor: pointer; font-weight: 700; }
-.ng-chat-dmhead strong { color: #fff; letter-spacing: 0.06em; }
 
 .ng-chat-dms { flex: 1; overflow-y: auto; padding: 10px; }
 .ng-chat-search { width: 100%; padding: 7px 10px; border: 1px solid var(--ng-line); background: rgba(0, 0, 0, 0.45); color: #fff; }
@@ -1738,9 +1702,7 @@ tr.ng-row-flash > td {
 }
 .ng-chat-results button:hover, .ng-chat-convs button:hover { border-color: var(--ng-edge); color: #fff; }
 
-.ng-chat-form { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 12px; border-top: 1px solid var(--ng-line); }
 .ng-chat-form[hidden] { display: none; }
-.ng-chat-form input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--ng-line); background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 0.95rem; }
 .ng-chat-form input:focus { outline: none; border-color: var(--ng-edge); box-shadow: 0 0 0 1px rgba(var(--ng-a), 0.25); }
 .ng-chat-form input:disabled { opacity: 0.4; }
 .ng-chat-form button[type=submit] { width: 42px; border: 1px solid var(--ng-edge); background: linear-gradient(180deg, rgba(var(--ng-a-d), .9), rgba(var(--ng-a-dd), .9)); color: #fff; cursor: pointer; }
@@ -1750,11 +1712,6 @@ tr.ng-row-flash > td {
 .ng-chat-flash { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); padding: 6px 12px; border: 1px solid var(--ng-edge); background: rgba(10, 10, 14, 0.95); color: #fff; font-size: 0.85rem; white-space: nowrap; animation: ngChatFlash 2.6s ease forwards; }
 @keyframes ngChatFlash { 0% { opacity: 0; transform: translate(-50%, 6px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 
-@media (max-width: 600px) {
-    .ng-chat { right: 8px; bottom: 50px; }
-    .ng-chat.is-open { inset: 60px 6px 50px 6px; }
-    .ng-chat.is-open .ng-chat-panel { width: 100%; height: 100%; }
-}
 @media (prefers-reduced-motion: reduce) { .ng-chat-flash { animation: none; } }
 
 /* ==========================================================================
@@ -1946,12 +1903,9 @@ td .ng-swatches { margin: 8px 0; max-width: 360px; }
 /* chat: alliance tag and emoji picker */
 .ng-chat-tag { --tag: #9aa; display: inline-block; margin-left: 7px; padding: 0 6px; vertical-align: 1px; border: 1px solid var(--tag); border-radius: 3px;
 	background: color-mix(in srgb, var(--tag) 22%, transparent); color: var(--tag); font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; line-height: 1.5; }
-.ng-chat-form { position: relative; }
-.ng-chat-emoji-btn { width: 38px; border: 1px solid var(--ng-line); background: rgba(0, 0, 0, 0.5); color: rgba(255, 255, 255, 0.75); font-size: 1.1rem; cursor: pointer; }
 .ng-chat-emoji-btn:hover, .ng-chat-emoji-btn.is-active { color: var(--ng-accent); border-color: var(--ng-edge); }
 .ng-chat-emoji { position: absolute; left: 10px; right: 10px; bottom: calc(100% + 4px); z-index: 5; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 8px; background: rgba(12, 14, 18, 0.97); border: 1px solid var(--ng-edge); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); }
 .ng-chat-emoji[hidden] { display: none; }
-.ng-chat-emoji button { padding: 4px 0; border: 0; background: none; font-size: 1.25rem; line-height: 1.2; cursor: pointer; }
 .ng-chat-emoji button:hover { background: rgba(var(--ng-a), 0.18); }
 
 /* defence page: bring all resources here */
@@ -2031,7 +1985,6 @@ td .ng-swatches { margin: 8px 0; max-width: 360px; }
 .ng-tt-canvas.has-focus .ng-tt-lines path:not(.is-lit) { opacity: 0.15; }
 .ng-tt-lines path.is-lit { stroke: var(--ng-accent); stroke-width: 2; }
 
-/* chat: conversation rows and the Discord-like sidebar of the full page */
 .ng-chat-search { box-sizing: border-box; }
 .ng-chat-dms { overflow-x: hidden; }
 .ng-chat-convs .ng-chat-conv { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-weight: 400; }
@@ -2046,25 +1999,6 @@ td .ng-swatches { margin: 8px 0; max-width: 360px; }
 .ng-chat-conv.is-unread time { color: var(--ng-accent); }
 .ng-chat-conv.is-active { border-color: var(--ng-edge); background: rgba(var(--ng-a), 0.14); }
 
-.ng-chat-side { display: none; }
-.ng-chat.is-full .ng-chat-body { flex-direction: row; }
-.ng-chat.is-full .ng-chat-tabs { visibility: hidden; }
-.ng-chat.is-full .ng-chat-side { display: block; flex: none; width: 250px; overflow-y: auto; padding: 12px 8px; background: rgba(0, 0, 0, 0.35); border-right: 1px solid var(--ng-line); }
-.ng-chat.is-full .ng-chat-log, .ng-chat.is-full .ng-chat-dms { flex: 1; min-width: 0; }
-.ng-chat-side h3 { display: flex; align-items: center; justify-content: space-between; margin: 10px 6px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.ng-chat-side h3:first-child { margin-top: 0; }
-.ng-chat-side-new { border: 0; background: none; color: rgba(255, 255, 255, 0.6); cursor: pointer; }
-.ng-chat-side-new:hover { color: var(--ng-accent); }
-.ng-chat-side-rooms { margin: 0; padding: 0; list-style: none; }
-.ng-chat-side-room { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; margin-bottom: 2px; border: 0; background: none; color: rgba(255, 255, 255, 0.6); font-weight: 600; text-align: left; cursor: pointer; }
-.ng-chat-side-room span { flex: 1; }
-.ng-chat-side-room:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-.ng-chat-side-room.is-active { color: #fff; background: rgba(var(--ng-a), 0.16); }
-.ng-chat-side-room.is-unread { color: #fff; }
-.ng-chat-side .ng-chat-convs { margin: 0; }
-.ng-chat-side .ng-chat-conv { padding: 6px 8px; border-color: transparent; background: none; }
-.ng-chat-side .ng-chat-ava { width: 28px; height: 28px; font-size: 0.7rem; }
-.ng-chat-side .ng-chat-conv:hover { background: rgba(255, 255, 255, 0.05); }
 
 /* buildings page: facilities as second list below the buildings */
 .items_wrapper > .bottom > .ng-list-head { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; padding-bottom: 6px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ng-accent); border-bottom: 1px solid var(--ng-line); }
@@ -2324,7 +2258,6 @@ body.full .uk-container { max-width: 1520px; }
 .ng-lvl b { color: #7dff9a; }
 .ng-lvl small { color: var(--ng-muted); font-weight: 600; }
 /* chat tabs fit the narrow dock */
-.ng-chat-panel .ng-chat-tab { padding: 6px 7px 8px; letter-spacing: 0.03em; font-size: 0.78rem; }
 /* build / dismantle buttons grow with their content */
 .item_big .button-upgrade, .item_big .button-downgrade { width: auto !important; min-width: 0; padding-left: 12px; padding-right: 12px; }
 /* orbit boxes overlap: only the bodies take the mouse, and the hovered body lights its own orbit */
@@ -2344,7 +2277,6 @@ body.full .uk-container { max-width: 1520px; }
 /* chat @mentions */
 .ng-chat-at { color: #8cc8ff; font-weight: 600; }
 .ng-chat-at.is-me { color: #fff; background: rgba(var(--ng-a), 0.35); padding: 0 3px; border-radius: 3px; }
-.ng-chat-msg.is-mention { background: rgba(var(--ng-a), 0.1); box-shadow: inset 3px 0 0 var(--ng-accent); }
 /* orbits: thin lines that run behind the bodies (bodies stand on the plane instead of cutting through it) */
 .ng-orbit { border-width: 1px; }
 .ng-orbit:has(.ng-body-planet) { box-shadow: none; }
@@ -3089,6 +3021,12 @@ a, a:hover, a:focus, a:active, a:hover *, a:focus * { text-decoration: none !imp
 .ng-topdaily-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; color: rgba(255,255,255,.75); }
 .ng-topdaily-row b { color: #fff; font-family: var(--secondary-font-family); }
 .ng-topdaily-row + .ng-topdaily-row { border-top: 1px solid rgba(255,255,255,.06); }
+.ng-topach-daily { display: block; margin: 8px -12px -10px; padding: 10px 12px 8px; color: inherit; text-decoration: none; border-top: 1px solid rgba(255, 255, 255, .1); }
+.ng-topach-daily:hover { background: rgba(var(--ng-a), .12); }
+.ng-topach-daily .ng-daily-streak i { flex: 1; width: auto; }
+.ng-topach-daily .ng-topdaily-row b { color: #5fd38d; }
+.ng-uni-ic { flex: none; width: 1.35em; height: 1.35em; color: var(--ng-accent); }
+.ng-mv-bar .ng-uni-ic { width: 24px; height: 24px; margin: -4px 0; }
 .ng-topach-lvl { padding: 2px 0 10px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .ng-topach-lvl b { font-family: var(--secondary-font-family); font-size: 16px; color: #fff; margin-right: 10px; }
 .ng-topach-lvl span { font-size: 12px; color: rgba(255,255,255,.65); }
@@ -3431,7 +3369,9 @@ img.is-globe { border-radius: 0 !important; box-shadow: none !important; border:
 .ng-rock[style*="--c:2"] { background: radial-gradient(circle at 35% 30%, #a88e74, #5e4a3a 45%, #251d17 80%); clip-path: polygon(10% 20%, 50% 0, 92% 14%, 100% 58%, 66% 100%, 20% 92%, 0 56%); }
 .ng-belt .ng-rock { left: 50%; top: 50%; margin: calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);
   transform: rotate(var(--a)) translateX(calc(var(--r) + var(--o))); opacity: .85; }
-.ng-body-deep { width: 30px; height: 30px; z-index: 2; cursor: pointer; }
+.ng-body-deep { width: 46px; height: 46px; z-index: 2; cursor: pointer; }
+.has-3d .ng-belt .ng-rock, .has-3d .ng-body-deep .ng-rock, .has-3d .ng-deep-ico .ng-rock { display: none; }
+.has-3d .ng-deep-ico { background: var(--ng-deep-pic, none) center / contain no-repeat; }
 .ng-rock.is-big { left: var(--x); top: var(--y); margin: calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5); }
 .ng-body-deep:hover .ng-rock, .ng-body-deep.is-selected .ng-rock { filter: brightness(1.35) drop-shadow(0 0 4px rgba(var(--ng-a), .9)); }
 .ng-deep-ico { position: relative; flex: 0 0 48px; width: 48px; height: 48px; display: block; }
@@ -3612,9 +3552,6 @@ html.ng-leave body { overflow-x: hidden; pointer-events: none; }
 .ng-sy-amount input::-webkit-outer-spin-button, .ng-sy-amount input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .ng-sy-amount .ng-sy-max { gap: 4px; display: inline-flex; align-items: center; border-left: 1px solid var(--ng-line); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .ng-sy-amount .ng-sy-max b { color: var(--ng-accent); }
-.ng-sy-queue { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 4px; }
-.ng-sy-queue .ng-q-now { flex: 0 1 460px; min-width: 0; }
-.ng-sy-queue .ng-q-next { flex: 1 1 200px; align-content: center; }
 .ng-sy-queue .ng-q-chip-txt { display: flex; flex-direction: column; line-height: 1.1; font-size: .72rem; color: rgba(255,255,255,.75); }
 .ng-sy-queue .ng-q-chip { padding-right: 10px; }
 .ng-sy-gear { display: inline-block; animation: ngSpin 6s linear infinite; transform-origin: 50% 50%; }
@@ -3623,7 +3560,6 @@ html.ng-leave body { overflow-x: hidden; pointer-events: none; }
 @media (max-width: 767px) {
   .items_wrapper > .top.top-hangar { flex-direction: column; }
   .items_wrapper > .top.top-hangar > .ng-stage { min-height: 230px; height: 230px; }
-  .ng-sy-queue { grid-template-columns: 1fr; }
   .ng-sy-amount input { width: 64px; }
 }
 .items_wrapper > .top.ng-rs-top { min-height: clamp(340px, 46vh, 480px); }
@@ -4170,7 +4106,7 @@ a.ng-ah-kpi:hover { color: #fff; border-color: var(--ng-edge); }
 .footer-container .ng-uni-btn { background: none; border-top: 0; border-bottom: 0; border-left: 0; border-right-style: solid; border-right-width: 1px; font-weight: 700; letter-spacing: .04em; cursor: pointer; line-height: inherit; }
 .footer-container .ng-uni-btn:hover, .footer-container .ng-uni-btn[aria-expanded="true"] { color: var(--ng-accent) !important; }
 .footer-container .ng-uni-btn:focus-visible { outline: 2px solid var(--ng-accent); outline-offset: 2px; }
-.ng-uni-panel { position: fixed; z-index: 10000; width: 380px; max-width: calc(100vw - 16px); padding: 14px; color: #fff;
+.ng-uni-panel { position: fixed; z-index: 10000; width: 380px; max-width: calc(100vw - 16px); max-height: calc(100vh - 80px); overflow-y: auto; padding: 14px; color: #fff;
   background: linear-gradient(160deg, rgba(24, 22, 36, .985), rgba(6, 6, 12, .985)); border: 1px solid rgba(var(--ng-a), .35); backdrop-filter: blur(10px);
   box-shadow: 0 18px 48px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .06);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
@@ -4605,7 +4541,6 @@ button.ng-wk-item:hover, button.ng-wk-item:focus-visible { border-color: var(--k
 @media (prefers-reduced-motion: reduce) { .ng-wk-tile { transition: none; } .ng-wk-tile:hover { transform: none; } }
 /* ---------- build queue: cancel says what it does, a dash folds the card to a small chip ---------- */
 .ng-q-cancel { position: static; align-self: flex-end; margin: 0 -34px 0 auto; }
-.ng-sy-queue .ng-q-cancel { align-self: flex-end; }
 .ng-q-cancel button { display: inline-flex; align-items: center; gap: 6px; width: auto; height: auto; min-height: 30px; padding: 4px 10px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: #ff9b91; background: rgba(198, 47, 38, .14); border: 1px solid rgba(255, 110, 100, .45); }
 .ng-q-min { position: absolute; top: 6px; right: 6px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; color: #fff; font-size: 1rem; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .22); cursor: pointer; }
 .ng-q-min:hover { border-color: var(--ng-accent); color: var(--ng-accent); }
@@ -4632,3 +4567,164 @@ html.ng-qmin .ng-q .ng-q-time { font-size: 1.05rem; }
 .ng-sim-btn .bi { font-size: 1.2rem; }
 .ng-fl-go { gap: 10px; }
 .sim-start { display: grid; place-items: center; min-height: 220px; }
+
+/* ---------- chat: small window at the edge, large view with a bar on the left ---------- */
+.ng-chat-head { display: flex; align-items: center; gap: 4px; min-height: 46px; margin: 0; padding: 0 8px 0 12px; border-bottom: 1px solid var(--ng-line); }
+.ng-chat-panel .ng-chat-tab { flex: none; min-width: 40px; min-height: 45px; justify-content: center; padding: 0 9px; letter-spacing: .03em; font-size: .82rem; }
+.ng-chat-tab .bi { font-size: 1.1rem; }
+.ng-chat-panel .ng-chat-tab.is-active .bi { color: var(--ng-accent); }
+.ng-chat-icon { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: rgba(255, 255, 255, .7); font-size: 1rem; cursor: pointer; }
+.ng-chat-icon:hover { color: var(--ng-accent); background: rgba(var(--ng-a), .12); }
+.ng-chat-title { display: none; }
+.ng-chat-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ng-chat-side { display: none; }
+.ng-chat-log { flex: 1; min-width: 0; margin: 0; padding: 10px 12px 14px; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-width: thin; scrollbar-color: rgba(var(--ng-a), .4) transparent; }
+.ng-chat-dms { min-width: 0; overscroll-behavior: contain; }
+/* messages: others on the left, the player's own on the right */
+.ng-chat-msg { display: flex; gap: 10px; margin-top: 12px; }
+.ng-chat-msg.is-more { margin-top: 3px; }
+.ng-chat-msg.is-own { justify-content: flex-end; }
+.ng-chat-msg > .ng-chat-ava { display: none; }
+.ng-chat-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 88%; }
+.ng-chat-msg.is-own .ng-chat-col { align-items: flex-end; }
+.ng-chat-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-bottom: 3px; font-size: .84rem; }
+.ng-chat-meta time { color: rgba(255, 255, 255, .5); font-size: .74rem; }
+.ng-chat-name { padding: 0; border: 0; background: none; color: var(--ng-accent); font-weight: 700; text-align: left; cursor: pointer; }
+.ng-chat-name:disabled { cursor: default; }
+.ng-chat-msg.is-discord .ng-chat-name { color: #8ea1ff !important; }
+.ng-chat-src { padding: 0 5px; border: 1px solid rgba(142, 161, 255, .5); color: #8ea1ff; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+.ng-chat-line { display: flex; align-items: center; gap: 4px; max-width: 100%; }
+.ng-chat-msg.is-own .ng-chat-line { flex-direction: row-reverse; }
+.ng-chat-text { min-width: 0; margin: 0; padding: 7px 11px; color: #ececec; background: rgba(255, 255, 255, .075); border: 1px solid rgba(255, 255, 255, .08); border-radius: 3px 12px 12px 12px; font-family: 'Source Sans 3', Rajdhani, sans-serif; font-size: .96rem; line-height: 1.38; overflow-wrap: anywhere; }
+.ng-chat-msg.is-own .ng-chat-text { color: #fff; background: rgba(var(--ng-a), .24); border-color: rgba(var(--ng-a), .45); border-radius: 12px 3px 12px 12px; }
+.ng-chat-msg.is-more .ng-chat-text { border-radius: 12px; }
+.ng-chat-msg.is-mention .ng-chat-text { border-color: var(--ng-accent); background: rgba(var(--ng-a), .14); }
+.ng-chat-msg.is-deleted .ng-chat-text { font-style: italic; color: var(--ng-muted); background: none; }
+.ng-chat-msg.is-hit .ng-chat-text { box-shadow: 0 0 0 2px var(--ng-accent); }
+/* what can be done with a message: a small bar on it, with the mouse over it or after a tap */
+.ng-chat-line { position: relative; }
+.ng-chat-bar { position: absolute; z-index: 3; top: -20px; right: 0; display: flex; gap: 2px; padding: 2px; background: #0b0d13; border: 1px solid var(--ng-edge); border-radius: 7px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; }
+.ng-chat-msg:not(.is-own) .ng-chat-line { width: 100%; }
+.ng-chat-msg.is-picked .ng-chat-bar, .ng-chat-msg:focus-within .ng-chat-bar { opacity: 1; visibility: visible; }
+@media (hover: hover) { .ng-chat-msg:hover .ng-chat-bar { opacity: 1; visibility: visible; } }
+.ng-chat-bar button { display: grid; place-items: center; width: 30px; height: 28px; padding: 0; color: rgba(255, 255, 255, .78); font-size: .95rem; background: none; border: 0; border-radius: 5px; cursor: pointer; }
+.ng-chat-bar button:hover, .ng-chat-bar button:focus-visible, .ng-chat-bar [aria-expanded="true"] { color: var(--ng-accent); background: rgba(var(--ng-a), .2); }
+.ng-chat-bar .is-danger { color: #ff7d6b; }
+.ng-chat-bar .is-danger:hover { color: #fff; background: #a5261a; }
+@media (hover: none) { .ng-chat-bar { top: -30px; } .ng-chat-bar button { width: 40px; height: 38px; font-size: 1.1rem; } }
+.ng-chat-tools { display: none; flex-wrap: wrap; gap: 4px; margin-top: 5px; padding: 4px; background: rgba(8, 9, 13, .96); border: 1px solid var(--ng-edge); border-radius: 8px; }
+.ng-chat-msg.is-picked .ng-chat-tools { display: flex; }
+.ng-chat-tools button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: rgba(255, 255, 255, .8); font-size: 1rem; background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.ng-chat-tools .is-react { font-size: 1.4rem; line-height: 1; background: rgba(255, 255, 255, .07); }
+.ng-chat-tools button:hover { color: var(--ng-accent); background: rgba(var(--ng-a), .2); }
+.ng-chat-tools .is-react.is-mine { border-color: var(--ng-accent); background: rgba(var(--ng-a), .28); }
+.ng-chat-tools .is-danger { color: #ff7d6b; }
+.ng-chat-tools .is-danger:hover { color: #fff; background: #a5261a; }
+.ng-chat-rx { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.ng-chat-rx button { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; font-size: .92rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); border-radius: 15px; cursor: pointer; }
+.ng-chat-rx button:hover { border-color: var(--ng-accent); }
+.ng-chat-rx button.is-mine { background: rgba(var(--ng-a), .3); border-color: var(--ng-accent); }
+/* quotes and threads */
+.ng-chat-q { display: flex; flex-direction: column; min-width: 0; padding: 4px 9px; font: inherit; font-size: .84rem; line-height: 1.3; text-align: left; color: rgba(255, 255, 255, .72); background: rgba(0, 0, 0, .28); border: 0; border-left: 3px solid var(--ng-accent); }
+button.ng-chat-q { width: 100%; margin-bottom: 5px; cursor: pointer; }
+.ng-chat-q strong { color: var(--ng-accent); font-size: .8rem; }
+.ng-chat-q span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ng-chat-thr { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 4px; padding: 0 10px; font-weight: 700; font-size: .86rem; color: var(--ng-accent); background: rgba(var(--ng-a), .1); border: 1px solid rgba(var(--ng-a), .4); border-radius: 6px; cursor: pointer; }
+.ng-chat-thr:hover { background: rgba(var(--ng-a), .22); }
+.ng-chat-thr time { font-weight: 400; font-size: .76rem; color: rgba(255, 255, 255, .55); }
+.ng-chat-day { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; color: rgba(255, 255, 255, .55); }
+.ng-chat-day::before, .ng-chat-day::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, .12); }
+.ng-chat-day:first-child { margin-top: 0; }
+.ng-chat-dmhead { position: sticky; top: -10px; z-index: 2; display: flex; align-items: center; gap: 8px; margin: -10px -12px 6px; padding: 5px 10px; background: #12141a; border-bottom: 1px solid var(--ng-line); list-style: none; }
+.ng-chat-dmhead button { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 1.1rem; color: var(--ng-accent); background: none; border: 0; cursor: pointer; }
+.ng-chat-dmhead > .bi { color: var(--ng-accent); }
+.ng-chat-dmhead strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+.ng-chat-down { position: absolute; right: 14px; bottom: 12px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 42px; height: 42px; padding: 0 12px; font-size: 1.05rem; color: #fff; background: rgba(14, 16, 22, .96); border: 1px solid var(--ng-accent); border-radius: 21px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); cursor: pointer; }
+.ng-chat-down[hidden] { display: none; }
+.ng-chat-down b { font-size: .9rem; }
+/* field */
+.ng-chat-form { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px 10px 10px; border-top: 1px solid var(--ng-line); }
+.ng-chat-form input { flex: 1; min-width: 0; height: 42px; margin: 0; padding: 0 12px; color: #fff; font-size: 1rem; background: rgba(0, 0, 0, .5); border: 1px solid var(--ng-line); }
+.ng-chat-emoji-btn { width: 42px; border: 1px solid var(--ng-line); background: rgba(0, 0, 0, .5); color: rgba(255, 255, 255, .75); font-size: 1.15rem; cursor: pointer; }
+.ng-chat-emoji { max-height: 210px; overflow-y: auto; }
+.ng-chat-emoji button { min-height: 38px; padding: 0; border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.ng-chat-quoting { flex-basis: 100%; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ng-chat-quoting[hidden], .ng-chat-left[hidden] { display: none; }
+.ng-chat-quoting .ng-chat-q { flex: 1; }
+.ng-chat-quoting .ng-chat-q span { -webkit-line-clamp: 1; }
+.ng-chat-quoting button { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: rgba(255, 255, 255, .7); background: none; border: 0; cursor: pointer; }
+.ng-chat-left { position: absolute; right: 60px; top: -10px; padding: 1px 7px; font-size: .74rem; font-weight: 700; color: rgba(255, 255, 255, .8); background: #12141a; border: 1px solid var(--ng-line); border-radius: 9px; }
+.ng-chat-left.is-low { color: #ff8a7a; border-color: #ff8a7a; }
+/* large view */
+.ng-chat.is-full { inset: 90px max(20px, calc(50% - 640px)) 44px; }
+.ng-chat.is-full .ng-chat-panel { width: 100%; height: 100%; }
+.ng-chat.is-full .ng-chat-tabs, .ng-chat.is-full .ng-chat-dmhead { display: none; }
+.ng-chat.is-full .ng-chat-panel { display: grid; grid-template: auto minmax(0, 1fr) auto / 260px minmax(0, 1fr); }
+.ng-chat.is-full .ng-chat-body { display: contents; }
+.ng-chat.is-full .ng-chat-head { grid-column: 2; grid-row: 1; padding-left: 18px; }
+.ng-chat.is-full .ng-chat-title { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.05rem; color: #fff; }
+.ng-chat-title .bi { color: rgba(255, 255, 255, .5); }
+.ng-chat-title .ng-chat-ava { width: 28px; height: 28px; font-size: .7rem; }
+.ng-chat-title span:last-of-type { white-space: nowrap; }
+.ng-chat-title em { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-weight: 600; color: rgba(255, 255, 255, .8); }
+.ng-chat.is-full :is(.ng-chat-log, .ng-chat-dms) { grid-column: 2; grid-row: 2; padding: 16px 20px; }
+.ng-chat.is-full .ng-chat-form { grid-column: 2; grid-row: 3; padding: 10px 18px 14px; }
+.ng-chat.is-full .ng-chat-down { position: static; grid-column: 2; grid-row: 2; align-self: end; justify-self: end; margin: 0 22px 14px; }
+.ng-chat.is-full .ng-chat-msg > .ng-chat-ava { display: grid; width: 38px; height: 38px; }
+.ng-chat.is-full .ng-chat-msg > .ng-chat-ava.is-gap { height: 0; visibility: hidden; }
+.ng-chat.is-full .ng-chat-col { max-width: min(680px, 78%); }
+.ng-chat.is-full .ng-chat-side { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; background: rgba(0, 0, 0, .42); border-right: 1px solid var(--ng-line); }
+.ng-chat-side-list { flex: 1; min-height: 0; padding: 14px 8px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(var(--ng-a), .4) transparent; }
+.ng-chat-side h3 { display: flex; align-items: center; justify-content: space-between; margin: 16px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.ng-chat-side h3:first-child { margin-top: 0; }
+.ng-chat-side-new { width: 28px; height: 28px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); cursor: pointer; }
+.ng-chat-side-new:hover { color: var(--ng-accent); }
+.ng-chat-side-rooms { margin: 0; padding: 0; list-style: none; }
+.ng-chat-side-room { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 10px; margin-bottom: 2px; border: 0; background: none; color: rgba(255, 255, 255, .68); font-weight: 600; text-align: left; cursor: pointer; }
+.ng-chat-side-room .bi { flex: none; opacity: .75; }
+.ng-chat-side-room span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-chat-side-room:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.ng-chat-side-room.is-active { color: #fff; background: rgba(var(--ng-a), .2); }
+.ng-chat-side-room.is-active::before, .ng-chat-side-room.is-unread::before { content: ''; position: absolute; left: -8px; top: 25%; bottom: 25%; width: 3px; background: var(--ng-accent); }
+.ng-chat-side-room.is-unread { color: #fff; }
+.ng-chat-side-room.is-thread { min-height: 32px; padding-left: 30px; font-size: .86rem; font-weight: 500; }
+.ng-chat-side .ng-chat-convs { margin: 0; }
+.ng-chat-side .ng-chat-conv { position: relative; min-height: 42px; padding: 4px 10px; margin-bottom: 2px; border-color: transparent; background: none; }
+.ng-chat-side .ng-chat-conv:hover { background: rgba(255, 255, 255, .06); }
+.ng-chat-side .ng-chat-conv.is-active { background: rgba(var(--ng-a), .2); }
+.ng-chat-side .ng-chat-ava { width: 30px; height: 30px; font-size: .72rem; }
+.ng-chat-side-me { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 14px; background: rgba(0, 0, 0, .35); border-top: 1px solid var(--ng-line); }
+.ng-chat-side-me strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+/* group chats */
+.ng-chat-group { flex: 1; min-width: 0; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.ng-chat-group[hidden] { display: none !important; }
+.ng-chat.is-full .ng-chat-group { grid-column: 2; grid-row: 2; padding: 16px 20px; }
+.ng-chat-group h3 { margin: 16px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.ng-chat-gname { display: flex; gap: 6px; margin: 6px 0; }
+.ng-chat-group .ng-chat-search, .ng-chat-dms .ng-chat-search { box-sizing: border-box; min-width: 0; max-width: 100%; height: 42px; margin: 0; padding: 0 12px; font-size: 1rem; }
+.ng-chat-gnew, .ng-chat-gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 14px; font-weight: 700; color: #fff; background: rgba(var(--ng-a), .22); border: 1px solid var(--ng-edge); cursor: pointer; }
+.ng-chat-gnew { width: 100%; margin: 8px 0 2px; }
+.ng-chat-gnew .bi { color: var(--ng-accent); }
+.ng-chat-gnew:hover, .ng-chat-gbtn:hover { background: rgba(var(--ng-a), .4); }
+.ng-chat-gbtn { flex: none; }
+.ng-chat-gbtn.is-wide { width: 100%; margin-top: 14px; }
+.ng-chat-gbtn.is-quiet { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); }
+.ng-chat-gbtn.is-danger { color: #ff9a8c; background: rgba(165, 38, 26, .2); border-color: rgba(255, 125, 107, .5); }
+.ng-chat-members { margin: 0; padding: 0; list-style: none; }
+.ng-chat-members li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.ng-chat-members strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+.ng-chat-members .bi-star-fill { color: #ffc94d; }
+.ng-chat-members small { color: rgba(255, 255, 255, .55); }
+.ng-chat-members button, .ng-chat-dmhead > button:last-child:not(:first-child), .ng-chat-title button { flex: none; display: grid; place-items: center; width: 38px; height: 38px; margin-left: auto; padding: 0; font-size: 1.05rem; color: rgba(255, 255, 255, .75); background: none; border: 0; cursor: pointer; }
+.ng-chat-title button { margin-left: 0; }
+.ng-chat-title button .bi { color: var(--ng-accent); }
+.ng-chat-inv { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; padding: 10px; background: rgba(var(--ng-a), .12); border: 1px solid var(--ng-accent); }
+.ng-chat-inv > div { flex: 1 1 60%; min-width: 0; display: flex; flex-direction: column; font-size: .84rem; color: rgba(255, 255, 255, .75); }
+.ng-chat-inv strong { color: #fff; font-size: .95rem; }
+.ng-chat-convs .ng-chat-inv .ng-chat-gbtn { flex: 1 1 40%; justify-content: center; width: auto; min-width: 0; min-height: 38px; padding: 0 8px; }
+.ng-chat-side-room.is-new { color: rgba(255, 255, 255, .55); }
+.ng-chat-blocked { margin: 12px 10px; font-size: .9rem; color: rgba(255, 255, 255, .7); }
+.ng-chat-blocked summary { padding: 8px 2px; cursor: pointer; }
+.ng-chat-blocked div { display: flex; align-items: center; gap: 10px; padding: 4px 2px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.ng-chat-blocked span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.ng-chat-blocked button { min-height: 36px; padding: 0 12px; color: #fff; background: none; border: 1px solid rgba(var(--ng-a), .5); }

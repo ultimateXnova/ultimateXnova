@@ -219,11 +219,38 @@ class Onboarding
             'alliance' => $area('alliance', 'bi-flag', 'alliance', '', static fn () => isModuleAvailable(MODULE_ALLIANCE) && (int) $user['ally_id'] === 0 && $open('ally_join')),
         ]
         + $late('command', 'bi-broadcast-pin', 'command', $LNG['cc_title'], '.ng-cc-tabs', true, static fn (): bool => (int) ($user['reports_unread'] ?? 0) > 0)
-        + $late('simulator', 'bi-controller', 'galaxy', $LNG['lm_battlesim'], '[data-sim]', isModuleAvailable(MODULE_SIMULATOR))
+        + self::simulator($late, $user)
         + $late('officers', 'bi-award', 'officers', $LNG['lm_officers'], '.ng-offer-grid', Wiki::upgrades() !== [])
         + $late('trader', 'bi-arrow-repeat', 'trader', $LNG['lm_trader'], '.ng-trade-grid', isModuleAvailable(MODULE_TRADER))
         + $late('dealer', 'bi-recycle', 'fleetDealer', $LNG['lm_fleettrader'], '.ng-ft-ships, .ng-ft-none', isModuleAvailable(MODULE_FLEET_TRADER))
         + $late('market', 'bi-shop', 'marketPlace', $LNG['lm_market_place'], '.ng-mp-tabs', isModuleAvailable(MODULE_MARKET_PLACE));
+    }
+
+    /** The simulator is explained when it is of use: ships are there and a target is about to be attacked */
+    private static function simulator(callable $late, array $user): array
+    {
+        global $LNG, $PLANET, $RESOURCE, $RESLIST;
+
+        $second = strtolower((string) HTTP::_GP('page', '')) === 'fleetstep2';
+        $area = $late('simulator', 'bi-controller', $second ? 'fleetStep2' : 'fleetTable', $LNG['lm_battlesim'], '[data-sim]', isModuleAvailable(MODULE_SIMULATOR));
+        if ($area !== [])
+        {
+            $area['simulator']['when'] = static function () use ($second, $user, $PLANET, $RESOURCE, $RESLIST): bool {
+                if ($second)
+                {
+                    $owner = (int) Database::get()->selectSingle('SELECT id_owner FROM %%PLANETS%% WHERE universe = :u AND galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;', [
+                        ':u' => (int) $user['universe'], ':g' => HTTP::_GP('galaxy', 0), ':s' => HTTP::_GP('system', 0), ':p' => HTTP::_GP('planet', 0), ':t' => HTTP::_GP('type', 1) === 3 ? 3 : 1,
+                    ], 'id_owner');
+
+                    return $owner > 0 && $owner !== (int) $user['id'];
+                }
+
+                return in_array(HTTP::_GP('target_mission', 0), [1, 2, 9], true)
+                    && array_filter($RESLIST['fleet'] ?? [], static fn (int $id): bool => (int) ($PLANET[$RESOURCE[$id]] ?? 0) > 0) !== [];
+            };
+        }
+
+        return $area;
     }
 
     /** The explanations of the pages, for the wiki */
@@ -249,7 +276,7 @@ class Onboarding
         $all = Modules::filter('tour.areas', self::areas($user), $user);
         foreach ($all as $key => $area)
         {
-            if (in_array((string) $key, $seen, true))
+            if (in_array((string) $key, $seen, true) || (isset($area['when']) && !$area['when']()))
             {
                 continue;
             }

@@ -101,27 +101,8 @@
     </div>
     {/foreach}
     <span class="page_title">{if $mode == "defense"}{$LNG.lm_defenses}{else}{$LNG.lm_shipyard}{/if}</span>
-  </div>
-
-  <div class="bottom">
-    <div class="title ng-bstats">
-      <div class="ng-bstat ng-bstat-fields">
-        <i class="bi bi-{if $mode == "defense"}shield-shaded{else}rocket-takeoff{/if}" aria-hidden="true"></i>
-        <div class="ng-bstat-body">
-          
-          <div class="ng-bstat-row"><span>{if $mode == "defense"}{$LNG.lm_defenses}{else}{$LNG.lm_shipyard}{/if}</span><b>{$syTotal|number}</b></div>
-        </div>
-      </div>
-      <div class="ng-bstat ng-bstat-points">
-        <i class="bi bi-trophy" aria-hidden="true"></i>
-        <div class="ng-bstat-body">
-          <div class="ng-bstat-row"><span>{$LNG.st_points}</span><b>{if $mode == "defense"}{$userDefensePoints}{else}{$userFleetPoints}{/if}</b></div>
-        </div>
-      </div>
-    </div>
-
     {if !empty($BuildList)}
-    <div class="ng-sy-queue">
+    <aside id="buildlist" class="ng-q ng-sy-queue" aria-label="{if $mode == "defense"}{$LNG.lm_defenses}{else}{$LNG.lm_shipyard}{/if}">
       {foreach $BuildList.queue as $q}
       {if $q@first}
       <div class="ng-q-now" data-el="{$q[3]}">
@@ -138,6 +119,7 @@
           <span class="ng-q-time" id="bx"></span>
           <span class="ng-q-end"><i class="bi bi-hourglass-split" aria-hidden="true"></i>{$LNG.sy_q_all} <b id="timeleft"></b></span>
         </div>
+        <button type="button" class="ng-q-min" title="{$LNG.bd_q_min}" aria-label="{$LNG.bd_q_min}"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
         <form action="game.php?page=shipyard&amp;mode={$mode}" method="post" class="ng-q-cancel" onsubmit="return ngSyCancelAsk(this, event)">
           <input type="hidden" name="action" value="delete"><input type="hidden" name="auftr[]" value="0">
           <button type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i>{$LNG.bd_cancel}</button>
@@ -156,8 +138,26 @@
       {if $q@last}</div>{/if}
       {/if}
       {/foreach}
-    </div>
+    </aside>
     {/if}
+  </div>
+
+  <div class="bottom">
+    <div class="title ng-bstats">
+      <div class="ng-bstat ng-bstat-fields">
+        <i class="bi bi-{if $mode == "defense"}shield-shaded{else}rocket-takeoff{/if}" aria-hidden="true"></i>
+        <div class="ng-bstat-body">
+          
+          <div class="ng-bstat-row"><span>{if $mode == "defense"}{$LNG.lm_defenses}{else}{$LNG.lm_shipyard}{/if}</span><b>{$syTotal|number}</b></div>
+        </div>
+      </div>
+      <div class="ng-bstat ng-bstat-points">
+        <i class="bi bi-trophy" aria-hidden="true"></i>
+        <div class="ng-bstat-body">
+          <div class="ng-bstat-row"><span>{$LNG.st_points}</span><b>{if $mode == "defense"}{$userDefensePoints}{else}{$userFleetPoints}{/if}</b></div>
+        </div>
+      </div>
+    </div>
 
     <div class="list">
       {foreach $elementList as $ID => $Element}

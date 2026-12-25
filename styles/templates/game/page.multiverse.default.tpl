@@ -1,7 +1,7 @@
 {block name="title" prepend}{$LNG.mv_title}{/block}
 {block name="content"}
 <div class="dark-blur-bg box-border ng-mv">
-	<h2 class="ng-mv-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> {$LNG.mv_title}</h2>
+	<h2 class="ng-mv-title">{include file="icon.universe.tpl"} {$LNG.mv_title}</h2>
 	{if $mv_msg == 'join_failed'}<p class="ng-mv-alert">{$LNG.mv_join_failed}</p>
 	{elseif $mv_msg == 'no_account'}<p class="ng-mv-alert">{$LNG.mv_no_account}</p>{/if}
 	<div class="ng-mv-grid">

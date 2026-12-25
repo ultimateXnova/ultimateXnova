@@ -17,7 +17,7 @@
  * @link https://github.com/ultimateXnova/ultimateXnova
  */
 
-define('DB_VERSION_REQUIRED', 23);
+define('DB_VERSION_REQUIRED', 24);
 define('DB_NAME', $database['databasename']);
 define('DB_PREFIX', $database['tableprefix']);
 
@@ -86,6 +86,8 @@ $dbTableNames = [
     'STATS_ACTIVE'           => DB_PREFIX.'stats_active',
     'CHAT_MSG'               => DB_PREFIX.'chat_msg',
     'CHAT_MUTE'              => DB_PREFIX.'chat_mute',
+    'CHAT_GROUP'             => DB_PREFIX.'chat_group',
+    'CHAT_GROUP_MEMBER'      => DB_PREFIX.'chat_group_member',
     'CHAT_REPORT'            => DB_PREFIX.'chat_report',
     'CHAT_REACTION'          => DB_PREFIX.'chat_reaction',
     'CHAT_READ'              => DB_PREFIX.'chat_read',

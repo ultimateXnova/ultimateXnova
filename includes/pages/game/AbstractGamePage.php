@@ -565,10 +565,10 @@ abstract class AbstractGamePage
 
         $session = Session::load();
         $chat_l10n = [];
-        foreach (['room_global', 'room_uni', 'room_ally', 'room_dm', 'placeholder', 'send', 'report', 'report_reason',
+        foreach (['room_global', 'room_uni', 'room_ally', 'room_dm', 'placeholder', 'send', 'report', 'report_reason', 'block_user', 'block_sure', 'blocked_done', 'blocked', 'unblock',
             'reported', 'delete', 'deleted', 'purge', 'purge_sure', 'mute', 'mute_minutes', 'mute_reason', 'muted_done', 'unmute', 'dm_new',
             'dm_search', 'dm_none', 'back', 'empty', 'block_unverified', 'block_muted', 'block_disabled', 'block_level', 'verify_send',
-            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms', 'react_up', 'react_heart', 'react_wow'] as $key)
+            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms', 'react_up', 'react_heart', 'react_wow', 'react_down', 'react_laugh', 'react', 'quote', 'thread_start', 'threads', 'replies', 'group_new', 'group_name', 'members', 'group_add', 'group_leave', 'group_out', 'group_open', 'group_invite', 'accept', 'decline', 'rename', 'err_group', 'smaller', 'newest', 'fullscreen'] as $key)
         {
             $chat_l10n[$key] = $LNG['chat_'.$key] ?? $key;
         }
@@ -576,6 +576,9 @@ abstract class AbstractGamePage
             'bot_control' => !empty($session->impersonatorId),
             'chat_l10n'   => json_encode($chat_l10n),
         ]);
+
+        $daily = $this->dailyBonusInfo();
+        $topbar = Modules::html('game.topbar', $daily);
 
         $this->assign([
             'lang'       => $LNG->getLanguage(),
@@ -588,9 +591,10 @@ abstract class AbstractGamePage
             'head_extra'  => Modules::html('game.head', $GLOBALS['USER'] ?? []),
             // extra menu entries from premium modules: [page, icon, label, badge]
             'nav_extra'   => array_merge([], ...array_values(array_filter(Modules::fire('game.nav'), 'is_array'))),
-            'topbar_extra' => Modules::html('game.topbar'),
+            'topbar_extra' => $topbar,
+            'daily_own'   => !str_contains($topbar, 'ng-daily-streak'), // the level panel shows the bonus when there is one
             'quick_extra' => Modules::html('game.quick'),
-            'ngDaily'     => $this->dailyBonusInfo(),
+            'ngDaily'     => $daily,
             'ng_tour'     => $this->getWindow() === 'full' && Onboarding::state($GLOBALS['USER'] ?? []) === Onboarding::TOUR ? Onboarding::tour($GLOBALS['USER']) : null,
             'ng_area'     => $this->getWindow() === 'full' ? Onboarding::area($GLOBALS['USER'] ?? []) : null,
             // menu entries that need a building on this planet first

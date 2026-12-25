@@ -752,6 +752,8 @@ class PlayerUtil
             ':user_id' => $user_id,
         ]);
 
+        $db->delete('DELETE FROM %%CHAT_GROUP_MEMBER%% WHERE user_id = :user_id;', [':user_id' => $user_id]);
+
         $sql = 'DELETE FROM %%MESSAGES%% WHERE message_owner = :user_id;';
         $db->delete($sql, [
             ':user_id' => $user_id,

@@ -5,7 +5,7 @@
               <li class="d-flex align-items-center h-100">
                 <div class="dropdown ng-mv-bar">
                   <button class="ng-topbtn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{$LNG.mv_title}">
-                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                    {include file="icon.universe.tpl"}
                     <span>{foreach $mv_bar as $u}{if $u.current}{$u.name}{/if}{/foreach}</span>
                   </button>
                   <ul class="dropdown-menu ng-mv-menu">
@@ -41,7 +41,7 @@
     </ul>
     <div class="uk-navbar-center">
       <ul class="uk-navbar-nav">
-              {if $ngDaily}
+              {if $ngDaily && $daily_own}
               <li class="ng-topdaily d-flex align-items-center h-100"><div class="dropdown">
                 <button class="ng-topbtn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{$LNG.db_title}">
                   <i class="bi bi-gift" aria-hidden="true"></i><b>{$ngDaily.streak}</b>

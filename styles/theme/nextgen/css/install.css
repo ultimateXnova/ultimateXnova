@@ -82,7 +82,7 @@ input[type=number]::-webkit-inner-spin-button { display: none; }
 .su-mods { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .su-mods li { grid-column: span 3; display: flex; flex-direction: column; min-width: 0; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .13); }
 .su-mods img { display: block; width: 100%; height: auto; }
-.su-mods li:nth-last-child(-n+3) { grid-column: span 4; }
+.su-mods li:nth-last-child(-n+6) { grid-column: span 4; }
 .su-mods span { display: flex; align-items: center; gap: 8px; flex: 1; padding: 10px 12px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .su-mods svg { color: rgb(var(--ng-a-l)); }
 .su-mods em { margin-inline-start: auto; padding: 1px 8px; font-size: .82rem; font-style: normal; color: #a9f0c2; background: rgba(69, 212, 131, .16); }
@@ -123,8 +123,7 @@ input[type=number]::-webkit-inner-spin-button { display: none; }
 	.su-form .is-wide { grid-column: span 4; }
 	.su-form .is-slim { grid-column: span 2; }
 	.is-premium { padding: 14px; }
-	.su-mods li, .su-mods li:nth-last-child(-n+3) { grid-column: span 6; }
-	.su-mods li:last-child { grid-column: 1 / -1; }
+	.su-mods li, .su-mods li:nth-last-child(-n+6) { grid-column: span 6; }
 	.su-btn { padding: 0 16px; }
 	.su-btn.is-main { flex: 1; min-width: 0; }
 }

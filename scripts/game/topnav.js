@@ -52,3 +52,19 @@ function resourceTicker(config, init) {
 function getRessource(name) {
 	return parseInt($('#current_'+name).data('real'));
 }
+
+/* A label in the menu or the bar at the bottom that is too long for its place gets narrower letters instead of three dots */
+(function () {
+	function fit() {
+		document.querySelectorAll('.main-menu li > a > span:not([class]), .ng-mnav .ng-mnav-item > span:not([class]), .ng-mnav-more > span:not([class])').forEach(function (e) {
+			e.style.fontSize = e.style.letterSpacing = '';
+			if (!e.clientWidth || e.scrollWidth <= e.clientWidth) return;
+			e.style.letterSpacing = '0'; var k = e.clientWidth / e.scrollWidth;
+			if (k < 1) e.style.fontSize = Math.max(0.68, k * 0.985) + 'em';
+		});
+	}
+	var t; function soon() { clearTimeout(t); t = setTimeout(fit, 60); }
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon); else soon();
+	addEventListener('load', soon); addEventListener('resize', soon); document.addEventListener('ng:page', soon); window.addEventListener('ng:page', soon);
+	document.addEventListener('click', function (e) { if (e.target.closest('.ng-mnav, .ng-mnav-sheet')) soon(); });
+})();

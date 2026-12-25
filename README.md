@@ -83,7 +83,7 @@ These modules are not part of this repository. More at [ultimatexnova.de](https:
 
 - **3D views**: base, hangar, lab and galaxy in 3D
 - **Immersive Mode**: the 3D scenes fill the whole screen, also on phones
-- **More modules**: achievements and levels, chat, bots, items, build and fleet boosters, alliance extras, coupons, shop, player e-mails, stealth mode, Discord bridge and more sign-in services
+- **More modules**: achievements and levels, chat, bots, items and boosters, alliance extras, coupons, shop, player e-mails, stealth mode, Discord bridge and more sign-in services
 
 <table>
 <tr>

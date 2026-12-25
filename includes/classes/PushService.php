@@ -377,6 +377,19 @@ class PushService
                 }
             }
 
+            // group chats and invitations to them
+            if (class_exists('ChatService')) {
+                $rows = $db->select('SELECT m.user_id AS uid, c.sender_name AS who, c.text, g.name FROM %%CHAT_MSG%% c INNER JOIN %%CHAT_GROUP%% g ON g.id = c.ally_id
+                    INNER JOIN %%CHAT_GROUP_MEMBER%% m ON m.group_id = g.id AND m.joined = 1 AND m.user_id <> c.sender_id
+                    WHERE c.channel = \'grp\' AND m.user_id IN ('.$ids.') AND c.created > :f AND c.created <= :n
+                    UNION ALL SELECT m.user_id, u.username, \'\', g.name FROM %%CHAT_GROUP_MEMBER%% m INNER JOIN %%CHAT_GROUP%% g ON g.id = m.group_id INNER JOIN %%USERS%% u ON u.id = m.by_id
+                    WHERE m.joined = 0 AND m.user_id IN ('.$ids.') AND m.since > :f2 AND m.since <= :n2;', [':f' => $from, ':n' => $now, ':f2' => $from, ':n2' => $now]);
+                foreach ($rows as $r) {
+                    $uid = (int) $r['uid'];
+                    self::notify($uid, 'message', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth($r['name'].($r['text'] !== '' ? ': '.$r['text'] : ''), 0, 140, '…'), '/game.php?page=overview', 'dm');
+                }
+            }
+
             // finished buildings and research
             $names = static function (string $lang) {
                 static $cache = [];

@@ -281,9 +281,20 @@ class Modules
             return self::$packages;
         }
         self::$packages = [];
+        $manifests = [];
+        $replaced = [];
         foreach (glob(ROOT_PATH.self::PREMIUM_DIR.'*/module.php') ?: [] as $file)
         {
-            $manifest = include $file;
+            $manifests[$file] = include $file;
+            $replaced = array_merge($replaced, (array) ($manifests[$file]['replaces'] ?? []));
+        }
+        foreach ($manifests as $file => $manifest)
+        {
+            // an older package that is part of a newer one now may still lie there after an update
+            if (in_array(basename(dirname($file)), $replaced, true))
+            {
+                continue;
+            }
             if (is_array($manifest) && (isset($manifest['id']) || isset($manifest['ids'])))
             {
                 // one package may bring several modules ('ids'); the first one names it
@@ -323,6 +334,13 @@ class Modules
         return in_array($id, self::PREMIUM, true) || $id >= 100;
     }
 
+    /** Pictures of the premium modules (styles/theme/nextgen/img/setup), shown in the setup and in the admin centre */
+    public const PICTURES = [
+        MODULE_CHAT => 'chat', MODULE_BOTS => 'bots', MODULE_BOT_CHAT => 'bots', MODULE_BOT_MESSAGES => 'bots', MODULE_DISCORD_BRIDGE => 'discord', MODULE_AUTH_OAUTH => 'oauth',
+        100 => 'newsletter', 101 => 'views3d', 102 => 'shop', 103 => 'achievements', 104 => 'achievements', 106 => 'items', 107 => 'coupons',
+        108 => 'allianceplus', 110 => 'stealth', 111 => 'immersive', 112 => 'races', 113 => 'pirates', 114 => 'traders', 115 => 'chat',
+    ];
+
     /** A free module is always installed, a premium one only with its package */
     public static function installed(int $id): bool
     {
@@ -352,6 +370,7 @@ class Modules
                 'state'     => self::isCore($id) || ((int) ($state[$id] ?? 1) === 1 && self::installed($id)),
                 'premium'   => self::isPremium($id),
                 'installed' => self::installed($id),
+                'image'     => self::PICTURES[$id] ?? '',
             ];
         };
 

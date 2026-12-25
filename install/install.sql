@@ -459,7 +459,9 @@ CREATE TABLE `%PREFIX%chat_msg` (
   `sender_id` INT UNSIGNED NOT NULL DEFAULT 0,
   `sender_name` VARCHAR(64) NOT NULL DEFAULT '',
   `recipient_id` INT UNSIGNED NOT NULL DEFAULT 0,
-  `text` VARCHAR(1000) NOT NULL DEFAULT '',
+  `text` VARCHAR(2000) NOT NULL DEFAULT '',
+  `quote_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `thread_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   `source` VARCHAR(8) NOT NULL DEFAULT 'game',
   `discord_id` VARCHAR(32) NOT NULL DEFAULT '',
   `created` INT UNSIGNED NOT NULL DEFAULT 0,
@@ -467,7 +469,8 @@ CREATE TABLE `%PREFIX%chat_msg` (
   PRIMARY KEY (`id`),
   KEY `room` (`channel`, `universe`, `ally_id`, `id`),
   KEY `dm` (`recipient_id`, `sender_id`, `id`),
-  KEY `sender` (`sender_id`, `created`)
+  KEY `sender` (`sender_id`, `created`),
+  KEY `thread` (`thread_id`, `id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE `%PREFIX%chat_mute` (
   `user_id` INT UNSIGNED NOT NULL,
@@ -502,6 +505,24 @@ CREATE TABLE `%PREFIX%chat_read` (
   `last_id` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (`user_id`, `peer_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE `%PREFIX%chat_group` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `universe` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `name` VARCHAR(40) NOT NULL DEFAULT '',
+  `created` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `%PREFIX%chat_group_member` (
+  `group_id` INT UNSIGNED NOT NULL,
+  `user_id` INT UNSIGNED NOT NULL,
+  `joined` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `by_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `since` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`group_id`, `user_id`),
+  KEY `user` (`user_id`, `joined`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE `%PREFIX%chat_settings` (
   `id` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `enabled` TINYINT UNSIGNED NOT NULL DEFAULT 1,
@@ -511,10 +532,14 @@ CREATE TABLE `%PREFIX%chat_settings` (
   `max_len` SMALLINT UNSIGNED NOT NULL DEFAULT 400,
   `rate_count` TINYINT UNSIGNED NOT NULL DEFAULT 5,
   `rate_window` SMALLINT UNSIGNED NOT NULL DEFAULT 20,
+  `rate_gap` SMALLINT UNSIGNED NOT NULL DEFAULT 2,
+  `rate_repeat` SMALLINT UNSIGNED NOT NULL DEFAULT 120,
+  `threads` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `discord_token` VARCHAR(128) NOT NULL DEFAULT '',
   `discord_global_channel` VARCHAR(32) NOT NULL DEFAULT '',
   `discord_uni_channels` TEXT,
   `discord_admin_channel` VARCHAR(32) NOT NULL DEFAULT '',
+  `discord_setup` TEXT,
   `discord_cursor` TEXT,
   `discord_last_sync` INT UNSIGNED NOT NULL DEFAULT 0,
   `bot_chat_idle` SMALLINT UNSIGNED NOT NULL DEFAULT 30,

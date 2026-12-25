@@ -290,7 +290,7 @@ class SecureLogin
         {
             if (in_array($lower, self::COMMON, true) || preg_match('/^(.)\1+$/u', $lower)
                 || ($username !== '' && str_contains($lower, mb_strtolower($username)))
-                || ($email !== '' && str_contains($lower, mb_strtolower(strstr($email, '@', true) ?: $email))))
+                || (mb_strlen(strstr($email, '@', true) ?: $email) > 2 && str_contains($lower, mb_strtolower(strstr($email, '@', true) ?: $email))))
             {
                 return 'pw_rule_common';
             }

@@ -32,6 +32,7 @@
 				<div class="adm-mod-sub">
 				{foreach $m.children as $cid => $c}
 					<label class="adm-mod{if !$c.state} is-off{/if}{if !$c.installed} is-missing{/if}{if $c.core} is-core{/if}"{if $c.core} title="{$LNG.mod_core_hint}"{/if}>
+						{if $c.image}<img class="adm-mod-pic" src="./styles/theme/nextgen/img/setup/{$c.image}.webp" alt="" width="480" height="270" loading="lazy">{/if}
 						<span class="adm-switch">
 							<input type="checkbox" class="adm-bundle-item" name="module[{$cid}]" value="1" {if $c.state}checked{/if} {if !$c.installed || $c.core}disabled{/if}>
 							<i aria-hidden="true"></i>
@@ -48,6 +49,7 @@
 		{continue}
 		{/if}
 		<label class="adm-mod{if !$m.state} is-off{/if}{if !$m.installed} is-missing{/if}{if $m.core} is-core{/if}" data-name="{$m.name|escape}"{if $m.core} title="{$LNG.mod_core_hint}"{/if}>
+			{if $m.image}<img class="adm-mod-pic" src="./styles/theme/nextgen/img/setup/{$m.image}.webp" alt="" width="480" height="270" loading="lazy">{/if}
 			<span class="adm-switch">
 				<input type="checkbox" name="module[{$id}]" value="1" {if $m.state}checked{/if} {if !$m.installed || $m.core}disabled{/if}
 					onchange="this.closest('.adm-mod').classList.toggle('is-off', !this.checked)">

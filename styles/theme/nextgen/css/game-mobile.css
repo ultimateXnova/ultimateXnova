@@ -131,11 +131,36 @@
 
   /* ---------- footer, chat, notices ---------- */
   .footer-container { display: none !important; }
-  .ng-chat { right: 10px !important; bottom: calc(var(--ng-mnav-h) + var(--ng-safe) + 10px) !important; }
+  .ng-chat { right: 0 !important; bottom: calc(var(--ng-mnav-h) + var(--ng-safe) + 10px) !important; }
   .ng-chat-toggle span { display: none; }
   body.ng-more-open .ng-chat, body:has(.items_wrapper .item_big:not(.hidden)) .ng-chat { display: none !important; }
-  .ng-chat.is-open { left: 0 !important; right: 0 !important; bottom: calc(var(--ng-mnav-h) + var(--ng-safe)) !important; }
-  .ng-chat.is-open > *:not(.ng-chat-toggle) { width: 100% !important; max-width: none !important; }
+  .ng-chat.is-open { inset: auto 0 calc(var(--ng-mnav-h) + var(--ng-safe)) !important; z-index: 1700; height: min(62vh, 560px); }
+  .ng-chat.is-open .ng-chat-panel { width: 100%; height: 100%; --cut: 0px; border-width: 1px 0 0; backdrop-filter: none; -webkit-backdrop-filter: none; background: #0d0f15; }
+  .ng-chat-panel .ng-chat-icon { width: 44px; height: 44px; font-size: 1.1rem; }
+  .ng-chat-head { padding: 0 2px 0 8px; }
+  /* large view: the whole screen, the bar on the left shows signs only */
+  .ng-chat.is-open.is-full { inset: 0 !important; z-index: 1900; height: auto; }
+  .ng-chat.is-full .ng-chat-panel { grid-template-columns: 60px minmax(0, 1fr); border: 0; }
+  .ng-chat.is-full .ng-chat-head { padding-left: 12px; }
+  .ng-chat.is-full :is(.ng-chat-log, .ng-chat-dms) { padding: 12px 10px; }
+  .ng-chat.is-full .ng-chat-form { padding: 8px 10px calc(10px + var(--ng-safe)); }
+  .ng-chat.is-full .ng-chat-col { max-width: 86%; }
+  .ng-chat.is-full .ng-chat-msg > .ng-chat-ava { display: none; }
+  .ng-chat-side-list { padding: 8px 6px; }
+  .ng-chat-side h3 { justify-content: center; height: 1px; margin: 8px 6px; font-size: 0; background: rgba(255, 255, 255, .14); }
+  .ng-chat-side h3:first-child { display: none; }
+  .ng-chat-side-new { position: absolute; display: none; }
+  .ng-chat-side-room, .ng-chat-side-room.is-thread { justify-content: center; min-height: 48px; padding: 0; font-size: 1.25rem; }
+  .ng-chat-side-room.is-thread { min-height: 38px; font-size: .95rem; }
+  .ng-chat-side-room span, .ng-chat-side .ng-chat-conv-mid, .ng-chat-side-me strong { display: none; }
+  .ng-chat-side .ng-chat-conv { justify-content: center; min-height: 48px; padding: 0; }
+  .ng-chat-side .ng-chat-ava { width: 36px; height: 36px; }
+  .ng-chat-side .ng-chat-inv { justify-content: center; padding: 4px; }
+  .ng-chat-side .ng-chat-inv > div, .ng-chat-side .ng-chat-inv .ng-chat-gbtn span { display: none; }
+  .ng-chat-side .ng-chat-dot { position: absolute; top: 2px; right: 0; }
+  .ng-chat-side-me { justify-content: center; padding: 0; }
+  /* keyboard open: exactly the part of the screen that is left */
+  .ng-chat.is-open.is-typing { inset: var(--chat-t, 0) 0 auto !important; z-index: 1900; height: var(--chat-h, 100%); }
   .content-wrapper > .blur-bg-danger { font-size: .78rem; padding: 8px 10px !important; margin-bottom: 8px !important; }
   .center-content-box { padding: 0 !important; }
   /* no blur on the page box: it costs a lot on phones and would trap fixed sheets inside it */
@@ -147,14 +172,14 @@
   .ng-fc-step-l { font-size: .56rem; letter-spacing: .03em; line-height: 1.1; }
   .ng-fc-step-w { display: none; }
   .ng-fc-step-t { font-size: .64rem; }
-  .ng-chat-toggle { width: 44px; height: 44px; padding: 0 !important; justify-content: center; opacity: .9; }
-  /* the unread counter sits as a small badge on the button's top right corner */
+  .ng-chat-toggle { width: 54px; height: 54px; padding: 10px 10px 0 0 !important; justify-content: center; opacity: .9; }
+  /* the unread counter sits as a small badge on the button's top right corner; the button is larger than its picture, because iOS cuts off what stands out */
   /* the cut corner shape moves to a layer behind, so it no longer cuts off the badge */
   .ng-chat-toggle { position: relative; overflow: visible !important; clip-path: none !important; background: none !important; border-color: transparent !important; box-shadow: none !important; isolation: isolate; }
-  .ng-chat-toggle::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(var(--ng-a), .55);
+  .ng-chat-toggle::before { content: ''; position: absolute; inset: 10px 10px 0 0; z-index: -1; border: 1px solid rgba(var(--ng-a), .55);
     background: linear-gradient(rgba(var(--ng-a-d), .92), rgba(var(--ng-a-dd), .92));
     clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .5)); }
-  .ng-chat-toggle .ng-chat-badge { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; margin: 0 !important; line-height: 18px; font-size: .68rem; font-weight: 700;
+  .ng-chat-toggle .ng-chat-badge { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; margin: 0 !important; line-height: 18px; font-size: .68rem; font-weight: 700;
     border-radius: 9px; border: 2px solid #0a0b11; box-sizing: content-box; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); pointer-events: none; }
 
   /* ---------- buildings / research / shipyard: 3D view on top, queue as a card below ---------- */
@@ -301,4 +326,52 @@
   .ng-ach-obj-main { min-width: 0; }
   .ng-ach-obj-reward { grid-column: 2; justify-self: start; }
   .ng-ach-obj-go { grid-column: 2; justify-self: start; }
+}
+
+/* fingers: nothing to tap is lower than 38 px, tab bars show every tab, fields never make iOS zoom in */
+@media (max-width: 767px) {
+  html body .content-wrapper :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { font-size: 16px; }
+  html body .ng-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; overflow: visible; }
+  html body .ng-seg button { flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 52px; padding: 6px 2px; font-size: .68rem; line-height: 1.1; letter-spacing: .02em; text-align: center; }
+  html body .ng-seg button .bi { font-size: 1.15rem; }
+  html body :is(.ng-faqx-chip, .ng-tt-cat, .ng-panel-act, .ng-wk-home) { min-height: 38px; }
+  html body :is(.ng-icon-btn, .ng-aa-icon) { width: 38px; height: 38px; }
+  html body .sim-max { min-width: 38px; min-height: 38px; }
+  /* the upgrade arrow on a tile: a larger arrow, and the whole corner reacts */
+  html body .item_small .button_upgrade_small { width: 38px !important; height: 32px !important; }
+  html body .item_small .button_upgrade_small::before { width: 10px; height: 10px; margin-top: 10px; }
+  /* an odd last tab fills its row */
+  html:not(.ng-immersive) body .ng-btabs > .ng-btab:last-child:nth-child(odd) { grid-column: 1 / -1; flex-basis: 100%; }
+  html body .ng-fl-auto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .ng-fl-auto > :is(h3, .button-upgrade) { grid-column: 1 / -1; }
+  html body .ng-fl-auto label:nth-of-type(n+4) { grid-column: 1 / -1; }
+  html body .ng-fl-auto :is(input, select) { width: 100%; height: 42px; }
+  html body .ng-fl-auto .button-upgrade { width: 100%; min-height: 44px; margin: 4px 0 0; }
+  html body :is(.ng-fl-all, .ng-fl-ship-in) button { min-width: 44px; min-height: 40px; }
+  html body .ng-fl-ship-in input { height: 40px; }
+  html body .ng-fl-all { display: flex; gap: 8px; width: 100%; }
+  html body .ng-fl-all button { flex: 1; }
+  html.ng-immersive body .ng-set-save { bottom: 10px; }
+  html body .ng-aa-searchbar { flex-wrap: wrap; }
+  html body .ng-aa .ng-aa-searchbar select { flex: 1 1 100%; width: 100%; }
+  html body .ng-aa .ng-aa-searchbar input { flex: 1 1 0; min-width: 0; height: 42px; }
+  html body .ng-stats-bar .ng-stats-sel { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: stretch; gap: 4px; }
+  html body .ng-stats-bar .ng-stats-sel .form-select { width: 100%; }
+  html body .ng-stats-date { width: 100%; justify-content: flex-end; }
+  /* ranking: one card per player, the points in sight without sliding */
+  html body .ng-stats-table.is-cards { overflow: visible; }
+  html body .ng-stats-table.is-cards thead { display: none; }
+  html body .ng-stats-table.is-cards tbody { display: grid; gap: 4px; }
+  html body .ng-stats-table.is-cards tr { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) auto 38px; grid-template-areas: "rank name name num act" "rank tag ally ally act"; column-gap: 8px; align-items: center; min-height: 54px; padding: 6px 8px; background: rgba(8, 10, 14, .72); border-left: 2px solid transparent; }
+  html body .ng-stats-table.is-cards tr.is-me { background: rgba(var(--ng-a), .16); }
+  html body .ng-stats-table.is-cards tr.is-top { border-left-color: var(--ng-accent); }
+  html body .ng-stats-table.is-cards td { display: block; padding: 0; background: none; border: 0; min-width: 0; }
+  html body .ng-stats-table.is-cards td:first-child { border: 0; }
+  html body .ng-stats-table.is-cards .is-rank { grid-area: rank; width: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  html body .ng-stats-table.is-cards .ng-rank { min-width: 0; font-size: 1.05rem; }
+  html body .ng-stats-table.is-cards .is-name { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .ng-stats-table.is-cards .is-num { grid-area: num; font-size: 1.02rem; }
+  html body .ng-stats-table.is-cards .is-act { grid-area: act; }
+  html body .ng-stats-table.is-cards .is-tag { grid-area: tag; font-size: .82rem; }
+  html body .ng-stats-table.is-cards .is-ally { grid-area: ally; font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
