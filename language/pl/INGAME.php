@@ -152,7 +152,7 @@ $LNG['admin_access_2'] = ', jeśli nie używasz.';
 //----------------------------------------------------------------------------//
 //TOPNAV
 $LNG['tn_vacation_mode'] = 'Jesteś w trybie urlopu ';
-$LNG['tn_delete_mode'] = 'Twoje konto zostanie automatycznie usunięte %s ';
+$LNG['tn_delete_mode'] = 'Twoje konto zostanie usunięte %s, jeśli do tego czasu nie zagrasz.';
 
 //----------------------------------------------------------------------------//
 //LEFT MENU
@@ -1076,7 +1076,8 @@ $LNG['op_email_adress_descrip'] = 'Możesz zmieniać adres tyle razy, ile chcesz
 $LNG['op_deactivate_ipcheck_descrip'] = 'Gdy do gry zaloguje się kolejna osoba z tym samym IP, zostaniesz wylogowany. Wyłączenie kontroli IP jest niewskazane!';
 $LNG['op_spy_probes_number_descrip'] = 'Liczba sond wysyłanych bezpośrednio z panelu galaktyki.';
 $LNG['op_activate_vacation_mode_descrip'] = 'Tryb urlop podczas długiej nieobecności. By można było aktywować nie możesz nic budować, prowadzić badań, a twoje floty muszą być nieaktywne. Tryb broni przed nowymi aktakami (tzn., że jeśli aktywujesz go podczas wrogiego ataku, to ten atak dojdzie do skutku, ale nie będzie można wysłać następnych). Urlop trwa co najmniej 2 dni. Podczas urlopu produkcja spada do 0!';
-$LNG['op_dlte_account_descrip'] = 'Jeśli to zaznaczysz, twoje konto zostanie automatycznie usunięte po 7 dniach.';
+$LNG['op_dlte_account_descrip'] = '%d dni po ostatniej wizycie twoja nazwa, adres e-mail, wiadomości i dane logowania zostaną trwale usunięte. Twoje planety pozostaną w grze bez nazwy.';
+$LNG['ar_name'] = 'Usunięty %d';
 $LNG['op_need_pass_mail'] = 'By zmienić adres e-mail musisz podać twoje hasło!';
 $LNG['op_not_vaild_mail'] = 'Błędny adres e-mail!';
 $LNG['op_change_mail_exist'] = 'Ten e-mail %s jest już używany!';

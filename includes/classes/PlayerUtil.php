@@ -680,6 +680,59 @@ class PlayerUtil
         $db->update($sql.' WHERE id_owner = :id;', [':l' => (string) $level, ':id' => $user_id]);
     }
 
+    /** Takes a player out of the alliance: the longest member takes over the lead, an empty alliance goes */
+    public static function leaveAlliance(int $user_id): void
+    {
+        $db = Database::get();
+        $user_data = $db->selectSingle('SELECT ally_id FROM %%USERS%% WHERE id = :id;', [':id' => $user_id]);
+        if (empty($user_data['ally_id']))
+        {
+            return;
+        }
+        $next = (int) $db->selectSingle('SELECT u.id FROM %%USERS%% u INNER JOIN %%ALLIANCE%% a ON a.id = u.ally_id
+            WHERE a.ally_owner = :o AND u.id <> :o2 ORDER BY u.ally_register_time LIMIT 1;', [':o' => $user_id, ':o2' => $user_id], 'id');
+        if ($next > 0)
+        {
+            $db->update('UPDATE %%ALLIANCE%% SET ally_owner = :n WHERE id = :a;', [':n' => $next, ':a' => $user_data['ally_id']]);
+            $db->update('UPDATE %%USERS%% SET ally_rank_id = 0 WHERE id = :n;', [':n' => $next]);
+        }
+
+        $sql = 'SELECT ally_members FROM %%ALLIANCE%% WHERE id = :alliance_id;';
+        $member_count = $db->selectSingle($sql, [
+            ':alliance_id' => $user_data['ally_id'],
+        ], 'ally_members');
+
+        if ($member_count > 1)
+        {
+            $sql = 'UPDATE %%ALLIANCE%% SET ally_members = ally_members - 1 
+            WHERE id = :alliance_id;';
+            $db->update($sql, [
+                ':alliance_id' => $user_data['ally_id'],
+            ]);
+        }
+        else
+        {
+            $sql = 'DELETE FROM %%ALLIANCE%% WHERE id = :alliance_id;';
+            $db->delete($sql, [
+                ':alliance_id' => $user_data['ally_id'],
+            ]);
+            Modules::fire('alliance.deleted', (int) $user_data['ally_id']);
+
+            $sql = 'DELETE FROM %%ALLIANCE_POINTS%% WHERE id_owner = :alliance_id;';
+            $db->delete($sql, [
+                ':alliance_id' => $user_data['ally_id'],
+            ]);
+
+            $sql = 'UPDATE %%USER_POINTS%% SET id_ally = :resetId WHERE id_ally = :alliance_id;';
+            $db->update($sql, [
+                ':alliance_id' => $user_data['ally_id'],
+                ':resetId'     => 0,
+            ]);
+        }
+        $db->update('UPDATE %%USERS%% SET ally_id = 0, ally_rank_id = 0, ally_register_time = 0 WHERE id = :id;', [':id' => $user_id]);
+        $db->update('UPDATE %%USER_POINTS%% SET id_ally = 0 WHERE id_owner = :id;', [':id' => $user_id]);
+    }
+
     public static function deletePlayer(int $user_id): bool
     {
         if (ROOT_USER == $user_id)
@@ -699,41 +752,7 @@ class PlayerUtil
             return false;
         }
 
-        if (!empty($user_data['ally_id']))
-        {
-            $sql = 'SELECT ally_members FROM %%ALLIANCE%% WHERE id = :alliance_id;';
-            $member_count = $db->selectSingle($sql, [
-                ':alliance_id' => $user_data['ally_id'],
-            ], 'ally_members');
-
-            if ($member_count > 1)
-            {
-                $sql = 'UPDATE %%ALLIANCE%% SET ally_members = ally_members - 1 
-                WHERE id = :alliance_id;';
-                $db->update($sql, [
-                    ':alliance_id' => $user_data['ally_id'],
-                ]);
-            }
-            else
-            {
-                $sql = 'DELETE FROM %%ALLIANCE%% WHERE id = :alliance_id;';
-                $db->delete($sql, [
-                    ':alliance_id' => $user_data['ally_id'],
-                ]);
-                Modules::fire('alliance.deleted', (int) $user_data['ally_id']);
-
-                $sql = 'DELETE FROM %%ALLIANCE_POINTS%% WHERE id_owner = :alliance_id;';
-                $db->delete($sql, [
-                    ':alliance_id' => $user_data['ally_id'],
-                ]);
-
-                $sql = 'UPDATE %%USER_POINTS%% SET id_ally = :resetId WHERE id_ally = :alliance_id;';
-                $db->update($sql, [
-                    ':alliance_id' => $user_data['ally_id'],
-                    ':resetId'     => 0,
-                ]);
-            }
-        }
+        self::leaveAlliance($user_id);
 
         $sql = 'DELETE FROM %%ALLIANCE_REQUEST%% WHERE user_id = :user_id;';
         $db->delete($sql, [

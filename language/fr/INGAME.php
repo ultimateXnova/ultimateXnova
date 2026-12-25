@@ -140,7 +140,7 @@ $LNG['admin_access_2'] = ", Si vous n'en avez plus besion dans l'immédiat";
 //----------------------------------------------------------------------------//
 //TOPNAV
 $LNG['tn_vacation_mode'] = 'Vous êtes en mode vacances ';
-$LNG['tn_delete_mode'] = 'Votre compte %s va être supprimé !';
+$LNG['tn_delete_mode'] = 'Ton compte sera supprimé le %s si tu ne joues plus d’ici là.';
 
 //----------------------------------------------------------------------------//
 //LEFT MENU
@@ -1063,7 +1063,8 @@ $LNG['op_email_adress_descrip'] = 'Vous pouvez changer cette adresse Email à to
 $LNG['op_deactivate_ipcheck_descrip'] = 'Vérifier l\'IP signifie que la déconnexion de sécurité se produit automatiquement lorsque l\'IP change ou que deux personnes sont connectés sur un compte à partir de différentes adresses IP. Désactiver la vérification IP peut représenter un risque pour la sécurité !';
 $LNG['op_spy_probes_number_descrip'] = 'Nombre de sondes d\'espionnage qui peuvent être envoyées directement à partir de chaque scan dans le menu Galaxie.';
 $LNG['op_activate_vacation_mode_descrip'] = 'Le mode vacances vous protège pendant les absences prolongées. Il ne peut seulement être activé si il n\'y a aucune activité sur les planètes et colonies (pas de constructions de bâtiments, flottes ou défenses, aucun mouvement de flottes). A partir du moment où il est activé, vous êtes protégé des nouvelles attaques. Les attaques en cours iront à leur terme. Durant le mode vacances, la production est paramétrée à 0 et vous devrez manuellement la rétablir à 100% à votre retour. Le mode vacances dure au minimum deux jours et ne peut être désactivé avant cette échéance.';
-$LNG['op_dlte_account_descrip'] = 'Si vous cocher cette case, votre compte sera supprimé d\'ici 7 jours.';
+$LNG['op_dlte_account_descrip'] = '%d jours après ta dernière visite, ton nom, ton adresse e-mail, tes messages et tes données de connexion sont définitivement supprimés. Tes planètes restent dans le jeu sans nom.';
+$LNG['ar_name'] = 'Supprimé %d';
 $LNG['op_need_pass_mail'] = 'Pour changer votre adresse e-mail, vous devez entrer votre mot de passe!';
 $LNG['op_not_vaild_mail'] = 'L\'Email entré est invalide !';
 $LNG['op_change_mail_exist'] = 'L\'Email %s est déjà utilisé !';

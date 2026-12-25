@@ -18,7 +18,7 @@
 	<div class="ng-set-grid">
 	<form action="game.php?page=settings" method="post" id="ng-set-form" class="ng-set-form"
 		data-t-vac="{$LNG.op_activate_vacation_mode}" data-t-vac-hint="{$LNG.op_activate_vacation_mode_descrip}"
-		data-t-del="{$LNG.op_dlte_account}" data-t-del-hint="{$LNG.op_dlte_account_descrip}" data-t-cancel="{$LNG.bd_cancel}">
+		data-t-del="{$LNG.op_dlte_account}" data-t-del-hint="{$LNG.op_dlte_account_descrip|sprintf:$delete_days}" data-t-cancel="{$LNG.bd_cancel}">
 	<input type="hidden" name="mode" value="send">
 
 		<section class="ng-set-card ng-set-account">
@@ -137,7 +137,7 @@
 			<span class="ng-set-anchor" id="set-vacation"></span>
 			<h2><i class="bi bi-airplane" aria-hidden="true"></i>{$LNG.op_vacation_delete_mode}</h2>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_activate_vacation_mode} <i class="bi bi-info-circle ng-set-tip" title="{$LNG.op_activate_vacation_mode_descrip}"></i></b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="vacation" type="checkbox" value="1"><i></i></label></div></div>
-			<div class="ng-set-row is-danger"><div class="ng-set-txt"><b>{$LNG.op_dlte_account} <i class="bi bi-info-circle ng-set-tip" title="{$LNG.op_dlte_account_descrip}"></i></b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="delete" type="checkbox" value="1" {if $delete > 0}checked{/if}><i></i></label></div></div>
+			<div class="ng-set-row is-danger"><div class="ng-set-txt"><b>{$LNG.op_dlte_account} <i class="bi bi-info-circle ng-set-tip" title="{$LNG.op_dlte_account_descrip|sprintf:$delete_days}"></i></b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="delete" type="checkbox" value="1" {if $delete > 0}checked{/if}><i></i></label></div></div>
 		</section>
 
 		{if isModuleAvailable($smarty.const.MODULE_BANNER)}

@@ -154,7 +154,7 @@ $LNG['admin_access_2'] = ", eğer ihtiyacın kalmadıysa";
 //----------------------------------------------------------------------------//
 // Topnav
 $LNG['tn_vacation_mode'] = "Şu an tatil modundasınız ";
-$LNG['tn_delete_mode'] = 'Hesabın %s tarihinde silinecek!';
+$LNG['tn_delete_mode'] = 'O zamana kadar oynamazsan hesabın %s tarihinde silinecek.';
 
 //----------------------------------------------------------------------------//
 // Menu
@@ -1085,7 +1085,8 @@ $LNG['op_email_adress_descrip'] = 'İstediğiniz zaman mail adresinizi değişti
 $LNG['op_deactivate_ipcheck_descrip'] = 'IP kontrol. IP değiştirilmesi ya da iki farklı kişinin farklı IP adresleri ile aynı isimle giriş yapmaları durumunda, otomatik olarak güvenlik çıkışı yapılmasını sağlar, yani o an için otomatik olarak atılırsın. IP kontrolünü devre dışı bırakmak çok önemli güvenlik açığı meydana getirebilir!';
 $LNG['op_spy_probes_number_descrip'] = 'Her tarama sırasında galaksi menüsünden direk gönderilen casusluk sondalarının sayısı.';
 $LNG['op_activate_vacation_mode_descrip'] = 'Tatil modu, uzun süre giriş yapmama durumunda size gelecek saldırılardan komumadir. Tatil moduna geçmek için önce bina, tersane, savunma ve araştırmada bir şey basmamak gerekir. Tatil moduna geçipte uzun bir süre giriş olmadığı zaman account otomatik olarak silinir.';
-$LNG['op_dlte_account_descrip'] = 'Kayıt silme işlemide 7 gün sonra kayıt otomatik olarak silinecektir.';
+$LNG['op_dlte_account_descrip'] = 'Son ziyaretinden %d gün sonra adın, e-posta adresin, mesajların ve giriş bilgilerin kalıcı olarak silinir. Gezegenlerin isimsiz olarak oyunda kalır.';
+$LNG['ar_name'] = 'Silindi %d';
 $LNG['op_need_pass_mail'] = 'Email adresini değiştirmek için kutuya şifreni yazmalısın!';
 $LNG['op_not_vaild_mail'] = 'Geçersiz email adresi!';
 $LNG['op_change_mail_exist'] = 'Verilen email adresi %s azaten kullanımda!';

@@ -35,7 +35,7 @@ class InactiveMailCronjob
             require_once 'includes/classes/Mail.php';
 
             $sql = 'SELECT `id`, `username`, `lang`, `email`, `onlinetime`, `timezone`, `universe`
-			FROM %%USERS%% WHERE `inactive_mail` = 0 AND `is_bot` = 0 AND `onlinetime` < :time;';
+			FROM %%USERS%% WHERE `inactive_mail` = 0 AND `is_bot` = 0 AND `email` <> \'\' AND `onlinetime` < :time;';
 
             $inactiveUsers = Database::get()->select($sql, [
                 ':time' => TIMESTAMP - $config->del_user_sendmail * 24 * 60 * 60,

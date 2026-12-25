@@ -903,7 +903,7 @@ $LNG['se_days'] = 'Tagen';
 $LNG['se_del_oldstuff'] = 'Nachrichten löschen nach';
 $LNG['se_del_oldstuff_info'] = 'Löscht Nachrichten und Kampfberichte nach X Tagen.';
 $LNG['se_del_user_manually'] = 'Zur Löschung angemeldete Konten';
-$LNG['se_del_user_manually_info'] = 'Löscht Konten mit aktiver Kontolöschung nach X Tagen.';
+$LNG['se_del_user_manually_info'] = 'Tage nach dem letzten Besuch, bis Name, Nachrichten und Zugangsdaten gelöscht werden. Die Planeten bleiben ohne Namen im Spiel.';
 $LNG['se_del_user_automatic'] = 'Inaktive Konten löschen nach (0 = nie)';
 $LNG['se_del_user_automatic_info'] = 'Löscht Konten nach X Tagen ohne Anmeldung. (0 = aus)';
 $LNG['se_del_user_sendmail'] = 'Erinnerung an Inaktive nach';

@@ -79,6 +79,7 @@ require 'includes/classes/BBCode.php';
 require 'includes/classes/ThemeColor.php';
 require 'includes/classes/Modules.php';
 require 'includes/classes/Accounts.php';
+require 'includes/classes/AccountRemoval.php';
 require 'includes/classes/RememberMe.php';
 require 'includes/classes/Multiverse.php';
 require 'includes/classes/Onboarding.php';

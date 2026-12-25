@@ -148,7 +148,7 @@ $LNG['admin_access_2'] = ", Se non ti serve più";
 //------------------------------------------------ -----------------------//
 // Navigatore superiore
 $LNG['tn_vacation_mode'] = "Il tuo account è in modalità vacanza";
-$LNG['tn_delete_mode'] = "L\'account su %s verrà eliminato!";
+$LNG['tn_delete_mode'] = 'Il tuo account verrà eliminato il %s se fino ad allora non giochi più.';
 
 //------------------------------------------------ -----------------------//
 // Menù
@@ -1096,7 +1096,8 @@ $LNG['op_email_adress_descrip'] = "Puoi modificare questo indirizzo e-mail in qu
 $LNG['op_deactivate_ipcheck_descrip'] = "La verifica dell\'IP significa che il logout di sicurezza avviene automaticamente quando l\'IP cambia o due persone vengono registrate in un account con IP diversi. Disabilitare il controllo dell'IP può rappresentare un rischio per la sicurezza!";
 $LNG['op_spy_probes_number_descrip'] = "Numero di sonde che puoi inviare direttamente dalla vista di Galaxia.";
 $LNG['op_activate_vacation_mode_descrip'] = "La modalità vacanza protegge il tuo account per tutto il tempo in cui sei fuori dal gioco. Ma puoi attivarlo solo se non hai nulla in costruzione (edifici, flotta o difesa), e nulla da cercare, e nessuna delle tue flotte viene distrutta. Una volta attivato, è protetto dagli attacchi. Gli attacchi già postati in precedenza continueranno durante le vacanze, la produzione è messa allo 0% quindi la modalità vacanza desativares ripristinerà la produzione al 100%. Quindi attivate le ferie sono destinate a restare tali per un tempo minimo di 48 ore. Solo allora sarà disabilitato.";
-$LNG['op_dlte_account_descrip'] = "Se scegli questa opzione il tuo account verrà eliminato dopo 7 giorni.";
+$LNG['op_dlte_account_descrip'] = '%d giorni dopo la tua ultima visita, nome, indirizzo e-mail, messaggi e dati di accesso vengono eliminati definitivamente. I tuoi pianeti restano nel gioco senza nome.';
+$LNG['ar_name'] = 'Eliminato %d';
 $LNG['op_need_pass_mail'] = "Per cambiare il tuo indirizzo email è necessario inserire la password nella casella!";
 $LNG['op_not_vaild_mail'] = "Non hai inserito un'e-mail valida!";
 $LNG['op_change_mail_exist'] = "L'e-mail ha introdotto %s già in uso!";

@@ -30,7 +30,6 @@ class CleanerCronjob implements CronjobTask
         //Delete old messages
         $del_before = TIMESTAMP - ($config->del_oldstuff * 86400);
         $del_inactive = TIMESTAMP - ($config->del_user_automatic * 86400);
-        $del_deleted = TIMESTAMP - ($config->del_user_manually * 86400);
         $del_messages = TIMESTAMP - ($config->message_delete_days * 86400);
 
         if ($del_inactive === TIMESTAMP)
@@ -69,12 +68,12 @@ class CleanerCronjob implements CronjobTask
             ':time' => TIMESTAMP,
         ]);
 
-        $sql = 'SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND `is_bot` < 2
-		AND ((`delete_mode` != 0 AND `delete_mode` < :timeDeleted) OR `onlinetime` < :timeInactive);';
+        // requested deletions are done by the daily job (AccountRemoval); its nameless planets stay
+        $sql = "SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND `is_bot` < 2
+		AND `password` <> '' AND `onlinetime` < :timeInactive;";
 
         $deleteUserIds = Database::get()->select($sql, [
             ':authlevel'    => AUTH_USR,
-            ':timeDeleted'  => $del_deleted,
             ':timeInactive' => $del_inactive,
         ]);
 

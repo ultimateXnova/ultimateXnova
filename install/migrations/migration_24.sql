@@ -18,3 +18,7 @@ CREATE TABLE `%PREFIX%chat_group_member` (
   PRIMARY KEY (`group_id`, `user_id`),
   KEY `user` (`user_id`, `joined`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Requested deletions: 30 days after the last visit the personal data goes, the planets stay
+ALTER TABLE `%PREFIX%config` MODIFY `del_user_manually` TINYINT UNSIGNED NOT NULL DEFAULT 30;
+UPDATE `%PREFIX%config` SET `del_user_manually` = 30 WHERE `del_user_manually` = 7;

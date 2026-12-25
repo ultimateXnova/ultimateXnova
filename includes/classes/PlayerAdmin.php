@@ -449,14 +449,6 @@ class PlayerAdmin
         self::signOut($player);
         $db->delete('DELETE FROM %%BANNED%% WHERE who = :w AND universe = :u;', [':w' => $player['username'], ':u' => $player['universe']]);
         $db->delete('DELETE FROM %%MULTI%% WHERE user_id = :id;', [':id' => $player['id']]);
-        // an alliance never stays without a leader: the member with the longest membership takes over
-        $next = (int) $db->selectSingle('SELECT u.id FROM %%USERS%% u INNER JOIN %%ALLIANCE%% a ON a.id = u.ally_id
-            WHERE a.ally_owner = :o AND u.id <> :o2 ORDER BY u.ally_register_time LIMIT 1;', [':o' => $player['id'], ':o2' => $player['id']], 'id');
-        if ($next > 0)
-        {
-            $db->update('UPDATE %%ALLIANCE%% SET ally_owner = :n WHERE id = :a;', [':n' => $next, ':a' => $player['ally_id']]);
-            $db->update('UPDATE %%USERS%% SET ally_rank_id = 0 WHERE id = :n;', [':n' => $next]);
-        }
         PlayerUtil::deletePlayer((int) $player['id']);
         self::log(1, (int) $player['id'], ['username' => $player['username']], ['username' => '—']);
 

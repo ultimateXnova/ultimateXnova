@@ -21,6 +21,16 @@ class PushService
         return '`'.DB_PREFIX.'push_'.$name.'`';
     }
 
+    /** Devices and choices of a player who leaves */
+    public static function forget(int $user_id): void
+    {
+        self::ensureTables();
+        foreach (['subs', 'prefs'] as $name)
+        {
+            Database::get()->delete('DELETE FROM '.self::t($name).' WHERE user_id = :id;', [':id' => $user_id]);
+        }
+    }
+
     /** the three tables, created on first use */
     public static function ensureTables(): void
     {

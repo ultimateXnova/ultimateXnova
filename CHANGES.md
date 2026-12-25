@@ -94,6 +94,11 @@
 - Bestätigungsmail bei der Registrierung funktioniert jetzt auch mit SMTP
 - Ohne eingerichteten Mailversand lässt sich ein Passwort nicht mehr ohne Nachweis zurücksetzen
 
+### Konto löschen
+- 30 Tage nach dem letzten Besuch löscht der tägliche Cronjob Name, E-Mail, Passwort, Nachrichten, Chat-Beiträge und verknüpfte Dienste; die Planeten bleiben ohne Namen im Spiel (Tage einstellbar, bisher 7)
+- Wer bis dahin weiterspielt, behält sein Konto
+- Verlässt ein Anführer das Spiel, übernimmt immer das Mitglied, das am längsten dabei ist, die Allianz
+
 ### Sprachen
 - Alle zwölf Sprachen sind vollständig übersetzt, auch Admin-Bereich, Module, Push-Mitteilungen und Fehlerseite; Adminseiten der Module übersetzen ihre Texte mit dem Smarty-Modifier `say` (`lang/admin/<sprache>.php` im Modul)
 - Deutsch durchgehend per Du, englische Reste übersetzt, Abkürzungen durch ganze Wörter ersetzt, der Markt zeigt volle Schiffsnamen; Türkisch mit richtigen Buchstaben; echte Buchstaben statt HTML-Codes

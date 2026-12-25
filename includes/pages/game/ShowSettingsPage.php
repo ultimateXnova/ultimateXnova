@@ -54,6 +54,7 @@ class ShowSettingsPage extends AbstractGamePage
                 $USER['timezone']
             ),
             'delete'           => $USER['delete_mode'],
+            'delete_days'      => AccountRemoval::graceDays(),
             'can_end_vacation' => ($USER['authlevel'] > AUTH_USR) || ($USER['vacation_until'] < TIMESTAMP),
         ]);
 
@@ -108,6 +109,7 @@ class ShowSettingsPage extends AbstractGamePage
             'fleetActions'    => $USER['settings_fleetactions'],
             'timezone'        => $USER['timezone'],
             'delete'          => $USER['delete_mode'],
+            'delete_days'     => AccountRemoval::graceDays(),
             'queueMessages'   => $USER['hof'],
             'spy_message_mode' => $USER['spy_message_mode'],
             'galaxySpy'       => $USER['settings_esp'],

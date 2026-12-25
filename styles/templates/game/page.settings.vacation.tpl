@@ -9,7 +9,7 @@
 			<td>{$LNG.op_end_vacation_mode}</td>
 			<td><input name="vacation" type="checkbox" value="1" {if !$can_end_vacation}disabled{/if}></td>
 		</tr><tr>
-			<td><a title="{$LNG.op_dlte_account_descrip}">{$LNG.op_dlte_account}</a></td>
+			<td><a title="{$LNG.op_dlte_account_descrip|sprintf:$delete_days}">{$LNG.op_dlte_account}</a></td>
 			<td><input name="delete" type="checkbox" value="1" {if $delete > 0}checked="checked"{/if}></td>
 		</tr>
 		<tr>
