@@ -1,34 +1,27 @@
 {block name="title" prepend}{$LNG.siteTitleLostPassword}{/block}
 {block name="content"}
-<p>{$LNG.passwordInfo}</p>
-<form action="index.php?page=lostPassword" method="post" data-action="index.php?page=lostPassword" >
-<input type="hidden" value="send" name="mode">
-{if $isMultiUniverse}
-<div class="formRow">
-	<label for="universe">{$LNG.universe}</label>
-	<select name="uni" class="changeAction" id="universe">{html_options options=$universeSelect selected=$UNI}</select>
+<div class="login-stage login-stage-single">
+	<section class="box-border login-container dark-blur-bg box-shadow-large" aria-labelledby="lost-heading">
+		<h1 id="lost-heading" class="login-heading">{$LNG.siteTitleLostPassword}</h1>
+		<p class="ng-hint">{$LNG.passwordInfo}</p>
+		<form class="ng-form" action="index.php?page=lostPassword" method="post">
+			<input type="hidden" value="send" name="mode">
+			<div class="ng-field">
+				<i class="bi bi-person" aria-hidden="true"></i>
+				<label class="visually-hidden" for="username">{$LNG.passwordUsername}</label>
+				<input class="ng-input" type="text" name="username" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="{$LNG.passwordUsername}" required>
+			</div>
+			<div class="ng-field">
+				<i class="bi bi-envelope" aria-hidden="true"></i>
+				<label class="visually-hidden" for="mail">{$LNG.passwordMail}</label>
+				<input class="ng-input" type="email" name="mail" id="mail" autocomplete="email" placeholder="{$LNG.passwordMail}" required>
+			</div>
+			{if $recaptchaEnable}<div class="g-recaptcha ng-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>{/if}
+			<button class="ng-btn ng-btn-primary w-100" type="submit">{$LNG.passwordSubmit}</button>
+		</form>
+		<div class="login-options"><a class="ng-link" href="index.php">{$LNG.passwordBack}</a></div>
+	</section>
 </div>
-{/if}
-<div class="formRow">
-	<label for="username">{$LNG.passwordUsername}</label>
-	<input type="text" name="username" id="username">
-</div>
-<div class="formRow">
-	<label for="mail">{$LNG.passwordMail}</label>
-	<input type="text" name="mail" id="mail">
-</div>
-{if $recaptchaEnable}
-<div class="formRow" id="captchaRow">
-	<div>
-		<label>{$LNG.registerCaptcha}<p class="captchaButtons"></p></label>
-		<div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
-	</div>
-</div>
-{/if}
-<div class="formRow">
-	<input type="submit" class="submitButton" value="{$LNG.passwordSubmit}">
-</div>
-</form>
 {/block}
 {block name="script" append}
 {if $recaptchaEnable}

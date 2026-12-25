@@ -296,23 +296,18 @@ class PushService
 
     // ---------------------------------------------------------------- finding events
 
+    /** the texts in the language of the player (language/<code>/PUSH.php, English where one is missing) */
     private static function txt(string $lang): array
     {
-        $de = [
-            'attack' => 'Angriff im Anflug', 'spy' => 'Spionage im Anflug', 'missile' => 'Raketenangriff im Anflug',
-            'attack_b' => '%s greift %s an · Ankunft %s', 'spy_b' => 'Spionagesonden von %s auf %s · Ankunft %s',
-            'message' => 'Neue Nachricht von %s', 'build' => 'Bau fertig', 'build_b' => '%s auf %s ist fertig',
-            'research' => 'Forschung fertig', 'research_b' => '%s ist erforscht', 'fleet' => 'Flotte kehrt zurück',
-            'fleet_b' => 'Ankunft auf %s um %s',
-        ];
-        $en = [
-            'attack' => 'Attack incoming', 'spy' => 'Spy probes incoming', 'missile' => 'Missile attack incoming',
-            'attack_b' => '%s attacks %s · arrival %s', 'spy_b' => 'Probes from %s on %s · arrival %s',
-            'message' => 'New message from %s', 'build' => 'Building finished', 'build_b' => '%s on %s is done',
-            'research' => 'Research finished', 'research_b' => '%s is researched', 'fleet' => 'Fleet returning',
-            'fleet_b' => 'Arrival at %s at %s',
-        ];
-        return $lang === 'de' ? $de : $en;
+        static $cache = [];
+        if (!isset($cache[$lang])) {
+            $LNG = [];
+            foreach (['en', basename($lang)] as $code) {
+                if (is_file($f = ROOT_PATH.'language/'.$code.'/PUSH.php')) include $f;
+            }
+            $cache[$lang] = $LNG;
+        }
+        return $cache[$lang];
     }
 
     /** at most once a minute: look for what happened since the last look */
@@ -347,14 +342,14 @@ class PushService
                 catch (Throwable $e) { $d->setTimezone(new DateTimeZone(date_default_timezone_get())); }
                 return $d->format('H:i');
             };
-            $T = static fn (int $uid) => self::txt(($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en');
+            $T = static fn (int $uid) => self::txt((string) ($info[$uid]['lang'] ?? 'de'));
             $coord = static fn ($g, $s, $p) => '['.$g.':'.$s.':'.$p.']';
 
             // incoming attacks, spies, missiles (sent since the last scan)
             $rows = $db->select('SELECT f.fleet_target_owner AS uid, f.fleet_mission AS m, f.fleet_start_time AS at, f.fleet_start_galaxy AS sg, f.fleet_start_system AS ss, f.fleet_start_planet AS sp,
                     f.fleet_end_galaxy AS eg, f.fleet_end_system AS es, f.fleet_end_planet AS ep, f.fleet_end_type AS et
                 FROM %%FLEETS%% f WHERE f.fleet_target_owner IN ('.$ids.') AND f.fleet_owner <> f.fleet_target_owner
-                AND f.fleet_mission IN (1,2,6,9,10) AND f.fleet_mess = 0 AND f.start_time > :f AND f.start_time <= :n;', [':f' => $from, ':n' => $now]);
+                AND f.fleet_mission IN (1,2,6,9,10) AND f.fleet_mess = 0 AND ((f.start_time > :f AND f.start_time <= :n'.Modules::fleetFilter('f.fleet_id').')'.Modules::fleetSeen('f.fleet_id', $from, $now).');', [':f' => $from, ':n' => $now]);
             foreach ($rows as $r) {
                 $uid = (int) $r['uid']; $t = $T($uid);
                 $spy = (int) $r['m'] === 6;
@@ -395,7 +390,7 @@ class PushService
             $rows = $db->select('SELECT id_owner AS uid, name, galaxy, `system`, planet, b_building_id AS q FROM %%PLANETS%%
                 WHERE id_owner IN ('.$ids.') AND b_building > :f AND b_building <= :n;', [':f' => $from, ':n' => $now]);
             foreach ($rows as $r) {
-                $uid = (int) $r['uid']; $lang = ($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en';
+                $uid = (int) $r['uid']; $lang = (string) ($info[$uid]['lang'] ?? 'de');
                 $q = @unserialize((string) $r['q']);
                 $el = is_array($q) && isset($q[0][0]) ? (int) $q[0][0] : 0;
                 $nm = $names($lang)[$el] ?? '';
@@ -403,7 +398,7 @@ class PushService
             }
             $rows = $db->select('SELECT id AS uid, b_tech_id AS el FROM %%USERS%% WHERE id IN ('.$ids.') AND b_tech > :f AND b_tech <= :n;', [':f' => $from, ':n' => $now]);
             foreach ($rows as $r) {
-                $uid = (int) $r['uid']; $lang = ($info[$uid]['lang'] ?? 'de') === 'de' ? 'de' : 'en';
+                $uid = (int) $r['uid']; $lang = (string) ($info[$uid]['lang'] ?? 'de');
                 self::notify($uid, 'research', self::txt($lang)['research'], sprintf(self::txt($lang)['research_b'], $names($lang)[(int) $r['el']] ?? '…'), '/game.php?page=research', 'research');
             }
 

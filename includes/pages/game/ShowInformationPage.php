@@ -317,7 +317,7 @@ class ShowInformationPage extends AbstractGamePage
 
             $production_table['usedResource'] = array_keys($production_table['storage'][$build_start_lvl]);
         }
-        if (in_array($element_id, $RESLIST['fleet']))
+        if (in_array($element_id, array_merge($RESLIST['fleet'], $RESLIST['npc'] ?? [])))
         {
             $fleet_info = [
                 'structure'    => $PRICELIST[$element_id]['cost'][901] + $PRICELIST[$element_id]['cost'][902],
@@ -335,7 +335,7 @@ class ShowInformationPage extends AbstractGamePage
                 ],
             ];
 
-            $fleet_ids = array_merge($RESLIST['fleet'], $RESLIST['defense']);
+            $fleet_ids = array_merge(FleetFunctions::withoutCopies(array_merge($RESLIST['fleet'], $RESLIST['npc'] ?? [])), $RESLIST['defense']);
 
             foreach ($fleet_ids as $fleetID)
             {
@@ -364,7 +364,7 @@ class ShowInformationPage extends AbstractGamePage
                 ],
             ];
 
-            $fleet_ids = array_merge($RESLIST['fleet'], $RESLIST['defense']);
+            $fleet_ids = array_merge(FleetFunctions::withoutCopies(array_merge($RESLIST['fleet'], $RESLIST['npc'] ?? [])), $RESLIST['defense']);
 
             foreach ($fleet_ids as $c_fleet_id)
             {

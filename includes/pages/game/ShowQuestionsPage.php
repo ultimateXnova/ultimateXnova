@@ -28,7 +28,7 @@ class ShowQuestionsPage extends AbstractGamePage
 
     public function show(): void
     {
-        global $LNG;
+        global $USER;
 
         // the FAQ is part of the help and support page when tickets are on
         if (isModuleAvailable(MODULE_SUPPORT))
@@ -36,27 +36,26 @@ class ShowQuestionsPage extends AbstractGamePage
             $this->redirectTo('game.php?page=ticket');
         }
 
-        $LNG->includeData(['FAQ']);
-
+        $this->assign(['questions' => Wiki::questions($USER)]);
         $this->display('page.questions.default.tpl');
     }
 
     public function single(): void
     {
-        global $LNG;
+        global $USER;
 
-        $LNG->includeData(['FAQ']);
+        $questions = Wiki::questions($USER);
 
         $category_id = HTTP::_GP('categoryID', 0);
         $question_id = HTTP::_GP('questionID', 0);
 
-        if (!isset($LNG['questions'][$category_id][$question_id]))
+        if (!isset($questions[$category_id][$question_id]))
         {
             HTTP::redirectTo('game.php?page=questions');
         }
 
         $this->assign([
-            'question_row' => $LNG['questions'][$category_id][$question_id],
+            'question_row' => $questions[$category_id][$question_id],
         ]);
 
         $this->display('page.questions.single.tpl');

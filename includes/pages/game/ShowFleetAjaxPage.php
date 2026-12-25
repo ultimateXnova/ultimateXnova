@@ -121,13 +121,15 @@ class ShowFleetAjaxPage extends AbstractGamePage
                 WHERE galaxy = :galaxy 
                 AND `system` = :system
                 AND planet = :planet
-                AND planet_type = :planet_type;";
+                AND planet_type = :planet_type
+                AND universe = :universe;";
 
                 $total_debris = $db->selectSingle($sql, [
                     ':galaxy'      => $galaxy,
                     ':system'      => $system,
                     ':planet'      => $planet,
                     ':planet_type' => $planet_type,
+                    ':universe'    => Universe::current(),
                 ], 'sum');
 
                 $rec_element_ids = [219, 209];
@@ -179,7 +181,8 @@ class ShowFleetAjaxPage extends AbstractGamePage
 		WHERE p.galaxy = :galaxy 
         AND p.system = :system 
         AND p.planet = :planet 
-        AND p.planet_type = :planet_type;";
+        AND p.planet_type = :planet_type
+        AND p.universe = :universe;";
 
         if ($target_mission == 7)
         {
@@ -197,6 +200,7 @@ class ShowFleetAjaxPage extends AbstractGamePage
                 ':system'      => $system,
                 ':planet'      => $planet,
                 ':planet_type' => $planet_type,
+                ':universe'    => Universe::current(),
             ]);
         }
 

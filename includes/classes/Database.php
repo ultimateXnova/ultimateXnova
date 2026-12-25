@@ -152,6 +152,10 @@ class Database
         }
         catch (PDOException $e)
         {
+            if ((string) $e->getCode() === '42S02')
+            {
+                self::forgetSetup();
+            }
             throw new Exception($e->getMessage()."<br>\r\n<br>\r\nQuery-Code:".str_replace(array_keys($params), array_values($params), $qry));
         }
 
@@ -286,12 +290,89 @@ class Database
         return $results;
     }
 
+    // ---------------------------------------------------------------- table setup, once per version
+
+    /** @var array<string, int>|null what has already been set up in this database by this version of the game */
+    protected static ?array $setup = null;
+    protected static array $setupNew = [];
+
+    protected static function setupFile(): string
+    {
+        return (defined('CACHE_PATH') ? CACHE_PATH : 'cache/').'dbsetup.php';
+    }
+
+    protected function setupKey(string $what): string
+    {
+        return md5(DB_NAME.'|'.DB_PREFIX.'|'.(defined('ASSET_VERSION') ? ASSET_VERSION : '').'|'.$what);
+    }
+
+    /** Has this setup step already run? Modules create their tables on first use; without this they asked the database on every page. */
+    public function isSetUp(string $what): bool
+    {
+        if (self::$setup === null)
+        {
+            $file = self::setupFile();
+            $known = is_file($file) ? @include $file : [];
+            self::$setup = is_array($known) ? $known : [];
+        }
+        return isset(self::$setup[$this->setupKey($what)]);
+    }
+
+    public function markSetUp(string $what): void
+    {
+        $key = $this->setupKey($what);
+        if (self::$setupNew === [])
+        {
+            register_shutdown_function([self::class, 'saveSetup']);
+        }
+        self::$setupNew[$key] = 1;
+        self::$setup = (self::$setup ?? []) + [$key => 1];
+    }
+
+    public static function saveSetup(): void
+    {
+        if (self::$setupNew === [])
+        {
+            return;
+        }
+        $file = self::setupFile();
+        $known = is_file($file) ? @include $file : [];
+        $all = self::$setupNew + (is_array($known) ? $known : []);
+        self::$setupNew = [];
+        $tmp = $file.'.'.bin2hex(random_bytes(4));
+        if (@file_put_contents($tmp, '<?php return '.var_export(count($all) > 600 ? [] : $all, true).';') !== false)
+        {
+            @rename($tmp, $file) || @unlink($tmp);
+            function_exists('opcache_invalidate') && @opcache_invalidate($file, true);
+        }
+    }
+
+    /** A table is missing after all (backup restored, table removed): set everything up again with the next page. */
+    public static function forgetSetup(): void
+    {
+        self::$setup = [];
+        self::$setupNew = [];
+        @unlink(self::setupFile());
+        function_exists('opcache_invalidate') && @opcache_invalidate(self::setupFile(), true);
+    }
+
+    protected function isTableSetup(string $qry): bool
+    {
+        return stripos(ltrim($qry), 'CREATE TABLE IF NOT EXISTS') === 0;
+    }
+
     public function query(string $qry): void
     {
+        $tableSetup = $this->isTableSetup($qry);
+        if ($tableSetup && $this->isSetUp($qry))
+        {
+            return;
+        }
         $this->lastInsertId = false;
         $this->rowCount = false;
         $this->rowCount = $this->dbHandle->exec($qry);
         $this->queryCounter++;
+        $tableSetup && $this->markSetUp($qry);
     }
 
     public function nativeQuery(string $qry): array|bool
@@ -301,8 +382,26 @@ class Database
 
         $qry = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
 
+        $tableSetup = $this->isTableSetup($qry);
+        if ($tableSetup && $this->isSetUp($qry))
+        {
+            return true;
+        }
+
         /** @var PDOStatement $stmt */
-        $stmt = $this->dbHandle->query($qry);
+        try
+        {
+            $stmt = $this->dbHandle->query($qry);
+        }
+        catch (PDOException $e)
+        {
+            if ((string) $e->getCode() === '42S02')
+            {
+                self::forgetSetup();
+            }
+            throw $e;
+        }
+        $tableSetup && $this->markSetUp($qry);
 
         $this->rowCount = $stmt->rowCount();
 

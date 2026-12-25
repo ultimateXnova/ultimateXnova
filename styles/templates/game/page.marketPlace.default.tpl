@@ -210,7 +210,7 @@
 		</section>
 	</div>
 </div>
-<script src="scripts/base/jquery.tablesorter.js"></script>
+<script src="scripts/base/jquery.tablesorter.js?v={$REV}"></script>
 <script>
 $(function () {
 	function show(which) {

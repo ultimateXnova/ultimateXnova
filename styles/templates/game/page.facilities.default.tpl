@@ -81,7 +81,7 @@
   			</div>
   			<div class="d-flex flex-column justify-content-start align-items-end">
   				{if $element.max_level == $element.level_to_build}
-  					<span class="fs-12" style="color:#ffd600">{$LNG.bd_maxlevel} || <button>End Game</button></span>
+  					<span class="fs-12" style="color:#ffd600">{$LNG.bd_maxlevel}</span>
   				{elseif ($is_busy.research && ($id == 6 || $id == 31)) || ($is_busy.shipyard && ($id == 15 || $id == 21))}
   					<span class="fs-12" style="color:#ffd600">{$LNG.bd_working}</span>
   				{else}

@@ -73,7 +73,7 @@ class ShowVerifyPage extends AbstractLoginPage
         );
 
         // Confirmed e-mail: the address came through a mailed link or from Google/Discord
-        $mail_confirmed = ((int) $config->user_valid === 1 && (int) $config->mail_active === 1 && (int) $config->mail_use === 1)
+        $mail_confirmed = ((int) $config->user_valid === 1 && (int) $config->mail_active === 1 && (int) $config->mail_use !== 1)
             || !empty($user_data['external_auth_method']);
         $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [
             ':v' => $mail_confirmed ? 1 : 0, ':id' => $user_id,
@@ -94,10 +94,12 @@ class ShowVerifyPage extends AbstractLoginPage
                 '{USERNAME}',
                 '{GAMENAME}',
                 '{GAMEMAIL}',
+                '{HTTPPATH}',
             ], [
                 $user_data['username'],
                 $config->game_name.' - '.$config->uni_name,
                 $config->smtp_sendmail,
+                HTTP_PATH,
             ], $mail_raw);
 
             try

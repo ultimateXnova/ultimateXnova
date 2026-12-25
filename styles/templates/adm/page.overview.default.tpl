@@ -55,7 +55,7 @@
 		<section class="adm-panel">
 			<h3><i class="bi bi-github" aria-hidden="true"></i> {$LNG.adm_dash_project}</h3>
 			<div class="adm-quicklinks">
-				<a href="https://github.com/ultimateXnova/ultimateXnova/" target="_blank" rel="noopener"><i class="bi bi-house-door" aria-hidden="true"></i>Project Homepage</a>
+				<a href="https://github.com/ultimateXnova/ultimateXnova/" target="_blank" rel="noopener"><i class="bi bi-house-door" aria-hidden="true"></i>{$LNG.adm_project_home}</a>
 				<a href="https://github.com/ultimateXnova/ultimateXnova/issues" target="_blank" rel="noopener"><i class="bi bi-bug" aria-hidden="true"></i>GitHub Issues</a>
 				<a href="https://github.com/ultimateXnova/ultimateXnova/commits/master" target="_blank" rel="noopener"><i class="bi bi-clock-history" aria-hidden="true"></i>{$LNG.ow_updates}</a>
 				<a href="https://discord.gg/TUzu8AWPKM" target="_blank" rel="noopener"><i class="bi bi-discord" aria-hidden="true"></i>Discord</a>

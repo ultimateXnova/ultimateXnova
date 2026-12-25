@@ -32,6 +32,24 @@
 
 
 # ----------------------------------------------------------------------
+# Browser cache: files with a version in the address (?v=) stay for a year, others are checked for changes
+# (pictures and fonts once a day). Raising ASSET_VERSION in includes/constants.php gives every file a new address.
+# ----------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|m?js|json|html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|eot|mp3|ogg|wav)$">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </FilesMatch>
+  <If "%{QUERY_STRING} =~ /(^|&)v=/ && %{REQUEST_URI} =~ m#\.(css|m?js|webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|eot|mp3|ogg|wav)$# && %{REQUEST_URI} !~ m#/sw\.js$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+
+# ----------------------------------------------------------------------
 # UTF-8 encoding
 # ----------------------------------------------------------------------
 
@@ -61,6 +79,7 @@ ErrorDocument 504 /error.php?c=504
 # Nothing in here is meant for visitors: hidden files (.git), caches, sessions, sources, templates, notes for developers
 <IfModule mod_rewrite.c>
   RewriteEngine on
+  RewriteRule "^\.well-known/assetlinks\.json$" assetlinks.php [L]
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
   RewriteRule "^(cache|includes|language|tests|vendor|install/migrations|styles/templates)(/|$)" - [F]
   RewriteRule "^(install/VERSION|Dockerfile|docker-compose[^/]*|composer\.[a-z]+|test\.txt|[A-Za-z]+\.md)$" - [F,NC]

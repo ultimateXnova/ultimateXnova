@@ -100,7 +100,7 @@ class ShowFleetStep3Page extends AbstractGamePage
 
         if ($target_galaxy < 1 || $target_galaxy > $config->max_galaxy
             || $target_system < 1 || $target_system > $config->max_system
-            || $target_planet < 1 || $target_planet > ($config->max_planets + 2)
+            || $target_planet < 1 || ($target_planet > ($config->max_planets + 2) && $target_planet !== PLANET_SPACE)
             || ($target_type !== 1 && $target_type !== 2 && $target_type !== 3))
         {
             $this->printMessage($LNG['fl_invalid_target'], [[

@@ -27,7 +27,7 @@ function getFactors(array $USER, $Type = 'basic', int $time = 0): array
     }
 
     $bonus_list = BuildFunctions::getBonusList();
-    $factor = ArrayUtil::combineArrayWithSingleElement($bonus_list, 0);
+    $factor = ArrayUtil::combineArrayWithSingleElement(array_merge($bonus_list, BuildFunctions::EXTRA_FACTORS), 0);
 
     foreach ($RESLIST['bonus'] as $element_id)
     {
@@ -845,29 +845,15 @@ function exceptionHandler($exception): void
     {
         $lang = 'de';
     }
-    $t = $lang === 'de' ? [
-        'title' => 'Da ist etwas schiefgelaufen',
-        'text'  => 'Bei dieser Aktion ist ein unerwarteter Fehler aufgetreten. Das Team wurde automatisch benachrichtigt. Bitte versuche es in einem Moment noch einmal.',
-        'code'  => 'Fehlercode',
-        'hint'  => 'Nenne diesen Code, wenn du dich an den Support wendest.',
-        'back'  => 'Zurück',
-        'home'  => 'Zur Übersicht',
-        'staff' => 'Ticket öffnen',
-        'copy'  => 'Kopieren',
-        'done'  => 'Kopiert',
-        'short' => 'Ein Fehler ist aufgetreten. Fehlercode: %s',
-    ] : [
-        'title' => 'Something went wrong',
-        'text'  => 'An unexpected error occurred while processing this action. The team has been notified automatically. Please try again in a moment.',
-        'code'  => 'Error code',
-        'hint'  => 'Please mention this code when contacting support.',
-        'back'  => 'Back',
-        'home'  => 'To the overview',
-        'staff' => 'Open ticket',
-        'copy'  => 'Copy',
-        'done'  => 'Copied',
-        'short' => 'An error occurred. Error code: %s',
-    ];
+    $LNG = [];
+    foreach (['en', basename($lang)] as $code)
+    {
+        if (is_file($file = ROOT_PATH.'language/'.$code.'/ERROR.php'))
+        {
+            include $file;
+        }
+    }
+    $t = $LNG;
 
     while (ob_get_level() > 0)
     {

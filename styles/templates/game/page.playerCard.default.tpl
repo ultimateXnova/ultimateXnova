@@ -6,6 +6,7 @@
 		<div class="ng-pc-who">
 			<h1>{$name}</h1>
 			<p>
+				{if $player_tag}{$player_tag}{/if}
 				<span><i class="bi bi-globe2" aria-hidden="true"></i>{$homeplanet} <a href="#" onclick="parent.location = 'game.php?page=galaxy&amp;galaxy={$galaxy}&amp;system={$system}';return false;">[{$galaxy}:{$system}:{$planet}]</a></span>
 				<span><i class="bi bi-shield" aria-hidden="true"></i>{if $allyname}<a href="#" onclick="parent.location = 'game.php?page=alliance&amp;mode=info&amp;id={$allyid}';return false;">{$allyname}</a>{else}–{/if}</span>
 			</p>
@@ -30,7 +31,7 @@
 	</section>
 
 	<section class="ng-ally-card">
-		<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$totalfights} {$LNG.pl_fights}</small></h2>
+		<h2><i class="bi bi-bullseye" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$totalfights} {$LNG.pl_fights}</small></h2>
 		<div class="ng-pc-bar" role="img" aria-label="{$LNG.pl_fightwon} {$siegprozent} %, {$LNG.pl_fightdraw} {$drawsprozent} %, {$LNG.pl_fightlose} {$loosprozent} %">
 			<i class="is-won" style="width:{$siegprozent}%"></i><i class="is-draw" style="width:{$drawsprozent}%"></i><i class="is-lost" style="width:{$loosprozent}%"></i>
 		</div>

@@ -12,7 +12,7 @@
 	<div class="ng-fl-route">
 		<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{$fl_from_coords}</span>
 		<i class="bi bi-arrow-right" aria-hidden="true"></i>
-		<span class="is-target"><i class="bi bi-crosshair" aria-hidden="true"></i>{$fl_to_coords} · {$LNG["type_planet_{$fl_to_type}"]}</span>
+		<span class="is-target"><i class="bi bi-bullseye" aria-hidden="true"></i>{$fl_to_coords} · {$LNG["type_planet_{$fl_to_type}"]}</span>
 	</div>
 
 	<div class="ng-aa-cols">
@@ -86,6 +86,7 @@
 
 	<div class="ng-aa-save">
 		<a class="ng-aa-btn is-ghost" href="game.php?page=fleetTable"><i class="bi bi-x-lg" aria-hidden="true"></i>{$LNG.al_back}</a>
+		{if isModuleAvailable($smarty.const.MODULE_SIMULATOR) && (in_array(1, $mission_selector) || in_array(2, $mission_selector) || in_array(9, $mission_selector))}<button type="button" class="ng-sim-btn" data-sim="form" data-sim-at="{$sim_at}" data-sim-ships="{$sim_ships|json_encode|escape:'html'}"><i class="bi bi-controller" aria-hidden="true"></i>{$LNG.sim_run}</button>{/if}
 		<button type="submit" class="ng-aa-btn"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.fl_continue}</button>
 	</div>
 </form>

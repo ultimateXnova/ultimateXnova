@@ -3,28 +3,18 @@
 <head>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#05070c">
-	{assign var="REV" value="1.0.0.67" nocache}
+	{assign var="REV" value=$smarty.const.ASSET_REV nocache}
 
 	<!-- Bootstrap 5 - No IE support -->
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-		integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
-		integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous">
-	</script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
-		integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous">
-	</script>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+	<link rel="stylesheet" href="styles/resource/bootstrap/bootstrap.min.css?v={$REV}">
+	<script defer src="styles/resource/bootstrap/bootstrap.bundle.min.js?v={$REV}"></script>
+	<link rel="stylesheet" href="styles/resource/bootstrap/bootstrap-icons.css?v={$REV}">
 
 	<!-- NG Fonts (hosted locally for data protection) -->
 	<link rel="stylesheet" href="styles/theme/nextgen/css/fonts.css?v={$REV}">
 	<!-- NG Libraries -->
 	<link rel="stylesheet" href="styles/theme/nextgen/css/uikit.min.css?v={$REV}">
-	<link rel="stylesheet" href="styles/theme/nextgen/css/uikit-rtl.min.css?v={$REV}">
-	<script src="styles/theme/nextgen/js/uikit.min.js?v={$REV}"></script>
-	<script src="styles/theme/nextgen/js/uikit-icons.min.js?v={$REV}"></script>
 	<!-- NG CSS -->
-	<link rel="stylesheet" href="styles/resource/css/base/jquery.fancybox.css?v={$REV}">
 	<link rel="stylesheet" href="styles/theme/nextgen/css/login.css?v={$REV}">
 	<link rel="stylesheet" href="styles/theme/nextgen/css/style.css?v={$REV}">
 	{if !empty($theme_style)}<style id="ng-theme">{$theme_style}</style>{/if}
@@ -41,19 +31,19 @@
 	<link rel="apple-touch-icon" sizes="152x152" href="/styles/resource/pwa/apple-touch-icon-152.png">
 	<link rel="apple-touch-icon" sizes="167x167" href="/styles/resource/pwa/apple-touch-icon-167.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/styles/resource/pwa/apple-touch-icon.png">
-	<script data-ng-keep>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
+	<script src="/scripts/base/keep.js?v={$REV}" data-v="{$REV}" data-ng-keep></script>
 	<script src="/scripts/base/a2hs.js?v={$REV}" defer></script>
 
 	<!-- Meta  -->
 	<title>{block name="title"} - {$gameName}{/block}</title>
 	<meta name="keywords" content="{$gameName}, ultimateXnova, Browsergame, Weltraum, Strategie, MMOG, Space">
-	<meta name="description" content="Kostenloses Weltraum-Strategiespiel im Browser: Planeten ausbauen, Flotten bauen, mit Allianzen kämpfen. Am PC und auf dem Handy.">
+	<meta name="description" content="{$LNG.meta_desc}">
 	<!-- open graph protocol -->
 	<meta property="og:site_name" content="ultimateXnova">
-	<meta property="og:title" content="ultimateXnova | Weltraum-Strategie im Browser">
+	<meta property="og:title" content="{$LNG.meta_title}">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{$siteUrl}">
-	<meta property="og:description" content="Kostenloses Weltraum-Strategiespiel im Browser: Planeten ausbauen, Flotten bauen, mit Allianzen kämpfen.">
+	<meta property="og:description" content="{$LNG.meta_desc}">
 	<meta property="og:image" content="{$siteUrl}styles/resource/images/og-ultimatexnova.jpg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -61,9 +51,8 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="{$siteUrl}styles/resource/images/og-ultimatexnova.jpg">
 
-	<script src="scripts/base/jquery.js?v={$REV}"></script>
+	<script src="scripts/base/jquery.min.js?v={$REV}"></script>
 	<script src="scripts/base/jquery.cookie.js?v={$REV}"></script>
-	<script src="scripts/base/jquery.fancybox.js?v={$REV}"></script>
 	<script src="scripts/login/main.js?v={$REV}"></script>
 	<script src="scripts/login/ambient.js?v={$REV}" defer></script>
 	<script>

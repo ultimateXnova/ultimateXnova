@@ -86,6 +86,10 @@ class ShowPlanetsPage extends AbstractAdminPage
             $items = [];
             foreach ($RESLIST[$list] as $id)
             {
+                if (isset($RESLIST['copy'][$id]) && $planet[$RESOURCE[$id]] < 1)
+                {
+                    continue;
+                }
                 $level = $planet[$RESOURCE[$id]];
                 if ($list === 'build' && !in_array($id, $RESLIST['allow'][$planet['planet_type']]) && (int) $level === 0)
                 {

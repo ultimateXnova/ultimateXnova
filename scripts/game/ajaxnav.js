@@ -9,7 +9,7 @@
 	window.__ngAjaxNav = true;
 
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	var GLOBAL_JS = /\/scripts\/(base|l18n)\/|\/scripts\/game\/(base|ajaxnav|attackAlert|overview|topnav|gate)\.js/;
+	var GLOBAL_JS = /\/scripts\/(base|l18n)\/|\/scripts\/game\/(base|ajaxnav|attackAlert|notify|overview|topnav|gate)\.js/;
 	// the page's own scripts (buildlist.js, flotten.js, ...): they belong to the page like its inline scripts
 	// and so do external scripts placed inside the swapped parts (top bar modules and the like)
 	var REGIONS = '.top-bar, .menu-container, content.content-wrapper', regionJs = {};
@@ -159,6 +159,29 @@
 		bar.classList.add('is-on'); bar.style.width = p + '%';
 	}
 
+	// ---------- 3D views outlive the page: the same view goes on in the next page, others wait out of sight ----------
+	var park = null;
+	function sceneStrip(n) { Array.prototype.slice.call(n.children).forEach(function (c) { if (c.nodeName !== 'CANVAS' && !c.classList.contains('ng-hangar-label') && !c.classList.contains('ng-base-tip')) c.remove(); }); }
+	var scenes = window.ngScenes = {
+		strip: sceneStrip,
+		take: function (kind) { var hit = null; document.querySelectorAll('[data-scene]').forEach(function (n) { if (n.__scene && n.dataset.scene === kind) hit = n; }); return hit; },
+		park: function (n) {
+			if (navigator.deviceMemory < 4) { n.remove(); return; }
+			if (!park) { park = document.createElement('div'); park.hidden = true; park.style.display = 'none'; document.body.appendChild(park); }
+			n.removeAttribute('id'); sceneStrip(n); park.appendChild(n);
+			while (park.children.length > 2) (Array.prototype.filter.call(park.children, function (c) { return c.dataset.scene !== 'base' && c !== n; })[0] || park.firstChild).remove(); // the view ends itself
+		},
+		put: function (n, host) {
+			sceneStrip(n); n.id = host.id; n.className = host.className + ' is-ready';
+			if (host.hasAttribute('aria-label')) n.setAttribute('aria-label', host.getAttribute('aria-label'));
+			Array.prototype.slice.call(host.children).forEach(function (c) { if (!c.classList.contains('ng-base-tip')) n.appendChild(c); });
+			host.parentNode.replaceChild(n, host); n.__scene.wake();
+		}
+	};
+	function pageOf(url) { return (new URL(url, location.href).searchParams.get('page') || 'overview').toLowerCase(); }
+	/** loads a page of the game like a click on its link; for scripts, in place of location.reload() */
+	window.ngReload = function (href) { var u = gameUrl(href || location.href); if (u) go(u.href, { push: !!href }); else if (href) location.href = href; else location.reload(); };
+
 	// ---------- the swap ----------
 	var ctrl = null, seq = 0;
 
@@ -175,7 +198,12 @@
 		var wrap = document.querySelector('content.content-wrapper');
 		try { history.replaceState({ ngAjax: 1, y: window.scrollY }, '', location.href); } catch (e) {}
 		progress(25);
-		if (wrap && !reduce) { wrap.classList.remove('ng-ajax-in'); wrap.classList.add('ng-ajax-out'); }
+		// the same page with its 3D view again (an order was given): nothing fades and nothing moves
+		var family = function (u) { var p = pageOf(u); return p === 'buildings' || p === 'shipyard' && /[?&]mode=defense/.test(u) ? 'base' : p + (/[?&]mode=(\w+)/.exec(u) || ['', ''])[1]; };
+		opts.soft = !!wrap && family(url) === 'base' && family(location.href) === 'base' && pageOf(url) !== pageOf(location.href); // buildings and defence share one view
+		opts.same = !!(wrap && (opts.soft || pageOf(url) === pageOf(location.href)) && Array.prototype.some.call(wrap.querySelectorAll('[data-scene]'), function (n) { return n.__scene; }));
+		if (opts.same) opts.scroll = window.scrollY;
+		if (wrap && !reduce) { wrap.classList.remove('ng-ajax-in'); if (!opts.same) wrap.classList.add('ng-ajax-out'); }
 		var t = setTimeout(function () { progress(60); }, 250);
 		fetch(url, { method: opts.method || 'GET', body: opts.body, credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined, headers: { 'X-Requested-With': 'ngAjaxNav' } })
 			.then(function (res) {
@@ -185,13 +213,16 @@
 				clearTimeout(t);
 				if (my !== seq) return;
 				progress(85);
-				var finalUrl = r.res.url || url;
+				var finalUrl = r.res.url || url, mark = url.indexOf('#');
+				if (mark > 0 && finalUrl.indexOf('#') < 0) finalUrl += url.slice(mark); // the answer's address knows no #part
 				var ct = r.res.headers.get('content-type') || '';
 				if (!/text\/html/.test(ct)) return hardLoad(finalUrl, opts, null);
 				var doc = new DOMParser().parseFromString(r.html, 'text/html');
 				var next = doc.querySelector('content.content-wrapper');
 				// the universe was changed meanwhile (another tab, a notification)
 				if ((doc.body.dataset.player || '') !== (document.body.dataset.player || '')) return hardLoad(finalUrl, {}, null);
+				// the game was updated while this page (the installed app) stayed open: load it anew with the new files
+				if (opts.method !== 'POST' && (doc.body.dataset.rev || '') !== (document.body.dataset.rev || '')) return hardLoad(finalUrl, {}, null);
 				if (!next || !doc.body.classList.contains('full') || !gameUrl(finalUrl)) return hardLoad(finalUrl, opts, r.html);
 				return swap(doc, finalUrl, opts);
 			})
@@ -293,7 +324,9 @@
 			}
 			replace('.top-bar');
 			replace('.menu-container');
+			document.querySelectorAll('content.content-wrapper [data-scene]').forEach(function (n) { if (n.__scene) scenes.park(n); });
 			var wrap = replace('content.content-wrapper');
+			if (wrap) wrap.querySelectorAll('[data-scene]').forEach(function (n) { var live = scenes.take(n.dataset.scene); if (live) scenes.put(live, n); });
 
 			// scripts outside those parts that belong to the page (resource ticker, page start script)
 			doc.querySelectorAll('body script[data-ng-run]').forEach(function (s) { scripts.push(document.importNode(s, true)); });
@@ -317,7 +350,8 @@
 			if (mnNew && mn) { mn.dataset.fleets = mnNew.dataset.fleets || '0'; mn.dataset.msgs = mnNew.dataset.msgs || '0'; }
 			if (typeof window.ngMnavRender === 'function') try { window.ngMnavRender(); } catch (e) {}
 
-			if (wrap && !reduce) {
+			if (wrap && !reduce && opts.same && opts.soft) wrap.classList.add('ng-ajax-soft');
+			if (wrap && !reduce && !opts.same) {
 				wrap.classList.add('ng-ajax-in');
 				setTimeout(function () { wrap.classList.remove('ng-ajax-in'); }, 700);
 			}

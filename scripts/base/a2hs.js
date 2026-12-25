@@ -13,14 +13,21 @@
 	// Safari 26 (iOS 26) hides Share behind the page menu at the bottom left of the address bar
 	var ver = parseInt((ua.match(/Version\/(\d+)/) || [0, 0])[1], 10);
 	var menuFirst = ver >= 26;
-	var de = (document.documentElement.lang || navigator.language || 'de').slice(0, 2) === 'de';
-	var T = de ? {
-		title: 'Als App installieren', lead: 'Spiele ultimateXnova im Vollbild direkt vom Home-Bildschirm, mit Push-Benachrichtigungen.',
-		s0: 'Tippe unten links auf das <b>Menü-Symbol</b>', s1: menuFirst ? 'Tippe auf <b>Teilen</b>' : 'Tippe unten auf <b>Teilen</b>', s2: 'Wähle <b>Zum Home-Bildschirm</b>', s3: 'Tippe oben rechts auf <b>Hinzufügen</b>', ok: 'Verstanden', close: 'Schließen'
-	} : {
-		title: 'Install as an app', lead: 'Play ultimateXnova full screen from your home screen, with push notifications.',
-		s0: 'Tap the <b>menu icon</b> at the bottom left', s1: menuFirst ? 'Tap <b>Share</b>' : 'Tap <b>Share</b> below', s2: 'Choose <b>Add to Home Screen</b>', s3: 'Tap <b>Add</b> in the top right', ok: 'Got it', close: 'Close'
+	var TEXTS = {
+		de: {"title": "Als App installieren", "lead": "Spiele ultimateXnova im Vollbild direkt vom Home-Bildschirm, mit Push-Benachrichtigungen.", "s0": "Tippe unten links auf das <b>Menü-Symbol</b>", "s1m": "Tippe auf <b>Teilen</b>", "s1": "Tippe unten auf <b>Teilen</b>", "s2": "Wähle <b>Zum Home-Bildschirm</b>", "s3": "Tippe oben rechts auf <b>Hinzufügen</b>", "ok": "Verstanden", "close": "Schließen"},
+		en: {"title": "Install as an app", "lead": "Play ultimateXnova full screen from your home screen, with push notifications.", "s0": "Tap the <b>menu icon</b> at the bottom left", "s1m": "Tap <b>Share</b>", "s1": "Tap <b>Share</b> below", "s2": "Choose <b>Add to Home Screen</b>", "s3": "Tap <b>Add</b> in the top right", "ok": "Got it", "close": "Close"},
+		bar: {"title": "Ois App installiern", "lead": "Spui ultimateXnova mit Voibuidl direkt vom Home-Bildschirm, mit Push-Nachrichtn.", "s0": "Tipp untn links aufs <b>Menü-Zeichn</b>", "s1m": "Tipp auf <b>Teilen</b>", "s1": "Tipp untn auf <b>Teilen</b>", "s2": "Nimm <b>Zum Home-Bildschirm</b>", "s3": "Tipp obn rechts auf <b>Hinzufügen</b>", "ok": "Passt", "close": "Zuamacha"},
+		es: {"close": "Cerrar", "title": "Instalar como app", "lead": "Juega a ultimateXnova a pantalla completa desde tu pantalla de inicio, con notificaciones push.", "s0": "Toca el <b>icono de menú</b> abajo a la izquierda", "s1m": "Toca <b>Compartir</b>", "s1": "Toca <b>Compartir</b> abajo", "s2": "Elige <b>Añadir a pantalla de inicio</b>", "s3": "Toca <b>Añadir</b> arriba a la derecha", "ok": "Entendido"},
+		fr: {"close": "Fermer", "title": "Installer l’application", "lead": "Joue à ultimateXnova en plein écran depuis ton écran d’accueil, avec les notifications push.", "s0": "Touche l’<b>icône du menu</b> en bas à gauche", "s1m": "Touche <b>Partager</b>", "s1": "Touche <b>Partager</b> en bas", "s2": "Choisis <b>Sur l’écran d’accueil</b>", "s3": "Touche <b>Ajouter</b> en haut à droite", "ok": "Compris"},
+		it: {"close": "Chiudi", "title": "Installa come app", "lead": "Gioca a ultimateXnova a schermo intero dalla schermata Home, con notifiche push.", "s0": "Tocca l’<b>icona del menu</b> in basso a sinistra", "s1m": "Tocca <b>Condividi</b>", "s1": "Tocca <b>Condividi</b> in basso", "s2": "Scegli <b>Aggiungi alla schermata Home</b>", "s3": "Tocca <b>Aggiungi</b> in alto a destra", "ok": "Capito"},
+		pl: {"close": "Zamknij", "title": "Zainstaluj jako aplikację", "lead": "Graj w ultimateXnova na pełnym ekranie prosto z ekranu głównego, z powiadomieniami push.", "s0": "Stuknij <b>ikonę menu</b> w lewym dolnym rogu", "s1m": "Stuknij <b>Udostępnij</b>", "s1": "Stuknij <b>Udostępnij</b> na dole", "s2": "Wybierz <b>Do ekranu początkowego</b>", "s3": "Stuknij <b>Dodaj</b> w prawym górnym rogu", "ok": "Jasne"},
+		pt: {"close": "Fechar", "title": "Instalar como app", "lead": "Joga ultimateXnova em ecrã inteiro a partir do ecrã principal, com notificações push.", "s0": "Toca no <b>ícone de menu</b> em baixo à esquerda", "s1m": "Toca em <b>Partilhar</b>", "s1": "Toca em <b>Partilhar</b> em baixo", "s2": "Escolhe <b>Adicionar ao ecrã principal</b>", "s3": "Toca em <b>Adicionar</b> em cima à direita", "ok": "Percebi"},
+		ru: {"close": "Закрыть", "title": "Установить как приложение", "lead": "Играй в ultimateXnova на весь экран прямо с главного экрана, с push-уведомлениями.", "s0": "Нажми <b>значок меню</b> внизу слева", "s1m": "Нажми <b>Поделиться</b>", "s1": "Нажми <b>Поделиться</b> внизу", "s2": "Выбери <b>На экран «Домой»</b>", "s3": "Нажми <b>Добавить</b> вверху справа", "ok": "Понятно"},
+		tr: {"close": "Kapat", "title": "Uygulama olarak yükle", "lead": "ultimateXnova’yı ana ekranından tam ekran ve anlık bildirimlerle oyna.", "s0": "Sol alttaki <b>menü simgesine</b> dokun", "s1m": "<b>Paylaş</b> düğmesine dokun", "s1": "Aşağıdaki <b>Paylaş</b> düğmesine dokun", "s2": "<b>Ana Ekrana Ekle</b> seç", "s3": "Sağ üstteki <b>Ekle</b> düğmesine dokun", "ok": "Anladım"},
+		zh: {"title": "安装为应用", "lead": "从主屏幕全屏畅玩 ultimateXnova，并接收推送通知。", "s0": "点击左下角的<b>菜单图标</b>", "s1m": "点击<b>分享</b>", "s1": "点击下方的<b>分享</b>", "s2": "选择<b>添加到主屏幕</b>", "s3": "点击右上角的<b>添加</b>", "ok": "知道了", "close": "关闭"},
+		ar: {"title": "تثبيت كتطبيق", "lead": "العب ultimateXnova بملء الشاشة من شاشتك الرئيسية مع الإشعارات.", "s0": "اضغط <b>أيقونة القائمة</b> أسفل اليسار", "s1m": "اضغط <b>مشاركة</b>", "s1": "اضغط <b>مشاركة</b> بالأسفل", "s2": "اختر <b>إضافة إلى الشاشة الرئيسية</b>", "s3": "اضغط <b>إضافة</b> أعلى اليمين", "ok": "فهمت", "close": "إغلاق"}
 	};
+	var T = TEXTS[(document.documentElement.lang || navigator.language || 'en').toLowerCase().split('-')[0]] || TEXTS.en;
 
 	function show() {
 		if (document.getElementById('ng-a2hs')) return;
@@ -47,7 +54,7 @@
 		var share = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg>';
 		var add = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
 		var menu = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
-		var steps = (menuFirst ? [[T.s0, menu]] : []).concat([[T.s1, share], [T.s2, add], [T.s3, '']]);
+		var steps = (menuFirst ? [[T.s0, menu]] : []).concat([[menuFirst ? T.s1m : T.s1, share], [T.s2, add], [T.s3, '']]);
 		var list = steps.map(function (st, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + st[0] + '</span>' + st[1] + '</li>'; }).join('');
 		var el = document.createElement('div');
 		el.id = 'ng-a2hs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T.title);

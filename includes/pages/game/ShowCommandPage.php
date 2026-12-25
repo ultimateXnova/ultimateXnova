@@ -60,6 +60,18 @@ class ShowCommandPage extends AbstractGamePage
         return preg_match('/^[a-z0-9_]+$/', $cache[$key]) ? $cache[$key] : '';
     }
 
+    /** the planet's owner: packages give the base their look */
+    private static function planetOwner(array $d): array
+    {
+        static $cache = [];
+        $key = $d['g'].':'.$d['s'].':'.$d['p'];
+
+        return $cache[$key] ??= Database::get()->selectSingle(
+            'SELECT u.* FROM %%PLANETS%% p JOIN %%USERS%% u ON u.id = p.id_owner WHERE p.universe = :u AND p.galaxy = :g AND p.system = :s AND p.planet = :p AND p.planet_type = 1;',
+            [':u' => Universe::current(), ':g' => (int) $d['g'], ':s' => (int) $d['s'], ':p' => (int) $d['p']]
+        ) ?: [];
+    }
+
     /** surface for the aerial view: from the planet picture's name, else by its orbit (moons are grey rock) */
     private static function terrain(int $pos, int $type, string $image = ''): string
     {
@@ -106,7 +118,9 @@ class ShowCommandPage extends AbstractGamePage
             $card['kind_icon'] = 'bi-box-arrow-up-right';
             // the full spy report opens inside the card
             $card['actions'][] = ['act' => 'details', 'icon' => 'bi-file-earmark-text', 'label' => $LNG['cc_spy_report']];
-            if (isset($d['g'])) {
+            // places that are no planets bring a picture of their own
+            $card['photo'] = isset($d['p']) && (int) $d['p'] === PLANET_SPACE ? Modules::filter('spy.photo', '', $d) : '';
+            if (isset($d['g']) && (int) $d['p'] !== PLANET_SPACE) {
                 // aerial view, drawn in the browser from the coordinates (scripts/game/aerial.js)
                 // it shows this planet (its picture gives the colours) and the base the probes really saw
                 $seen = self::spied($r['html']);
@@ -125,16 +139,21 @@ class ShowCommandPage extends AbstractGamePage
                 // the same scene as the 3D base view, filmed from above (premium module views3d)
                 if (isset($this->aerial3d)) {
                     $type = (int) ($d['t'] ?? 1) === 3 ? 'mond' : (preg_match('/^(trocken|wuesten|dschjungel|eis|wasser|normaltemp|gas)/', $image, $tm) ? $tm[1] : 'normaltemp');
-                    $card['aerial']['base'] = json_encode([
+                    $base = [
                         'type'       => $type,
                         'site'       => PlayerUtil::landscape((int) $d['g'], (int) $d['s'], (int) $d['p'], (int) ($d['t'] ?? 1)),
-                        'levels'     => (object) $seen['build'],
+                        'levels'     => $seen['build'],
                         'ships'      => (object) $seen['ships'],
                         'defense'    => (object) $seen['def'],
                         'attack'     => ['debris' => 0, 'force' => false],
                         'incoming'   => 0,
                         'production' => ['metal' => 1, 'crystal' => 1, 'deuterium' => 1],
-                    ]);
+                    ];
+                    $owner = self::planetOwner($d);
+                    // only what the probes saw: levels of buildings that are missing in the report stay 0
+                    $base = $owner === [] ? $base : Modules::filter('base.view', $base, $owner, ['id' => 0]);
+                    $base['levels'] = (object) $base['levels'];
+                    $card['aerial']['base'] = json_encode($base);
                 }
             }
             $card['title'] = sprintf($LNG['cc_spy_on'], ($d['name'] ?? '').($at ? ' '.$at : ''));
@@ -150,7 +169,7 @@ class ShowCommandPage extends AbstractGamePage
                     $card['res'][] = ['icon' => $ico[$id] ?? 'metal', 'name' => $LNG['tech'][$id], 'value' => pretty_number($amount)];
                     $total += $amount;
                 }
-                $loot = $total / 2;
+                $loot = (int) ($d['p'] ?? 0) === PLANET_SPACE ? $total : $total / 2;
                 $cap = max(1, (int) ($PRICELIST[203]['capacity'] ?? 25000));
                 $card['chips'][] = ['icon' => 'bi-box-seam', 'label' => $LNG['cc_possible'], 'value' => pretty_number($loot).' · '.sprintf($LNG['cc_cargo'], pretty_number(ceil($loot / $cap)))];
                 $card['chips'][] = ['icon' => 'bi-rocket', 'label' => $LNG['cc_fleet'], 'value' => $d['fleet'] === null ? $LNG['cc_unknown'] : pretty_number($d['fleet']), 'tone' => !empty($d['fleet']) ? 'warn' : 'ok'];
@@ -289,6 +308,9 @@ class ShowCommandPage extends AbstractGamePage
                 ['act' => 'spy', 'icon' => 'bi-binoculars', 'label' => $LNG['cc_spy']],
                 ['act' => 'link', 'icon' => 'bi-bullseye', 'label' => $LNG['cc_attack'], 'href' => 'game.php?page=fleetTable&amp;'.$target.'&amp;target_mission=1']
             );
+            if (isModuleAvailable(MODULE_SIMULATOR)) {
+                array_splice($card['actions'], 2, 0, [['act' => 'sim', 'icon' => 'bi-controller', 'label' => $LNG['sim_run'], 'at' => $card['g'].':'.$card['s'].':'.$card['p'].':'.($r['kind'] === 'spy' ? (int) ($d['t'] ?? 1) : 1)]]);
+            }
         }
         if ($card['sub'] === '' && !empty($d['text']) && empty($card['note'])) {
             $card['sub'] = mb_strimwidth($d['text'], 0, 180, '…');
@@ -344,7 +366,7 @@ class ShowCommandPage extends AbstractGamePage
             }
         }
 
-        $this->assign(['cc_aerial3d' => $this->aerial3d ?? '']);
+        $this->assign(['cc_aerial3d' => $this->aerial3d ?? ''] + CommandCenter::head());
         $this->assign([
             'cc_groups'   => array_values($groups),
             'cc_cards'    => $list,
@@ -364,6 +386,41 @@ class ShowCommandPage extends AbstractGamePage
             'cc_probes'   => (int) $PLANET[$GLOBALS['RESOURCE'][210]],
         ]);
         $this->display('page.command.default.tpl');
+    }
+
+    /** the newest messages for the bell in the top bar (scripts/game/notify.js) */
+    public function notify(): void
+    {
+        global $USER, $LNG;
+
+        $tz = $USER['timezone'];
+        $day = static fn (int $time): string => _date('Y-m-d', $time, $tz);
+        $list = [];
+        foreach (CommandCenter::latest((int) $USER['id']) as $r) {
+            $c = $this->card($r);
+            $when = $day($r['time']);
+            $list[] = [
+                'id'     => $c['id'],
+                'unread' => $c['unread'],
+                'tone'   => $c['tone'],
+                'icon'   => $c['icon'],
+                'label'  => $c['label'],
+                'badge'  => $c['badge'] ?? '',
+                'title'  => html_entity_decode(strip_tags((string) $c['title']), ENT_QUOTES),
+                'text'   => mb_strimwidth(html_entity_decode(strip_tags((string) ($c['sub'] ?: ($c['note'] ?? ''))), ENT_QUOTES), 0, 130, '…'),
+                'when'   => $when === $day(TIMESTAMP) ? $c['clock'] : ($when === $day(TIMESTAMP - 86400) ? $LNG['cc_yesterday'].' '.$c['clock'] : _date('d.m. H:i', $r['time'], $tz)),
+            ];
+        }
+        $this->sendJSON(['unread' => (int) ($USER['reports_unread'] ?? 0), 'list' => $list]);
+    }
+
+    public function read(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->sendJSON(['ok' => false]);
+        }
+        CommandCenter::read((int) $GLOBALS['USER']['id']);
+        $this->sendJSON(['ok' => true]);
     }
 
     public function delete(): void

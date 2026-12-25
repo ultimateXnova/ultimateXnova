@@ -8,7 +8,7 @@ var Gate	= {
 			alert(data.message);
 			if(!data.error)
 			{
-				parent.Fancybox.close();
+				window.Dialog && Dialog.closeModal && Dialog.closeModal();
 			}
 		});		
 	}

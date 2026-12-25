@@ -31,12 +31,25 @@ class FleetFunctions
         2  => 20,
         1  => 10];
 
+    /** the ship this one is a copy of (see vars.php), else the ship itself */
+    public static function baseShip(int $id): int
+    {
+        return (int) ($GLOBALS['RESLIST']['copy'][$id] ?? $id);
+    }
+
+    /** the ships of a list without the copies nobody has; $have = [id => amount] */
+    public static function withoutCopies(array $ids, array $have = []): array
+    {
+        return array_values(array_filter($ids, static fn ($id): bool => !isset($GLOBALS['RESLIST']['copy'][$id]) || ($have[$id] ?? 0) > 0));
+    }
+
     private static function GetShipConsumption(int $id, array $player): int
     {
         global $PRICELIST;
+        $base = self::baseShip($id);
 
-        return (($player['impulse_motor_tech'] >= 5 && $id == 202)
-        || ($player['hyperspace_motor_tech'] >= 8 && $id == 211)) ?
+        return (($player['impulse_motor_tech'] >= 5 && $base == 202)
+        || ($player['hyperspace_motor_tech'] >= 8 && $base == 211)) ?
         $PRICELIST[$id]['consumption2'] :
         $PRICELIST[$id]['consumption'];
     }
@@ -49,6 +62,7 @@ class FleetFunctions
     private static function GetShipSpeed(int $id, array $player): int
     {
         global $PRICELIST;
+        $base = self::baseShip($id);
 
         $tech_speed = $PRICELIST[$id]['tech'];
 
@@ -63,19 +77,19 @@ class FleetFunctions
 
         $base_speed = $PRICELIST[$id]['speed'];
 
-        if ($player['impulse_motor_tech'] >= 5 && $id == 202)
+        if ($player['impulse_motor_tech'] >= 5 && $base == 202)
         {
             $base_speed = $PRICELIST[$id]['speed2'];
         }
-        if ($player['hyperspace_motor_tech'] >= 8 && $id == 211)
+        if ($player['hyperspace_motor_tech'] >= 8 && $base == 211)
         {
             $base_speed = $PRICELIST[$id]['speed2'];
         }
-        if ($player['impulse_motor_tech'] >= 17 && $id == 209)
+        if ($player['impulse_motor_tech'] >= 17 && $base == 209)
         {
             $base_speed = $PRICELIST[$id]['speed2'];
         }
-        if ($player['hyperspace_motor_tech'] >= 15 && $id == 209)
+        if ($player['hyperspace_motor_tech'] >= 15 && $base == 209)
         {
             $base_speed = 6000;  // This should be $PRICELIST[$id]['speed3'];
             // But this needs more changes
@@ -187,7 +201,8 @@ class FleetFunctions
         {
             $fleet_room += $PRICELIST[$ship_id]['capacity'] * $amount * (1 + $USER['factor']['ShipStorage']);
         }
-        return $fleet_room;
+        // a bonus leaves fractions such as 55.00000000000001
+        return (int) round($fleet_room);
     }
 
     public static function GetFleetMaxSpeed(array $fleets, array $player): int
@@ -640,7 +655,7 @@ class FleetFunctions
             }
         }
 
-        return $available_missions;
+        return Modules::filter('fleet.missions', $available_missions, $mission_info, $get_info_planet);
     }
 
     public static function CheckBash(int $pid): bool

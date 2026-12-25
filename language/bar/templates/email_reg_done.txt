@@ -1,9 +1,5 @@
 Servus {USERNAME},
-dank da schee, dass du di bei {GAMENAME} ois Spezl registriert host!
 
-Mia gfreia uns narrisch, dass du a Teil vo unserer 
-Gmoa werdn mogst, und hoffn, dass s dir taugt.
+dei Konto bei {GAMENAME} is aktiv. Vui Erfolg mit deim Imperium!
 
-Pfiat di und a Mordsgaudi
-
-Dei {GAMENAME} Team
+[Zum Spui]({HTTPPATH})

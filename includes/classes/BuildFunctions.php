@@ -45,6 +45,16 @@ class BuildFunctions
         return self::$bonus_list;
     }
 
+    /** Bonus factors that only premium packages use; negative values are penalties or savings */
+    public const EXTRA_FACTORS = ['Metal', 'ShipCost', 'DefenseCost', 'Recycle'];
+
+    /** Elements of premium packages can be reserved for some players (a people) */
+    public static function isElementAllowed(array $USER, int $element): bool
+    {
+        return empty($GLOBALS['PRICELIST'][$element]['premium'])
+            || !in_array(false, Modules::fire('element.allowed', $USER, $element), true);
+    }
+
     public static function getRestPrice(
         array $USER,
         array $PLANET,
@@ -118,6 +128,13 @@ class BuildFunctions
                 continue;
             }
 
+            // some players pay more or less for ships or defence
+            $extra = in_array($element, $RESLIST['fleet']) ? 'ShipCost' : (in_array($element, $RESLIST['defense']) ? 'DefenseCost' : '');
+            if ($extra !== '' && !empty($USER['factor'][$extra]))
+            {
+                $ressource_amount = ceil($ressource_amount * max(0, 1 + $USER['factor'][$extra]));
+            }
+
             $price[$resType] = $ressource_amount;
 
             if (isset($PRICELIST[$element]['factor'])
@@ -150,6 +167,11 @@ class BuildFunctions
         int $element
     ): bool {
         global $REQUIREMENTS, $RESOURCE;
+
+        if (!self::isElementAllowed($USER, $element))
+        {
+            return false;
+        }
 
         if (!isset($REQUIREMENTS[$element]))
         {

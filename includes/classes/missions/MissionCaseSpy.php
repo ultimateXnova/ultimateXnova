@@ -120,6 +120,8 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             $class_ids[100] = $RESLIST['tech'];
         }
 
+        $class_ids = Modules::filter('spy.classes', $class_ids, $target_user, $target_planet);
+
         $target_chance = mt_rand(0, ceil(min(($fleet_amount / 4) * ($target_spy_tech / $sender_spy_tech), 100)));
         $spy_chance = mt_rand(0, 100);
         $spy_data = [];
@@ -195,7 +197,10 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             'LNG' => $LNG,
         ], false);
 
+        // the pictures show the target's buildings
+        template::$imageUser = $target_user;
         $spy_report = $template->fetch('styles/templates/game/shared.mission.spyReport.tpl');
+        template::$imageUser = null;
 
         // data for the command centre cards
         $spy_sum = static fn (int $class): ?int => isset($spy_data[$class]) ? (int) array_sum($spy_data[$class]) : null;
@@ -210,6 +215,7 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             'def'   => $spy_sum(400),
             'fleet_list' => isset($spy_data[200]) ? array_filter($spy_data[200]) : null,
             'def_list'   => isset($spy_data[400]) ? array_filter($spy_data[400]) : null,
+            'tech_list'  => isset($spy_data[100]) ? array_intersect_key($spy_data[100], [109 => 1, 110 => 1, 111 => 1]) : null,
             'chance' => (int) $target_chance,
             'seen'  => $target_chance >= $spy_chance,
         ]);
@@ -301,6 +307,8 @@ class MissionCaseSpy extends MissionFunctions implements Mission
             $this->setState(FLEET_RETURN);
             $this->SaveFleet();
         }
+
+        Modules::fire('spy.after', $this->_fleet, $target_planet);
     }
 
     public function EndStayEvent(): void

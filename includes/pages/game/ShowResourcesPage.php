@@ -132,8 +132,9 @@ class ShowResourcesPage extends AbstractGamePage
         $production_list = [];
         foreach ($RESLIST['prod'] as $c_prod_id)
         {
-            if (isset($PLANET[$RESOURCE[$c_prod_id]])
+            if ((isset($PLANET[$RESOURCE[$c_prod_id]])
                 && $PLANET[$RESOURCE[$c_prod_id]] == 0)
+                || !BuildFunctions::isElementAllowed($USER, $c_prod_id))
             {
                 continue;
             }
@@ -214,7 +215,7 @@ class ShowResourcesPage extends AbstractGamePage
         ];
 
         $bonus_production = [
-            901 => $temp[901]['plus'] * ($USER['factor']['Resource'] + 0.02 * $USER[$RESOURCE[131]]),
+            901 => $temp[901]['plus'] * ($USER['factor']['Resource'] + ($USER['factor']['Metal'] ?? 0) + 0.02 * $USER[$RESOURCE[131]]),
             902 => $temp[902]['plus'] * ($USER['factor']['Resource'] + 0.02 * $USER[$RESOURCE[132]]),
             903 => $temp[903]['plus'] * ($USER['factor']['Resource'] + 0.02 * $USER[$RESOURCE[133]]),
             911 => $temp[911]['plus'] * $USER['factor']['Energy'],

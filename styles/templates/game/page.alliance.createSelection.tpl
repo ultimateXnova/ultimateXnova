@@ -6,7 +6,7 @@
 		{if $canCreate}
 		<form action="game.php?page=alliance&amp;mode=create&amp;action=send" method="post" class="ng-ally-form">
 			<label><span>{$LNG.al_make_ally_tag_required}</span>
-				<input type="text" name="atag" minlength="3" maxlength="8" required autocomplete="off" placeholder="TAG"></label>
+				<input type="text" name="atag" minlength="3" maxlength="8" required autocomplete="off" placeholder="{$LNG.al_ally_info_tag}"></label>
 			<label class="is-wide"><span>{$LNG.al_make_ally_name_required}</span>
 				<input type="text" name="aname" minlength="3" maxlength="30" required autocomplete="off"></label>
 			<button type="submit" class="button-upgrade"><i class="bi bi-plus-lg" aria-hidden="true"></i>{$LNG.al_make_submit}</button>

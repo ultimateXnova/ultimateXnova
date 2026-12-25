@@ -244,33 +244,6 @@ var Dialog	= {
 		return false;
 	},
 
-	_iframe: function (url, width, height) {
-		$('#footer').addClass('hidden');
-
-		new Fancybox(
-			[
-			{
-				src: url,
-				type: "iframe",
-				width: width,
-				height: height,
-				iframeAttr: {
-				scrolling: "auto",
-				},
-				hideScrollbar: true,
-			}
-			],
-			{
-			on: {
-				destroy: () => {
-				$('#footer').removeClass('hidden');
-				},
-			},
-			}
-		);
-
-  		return false;
-	}
 }
 
 function NotifyBox(text) {
@@ -294,19 +267,15 @@ function UhrzeitAnzeigen() {
 $(UhrzeitAnzeigen);
 
 
-$.widget("custom.catcomplete", $.ui.autocomplete, {
-	_renderMenu: function( ul, items ) {
-		var self = this,
-			currentCategory = "";
-		$.each( items, function( index, item ) {
-			if ( item.category != currentCategory ) {
-				ul.append( "<li class='ui-autocomplete-category'>" + item.category + "</li>" );
-				currentCategory = item.category;
-			}
-			self._renderItem( ul, item );
-		});
-	}
-});
+/** the bar of a running order: value in per cent, then on to 100 % within `rest` seconds */
+function ngOrderBar(el, value, rest) {
+	el = $(el); if (!el.length) return;
+	el.addClass('ui-progressbar ui-widget ui-widget-content ui-corner-all').html('<div class="ui-progressbar-value ui-widget-header ui-corner-left ui-corner-right"></div>');
+	var b = el.children()[0], t0 = Date.now(), short = rest < 120;
+	b.style.width = value + '%';
+	if (short) { b.offsetWidth; b.style.transition = 'width ' + rest + 's linear'; b.style.width = '100%'; return; }
+	var iv = setInterval(function () { if (!b.isConnected) { clearInterval(iv); return; } b.style.width = Math.min(100, value + (100 - value) * (Date.now() - t0) / 1000 / rest) + '%'; }, 1000);
+}
 
 $(function() {
 	$('#drop-admin').on('click', function() {
@@ -341,16 +310,7 @@ $(function() {
 	UhrzeitAnzeigen();
 	setInterval(UhrzeitAnzeigen, 1000);
 
-	$("button#create_new_alliance_rank").click(function() {
-		$("div#new_alliance_rank").dialog(		{
-			draggable: false,
-			resizable: false,
-			modal: true,
-			width: 760
-		});
 
-		return false;
-	});
 });
 
 // resource bar: the details of a box show in one floating card below it (outside the clipped box)
@@ -386,6 +346,7 @@ $(function() {
 		c = c === 'var' ? 'var(--ngcl)' : c;
 		return 'linear-gradient(' + deg + 'deg, transparent calc(50% - 0.6px), ' + c + ' calc(50% - 0.6px), ' + c + ' calc(50% + 0.6px), transparent calc(50% + 0.6px)) ' + pos + ' / ' + n + 'px ' + n + 'px no-repeat';
 	}
+	var jobs = null; // while a part of the page is read: what has to be written afterwards
 	function fix(el) {
 		if (SKIP[el.tagName] || el.classList.contains('ng-cornerline')) return;
 		if (el.dataset.ngCut === '2' || (el.dataset.ngCut && el.querySelector(':scope > .ng-cornerline'))) return;
@@ -401,36 +362,46 @@ $(function() {
 		if ((m = p.match(/calc\(100% - ([\d.]+)px\) 0px, 100% \1px/))) layers.push(line(225, 'top right', +m[1], c));
 		if ((m = p.match(/([\d.]+)px 100%, 0px calc\(100% - \1px\)/))) layers.push(line(45, 'bottom left', +m[1], c));
 		if (!layers.length) return;
-		el.dataset.ngCut = /auto|scroll/.test(cs.overflowX + cs.overflowY) ? 2 : 1;
-		if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) {
+		var scrolls = /auto|scroll/.test(cs.overflowX + cs.overflowY), still = cs.position === 'static';
+		write(function () { el.dataset.ngCut = scrolls ? 2 : 1; });
+		if (scrolls) {
 			// a scroll container would move a child with its content: paint the lines as its own background layers
-			var imgs = layers.map(function (l) { return l.split(') ')[0] + ')'; });
+			var was = { i: cs.backgroundImage, p: cs.backgroundPosition, s: cs.backgroundSize, r: cs.backgroundRepeat, o: cs.backgroundOrigin, a: cs.backgroundAttachment };
+			write(function () {
 			var n = layers.length, rep = function (v) { return Array(n + 1).join(v + ', '); };
-			el.style.backgroundImage = layers.map(function (l) { return l.replace(/\) (top|bottom).*$/, ')'); }).join(', ') + ', ' + cs.backgroundImage;
-			el.style.backgroundPosition = layers.map(function (l) { return l.match(/\) ((?:top|bottom) (?:left|right))/)[1]; }).join(', ') + ', ' + cs.backgroundPosition;
-			el.style.backgroundSize = layers.map(function (l) { return l.match(/\/ (\S+ \S+) no-repeat/)[1]; }).join(', ') + ', ' + cs.backgroundSize;
-			el.style.backgroundRepeat = rep('no-repeat') + cs.backgroundRepeat;
-			el.style.backgroundOrigin = rep('border-box') + cs.backgroundOrigin;
-			el.style.backgroundAttachment = rep('scroll') + cs.backgroundAttachment;
+			el.style.backgroundImage = layers.map(function (l) { return l.replace(/\) (top|bottom).*$/, ')'); }).join(', ') + ', ' + was.i;
+			el.style.backgroundPosition = layers.map(function (l) { return l.match(/\) ((?:top|bottom) (?:left|right))/)[1]; }).join(', ') + ', ' + was.p;
+			el.style.backgroundSize = layers.map(function (l) { return l.match(/\/ (\S+ \S+) no-repeat/)[1]; }).join(', ') + ', ' + was.s;
+			el.style.backgroundRepeat = rep('no-repeat') + was.r;
+			el.style.backgroundOrigin = rep('border-box') + was.o;
+			el.style.backgroundAttachment = rep('scroll') + was.a;
+			});
 			return;
 		}
-		if (cs.position === 'static') el.style.position = 'relative';
+		write(function () {
+		if (still) el.style.position = 'relative';
 		var s = document.createElement('ng-cl'); s.className = 'ng-cornerline'; s.setAttribute('aria-hidden', 'true');
 		s.style.cssText = 'position:absolute;inset:-' + bw + 'px;pointer-events:none;z-index:6;background:' + layers.join(',').split(c).join('var(--ngcl)');
 		s.style.setProperty('--ngcl', c); el.dataset.ngSide = side;
 		el.appendChild(s);
+		});
 	}
-	function scan(root) {
-		if (root.nodeType !== 1) return;
-		fix(root);
-		var all = root.getElementsByTagName('*');
-		for (var i = 0; i < all.length; i++) fix(all[i]);
+	function write(f) { if (jobs) jobs.push(f); else f(); }
+	function scan(roots) {
+		var own = jobs = [];
+		roots.forEach(function (root) {
+			if (root.nodeType !== 1 || !root.isConnected) return;
+			fix(root);
+			var all = root.getElementsByTagName('*');
+			for (var i = 0; i < all.length; i++) fix(all[i]);
+		});
+		jobs = null; own.forEach(function (f) { f(); });
 	}
 	var queue = [], pending = false;
-	function flush() { pending = false; var q = queue; queue = []; q.forEach(scan); }
+	function flush() { pending = false; var q = queue; queue = []; scan(q.filter(function (n, i) { return q.indexOf(n) === i && !q.some(function (o) { return o !== n && o.contains && o.contains(n); }); })); }
 	function later(n) { queue.push(n); if (!pending) { pending = true; setTimeout(flush, 120); } }
 	function start() {
-		scan(document.body);
+		scan([document.body]);
 		new MutationObserver(function (list) {
 			list.forEach(function (r) { if (r.target.nodeType === 1 && r.target.dataset.ngCut === '1' && !r.target.querySelector(':scope > .ng-cornerline')) fix(r.target); r.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.classList.contains('ng-cornerline')) later(n); }); });
 		}).observe(document.body, { childList: true, subtree: true });
@@ -438,7 +409,8 @@ $(function() {
 	// the border colour changes on hover, focus and active states: let the diagonal follow it
 	function recolor(el) {
 		var line = el.querySelector(':scope > .ng-cornerline'); if (!line) return;
-		line.style.setProperty('--ngcl', getComputedStyle(el)['border' + (el.dataset.ngSide || 'Top') + 'Color']);
+		var c = getComputedStyle(el)['border' + (el.dataset.ngSide || 'Top') + 'Color'];
+		if (line.ngc !== c) { line.ngc = c; line.style.setProperty('--ngcl', c); }
 	}
 	function follow(e) {
 		var el = e.target && e.target.closest && e.target.closest('[data-ng-cut="1"]'); if (!el) return;
@@ -446,7 +418,16 @@ $(function() {
 	}
 	['mouseover', 'mouseout', 'focusin', 'focusout', 'click'].forEach(function (t) { document.addEventListener(t, follow, true); });
 	document.addEventListener('transitionend', function (e) { if (e.target.dataset && e.target.dataset.ngCut === '1') recolor(e.target); }, true);
-	setInterval(function () { document.querySelectorAll('[data-ng-cut="1"]').forEach(recolor); }, 1500);
+	setInterval(function () {
+		if (document.hidden) return;
+		var todo = [];
+		document.querySelectorAll('[data-ng-cut="1"]').forEach(function (el) {
+			var line = el.querySelector(':scope > .ng-cornerline'); if (!line) return;
+			var c = getComputedStyle(el)['border' + (el.dataset.ngSide || 'Top') + 'Color'];
+			if (line.ngc !== c) todo.push([line, c]);
+		});
+		todo.forEach(function (t) { t[0].ngc = t[1]; t[0].style.setProperty('--ngcl', t[1]); });
+	}, 1500);
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
@@ -494,3 +475,43 @@ $(function () {
 		})();
 	});
 });
+
+// the build queue is a small chip; a tap opens it, and it stays open on this device until it is folded again
+(function () {
+	var root = document.documentElement;
+	var wide = false; try { wide = localStorage.getItem('ng_qopen') === '1'; } catch (e) {}
+	root.classList.toggle('ng-qmin', !wide);
+	document.addEventListener('click', function (e) {
+		var q = e.target.closest && e.target.closest('.items_wrapper > .top > .ng-q');
+		if (!q) return;
+		var min = root.classList.contains('ng-qmin');
+		if (!min && !e.target.closest('.ng-q-min')) return;
+		e.preventDefault(); e.stopPropagation();
+		root.classList.toggle('ng-qmin', !min);
+		try { if (min) localStorage.setItem('ng_qopen', '1'); else localStorage.removeItem('ng_qopen'); } catch (err) {}
+	}, true);
+})();
+
+// battle simulator: [data-sim="galaxy:system:planet:type"], or "form" to read target and ships from the form around it
+(function () {
+	var me = document.currentScript, v = me && me.src.split('?')[1] || '1', wait = null;
+	function load() {
+		return wait || (wait = new Promise(function (ok, no) {
+			var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = './styles/theme/nextgen/css/battlesim.css?' + v; document.head.appendChild(c);
+			var s = document.createElement('script'); s.src = './scripts/game/battlesim.js?' + v; s.onload = ok; s.onerror = function () { wait = null; no(); }; document.head.appendChild(s);
+		}));
+	}
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('[data-sim]'); if (!b) return;
+		e.preventDefault(); e.stopPropagation();
+		var o = { at: b.dataset.sim, ships: {} }, f = o.at === 'form' ? b.closest('form') : null;
+		if (b.dataset.simShips) o.ships = JSON.parse(b.dataset.simShips);
+		if (b.dataset.simUnits) o.units = JSON.parse(b.dataset.simUnits);
+		if (f) {
+			var val = function (n) { return f.elements[n] ? f.elements[n].value : ''; };
+			o.at = b.dataset.simAt || [val('galaxy'), val('system'), val('planet'), val('type') || 1].join(':'); o.form = f;
+			f.querySelectorAll('input[name^="ship"]').forEach(function (i) { var n = +String(i.value).replace(/[^\d]/g, ''); if (n > 0) o.ships[i.name.slice(4)] = n; });
+		}
+		load().then(function () { ngSim.open(o); });
+	}, true);
+})();

@@ -309,6 +309,7 @@ CREATE TABLE `%PREFIX%config` (
   `moon_factor` FLOAT NOT NULL DEFAULT 1.0,
   `moon_chance` TINYINT UNSIGNED NOT NULL DEFAULT 20,
   `darkmatter_cost_trader` INT UNSIGNED NOT NULL DEFAULT 750,
+  `simulator_cost` INT UNSIGNED NOT NULL DEFAULT 50,
   `factor_university` TINYINT UNSIGNED NOT NULL DEFAULT 8,
   `max_fleets_per_acs` TINYINT UNSIGNED NOT NULL DEFAULT 16,
   `debris_moon` TINYINT UNSIGNED NOT NULL DEFAULT 1,
@@ -771,7 +772,7 @@ CREATE TABLE `%PREFIX%messages` (
   `message_type` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   `message_from` VARCHAR(128) DEFAULT NULL,
   `message_subject` VARCHAR(255) DEFAULT NULL,
-  `message_text` TEXT CHARACTER SET utf8mb4,
+  `message_text` MEDIUMTEXT CHARACTER SET utf8mb4,
   `message_unread` TINYINT(4) NOT NULL DEFAULT 1,
   `message_universe` TINYINT UNSIGNED NOT NULL,
   `message_deleted` INT UNSIGNED NULL DEFAULT NULL,
@@ -1028,7 +1029,8 @@ CREATE TABLE `%PREFIX%alliance_points` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%system` (
-  `dbVersion` INT NOT NULL
+  `dbVersion` INT NOT NULL,
+  `asset_rev` INT UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `%PREFIX%ticket` (
@@ -1201,6 +1203,7 @@ CREATE TABLE `%PREFIX%users` (
   `is_bot` BOOLEAN NOT NULL DEFAULT 0,
   `account_id` INT UNSIGNED NOT NULL DEFAULT 0,
   `onboarding` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `areas_seen` VARCHAR(255) NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `account_id` (`account_id`),
   KEY `authlevel` (`authlevel`),

@@ -1376,11 +1376,13 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : 0);
  *   textureSize edge length of the hull textures, 1024 or 512
  *   shadows     whether the window light casts shadows
  */
-export function buildScene({ forExport = false, textures = true, textureSize = 1024, shadows = true } = {}) {
+// cabin = false: only what is outside, the rooms of the ship stay empty (game background)
+export function buildScene({ forExport = false, textures = true, textureSize = 1024, shadows = true, cabin = true } = {}) {
 	const t0 = now();
-	const tex = textures && hasCanvas ? { hull: makeHullTextures(textureSize), screens: makeScreenTexture() } : null;
+	const tex = textures && hasCanvas && cabin ? { hull: makeHullTextures(textureSize), screens: makeScreenTexture() } : null;
 	const t1 = now();
-	const interior = buildInterior();
+	const none = () => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+	const interior = cabin ? buildInterior() : { hull: none(), strips: none(), glow: none(), screens: none(), consoles: none(), leds: none() };
 	const scene = new THREE.Scene();
 	scene.name = 'uxn_spaceship_interior';
 	scene.background = new THREE.Color(0x000002);
@@ -1432,7 +1434,7 @@ export function buildScene({ forExport = false, textures = true, textureSize = 1
 	scene.add(view);
 
 	// --- wall consoles on the left with animated displays, and blinking status LEDs
-	const consoleScreens = hasCanvas ? makeConsoleScreens() : null;
+	const consoleScreens = hasCanvas && cabin ? makeConsoleScreens() : null;
 	const consoles = new THREE.Mesh(interior.consoles, new THREE.MeshBasicMaterial({ name: 'console_screens', map: consoleScreens ? consoleScreens.texture : null, color: consoleScreens ? 0xffffff : 0x12303a }));
 	consoles.name = 'console_screens';
 	const leds = new THREE.Points(interior.leds, ledMaterial());
@@ -1451,7 +1453,7 @@ export function buildScene({ forExport = false, textures = true, textureSize = 1
 	ship.add(haze, glow, dust);
 
 	// --- the window pane itself: scratched, dusty glass with grime towards the frame
-	if (hasCanvas) {
+	if (hasCanvas && cabin) {
 		const R = 1.99 / Math.cos(22.5 * DEG);
 		const paneGeo = new THREE.ShapeGeometry(new THREE.Shape(octagon(1.99)));
 		const pp = paneGeo.attributes.position, uv = paneGeo.attributes.uv;
@@ -1752,9 +1754,11 @@ export function mount(canvas, options = {}) {
 	const tStart = performance.now();
 	// outside: only open space with the main planet, where the login fly-out ends (game background)
 	const outside = options.outside ?? null;
-	const maxPixelRatio = options.maxPixelRatio ?? (outside ? 1 : 1.5);
-	const frameInterval = 1000 / (options.fps ?? (outside ? 24 : 30));
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: options.preserveDrawingBuffer === true });
+	// the mode this device has in the settings of the game (see pace3d.js)
+	let gfx = null; try { gfx = localStorage.getItem('ng_gfx'); } catch (e) { /* no storage */ }
+	const maxPixelRatio = options.maxPixelRatio ?? (gfx === 'quality' ? 2 : gfx === 'eco' ? 1 : outside ? 1 : 1.5);
+	const frameInterval = 1000 / (options.fps ?? (gfx === 'eco' ? 20 : gfx === 'perf' ? 60 : outside ? 24 : 30));
+	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: options.preserveDrawingBuffer === true }); renderer.debug.checkShaderErrors = false;
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1.15;
@@ -1762,10 +1766,10 @@ export function mount(canvas, options = {}) {
 	const shadows = options.shadows ?? (!small && !outside);
 	renderer.shadowMap.enabled = shadows;
 	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-	const parts = buildScene({ textureSize: options.textureSize ?? (outside ? 256 : small ? 512 : 1024), shadows });
-	if (outside) for (const o of parts.scene.children) if (o !== parts.view) o.visible = false;
+	const parts = buildScene({ textureSize: options.textureSize ?? (outside ? 256 : small ? 512 : 1024), shadows, cabin: !outside });
+	if (outside) for (const o of [...parts.scene.children]) if (o !== parts.view) parts.scene.remove(o);
 	const aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-	for (const t of Object.values(parts.textures.hull)) t.anisotropy = aniso;
+	if (parts.textures) for (const t of Object.values(parts.textures.hull)) t.anisotropy = aniso;
 	const tEnv = performance.now();
 	const envTarget = outside ? null : buildEnvironment(renderer);
 	if (envTarget) parts.scene.environment = envTarget.texture;

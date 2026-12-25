@@ -44,7 +44,7 @@ class ShowDiscordAuthPage extends AbstractLoginPage
 
         if (!isset($code))
         {
-            $this->printMessage('code not found !');
+            $this->printMessage($LNG['oauth_err_state'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $sql = "SELECT client_id, client_secret, callback_url, redirect_url  
@@ -58,7 +58,7 @@ class ShowDiscordAuthPage extends AbstractLoginPage
             || empty($auth_info['client_secret'])
             || empty($auth_info['callback_url']))
         {
-            $this->printMessage('Function not available yet.');
+            $this->printMessage($LNG['oauth_err_unavailable'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $data = [
@@ -105,20 +105,20 @@ class ShowDiscordAuthPage extends AbstractLoginPage
 
         if (!isset($user_data['email']))
         {
-            $this->printMessage('email info not found');
+            $this->printMessage($LNG['oauth_err_email'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $email = $user_data['email'];
 
         if (curl_errno($ch))
         {
-            echo 'cURL error: ' . curl_error($ch);
+            $this->printMessage($LNG['oauth_err_token'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         if (!isset($_COOKIE['uni'])
             || !in_array((int) $_COOKIE['uni'], Universe::getAvailableUniverses()))
         {
-            $this->printMessage('Universe is wrong or not selected.');
+            $this->printMessage($LNG['oauth_err_state'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $universe = (int) $_COOKIE['uni'];
@@ -163,11 +163,11 @@ class ShowDiscordAuthPage extends AbstractLoginPage
             // mail verification is required
             elseif ($result == Register::register_success_verify_with_mail)
             {
-                $this->printMessage($LNG['reg_suc_1']);
+                $this->printMessage($LNG['reg_suc_1'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
             }
             elseif ($result == Register::register_success_verify_with_mail_existing)
             {
-                $this->printMessage($LNG['reg_suc_2']);
+                $this->printMessage($LNG['reg_suc_2'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
             }
 
         }
@@ -197,6 +197,8 @@ class ShowDiscordAuthPage extends AbstractLoginPage
 
     public function show(): void
     {
+        global $LNG;
+
         // the premium package "oauth" handles every service in one place (linking, missing details)
         if (class_exists('OAuthLogin', false))
         {
@@ -216,7 +218,7 @@ class ShowDiscordAuthPage extends AbstractLoginPage
             || empty($auth_info['redirect_url'])
             || empty($auth_info['callback_url']))
         {
-            $this->printMessage('Function not available yet.');
+            $this->printMessage($LNG['oauth_err_unavailable'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         HTTP::redirectTo(html_entity_decode($auth_info['redirect_url']), true);

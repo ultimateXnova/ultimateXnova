@@ -206,12 +206,14 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
         require_once 'includes/classes/missions/functions/reportParties.php';
         $parties = reportParties($fleet_attack, $fleet_defend, $target_planet);
 
+        $before = [array_map(static fn ($f) => $f['unit'], $fleet_attack), array_map(static fn ($f) => $f['unit'], $fleet_defend)];
         $combat_result = calculateAttack(
             $fleet_attack,
             $fleet_defend,
             $fleet_into_debris,
             $def_into_debris
         );
+        Modules::fire('battle.losses', $this->shipsLost($before, [$fleet_attack, $fleet_defend]), $this->_fleet);
 
         foreach ($fleet_attack as $fleet_id => $fleet_detail)
         {

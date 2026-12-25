@@ -93,6 +93,11 @@ class ShowBuildingsPage extends AbstractGamePage
 
         foreach ($elements as $c_element)
         {
+            if (!BuildFunctions::isElementAllowed($USER, $c_element))
+            {
+                continue;
+            }
+
             if (!BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element)
                 && !$config->show_unlearned_buildings)
             {
@@ -126,7 +131,7 @@ class ShowBuildingsPage extends AbstractGamePage
                 {
                     $info_energy = sprintf($LNG['bd_need_engine'], pretty_number(abs($require_energy)), $LNG['tech'][911]);
                 }
-                else
+                elseif ($require_energy > 0)
                 {
                     $info_energy = sprintf($LNG['bd_more_engine'], pretty_number(abs($require_energy)), $LNG['tech'][911]);
                 }
@@ -157,7 +162,7 @@ class ShowBuildingsPage extends AbstractGamePage
             }
 
             $build_info_list[$c_element] = [
-                'group'                => in_array($c_element, $facilities) ? 2 : (in_array($c_element, $RESLIST['storage'] ?? []) ? 3 : 1),
+                'group'                => !empty($PRICELIST[$c_element]['premium']) ? 4 : (in_array($c_element, $facilities) ? 2 : (in_array($c_element, $RESLIST['storage'] ?? []) ? 3 : 1)),
                 'level'                => $PLANET[$RESOURCE[$c_element]],
                 'max_level'            => $PRICELIST[$c_element]['max'],
                 'info_energy_short'    => pretty_number($require_energy),
@@ -217,11 +222,32 @@ class ShowBuildingsPage extends AbstractGamePage
             'max_field'         => CalculateMaxPlanetFields($PLANET),
             'user_build_points' => pretty_number($USER['build_points']),
             'base_view'         => $base_view,
-            'build_groups'      => [1, 3, 2],
+            'build_groups'      => [1, 4, 3, 2],
+            'own_group'         => (string) Modules::filter('build.group', '', $USER),
             'jump_gate_level'   => $PLANET['planet_type'] == 3 ? (int) $PLANET[$RESOURCE[43]] : 0,
         ]);
 
         $this->display('page.buildings.default.tpl');
+    }
+
+    /** the running job of the current planet for its 3D base */
+    public static function baseConstruction(): ?array
+    {
+        global $PLANET;
+
+        $queue = empty($PLANET['b_building_id']) ? [] : @unserialize((string) $PLANET['b_building_id'], ['allowed_classes' => false]);
+        if (empty($queue) || $PLANET['b_building'] <= TIMESTAMP)
+        {
+            return null;
+        }
+        $first = reset($queue);
+
+        return [
+            'id'       => (int) $first[0],
+            'time'     => (int) $first[2],
+            'resttime' => (int) ($first[3] - TIMESTAMP),
+            'destroy'  => $first[4] == 'destroy',
+        ];
     }
 
     /** data for the 3D base of the current planet; also used by the immersive mode */
@@ -237,7 +263,7 @@ class ShowBuildingsPage extends AbstractGamePage
         $base_type = $PLANET['planet_type'] == 3 ? 'mond' : preg_replace('/planet.*$/', '', (string) $PLANET['image']);
         $base_known = ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'];
 
-        return [
+        return Modules::filter('base.view', [
             'type'         => in_array($base_type, $base_known, true) ? $base_type : 'trocken',
             'site'         => PlayerUtil::landscape((int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet'], (int) $PLANET['planet_type']),
             'levels'       => $base_levels,
@@ -252,13 +278,15 @@ class ShowBuildingsPage extends AbstractGamePage
                 'force'  => HTTP::_GP('base_attack', 0) == 1,
             ],
             // hostile fleets on their way here: some buildings flash red (base_incoming=1 previews it)
-            'incoming'     => HTTP::_GP('base_incoming', 0) == 1 ? 1 : (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 'n'),
+            'incoming'     => HTTP::_GP('base_incoming', 0) == 1 ? 1 : (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now'.Modules::fleetFilter('fleet_id').';', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 'n'),
+            // a click on a flag leads there
+            'center'       => ['name' => $LNG['cc_title'], 'url' => 'game.php?page=command'],
             // a full storage stops the mine: no flowing pipes or glowing crystals then
             'production'   => [
                 'metal'     => $PLANET['metal'] < $PLANET['metal_max'] ? max(0, (float) $PLANET['metal_perhour']) : 0.0,
                 'crystal'   => $PLANET['crystal'] < $PLANET['crystal_max'] ? max(0, (float) $PLANET['crystal_perhour']) : 0.0,
                 'deuterium' => $PLANET['deuterium'] < $PLANET['deuterium_max'] ? max(0, (float) $PLANET['deuterium_perhour']) : 0.0,
             ],
-        ];
+        ], $USER, $PLANET);
     }
 }

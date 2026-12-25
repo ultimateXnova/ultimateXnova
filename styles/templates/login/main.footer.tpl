@@ -23,7 +23,7 @@ var LoginConfig = {
 </script>
 <div class="ng-consent" id="ngConsent" role="dialog" aria-live="polite" aria-label="{$LNG.consentTitle}" hidden>
 	<div class="ng-consent-text">
-		<strong><i class="bi bi-cookie" aria-hidden="true"></i>{$LNG.consentTitle}</strong>
+		<strong><i class="bi bi-shield-check" aria-hidden="true"></i>{$LNG.consentTitle}</strong>
 		<p>{if $analyticsEnable}{$LNG.consentTextStats}{else}{$LNG.consentText}{/if} <a href="index.php?page=privacy#privacy-cookies">{$LNG.consentMore}</a></p>
 	</div>
 	<div class="ng-consent-actions">

@@ -98,7 +98,7 @@ class ShowSettingsPage extends AbstractGamePage
             'settings_logins' => Modules::html('settings.logins', $USER),
             'theme_choice'    => (int) Config::get()->theme_user_choice === 1 && isModuleAvailable(MODULE_THEME_CHOICE),
             'theme_own'       => ThemeColor::normalize((string) $USER['theme_color']),
-            'theme_uni'       => ThemeColor::resolve(),
+            'theme_uni'       => ThemeColor::resolve(0, ['theme_color' => ''] + $USER),
             'theme_presets'   => array_map(static fn ($key) => $GLOBALS['LNG'][$key], ThemeColor::PRESETS),
             'pw_hint'         => $this->passwordHint(),
             'userLang'        => $USER['lang'],
@@ -138,8 +138,7 @@ class ShowSettingsPage extends AbstractGamePage
             'push_events' => $push_events,
             'push_hours'  => range(0, 23),
             // the background pictures to choose from (file name => label)
-            'bg_list'     => ['mars' => 'Orange Mars', 'light_green' => 'Green Canyon', 'intense_blue' => 'Blue Nightsky', 'dark_blue' => 'Dark Horizon',
-                'mountains' => 'Foggy Mountains', 'orbit' => 'Orbit', 'supernova' => 'Supernova', 'spaceport' => 'Spaceport'],
+            'bg_list'     => $LNG['settings_bg'],
         ]);
 
         $this->display('page.settings.default.tpl');

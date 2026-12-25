@@ -33,6 +33,11 @@ if ($db->rowCount() !== 0)
     $fleetObj->setToken($token);
     $fleetObj->run();
 
+    // an event whose fleet is gone would come up again on every page view
+    $db->delete("DELETE e FROM %%FLEETS_EVENT%% e LEFT JOIN %%FLEETS%% f ON f.fleet_id = e.fleetID WHERE e.`lock` = :token AND f.fleet_id IS NULL;", [
+        ':token' => $token,
+    ]);
+
     $db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token;", [
         ':token' => $token,
     ]);

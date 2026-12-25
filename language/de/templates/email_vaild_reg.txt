@@ -1,26 +1,5 @@
 Hallo {USERNAME},
-vielen Dank, dass du dich in unserem Game {GAMENAME} registriert hast. 
-Bevor dein Benutzerkonto aktiviert und Ihre Registrierung abgeschlossen 
-werden kann, müssen Sie noch einen letzten Schritt unternehmen.
 
-Bitte beachte, dass dieser Schritt zwingend notwendig ist, um 
-ein registrierter Benutzer zu werden. Du musst den Link unten nur 
-ein einziges Mal aufrufen, um dein Benutzerkonto zu aktivieren.
+willkommen bei {GAMENAME}! Ein Klick fehlt noch, dann ist dein Konto aktiv.
 
-Um deine Registrierung abzuschließen, klicke bitte auf folgenden 
-Link:
-
-{VERIFYURL}
-
-Deine Logindaten:
-
-Username : {USERNAME}
-Passwort : {PASSWORD}
-
-Solltest du immer noch Probleme mit der Registrierung haben, 
-kontaktiere bitte den Webmaster unter dieser E-Mail-Adresse: 
-{GAMEMAIL}
-
-Mit freundlichen Grüßen
-
-Dein {GAMENAME} Team
+[Konto aktivieren]({VERIFYURL})

@@ -52,5 +52,5 @@
 	</div>
 </section>
 {/if}
-<script src="scripts/game/officers.js"></script>
+<script src="scripts/game/officers.js?v={$REV}"></script>
 {/block}

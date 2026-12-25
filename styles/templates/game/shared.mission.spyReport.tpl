@@ -52,7 +52,7 @@
 			{/if}
 		</span>
 		{if $isBattleSim}
-		<a class="fs-11 fw-bold w-100 color-blue text-center hover-underline" href="game.php?page=battleSimulator{foreach $spyData as $Class => $elementIDs}{foreach $elementIDs as $elementID => $amount}&amp;im[{$elementID}]={$amount}{/foreach}{/foreach}">{$LNG.fl_simulate}</a>
+		<a class="fs-11 fw-bold w-100 color-blue text-center hover-underline" data-sim="{$targetPlanet.galaxy}:{$targetPlanet.system}:{$targetPlanet.planet}:{$targetPlanet.planet_type}" href="game.php?page=battleSimulator{foreach $spyData as $Class => $elementIDs}{foreach $elementIDs as $elementID => $amount}&amp;im[{$elementID}]={$amount}{/foreach}{/foreach}">{$LNG.fl_simulate}</a>
 		{/if}
 	</div>
 </div>

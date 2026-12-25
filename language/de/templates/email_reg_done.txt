@@ -1,9 +1,5 @@
 Hallo {USERNAME},
-Danke, dass du dich bei {GAMENAME} als Benutzer registriert hast!
 
-Wir freuen uns, dass du dich entschieden hast, ein Teil unserer 
-Community zu werden und hoffen, dass es dir gefallen wird.
+dein Konto bei {GAMENAME} ist aktiv. Viel Erfolg beim Aufbau deines Imperiums!
 
-Mit freundlichen Grüßen
-
-Dein {GAMENAME} Team
+[Zum Spiel]({HTTPPATH})

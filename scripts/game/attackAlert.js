@@ -43,6 +43,7 @@ function attackAlert() {
     dataType: 'json',
     success: function (data) {
       if (typeof data !== 'object' || !data) return;
+      if (window.ngNews) window.ngNews(data.news); // the bell (notify.js)
       aaData = data;
       aaData.loaded = Date.now();
       var state = data.state;

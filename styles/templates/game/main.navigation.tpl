@@ -16,7 +16,7 @@
         <a class="{if $page == 'overview'}menuActive{/if}" href="game.php?page=overview"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>{$LNG.lm_overview}</span></a>
       </li>
       <li>
-        <a class="{if $page == 'command'}menuActive{/if}" href="game.php?page=command"><i class="bi bi-broadcast-pin" aria-hidden="true"></i><span>{$LNG.cc_title}</span>{if $new_attacks > 0}<b class="ng-nav-badge is-attack" title="{$LNG.cc_f_defense|default:''}">{$new_attacks}</b>{elseif $new_reports > 0}<b class="ng-nav-badge is-soft">{$new_reports}</b>{/if}</a>
+        <a class="{if $page == 'command' || !empty($cc_sections)}menuActive{/if}" href="game.php?page=command"><i class="bi bi-broadcast-pin" aria-hidden="true"></i><span>{$LNG.cc_title}</span>{if $new_attacks > 0}<b class="ng-nav-badge is-attack" title="{$LNG.cc_f_defense|default:''}">{$new_attacks}</b>{elseif $new_reports > 0}<b class="ng-nav-badge is-soft">{$new_reports}</b>{/if}</a>
       </li>
       <li class="menu-group" role="presentation"><i class="bi bi-globe2" aria-hidden="true"></i>{$LNG.lm_group_planet}</li>
       {if isModuleAvailable($smarty.const.MODULE_BUILDING)}
@@ -91,13 +91,8 @@
         <a class="{if $page == 'marketPlace'}menuActive{/if}" href="game.php?page=marketPlace"><i class="bi bi-shop" aria-hidden="true"></i><span>{$LNG.lm_market_place}</span></a>
       </li>
       {/if}
-      {if isModuleAvailable($smarty.const.MODULE_SIMULATOR) || isModuleAvailable($smarty.const.MODULE_FLIGHT_SIMULATOR)}
+      {if isModuleAvailable($smarty.const.MODULE_FLIGHT_SIMULATOR)}
       <li class="menu-group" role="presentation"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i>{$LNG.lm_group_tools}</li>
-      {/if}
-      {if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}
-      <li>
-        <a class="{if $page == 'battleSimulator'}menuActive{/if}" href="game.php?page=battleSimulator"><i class="bi bi-bullseye" aria-hidden="true"></i><span>{$LNG.lm_battlesim}</span></a>
-      </li>
       {/if}
       {if isModuleAvailable($smarty.const.MODULE_FLIGHT_SIMULATOR)}
       <li>
@@ -106,6 +101,7 @@
       {/if}
       {* phones have no footer: its links live here *}
       <li class="menu-group ng-mob-only" role="presentation"><i class="bi bi-info-circle" aria-hidden="true"></i>{$LNG.lm_group_info}</li>
+      <li class="ng-mob-only"><a href="game.php?page=wiki"><i class="bi bi-book" aria-hidden="true"></i><span>{$LNG.wiki}</span></a></li>
       <li class="ng-mob-only"><a href="index.php?page=rules" onclick="ngMore(false); Dialog.modal(this.href, 820); return false;"><i class="bi bi-journal-text" aria-hidden="true"></i><span>{$LNG.lm_rules}</span></a></li>
       {if isModuleAvailable($smarty.const.MODULE_SUPPORT) || isModuleAvailable($smarty.const.MODULE_QUESTIONS)}
       <li class="ng-mob-only"><a href="game.php?page={if isModuleAvailable($smarty.const.MODULE_SUPPORT)}ticket{else}questions{/if}" onclick="ngMore(false); Dialog.modal(this.href, 900); return false;"><i class="bi bi-life-preserver" aria-hidden="true"></i><span>{$LNG.lm_help}</span></a></li>
@@ -136,7 +132,7 @@
   </div>
   {/if}
   <div class="toggle-menu-button-container"> 
-    <div class="toggle-menu-button dark-blur-bg" role="button" tabindex="0" aria-label="Menu" onclick="document.getElementById('main-navigation').classList.toggle('main-menu-hidden'); saveMenuStateToSession();">
+    <div class="toggle-menu-button dark-blur-bg" role="button" tabindex="0" aria-label="{$LNG.nav_menu}" onclick="document.getElementById('main-navigation').classList.toggle('main-menu-hidden'); saveMenuStateToSession();">
       <div class="toggle-menu-button-icon"><i class="bi bi-chevron-up" aria-hidden="true"></i></div>
       <script>
        function checkMobileScreen() {

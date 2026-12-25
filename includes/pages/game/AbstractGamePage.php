@@ -331,7 +331,7 @@ abstract class AbstractGamePage
 
         // red alert: hostile attacks on their way to one of the player's planets
         $ng_alarm = (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_target_owner = :u AND fleet_owner != :u
-            AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':u' => $USER['id'], ':now' => TIMESTAMP], 'n');
+            AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now'.Modules::fleetFilter('fleet_id').';', [':u' => $USER['id'], ':now' => TIMESTAMP], 'n');
 
         $this->assign([
             'planet_select'    => $planet_select,
@@ -500,7 +500,7 @@ abstract class AbstractGamePage
             'VERSION'               => $config->version,
             'date'                  => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', TIMESTAMP)),
             'is_player_card_active' => isModuleAvailable(MODULE_PLAYERCARD),
-            'REV'                   => substr($config->version, -4),
+            'REV'                   => ASSET_REV,
             'Offset'                => $date_time_user->getOffset() - $date_time_server->getOffset(),
             'queryString'           => $this->getQueryString(),
             'page'                  => HTTP::_GP('page', ''),
@@ -592,6 +592,7 @@ abstract class AbstractGamePage
             'quick_extra' => Modules::html('game.quick'),
             'ngDaily'     => $this->dailyBonusInfo(),
             'ng_tour'     => $this->getWindow() === 'full' && Onboarding::state($GLOBALS['USER'] ?? []) === Onboarding::TOUR ? Onboarding::tour($GLOBALS['USER']) : null,
+            'ng_area'     => $this->getWindow() === 'full' ? Onboarding::area($GLOBALS['USER'] ?? []) : null,
             // menu entries that need a building on this planet first
             'nav_locks'   => [
                 'shipyard' => !empty($GLOBALS['PLANET']) && (int) ($GLOBALS['PLANET'][$GLOBALS['RESOURCE'][21]] ?? 0) === 0,

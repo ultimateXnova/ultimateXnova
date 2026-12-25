@@ -4,7 +4,7 @@
 
 		{include file="main.topnav.tpl"}
 		<div class="uk-container">
-			<div class="uk-margin uk-grid" uk-grid>
+			<div class="uk-margin uk-grid">
 
 					<div class="uk-width-1-5@m uk-text-center" id="main-navigation">
 						{include file="main.navigation.tpl"}
@@ -72,11 +72,9 @@
 	}, true);
 	</script>
 	<script src="{$dpath}js/mnav.js?v={$REV}" defer></script>
-	{if $ng_tour}
 	<link rel="stylesheet" href="{$dpath}css/onboarding.css?v={$REV}" data-ng-keep>
-	<script data-ng-keep>window.UXN_TOUR = {$ng_tour|json};</script>
+	<script data-ng-run>window.UXN_TOUR = {$ng_tour|json}; window.UXN_AREA = {$ng_area|json};</script>
 	<script src="{$dpath}js/tour.js?v={$REV}" defer data-ng-keep></script>
-	{/if}
 
 	{if isset($premium_views.chat_dock)}{include file=$premium_views.chat_dock}{/if}
 

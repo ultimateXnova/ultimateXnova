@@ -1,11 +1,11 @@
 {if $all_planets}
-  <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m planets-container" uk-grid="">
+  <div class="uk-grid uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m planets-container">
   {foreach $all_planets as $PlanetRow}
 
       {if (isset($PlanetRow.moonInfo) && $PlanetRow.moonInfo[0].selected) || $PlanetRow.selected}
         <div class="uk-width-1-1 uk-margin-remove-top">
           
-            <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-active" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.webp');">
+            <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-active" style="background-image: url('{$dpath}planeten/s/{$PlanetRow.image}.webp');">
             <a class="planet-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$PlanetRow.id}">
             &nbsp; </a>  
            
@@ -25,7 +25,7 @@
                         {$LNG.pm_max_temperature}: {$MoonRow.temp_max}
                         </div>
                         <a class="planet-moons-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$MoonRow.id}">
-                          <img  src="{$dpath}planeten/{$MoonRow.image}_small.webp" alt="{$MoonRow.name}">
+                          <img  src="{$dpath}planeten/s/{$MoonRow.image}.webp" alt="{$MoonRow.name}">
                         </a>
                       </div>
                     {/foreach}
@@ -51,7 +51,7 @@
     {if !(isset($PlanetRow.moonInfo) && $PlanetRow.moonInfo[0].selected) && !$PlanetRow.selected}
       <div class="uk-width-1-2 uk-margin-remove-top">
       
-        <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-box-small planet-inactive" style="background-image: url('{$dpath}planeten/{$PlanetRow.image}.webp');">
+        <div class=" uk-padding-remove box-border box-shadow-large planet-box planet-box-small planet-inactive" style="background-image: url('{$dpath}planeten/s/{$PlanetRow.image}.webp');">
         <a class="planet-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$PlanetRow.id}">
         &nbsp; </a>   
         <div class="planet-info">
@@ -61,7 +61,7 @@
             
             <div class="planet-moon">
               <a class="planet-moons-url" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$MoonRow.id}">
-                <img  src="{$dpath}planeten/{$MoonRow.image}_small.webp" alt="{$MoonRow.name}">
+                <img  src="{$dpath}planeten/s/{$MoonRow.image}.webp" alt="{$MoonRow.name}">
               </a>
             </div>
           {/foreach}

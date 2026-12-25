@@ -107,6 +107,10 @@ class ShowEmpirePage extends AbstractGamePage
 
             foreach ($RESLIST['build'] as $elementID)
             {
+                if (!BuildFunctions::isElementAllowed($USER, $elementID))
+                {
+                    continue;
+                }
                 $planet_list['build'][$elementID][$c_planet['id']] = $c_planet[$RESOURCE[$elementID]];
             }
 
@@ -122,6 +126,14 @@ class ShowEmpirePage extends AbstractGamePage
 
             $planet_list['missiles'][502][$c_planet['id']] = $c_planet[$RESOURCE[502]];
             $planet_list['missiles'][503][$c_planet['id']] = $c_planet[$RESOURCE[503]];
+        }
+
+        foreach (array_keys($RESLIST['copy']) as $elementID)
+        {
+            if (array_sum($planet_list['fleet'][$elementID] ?? []) <= 0)
+            {
+                unset($planet_list['fleet'][$elementID]);
+            }
         }
 
         foreach ($RESLIST['tech'] as $elementID)

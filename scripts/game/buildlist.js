@@ -13,7 +13,7 @@ function Buildlist() {
 		document.title	= Ready + ' - ' + Gamename;
 		window.setTimeout(function() {
 			var url = 'game.php?page=' + currentPage;
-			window.location.href = url;
+			(window.ngReload || function (u) { window.location.href = u; })(url);
 		}, 1000);
 		return;
 	}
@@ -32,10 +32,7 @@ $(document).ready(function() {
 	window.setTimeout(function () {
         if(time <= 0) return;
 
-        $('#progressbar').progressbar({
-            value: Math.max(100 - (resttime / time) * 100, 0.01)
-        });
-        $('.ui-progressbar-value').addClass('ui-corner-right').animate({width: "100%"}, resttime * 1000, "linear");
+        ngOrderBar('#progressbar', Math.max(100 - (resttime / time) * 100, 0.01), resttime);
     }, 5);
 
 

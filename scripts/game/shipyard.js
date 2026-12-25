@@ -36,7 +36,7 @@ function BuildlistShipyard() {
 		{
 			shipyard.shift();
 			window.clearInterval(shipyard_interval);
-			document.location.href = document.location.href;
+			if (window.ngReload) window.ngReload(); else document.location.reload();
 			return;
 		}
 

@@ -51,7 +51,7 @@ class ShowGoogleAuthPage extends AbstractLoginPage
             || empty($auth_info['client_secret'])
             || empty($auth_info['callback_url']))
         {
-            $this->printMessage('Function not available yet.');
+            $this->printMessage($LNG['oauth_err_unavailable'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $client = new Google_Client();
@@ -62,14 +62,14 @@ class ShowGoogleAuthPage extends AbstractLoginPage
         $code = HTTP::_GP('code', '');
         if (empty($code))
         {
-            $this->printMessage("error_1");
+            $this->printMessage($LNG['oauth_err_state'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         // Access token
         $token = $client->fetchAccessTokenWithAuthCode($code);
         if (isset($token['error']))
         {
-            $this->printMessage('error_2');
+            $this->printMessage($LNG['oauth_err_token'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $client->setAccessToken($token['access_token']);
@@ -80,13 +80,13 @@ class ShowGoogleAuthPage extends AbstractLoginPage
 
         if (empty($user_info->email))
         {
-            $this->printMessage("No mail");
+            $this->printMessage($LNG['oauth_err_email'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         if (!isset($_COOKIE['uni'])
             || !in_array((int) $_COOKIE['uni'], Universe::getAvailableUniverses()))
         {
-            $this->printMessage('Universe is wrong or not selected.');
+            $this->printMessage($LNG['oauth_err_state'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $universe = (int) $_COOKIE['uni'];
@@ -131,11 +131,11 @@ class ShowGoogleAuthPage extends AbstractLoginPage
             // mail verification is required
             elseif ($result == Register::register_success_verify_with_mail)
             {
-                $this->printMessage($LNG['reg_suc_1']);
+                $this->printMessage($LNG['reg_suc_1'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
             }
             elseif ($result == Register::register_success_verify_with_mail_existing)
             {
-                $this->printMessage($LNG['reg_suc_2']);
+                $this->printMessage($LNG['reg_suc_2'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
             }
 
         }
@@ -165,6 +165,8 @@ class ShowGoogleAuthPage extends AbstractLoginPage
 
     public function show(): void
     {
+        global $LNG;
+
         // the premium package "oauth" handles every service in one place (linking, missing details)
         if (class_exists('OAuthLogin', false))
         {
@@ -183,7 +185,7 @@ class ShowGoogleAuthPage extends AbstractLoginPage
             || empty($auth_info['client_secret'])
             || empty($auth_info['callback_url']))
         {
-            $this->printMessage('Function not available yet.');
+            $this->printMessage($LNG['oauth_err_unavailable'], [['label' => $LNG['sys_back'], 'url' => 'index.php']]);
         }
 
         $client = new Google_Client();

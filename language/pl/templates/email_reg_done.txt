@@ -1,9 +1,5 @@
-﻿Witaj {USERNAME}
+Cześć {USERNAME},
 
-Dziękujemy za rejstracje na {GAMENAME}
+twoje konto w {GAMENAME} jest aktywne. Powodzenia w budowie imperium!
 
-Cieszymy się iż postanowiłeś dołączyć do naszej spoleczności.
-
-Pozdrowienia,
-
-{GAMENAME}
+[Do gry]({HTTPPATH})

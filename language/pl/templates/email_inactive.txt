@@ -1,13 +1,5 @@
-﻿Witaj %1$s,
+Cześć {USERNAME},
 
+twoja ostatnia wizyta w {GAMENAME}: {LASTDATE}. Zaloguj się ponownie, aby zachować konto.
 
-Zalogowałeś się  %3$s dni, ostatni raz %2$s. Jeśli wciąz chcesz być członkiem naszej społeczności zaloguj się na twoje konto.
-
-
-Jeśli zapomniałeś hasło udaj się na %4$s i kliknij "Zapomniałem hasło". 
-Otrzymasz email z twoim nowym hasłem.
-
-
-Pozdrowienia,
-
-%2$s - Team
+[Zaloguj się]({HTTPPATH})

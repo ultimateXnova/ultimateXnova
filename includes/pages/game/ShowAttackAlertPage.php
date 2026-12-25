@@ -33,7 +33,7 @@ class ShowAttackAlertPage extends AbstractGamePage
             LEFT JOIN %%PLANETS%% p ON p.id = f.fleet_end_id
             LEFT JOIN %%USERS%% u ON u.id = f.fleet_owner
             WHERE f.fleet_owner <> :me AND f.fleet_target_owner = :me2 AND f.fleet_mess = 0
-              AND f.fleet_universe = :uni AND f.hasCanceled = 0 AND f.fleet_start_time > :now
+              AND f.fleet_universe = :uni AND f.hasCanceled = 0 AND f.fleet_start_time > :now'.Modules::fleetFilter('f.fleet_id').'
             ORDER BY f.fleet_start_time ASC LIMIT 12;', [
             ':me'  => $USER['id'],
             ':me2' => $USER['id'],
@@ -78,6 +78,7 @@ class ShowAttackAlertPage extends AbstractGamePage
             'spy'      => $spy,
             'incoming' => $incoming,
             'own'      => $own,
+            'news'     => (int) ($USER['reports_unread'] ?? 0),
         ]);
     }
 }

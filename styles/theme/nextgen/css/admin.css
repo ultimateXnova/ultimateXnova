@@ -862,6 +862,15 @@ body.login {
 .adm-note.is-warn { color: rgb(255, 190, 90); }
 .adm-link-btn { align-self: flex-start; margin-top: -4px; padding: 0; border: 0; background: none; color: var(--ng-accent, rgb(var(--ng-a))); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
 
+.adm-steps { padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.28); }
+.adm-steps summary { cursor: pointer; font-family: Rajdhani, sans-serif; font-weight: 700; letter-spacing: 0.06em; color: var(--ng-accent, rgb(var(--ng-a))); }
+.adm-steps ol { margin: 10px 0 2px; padding-left: 22px; display: grid; gap: 9px; font-size: 0.92rem; line-height: 1.45; }
+.adm-steps code { color: #e8e8e8; }
+.adm-steps li::marker { color: var(--ng-accent, rgb(var(--ng-a))); font-weight: 700; }
+.adm-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 5px; }
+.adm-copy code { padding: 4px 8px; background: rgba(0, 0, 0, 0.45); word-break: break-all; user-select: all; }
+.adm-copy .adm-link-btn { align-self: center; margin: 0; }
+
 /* colour swatches (theme page; the same markup is used in the player settings) */
 .ng-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .ng-swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
@@ -1470,3 +1479,24 @@ section > form > fieldset > .adm-panel, section > form > .adm-panel { margin-bot
     .pa-tile { padding-left: 12px; } .pa-tile > .bi { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pa-stack i, .pa-colbars i { transition: none; } }
+
+/* statistics: Google search */
+.adm-an-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.adm-an-chip i { margin-right: 4px; }
+.adm-tile-value small.gsc-change { font-size: .5em; font-weight: 600; white-space: nowrap; }
+.gsc-change.is-up { color: #3ddc97 !important; }
+.gsc-change.is-down { color: #ff7b7b !important; }
+.gsc-table th:not(:first-child), .gsc-table td:not(:first-child) { text-align: end; white-space: nowrap; }
+.gsc-table td:first-child { overflow-wrap: anywhere; }
+.gsc-error, .gsc-setup { margin-bottom: 14px; }
+.gsc-mail { user-select: all; overflow-wrap: anywhere; font-size: 1rem; }
+.gsc-setup ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 12px; }
+.gsc-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; max-width: 560px; }
+.gsc-form .form-control { flex: 1 1 240px; width: auto; }
+.gsc-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.gsc-foot form { margin: 0; }
+.gsc-foot .form-select { width: auto; max-width: 260px; }
+@media (max-width: 600px) { .adm-an .gsc-change { display: block; margin-top: 2px; } .adm-an-tiles .adm-tile { padding-inline: 12px; } .adm-an-tiles .adm-tile > .bi { font-size: 1.3rem; } .adm-an-tiles .adm-tile-label { overflow-wrap: anywhere; letter-spacing: .04em; } }
+.adm-an.is-search .adm-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+input[type="file"].form-control::file-selector-button { color: #fff; background: rgba(var(--ng-a), .28); border-color: var(--ng-line); }
+input[type="file"].form-control:hover::file-selector-button { background: rgba(var(--ng-a), .45) !important; }

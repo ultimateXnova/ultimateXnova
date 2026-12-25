@@ -33,7 +33,7 @@
 	{* ---------- Planet ---------- *}
 	<section class="ng-dash-hero">
 		<a class="ng-dash-planet{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$galaxy}" data-s="{$system}" data-p="{$planet}" href="game.php?page=galaxy&amp;galaxy={$galaxy}&amp;system={$system}" title="{$LNG.lm_galaxy}">
-			<img src="{$dpath}planeten/{$planet_image}.webp" alt="{$planet_name}" width="170" height="170">
+			<img src="{$dpath}planeten/s/{$planet_image}.webp" alt="{$planet_name}" width="170" height="170">
 		</a>
 		{if !$no3d && isset($premium_views.galaxy_system)}<script type="module">
 			// rotating 3D globe when the 3D views are installed; the picture stays otherwise
@@ -64,7 +64,7 @@
 			<div class="ng-dash-hero-links">
 				{if $moon}
 				<a class="ng-dash-chip" href="game.php?page=overview&amp;cp={$moon.id}" title="{$moon.name}">
-					<img src="{$dpath}planeten/{$moon.image}.webp" alt="" width="22" height="22">
+					<img src="{$dpath}planeten/s/{$moon.image}.webp" alt="" width="22" height="22">
 					{$moon.name}{if $moon.planet_type == 3} ({$LNG.fcm_moon}){/if}
 				</a>
 				{/if}

@@ -8,7 +8,7 @@
  *  Panel   [title, fields, layout]     layout: '' (rows), 'elements' (cards with pictures) or 'range' (min and max per position)
  *  Field   [name, type, label, options]
  *          types: int, float, bool, text, area, select, secret, ships
- *          options: unit, min, max, len, scale, options, info, default, id (picture), raw (keep the text as typed),
+ *          options: unit, min, max, len, scale, options, info, default, id (picture), raw (keep the text as typed), check (function that gives the value to store or null),
  *          slide: 'a,b,c' (stops of the slider) or [from, to, step]; a percentage gets one by itself
  */
 
@@ -74,7 +74,7 @@ abstract class AbstractSettingsPage extends AbstractAdminPage
                     if ($type === 'ships')
                     {
                         $picked = array_filter(explode(',', $value));
-                        foreach ($RESLIST['fleet'] as $id)
+                        foreach (FleetFunctions::withoutCopies($RESLIST['fleet']) as $id)
                         {
                             $ships[] = ['id' => $id, 'name' => $LNG['tech'][$id], 'on' => in_array((string) $id, $picked, true)];
                         }
@@ -125,6 +125,11 @@ abstract class AbstractSettingsPage extends AbstractAdminPage
             case 'secret':
                 return mb_substr($value, 0, $opt['len'] ?? 255);
             default:
+                if (isset($opt['check']))
+                {
+                    return $opt['check']($value);
+                }
+
                 return mb_substr(isset($opt['raw']) ? $value : htmlspecialchars($value, ENT_QUOTES, 'UTF-8', false), 0, $opt['len'] ?? 255);
         }
     }

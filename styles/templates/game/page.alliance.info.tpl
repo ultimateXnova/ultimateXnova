@@ -46,7 +46,7 @@
 
 	{if !empty($statisticData)}
 	<section class="ng-ally-card">
-		<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$statisticData.totalfight|number} {$LNG.pl_fights}</small></h2>
+		<h2><i class="bi bi-bullseye" aria-hidden="true"></i>{$LNG.pl_fightstats}<small class="ng-aa-muted">{$statisticData.totalfight|number} {$LNG.pl_fights}</small></h2>
 		{if $statisticData.totalfight}
 		<div class="ng-pc-bar" role="img" aria-label="{$LNG.pl_fightstats}">
 			<i class="is-won" style="width:{round($statisticData.fightwon / $statisticData.totalfight * 100, 2)}%"></i><i class="is-draw" style="width:{round($statisticData.fightdraw / $statisticData.totalfight * 100, 2)}%"></i><i class="is-lost" style="width:{round($statisticData.fightlose / $statisticData.totalfight * 100, 2)}%"></i>

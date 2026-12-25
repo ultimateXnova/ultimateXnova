@@ -38,7 +38,7 @@
               <h3>{$LNG.tech.{$id}}</h3>
               <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$element.level}{if $element.level_to_build < $element.max_level}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$element.level_to_build + 1}</b>{/if}{if $element.max_level != 255}<small>/{$element.max_level}</small>{/if}</span>
             </div>
-            <button type="button" class="ng-bi-info" onclick="return Dialog.info({$id})" title="Info"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="ng-bi-info" onclick="return Dialog.info({$id})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
             <button type="button" class="ng-bi-close button_close" onclick="showItem({$id});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
           </header>
           <p class="ng-bi-desc">{$LNG.shortDescription[$id]}</p>
@@ -129,9 +129,10 @@
                   <span class="ng-q-end"><i class="bi bi-flag-fill" aria-hidden="true"></i>{$LNG.bd_q_done} {$List.display}</span>
                   <div id="progressbar" class="ng-q-bar" data-time="{$List.resttime}"></div>
                 </div>
+                <button type="button" class="ng-q-min" title="{$LNG.bd_q_min}" aria-label="{$LNG.bd_q_min}"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
                 <form action="game.php?page=buildings" method="post" class="ng-q-cancel" onsubmit="return ngCancelAsk(this, event)">
                   <input type="hidden" name="cmd" value="cancel">
-                  <button type="submit" title="{$LNG.bd_cancel}" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                  <button type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i>{$LNG.bd_cancel}</button>
                 </form>
               </div>
               {if !$List@last}<div class="ng-q-next">{/if}
@@ -184,7 +185,7 @@
         {foreach $build_groups as $build_group}
           {$cnt = 0}{foreach $build_info_list as $e}{if $e.group == $build_group}{$cnt = $cnt + 1}{/if}{/foreach}
           {if $cnt > 0}
-          <button type="button" role="tab" class="ng-btab" data-group="{$build_group}" onclick="ngBuildTab({$build_group})">{if $build_group == 1}<i class="bi bi-lightning-charge" aria-hidden="true"></i>{$LNG.bd_tab_production}{elseif $build_group == 3}<i class="bi bi-box-seam" aria-hidden="true"></i>{$LNG.in_storage}{else}<i class="bi bi-buildings" aria-hidden="true"></i>{$LNG.lm_facilities}{/if}<span>{$cnt}</span></button>
+          <button type="button" role="tab" class="ng-btab" data-group="{$build_group}" onclick="ngBuildTab({$build_group})">{if $build_group == 1}<i class="bi bi-lightning-charge" aria-hidden="true"></i>{$LNG.bd_tab_production}{elseif $build_group == 3}<i class="bi bi-box-seam" aria-hidden="true"></i>{$LNG.in_storage}{elseif $build_group == 4}<i class="bi bi-stars" aria-hidden="true"></i>{$own_group}{else}<i class="bi bi-buildings" aria-hidden="true"></i>{$LNG.lm_facilities}{/if}<span>{$cnt}</span></button>
           {/if}
         {/foreach}
         <button type="button" role="tab" class="ng-btab" data-group="res" onclick="ngBuildTab('res')"><i class="bi bi-sliders" aria-hidden="true"></i>{$LNG.lm_resources}</button>

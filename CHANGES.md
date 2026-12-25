@@ -1,5 +1,99 @@
 # Changelog
 
+## Unveröffentlicht
+
+### Neues Premium-Modul: Fliegende Händler
+- Ab und zu kommt ein Händler vorbei, landet auf einem der eigenen Planeten und fliegt nach etwa einer Stunde weiter
+- Schiffe gibt es dort mit Rabatt, eigene Schiffe kauft der Händler an; Vorrat und Ankauf sind begrenzt
+- Auch Schiffe anderer Völker sind im Angebot: gleiche Werte, eigenes Aussehen
+- Ein Hinweis mit Countdown begleitet den Spieler auf jeder Seite, vor der Landung und bis zum Abflug
+- In der 3D-Ansicht landet sein Schiff, lädt Waren aus und startet wieder; ein Klick darauf öffnet den Handel
+- Admin: Häufigkeit, Dauer, Ankündigung, Rabatt, Ankaufspreis und Warenmenge je Universum per Regler, Händler auf Knopfdruck
+
+### Behoben
+- Lange Spionageberichte auf Russisch oder Arabisch passten nicht ins Nachrichtenfeld, die Flotte blieb hängen (Datenbank 22)
+
+### Geschwindigkeit
+- Weniger Dateien beim Seitenaufruf: jQuery verkleinert, UIkit-Skripte, Fancybox und Font Awesome im Spiel entfernt, Three.js wird nur noch einmal geladen
+- Planetenbilder in Menüs und Listen als kleine Fassung (`planeten/s/`)
+- 3D-Ansichten: stehende Teile und Lichtpunkte werden zusammen gezeichnet, höchstens 60 bis 75 Bilder pro Sekunde, auf langsamen Geräten mit geringerer Auflösung
+- Tabellen der Module werden je Version nur noch einmal geprüft (`cache/dbsetup.php`), das spart rund 30 Datenbankabfragen je Seite
+- UIkit enthält nur noch die benutzten Regeln (269 KB → 9 KB), Fancybox lädt nur noch auf der Bilderseite
+- 3D-Grafik je Gerät wählbar (Einstellungen → Darstellung): Automatisch, Performance (bis 120 Bilder pro Sekunde), Qualität (30, volle Auflösung), Energiesparen (20, niedrige Auflösung)
+- Die Automatik senkt die Auflösung nicht mehr, wenn nur der Bildschirm langsamer läuft (Stromsparmodus auf dem iPhone), und nimmt sie zurück, wenn es nichts bringt
+- Bootstrap und Bootstrap Icons kommen vom eigenen Server (`styles/resource/bootstrap/`), die benutzten Symbole als kleine Schriftdatei (121 KB → 30 KB)
+- Weltraum-Hintergrund im Spiel ohne das unsichtbare Cockpit, gezeichnete Boden- und Blättertexturen behält der Browser
+- Flottenereignisse ohne Flotte werden gelöscht statt bei jedem Seitenaufruf neu geprüft
+
+### Statistik und App
+- Google Search Console in der Statistik: Klicks, Einblendungen, Klickrate, Position, Suchbegriffe, Seiten, Länder, Geräte und Sitemaps; Zugang über ein Dienstkonto, der Schlüssel liegt verschlüsselt in der Datenbank
+- `/.well-known/assetlinks.json` für eine Android-App, einzutragen unter Server → Allgemein
+- Die Kopfleiste überlappt auf Tablets nicht mehr
+
+### Oberfläche
+- Kampfsimulator neu: alter Röhrenbildschirm mit Pixel-Schiffen, gerechnet mit der echten Kampf-Engine; Siegchance, Verluste, Beute, Trümmer, Mondchance und fehlende Transporter. Er öffnet sich dort, wo ein Angriff beginnt (Flotte, Galaxie, Spionagebericht, Kommandozentrum, Piraten), mit den Werten des letzten Spionageberichts
+- Kampfsimulator: jede Simulation kostet Dunkle Materie (50, im Admin je Universum einstellbar, 0 = gratis); echter Röhrenfilter mit gewölbtem Bild, Leuchtpunkten, Nachleuchten und Rauschen; ausführlicher Eintrag im Wiki mit dem aktuellen Preis
+- Spionageberichte merken sich die Kampftechniken des Ziels für den Simulator
+- Piraten und Mein Volk sind Bereiche des Kommandozentrums (Hook `command.areas`)
+- Die Bauwarteschlange ist zuerst klein, ein Tipp klappt sie auf; Abbrechen ist ein eigener Knopf
+- Immersive Mode auf dem Handy: Seiten sind groß oder unten klein, ohne Ziehen
+- 3D: Die Kamera bleibt über dem Gelände, die Schirme in der Werft zeigen echte Aufträge und Schiffe, ein Klick auf die Flagge öffnet das Kommandozentrum
+- Wiki mit Suche: Grundlagen, Universum, Völker und alle Gebäude, Forschungen, Schiffe und Verteidigungen zum Nachlesen (`page=wiki`, Hook `wiki.sections`); Werte kommen aus den Einstellungen des Universums, Themen und Fragen aus den aktiven Modulen
+- Das Tutorial erklärt weitere Bereiche beim ersten Öffnen: Kommandozentrum, Upgrades, Markt, Schrotthändler, Marktplatz; Module ergänzen eigene Erklärungen (`tour.areas` mit `late`)
+- Glocke in der Kopfleiste: Die neuesten Meldungen aus dem Kommandozentrum auf einen Blick, mit Zähler, Sprung zur Meldung und „Alle gelesen“
+- Das Fenster für neue Erfolge passt auf schmale Bildschirme
+- Ein Klick ins Menü minimiert den offenen Chat
+- Alle zwölf Sprachen sind vollständig übersetzt, auch Admin-Bereich, Module, Push-Mitteilungen und Fehlerseite; Adminseiten der Module übersetzen ihre Texte mit dem Smarty-Modifier `say` (`lang/admin/<sprache>.php` im Modul)
+
+### Neues Premium-Modul: Piraten
+- Mutterschiffe ziehen mit Jägern, Kreuzern und Transportern durch die Galaxien und überfallen Planeten in der Nähe, am liebsten volle Lager und angriffslustige Spieler
+- Die Beute liegt im Mutterschiff und lässt sich dort holen; je länger es unterwegs ist, desto voller
+- Spionieren ist möglich, führt aber oft zu einem Vergeltungsangriff
+- Forschung „Piratenradar“: findet Mutterschiffe in der Nähe und meldet Überfälle früher
+- Piraten rauben nach gewonnenen Kämpfen kleine Schiffe (vor allem Jäger und Transporter), lackieren sie um, rüsten sie auf und setzen sie selbst ein
+- Eigene 3D-Schiffe, Kämpfe am Mutterschiff spielen im freien Weltraum
+- Admin: Stärke, Häufigkeit, Beute, Vorwarnzeit und Anzahl je Universum per Regler
+- Gegenschlag: Wer das Mutterschiff während eines Überfalls hart genug trifft, bringt die Piraten zum Umkehren. Steht das Mutterschiff auf dem Radar, ist der Überfall ab dem Start zu sehen
+
+### Module
+- Erweiterungen können Schiffe mitbringen, die niemand bauen kann, und Orte außerhalb der Planetenplätze
+
+### Einführung
+- Neu freigeschaltete Bereiche wie Labor, Werft oder Chat werden beim ersten Mal gezeigt
+
+### 3D-Ansichten
+- Bäume haben Blätter und Nadeln
+- Neue Modelle und Vorschaubilder für alle Forschungen
+- Hallen und Labore passen von innen zum gewählten Baustil, ebenso Fahrzeuge, Kräne und Drohnen
+- Schiffswerften mit angebauter Halle und Dock auf größerem Bauplatz
+- Verbindungsröhren und Landeplätze im Baustil des Volkes; die Röhren führen in die Gebäude, bei der Metallmine hinab in den Schacht
+- Neue Planeten und Monde: Ein großes Kolonieschiff des Volkes landet senkrecht und dient als Basis, bis die ersten Gebäude stehen; ein Klick führt ins Kommandozentrum
+- Rover, Bagger, Raupen und Kräne fahren zu den Bauplätzen, bereiten den Boden vor und bauen die Gebäude
+- Die Ansicht läuft beim Bauen, Fertigstellen und Seitenwechsel ohne Neuladen weiter; bei einem neuen Auftrag fahren die Fahrzeuge zum neuen Bauplatz
+- Gebäude und Verteidigung teilen sich eine Ansicht, beides ist dort anklickbar
+- Doppelklick auf Schiffswerft oder Labor: Die Kamera fliegt durchs Tor hinein
+- Böden mit Sand, Gras, Schnee, Eis, Staub und Fels, dazu Grasbüschel und Steine
+- Die Landung beginnt erst, wenn Einführungsfenster geschlossen sind
+
+### Login und E-Mails
+- Ohne 3D zeigt der Login ein Standbild derselben Kabine; breitere Kästen auf großen Bildschirmen
+- Hinweise, Passwort vergessen, Pranger und Ruhmeshalle im Stil des Logins
+- Alle E-Mails in einem Design mit eingebettetem Logo, Knopf und Code-Feld, Texte in allen Sprachen neu
+- Bestätigungsmail bei der Registrierung funktioniert jetzt auch mit SMTP
+- Ohne eingerichteten Mailversand lässt sich ein Passwort nicht mehr ohne Nachweis zurücksetzen
+
+### Anmeldung
+- „Eingeloggt bleiben“ hält 30 Tage und auf jedem Gerät einzeln, jeder Besuch verlängert die Zeit
+- Ein neues Passwort meldet alle Geräte ab
+
+### Geschwindigkeit
+- Browser und installierte App behalten alle Dateien des Spiels, Seiten laden schneller
+- `ASSET_VERSION` in `includes/constants.php` oder „Cache leeren“ im Admin-Center erneuert die Dateien bei allen Spielern
+
+### Für Module
+- Eigene Gebäude, Boni, Bilder und Texte aus Premium-Modulen
+- Kennzeichen neben Spielern in Statistik, Spielerkarte und Spielerverwaltung
+
 ## 2.0.3 (24.12.2026)
 
 ### Konten
@@ -56,6 +150,7 @@
 
 ### Sprachen
 - Fehlende Texte in allen Sprachen ergänzt
+- Deutsch durchgehend per Du, englische Reste übersetzt, Abkürzungen durch ganze Wörter ersetzt, der Markt zeigt volle Schiffsnamen; Türkisch mit richtigen Buchstaben; echte Buchstaben statt HTML-Codes
 - Neue Sprache: Bairisch
 
 ### Oberfläche

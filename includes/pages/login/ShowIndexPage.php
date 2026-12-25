@@ -40,18 +40,6 @@ class ShowIndexPage extends AbstractLoginPage
         $this->sendJSON([1 => 'success']);
     }
 
-    public function parseRememberMeToken(string $token): array
-    {
-        $parts = explode(':', $token);
-
-        if ($parts
-            && count($parts) == 3)
-        {
-            return [$parts[0], $parts[1], $parts[2]];
-        }
-        return [];
-    }
-
     public function show(): void
     {
         global $LNG, $config;
@@ -71,49 +59,10 @@ class ShowIndexPage extends AbstractLoginPage
             $login_code = $LNG['login_error_'.$code];
         }
 
-        $mem_email = $mem_pass = $mem_token_valid = $mem_token_sel = "";
-
-        $mem_uni_id = Universe::current();
-
-        if (isset($_COOKIE['remember_me']))
+        // staying signed in on this device: straight into the game (RememberMe::resume opened the session)
+        if (!empty($_COOKIE[RememberMe::COOKIE]) && HTTP::_GP('bye', 0) !== 1 && Session::load()->isValidSession())
         {
-
-            $token_parsed = $this->parseRememberMeToken($_COOKIE['remember_me']);
-
-            if (!empty($token_parsed))
-            {
-                $sql = "SELECT * FROM %%REMEMBER_ME%% WHERE selector = :selector;";
-
-                $token_db = Database::get()->selectSingle($sql, [
-                    ':selector' => $token_parsed[1],
-                ]);
-
-                if (isset($token_db['hashed_validator'])
-                    && isset($token_db['user_id'])
-                    && isset($token_parsed[0])
-                    && isset($token_parsed[1])
-                    && isset($token_parsed[2]))
-                {
-
-                    if (password_verify($token_parsed[2], $token_db['hashed_validator']))
-                    {
-
-                        $sql = "SELECT email FROM %%USERS%% WHERE id = :userId;";
-
-                        $mem_email = Database::get()->selectSingle($sql, [
-                            ':userId' => $token_db['user_id'],
-                        ], 'email');
-
-                        $mem_pass = true;
-
-                        $mem_uni_id = $token_parsed[0];
-                        $mem_token_sel = $token_parsed[1];
-                        $mem_token_valid = $token_parsed[2];
-                    }
-                }
-
-            }
-
+            HTTP::redirectTo('game.php?page=overview');
         }
 
         $this->assign([
@@ -121,11 +70,7 @@ class ShowIndexPage extends AbstractLoginPage
             'logged_out'             => HTTP::_GP('bye', 0) == 1,
             'login_news'             => array_map(static fn ($n) => ['text' => News::html((string) $n['text'])] + $n, News::forLogin()),
             'use_recaptcha_on_login' => $config->use_recaptcha_on_login,
-            'mem_email'              => $mem_email,
-            'mem_pass'               => $mem_pass,
-            'mem_token_valid'        => $mem_token_valid,
-            'mem_token_sel'          => $mem_token_sel,
-            'mem_uni_id'             => $mem_uni_id,
+            'mem_uni_id'             => Universe::current(),
             'google_auth_enabled'    => $this->isGoogleAuthConfigured(),
             'discord_auth_enabled'   => $this->isDiscordAuthConfigured(),
             // more sign-in providers come from the premium package "oauth"

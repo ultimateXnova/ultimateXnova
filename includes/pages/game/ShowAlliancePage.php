@@ -168,7 +168,7 @@ class ShowAlliancePage extends AbstractGamePage
         $this->assign([
             'diplomaticData'               => $diplomacy_data ? array_filter($diplomacy_data, fn ($k) => $k >= 1 && $k <= 5, ARRAY_FILTER_USE_KEY) : [],
             'statisticData'                => $stats_data,
-            'ally_description'             => BBCode::parse($this->alliance_data['ally_description']),
+            'ally_description'             => BBCode::parse((string) $this->alliance_data['ally_description']),
             'ally_id'                      => $this->alliance_data['id'],
             'ally_image'                   => $this->alliance_data['ally_image'],
             'ally_emblem'                  => AllianceEmblem::svg($this->alliance_data['ally_emblem'] ?? '', 96, $this->alliance_data['ally_tag']),

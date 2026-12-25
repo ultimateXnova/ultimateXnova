@@ -61,6 +61,7 @@
 		</div>
 	</section>
 </div>
+{$theme_extra}
 <section class="adm-panel adm-panel-wide">
 	<h3><i class="bi bi-image" aria-hidden="true"></i> {$LNG.theme_adm_bg}</h3>
 	<div class="ng-bg-picks" role="radiogroup" aria-label="{$LNG.theme_adm_bg}" data-dir="./{$theme_bg_dir}" data-map='{$theme_bg_map|json_encode}'>

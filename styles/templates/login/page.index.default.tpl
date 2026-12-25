@@ -38,6 +38,12 @@
 	function loginSubmit(activeRecaptcha, use_recaptcha_on_login) {
 		var recaptchaResponse = false;
 
+		if (activeRecaptcha == 1 && use_recaptcha_on_login == 1 && !(window.grecaptcha && grecaptcha.getResponse)) {
+			// still loading: send as soon as it is there
+			setTimeout(function () { loginSubmit(activeRecaptcha, use_recaptcha_on_login); }, 250);
+			return;
+		}
+
 		if (activeRecaptcha == 1 && use_recaptcha_on_login == 1) {
 			recaptchaResponse = grecaptcha.getResponse();
 		}
@@ -51,9 +57,6 @@
 				g_recaptcha_response: recaptchaResponse,
 				remember_me: $('#remember_me').is(':checked'),
 				universe: 0, // the universe played last
-				remembered_token_validator: $('#remembered_token_validator').val(),
-				remembered_token_selector: $('#remembered_token_selector').val(),
-				remembered_email: $('#remembered_email').val(),
 			},
 			success: function(data) {
 
@@ -156,9 +159,6 @@
 		{if !empty($logged_out)}<div class="ng-bye" role="status"><i class="bi bi-check2-circle" aria-hidden="true"></i><div><b>{$LNG.login_bye_title}</b><span>{$LNG.login_bye_text}</span></div></div>{/if}
 		<form id="login" action="" method="post" novalidate
 			onsubmit="loginSubmit('{$recaptchaEnable}', '{$use_recaptcha_on_login}'); return false;">
-			<input id="remembered_email" type="hidden" name="remembered_email" value="{$mem_email}">
-			<input id="remembered_token_selector" type="hidden" name="remembered_token_selector" value="{$mem_token_sel}">
-			<input id="remembered_token_validator" type="hidden" name="remembered_token_validator" value="{$mem_token_valid}">
 
 			{* no universe choice: the server sends the player to the universe played last;
 			   the field only carries a default for the e-mail link and the social logins *}
@@ -169,13 +169,13 @@
 				<i class="bi bi-person" aria-hidden="true"></i>
 				<label class="visually-hidden" for="email">{$LNG.login_email}</label>
 				<input class="ng-input" id="email" type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false"
-					placeholder="{$LNG.login_email}" value="{if !empty($mem_email) && $mem_email}{$mem_email}{/if}">
+					placeholder="{$LNG.login_email}">
 			</div>
 			<div class="ng-field">
 				<i class="bi bi-lock" aria-hidden="true"></i>
 				<label class="visually-hidden" for="password">{$LNG.loginPassword}</label>
 				<input class="ng-input" id="password" type="password" name="password" autocomplete="current-password"
-					placeholder="{$LNG.loginPassword}" value="{if $mem_pass}password{/if}">
+					placeholder="{$LNG.loginPassword}">
 				<button type="button" class="ng-field-toggle" aria-label="{$LNG.loginShowPassword}" title="{$LNG.loginShowPassword}"
 					onclick="var p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.firstElementChild.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';">
 					<i class="bi bi-eye" aria-hidden="true"></i>
@@ -188,14 +188,26 @@
 
 			<div class="login-options">
 				<label class="ng-check" for="remember_me">
-					<input id="remember_me" type="checkbox" name="remember_me" {if $mem_pass}checked{/if} value="">
+					<input id="remember_me" type="checkbox" name="remember_me">
 					<span>{$LNG.loginRememberMe}</span>
 				</label>
 				{if $mailEnable}
 					<a class="ng-link" href="index.php?page=lostPassword">{$LNG.buttonLostPassword}</a>
 				{/if}
 			</div>
+			<script>
+			// the installed app stays signed in unless the player unticks the box; social sign-ins take the box along in a short-lived cookie
+			(function () {
+				var box = document.getElementById('remember_me'), app = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+				if (app) box.checked = true;
+				document.addEventListener('click', function (e) {
+					if (!e.target.closest || !e.target.closest('.ng-btn-social')) return;
+					document.cookie = 'uxn_stay=' + (box.checked ? 1 : 0) + '; path=' + location.pathname.replace(/[^\/]*$/, '') + '; max-age=900; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+				}, true);
+			})();
+			</script>
 
+			{if !empty($code)}<div class="alert ng-alert" role="alert">{$code}</div>{/if}
 			<button id="loginButton" class="ng-btn ng-btn-primary w-100" type="submit">{$LNG.loginButton}</button>
 		</form>
 
@@ -242,10 +254,20 @@
 
 {if $recaptchaEnable && $use_recaptcha_on_login}
 	{block name="script" append}
-		<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
+		<script type="text/javascript">
+		// the captcha comes after the page, or at once when somebody turns to the form
+		(function () {
+			var done = false, go = function () {
+				if (done) return; done = true;
+				var s = document.createElement('script'); s.async = true; s.src = 'https://www.google.com/recaptcha/api.js?hl={$lang}'; document.head.appendChild(s);
+			};
+			['pointerdown', 'keydown', 'focusin'].forEach(function (t) { document.addEventListener(t, go, { once: true, passive: true }); });
+			if (document.readyState === 'complete') setTimeout(go, 1500); else addEventListener('load', function () { setTimeout(go, 1500); });
+		})();
+		</script>
 	{/block}
 {/if}
 
 {block name="script" append}
-	<script type="text/javascript" src="./scripts/base/avoid_submit_on_refresh.js"></script>
+	<script type="text/javascript" src="./scripts/base/avoid_submit_on_refresh.js?v={$REV}"></script>
 {/block}

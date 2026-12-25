@@ -29,6 +29,7 @@ class ShowLogoutPage extends AbstractGamePage
 
     public function show(): void
     {
+        RememberMe::forget();
         Session::load()->delete();
         // back to the start page, which greets the player with a short notice
         HTTP::redirectTo('index.php?bye=1');

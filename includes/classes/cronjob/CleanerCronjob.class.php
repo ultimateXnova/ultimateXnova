@@ -69,7 +69,7 @@ class CleanerCronjob implements CronjobTask
             ':time' => TIMESTAMP,
         ]);
 
-        $sql = 'SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel
+        $sql = 'SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND `is_bot` < 2
 		AND ((`delete_mode` != 0 AND `delete_mode` < :timeDeleted) OR `onlinetime` < :timeInactive);';
 
         $deleteUserIds = Database::get()->select($sql, [

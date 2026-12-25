@@ -24,32 +24,29 @@
 	<meta name="theme-color" content="#05070c">
 
 	<!-- Bootstrap 5 - No IE support -->
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+	{assign var="REV" value=$smarty.const.ASSET_REV nocache}
+	<link rel="stylesheet" href="./styles/resource/bootstrap/bootstrap.min.css?v={$REV}">
+	<script src="./styles/resource/bootstrap/bootstrap.bundle.min.js?v={$REV}"></script>
+	<link rel="stylesheet" href="./styles/resource/bootstrap/bootstrap-icons.css?v={$REV}">
 
 	{if !empty($goto)}
 	<meta http-equiv="refresh" content="{$gotoinsec};URL={$goto}">
 	{/if}
-	{assign var="REV" value="1.0.0.480" nocache}
 
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
 	<!-- jquery.css required for progress bar -->
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/jquery.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="{$dpath}formate.css?v={$REV}">
-	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.12/css/all.css">
 	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
 
 	<!-- NG Fonts -->
-	<link rel="stylesheet" href="{$dpath}css/fonts.css">
+	<link rel="stylesheet" href="{$dpath}css/fonts.css?v={$REV}">
 	<!-- NG Libraries -->
-	<link rel="stylesheet" href="{$dpath}css/uikit.min.css">
-	<script src="{$dpath}js/uikit.min.js"></script>
-	<script src="{$dpath}js/uikit-icons.min.js"></script>
+	<link rel="stylesheet" href="{$dpath}css/uikit.min.css?v={$REV}">
 	<!-- NG CSS -->
-	<link rel="stylesheet" href="{$dpath}css/style.css">
-	<link rel="stylesheet" href="{$dpath}css/mobile.css">
+	<link rel="stylesheet" href="{$dpath}css/style.css?v={$REV}">
+	<link rel="stylesheet" href="{$dpath}css/mobile.css?v={$REV}">
 	<link rel="stylesheet" href="{$dpath}css/game-elements.css?v={$REV}">
 	<link rel="stylesheet" href="{$dpath}css/game.css?v={$REV}">
 	<link rel="stylesheet" href="{$dpath}css/game-mobile.css?v={$REV}">
@@ -67,7 +64,7 @@
 	<link rel="apple-touch-icon" sizes="152x152" href="/styles/resource/pwa/apple-touch-icon-152.png">
 	<link rel="apple-touch-icon" sizes="167x167" href="/styles/resource/pwa/apple-touch-icon-167.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/styles/resource/pwa/apple-touch-icon.png">
-	<script data-ng-keep>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>
+	<script src="/scripts/base/keep.js?v={$REV}" data-v="{$REV}" data-ng-keep></script>
 	<script src="/scripts/base/a2hs.js?v={$REV}" defer></script>
 
 	<script type="text/javascript">
@@ -99,8 +96,7 @@
 	}, 1);
 	</script>
 
-	<script type="text/javascript" src="./scripts/base/jquery.js?v={$REV}"></script>
-	<script type="text/javascript" src="./scripts/base/jquery.ui.js?v={$REV}"></script>
+	<script type="text/javascript" src="./scripts/base/jquery.min.js?v={$REV}"></script>
 	<script type="text/javascript" src="./scripts/base/jquery.cookie.js?v={$REV}"></script>
 	<script type="text/javascript" src="./scripts/base/tooltip.js?v={$REV}"></script>
 	<script type="text/javascript" src="./scripts/game/base.js?v={$REV}"></script>
@@ -114,11 +110,9 @@
 	{/foreach}
 	{if isModuleAvailable($smarty.const.MODULE_ATTACK_ALERT)}
 	<script type="text/javascript" src="./scripts/game/attackAlert.js?v={$REV}"></script>
+	<script type="text/javascript" src="./scripts/game/notify.js?v={$REV}"></script>
 	{/if}
-	<!-- fancybox 5.0 -->
-	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
-	<script src="scripts/game/overview.js"></script>
+	<script src="scripts/game/overview.js?v={$REV}"></script>
 
 <script>
 		var myDefaultWhiteList = bootstrap.Tooltip.Default.allowList
@@ -161,7 +155,7 @@
 
 {if !empty($head_extra)}{$head_extra nofilter}{/if}
 </head>
-<body id="{if isset($smarty.get.page)}{$smarty.get.page|htmlspecialchars|default:'overview'}{/if}" class="{$bodyclass}" data-player="{$userID|default:0}">
+<body id="{if isset($smarty.get.page)}{$smarty.get.page|htmlspecialchars|default:'overview'}{/if}" class="{$bodyclass}" data-player="{$userID|default:0}" data-rev="{$REV}">
 	<div id="tooltipNotify" class="tip"></div>
 	{if $bodyclass == 'full'}
 	<script data-ng-keep>
@@ -189,15 +183,21 @@
 	   for devices without WebGL, with reduced motion or with little power *}
 	<script data-ng-keep>
 	(function () {
-		var weak = (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency || 8) < 4;
+		var eco = false; try { eco = localStorage.getItem('ng_gfx') === 'eco'; } catch (e) {}
+		var weak = eco || (navigator.deviceMemory !== undefined && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency || 8) < 4;
 		if (weak || document.documentElement.classList.contains('ng-immersive') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		var c = document.createElement('canvas');
 		c.className = 'ng-space'; c.setAttribute('aria-hidden', 'true');
 		c.setAttribute('data-uxn-space', ''); c.setAttribute('data-home', {$space_home|default:'null'|json_encode});
 		document.body.insertBefore(c, document.body.firstChild);
-		var m = document.createElement('script');
-		m.type = 'module'; m.src = 'styles/theme/nextgen/login3d/scene.js?v={$REV}';
-		document.body.appendChild(m);
+		var go = function () {
+			var m = document.createElement('script');
+			m.type = 'module'; m.src = 'styles/theme/nextgen/login3d/scene.js?v={$REV}';
+			document.body.appendChild(m);
+		};
+		// the page first, the space behind it afterwards; straight after the login the interface waits for it
+		if (document.documentElement.classList.contains('ng-arrive')) go();
+		else addEventListener('load', function () { window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 600); });
 	})();
 	</script>
 	{/if}

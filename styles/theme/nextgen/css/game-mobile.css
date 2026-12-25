@@ -20,6 +20,7 @@
   .top-bar .ng-planets-btn .ng-planets-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .top-bar .ng-planets-btn small { display: none; }
   .top-bar .ng-fleets-btn { height: 40px; }
+  .top-bar .ng-status-count { right: -3px; }
   .top-bar .ng-fleets .ng-fleets-label, .top-bar .ng-fleets .ng-fleets-caret { display: none; }
   .ng-fleets-panel, .ng-planets-panel { position: fixed !important; left: 6px !important; right: 6px !important; top: 52px !important; width: auto !important; max-height: calc(100vh - 140px); overflow-y: auto; }
 

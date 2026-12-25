@@ -15,7 +15,7 @@ $(document).ready(function()
 		$('.timer').each(function() {
 			var s		= $(this).data('time') - (serverTime.getTime() - startTime) / 1000;
 			if(s == 0) {
-				window.location.href = "game.php?page=overview";
+				(window.ngReload || function (u) { window.location.href = u; })("game.php?page=overview");
 			} else {
 				$(this).text(GetRestTimeFormat(s));
 			}

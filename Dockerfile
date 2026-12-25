@@ -16,5 +16,5 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) gd
 
-# Enable mod_rewrite
-RUN a2enmod rewrite
+# Enable mod_rewrite and mod_headers (browser cache, see .htaccess)
+RUN a2enmod rewrite headers

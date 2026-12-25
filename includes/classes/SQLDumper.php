@@ -221,6 +221,7 @@ UNLOCK TABLES;
     {
         // Ugly.
         $this->setTimelimit();
+        Database::forgetSetup(); // tables added by modules since then are created again
 
         if ($this->canNative('mysql'))
         {

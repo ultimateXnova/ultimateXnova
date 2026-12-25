@@ -162,14 +162,163 @@ class Onboarding
                 'm_sel' => '.ng-mnav-item:has(.bi-globe2), .ng-mnav-more', 'go' => 'game.php?page=buildings', 'go_text' => $LNG['tour_go'],
             ]),
         ];
-        foreach (Modules::fire('tour.steps', $user, $steps) as $own)
-        {
-            $steps = is_array($own) ? $own : $steps;
-        }
+        $steps = Modules::filter('tour.steps', $steps, $user);
 
         return [
             'steps' => array_values($steps),
             't'     => ['next' => $LNG['ob_next'], 'back' => $LNG['ob_back'], 'skip' => $LNG['tour_skip'], 'done' => $LNG['tour_done'], 'of' => $LNG['ob_step']],
         ];
+    }
+
+    /* ---------- areas that open later: each one is shown once, when it opens ---------- */
+
+    /** seconds between two areas with 'late' that come up on their own */
+    private const REST = 900;
+
+    /**
+     * key => [on, page, title, icon, text, steps on that page, menu entry]; a page of '' = shown wherever the player is.
+     * late = something the player only looks at later: explained when the page is opened first, or when 'on' says it matters now
+     */
+    private static function areas(array $user): array
+    {
+        global $LNG, $PLANET, $RESOURCE, $RESLIST;
+
+        $level = static fn (int $id): bool => (int) ($PLANET[$RESOURCE[$id]] ?? 0) > 0;
+        $open = static fn (string $feature): bool => featureLockedLevel($user, $feature) === 0;
+        $area = static fn (string $key, string $icon, string $page, string $sel, callable $on): array => [
+            'on' => $on, 'page' => $page, 'icon' => $icon, 'title' => $LNG['area_'.$key.'_t'], 'text' => $LNG['area_'.$key],
+            'steps' => $page === '' ? [] : [['title' => $LNG['area_'.$key.'_t'], 'text' => $LNG['area_'.$key.'_p'], 'icon' => $icon, 'sel' => $sel]],
+            'sel' => $page === '' ? $sel : '',
+        ];
+
+        // pages that are there from the start: explained on the first visit
+        $late = static fn (string $key, string $icon, string $page, string $title, string $sel, bool $there, ?callable $on = null): array => !$there ? [] : [$key => [
+            'late' => true, 'on' => $on ?? false, 'page' => $page, 'icon' => $icon, 'title' => $title, 'text' => $LNG['area_'.$key],
+            'steps' => [['title' => $title, 'text' => $LNG['area_'.$key.'_p'], 'icon' => $icon, 'sel' => $sel]],
+        ]];
+
+        return [
+            'research' => $area('research', 'bi-cpu', 'research', '.item_small', static fn () => isModuleAvailable(MODULE_RESEARCH) && $level(31)),
+            'shipyard' => $area('shipyard', 'bi-rocket', 'shipyard&mode=fleet', '.item_small', static fn () => isModuleAvailable(MODULE_SHIPYARD_FLEET) && $level(21)),
+            'defense'  => $area('defense', 'bi-shield', 'shipyard&mode=defense', '.item_small', static fn () => isModuleAvailable(MODULE_SHIPYARD_DEFENSIVE) && $level(21)),
+            'fleet'    => $area('fleet', 'bi-send', 'fleetTable', '.ng-fl-pick', static function () use ($PLANET, $RESOURCE, $RESLIST): bool {
+                foreach ($RESLIST['fleet'] ?? [] as $id)
+                {
+                    if ((int) ($PLANET[$RESOURCE[$id]] ?? 0) > 0)
+                    {
+                        return isModuleAvailable(MODULE_FLEET_TABLE);
+                    }
+                }
+
+                return false;
+            }),
+            'colony'   => $area('colony', 'bi-hurricane', 'galaxy', '.ng-gx-nav', static fn () => isModuleAvailable(MODULE_MISSION_COLONY) && (int) ($user[$RESOURCE[124]] ?? 0) > 0),
+            'moon'     => $area('moon', 'bi-moon-stars', '', '.ng-planets', static fn () => in_array(3, array_map('intval', array_column($user['PLANETS'] ?? [], 'planet_type')), true)),
+            'messages' => $area('messages', 'bi-envelope', '', '.ng-chat-toggle', static fn () => isModuleAvailable(MODULE_CHAT) && $open('messages')),
+            'chat'     => $area('chat', 'bi-chat-dots', '', '.ng-chat-toggle', static fn () => isModuleAvailable(MODULE_CHAT) && $open('chat')),
+            'alliance' => $area('alliance', 'bi-flag', 'alliance', '', static fn () => isModuleAvailable(MODULE_ALLIANCE) && (int) $user['ally_id'] === 0 && $open('ally_join')),
+        ]
+        + $late('command', 'bi-broadcast-pin', 'command', $LNG['cc_title'], '.ng-cc-tabs', true, static fn (): bool => (int) ($user['reports_unread'] ?? 0) > 0)
+        + $late('simulator', 'bi-controller', 'galaxy', $LNG['lm_battlesim'], '[data-sim]', isModuleAvailable(MODULE_SIMULATOR))
+        + $late('officers', 'bi-award', 'officers', $LNG['lm_officers'], '.ng-offer-grid', Wiki::upgrades() !== [])
+        + $late('trader', 'bi-arrow-repeat', 'trader', $LNG['lm_trader'], '.ng-trade-grid', isModuleAvailable(MODULE_TRADER))
+        + $late('dealer', 'bi-recycle', 'fleetDealer', $LNG['lm_fleettrader'], '.ng-ft-ships, .ng-ft-none', isModuleAvailable(MODULE_FLEET_TRADER))
+        + $late('market', 'bi-shop', 'marketPlace', $LNG['lm_market_place'], '.ng-mp-tabs', isModuleAvailable(MODULE_MARKET_PLACE));
+    }
+
+    /** The explanations of the pages, for the wiki */
+    public static function explained(array $user): array
+    {
+        return array_filter(Modules::filter('tour.areas', self::areas($user), $user), static fn (array $a): bool => !empty($a['late']));
+    }
+
+    /** The next area that opened since the last visit, for tour.js; null = nothing new */
+    public static function area(array $user): ?array
+    {
+        global $LNG;
+
+        if (empty($user['id']) || !array_key_exists('areas_seen', $user) || self::state($user) !== self::DONE || (int) ($user['is_bot'] ?? 0) === 1)
+        {
+            return null;
+        }
+        $first = $user['areas_seen'] === null;
+        $seen = $first ? [] : explode(',', (string) $user['areas_seen']);
+        $new = [];
+        $at = strtolower((string) HTTP::_GP('page', 'overview'));
+        $rest = (int) Session::load()->areaTime > TIMESTAMP - self::REST;
+        $all = Modules::filter('tour.areas', self::areas($user), $user);
+        foreach ($all as $key => $area)
+        {
+            if (in_array((string) $key, $seen, true))
+            {
+                continue;
+            }
+            if (!empty($area['late']))
+            {
+                if (strtolower((string) $area['page']) === $at)
+                {
+                    $new = [$key => $area] + $new; // the page is open: this one first
+                    continue;
+                }
+                if ($rest)
+                {
+                    continue;
+                }
+            }
+            if (($area['on'] === true || (is_callable($area['on']) && $area['on']())))
+            {
+                $new[$key] = $area;
+            }
+        }
+        if ($first)
+        {
+            // what is open already needs no introduction, except what a package wants to show in any case
+            $known = array_keys(array_filter($new, static fn (array $a): bool => empty($a['always']) && empty($a['late'])));
+            Database::get()->update('UPDATE %%USERS%% SET areas_seen = :s WHERE id = :id AND areas_seen IS NULL;', [':s' => implode(',', $known), ':id' => (int) $user['id']]);
+            $new = array_diff_key($new, array_flip($known));
+        }
+        if ($new === [])
+        {
+            return null;
+        }
+        $key = (string) array_key_first($new);
+        $area = $new[$key];
+        // packages that come after the one with the guide get the same one
+        $guide = $area['guide'] ?? (array_values(array_filter(array_column($all, 'guide')))[0] ?? null);
+        $page = (string) $area['page'];
+        $menu = (string) ($area['menu'] ?? $page); // areas of the command centre have no menu entry of their own
+
+        return [
+            'key'   => $key,
+            'page'  => $page,
+            'intro' => ['title' => $area['title'], 'text' => $area['text'], 'icon' => $area['icon'], 'sel' => $area['sel'] ?? '', 'img' => $area['img'] ?? '', 'guide' => $guide],
+            'steps' => array_map(static fn (array $s): array => $s + ['guide' => $guide], $area['steps']),
+            'nav'   => $page === '' ? '' : '#main-menu-container a[href="game.php?page='.$menu.'"]',
+            'm_nav' => $page === '' ? '' : '.ng-mnav a[href="game.php?page='.$menu.'"], .ng-mnav-more',
+            't'     => ['next' => $LNG['ob_next'], 'back' => $LNG['ob_back'], 'skip' => $LNG['area_skip'], 'done' => $LNG['tour_done'], 'of' => $LNG['ob_step'], 'go' => $LNG['area_go']],
+        ];
+    }
+
+    public static function areaSeen(array $user, string $key): void
+    {
+        $seen = array_filter(explode(',', (string) ($user['areas_seen'] ?? '')));
+        if (preg_match('/^[a-z_]{2,16}$/', $key) && !in_array($key, $seen, true) && strlen(implode(',', $seen)) < 238)
+        {
+            $session = Session::load();
+            $session->areaTime = TIMESTAMP;
+            $session->save();
+            $seen[] = $key;
+            Database::get()->update('UPDATE %%USERS%% SET areas_seen = :s WHERE id = :id;', [':s' => implode(',', $seen), ':id' => (int) $user['id']]);
+        }
+    }
+
+    /** From the settings: the explanations of the pages come once more, too */
+    public static function again(array $user): void
+    {
+        self::set((int) $user['id'], self::TOUR);
+        $late = array_keys(self::explained($user));
+        Database::get()->update('UPDATE %%USERS%% SET areas_seen = :s WHERE id = :id AND areas_seen IS NOT NULL;', [
+            ':s' => implode(',', array_diff(array_filter(explode(',', (string) ($user['areas_seen'] ?? ''))), $late)), ':id' => (int) $user['id'],
+        ]);
     }
 }

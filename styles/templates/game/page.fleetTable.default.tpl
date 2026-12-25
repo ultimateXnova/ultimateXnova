@@ -79,7 +79,7 @@
 		</div>
 		{/if}
 		{if $max_fleet_slots != $active_fleet_slots && count($fleets_on_planet) > 0}
-		<div class="ng-fl-go"><button class="button-upgrade" type="submit">{$LNG.fl_continue} <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+		<div class="ng-fl-go">{if in_array($target_mission, [1, 2, 9]) && isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<button class="ng-sim-btn" type="button" data-sim="form"><i class="bi bi-controller" aria-hidden="true"></i>{$LNG.sim_run}</button>{/if}<button class="button-upgrade" type="submit">{$LNG.fl_continue} <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
 		{/if}
 	</form>
 
@@ -100,8 +100,8 @@
 	</div>
 
 	{block name="script" append}
-		<script src="scripts/game/fleetTable.js"></script>
-		<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
+		<script src="scripts/game/fleetTable.js?v={$REV}"></script>
+		{if $recaptcha_active}<script src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>{/if}
 	{/block}
 
 {/block}

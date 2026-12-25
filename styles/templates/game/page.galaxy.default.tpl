@@ -31,6 +31,7 @@
 	<div class="ng-gx-hint"><i class="bi bi-keyboard"></i> {$LNG.gl_hint}</div>
 	</form>
 
+	<div id="ng-gx-extra">{$galaxy_extra}</div>
 	{if isset($premium_views.galaxy_system)}{include file=$premium_views.galaxy_system}{/if}
 	{if $action == 'sendMissle'}
     <form action="?page=fleetMissile" method="post">
@@ -126,7 +127,7 @@
 				</tr>
 				{/if}
 				<tr>
-					<td style='width:80px'><img src='{$dpath}planeten/{$currentPlanet.planet.image}.webp' height='75' width='75'></td>
+					<td style='width:80px'><img src='{$dpath}planeten/s/{$currentPlanet.planet.image}.webp' height='75' width='75'></td>
 					<td>
 						<div class='d-flex flex-column'>
 						{if $currentPlanet.missions.6}
@@ -147,6 +148,7 @@
 						<a class='hover-underline my-1 hover-pointer' href='?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1&amp;target_mission=1'>
 							{$LNG.type_mission_1}
 						</a>
+						{if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a class='hover-underline my-1 hover-pointer' data-sim='{$galaxy}:{$system}:{$planet}:1'>{$LNG.sim_run}</a>{/if}
 						{/if}
 						{if $currentPlanet.missions.5}
 						<a class='hover-underline my-1 hover-pointer' href='?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1&amp;target_mission=5'>
@@ -173,7 +175,7 @@
 					</td>
 				</tr>
 			</table>">
-				<img class="hover-border-yellow{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" src="{$dpath}planeten/{$currentPlanet.planet.image}.webp" height="40" width="40" alt="">
+				<img class="hover-border-yellow{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" src="{$dpath}planeten/s/{$currentPlanet.planet.image}.webp" height="40" width="40" alt="">
 			</a>
 			<i id="iap_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.planet.incoming_fleets == 1} show{/if}"></i>
 			<i id="inp_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.planet.incoming_fleets == 2} show{/if}"></i>
@@ -201,7 +203,7 @@
  				{/if}
 				 <tr>
 					 <td style='width:80px'>
-						 <img src='{$dpath}planeten/mond.webp' height='75' width='75'>
+						 <img src='{$dpath}planeten/s/mond.webp' height='75' width='75'>
 					 </td>
 					 <td>
 						 <table class='table table-gow table-sm fs-11' style='width:100%'>
@@ -226,6 +228,7 @@
 									 <a class='hover-underline my-1 hover-pointer' href='?page=fleetTable&galaxy={$galaxy}&system={$system}&planet={$planet}&planettype=3&target_mission=1'>
 										 {$LNG.type_mission_1}
 									 </a>
+									 {if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a class='hover-underline my-1 hover-pointer' data-sim='{$galaxy}:{$system}:{$planet}:3'>{$LNG.sim_run}</a>{/if}
 									 {/if}
 									 {if $currentPlanet.missions.3}
 									 <a class='hover-underline my-1 hover-pointer' href='?page=fleetTable&galaxy={$galaxy}&system={$system}&planet={$planet}&planettype=3&target_mission=3'>
@@ -263,7 +266,7 @@
 						</table>
 					</td>
 			</table>">
-				<img class="hover-border-yellow" src="{$dpath}planeten/mond.webp" height="28" width="28" alt="{$currentPlanet.moon.name}">
+				<img class="hover-border-yellow" src="{$dpath}planeten/s/mond.webp" height="28" width="28" alt="{$currentPlanet.moon.name}">
 			</a>
 			{if !empty($currentPlanet.moon.lastActivity)}<span class="last_activity">{$currentPlanet.moon.lastActivity}</span>{/if}
 			<i id="iam_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.moon.incoming_fleets == 1} show{/if}"></i>
@@ -281,7 +284,7 @@
 					 <button style='height:18px;width:18px;bottom:3px;right:3px;' class='position-absolute p-0 m-0 text-white fs-11' onclick='closePopover();'>X</button>
 				 </tr>
 				 <tr>
-					 <td style='width:80px'><img src='{$dpath}planeten/debris.webp' height='75' style='width:75'></td>
+					 <td style='width:80px'><img src='{$dpath}planeten/s/debris.webp' height='75' style='width:75'></td>
 					 <td>
 						 <table style='width:100%'>
 							 <tr>
@@ -304,7 +307,7 @@
 					 </td>
 				 </tr>
 			 </table>">
-			<img class="hover-border-yellow" src="{$dpath}planeten/debris.webp" height="28" width="28" alt="">
+			<img class="hover-border-yellow" src="{$dpath}planeten/s/debris.webp" height="28" width="28" alt="">
 			</a>
 			<i id="ind_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.debris.incoming_fleets != 0} show{/if}"></i>
         {/if}
@@ -378,6 +381,7 @@
 		</td>
 		<td class="text-center align-middle" style="white-space: nowrap;">
 			{if $currentPlanet.action}
+				{if $currentPlanet.missions.1 && isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip" data-bs-placement="top" title="{$LNG.sim_run}" data-sim="{$galaxy}:{$system}:{$planet}:1"><i class="bi bi-controller ng-ico" aria-hidden="true"></i></a>{/if}
 				{if $currentPlanet.action.esp}
 				<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
 				data-bs-placement="top"

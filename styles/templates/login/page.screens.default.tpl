@@ -14,6 +14,8 @@
 	</table>
 {/block}
 {block name="script"}
+	<link rel="stylesheet" href="styles/resource/css/base/jquery.fancybox.css?v={$REV}">
+	<script src="scripts/base/jquery.fancybox.js?v={$REV}"></script>
 	<script>
 		$(function() {
 			$(".gallery").fancybox();

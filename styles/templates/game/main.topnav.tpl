@@ -32,6 +32,7 @@
                     <li><a class="dropdown-item{if $page == 'settings'} is-current{/if}" href="game.php?page=settings"><i class="bi bi-gear" aria-hidden="true"></i> {$LNG.lm_options}</a></li>
                     {if isModuleAvailable($smarty.const.MODULE_BUDDYLIST)}<li><a class="dropdown-item{if $page == 'buddyList'} is-current{/if}" href="game.php?page=buddyList"><i class="bi bi-people" aria-hidden="true"></i> {$LNG.lm_buddylist}</a></li>{/if}
                     {if isModuleAvailable($smarty.const.MODULE_SUPPORT) || isModuleAvailable($smarty.const.MODULE_QUESTIONS)}<li><a class="dropdown-item" href="game.php?page={if isModuleAvailable($smarty.const.MODULE_SUPPORT)}ticket{else}questions{/if}"><i class="bi bi-life-preserver" aria-hidden="true"></i> {$LNG.lm_help}</a></li>{/if}
+                    <li><a class="dropdown-item{if $page == 'wiki'} is-current{/if}" href="game.php?page=wiki"><i class="bi bi-book" aria-hidden="true"></i> {$LNG.wiki}</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item ng-user-out" href="game.php?page=logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {$LNG.lm_logout}</a></li>
                   </ul>
@@ -90,7 +91,7 @@
         <li class="ng-planets">
           {foreach $all_planets as $p}{if $p.selected || (isset($p.moonInfo) && $p.moonInfo[0].selected)}{$cur = $p}{/if}{/foreach}
           <button type="button" class="ng-fleets-btn ng-planets-btn" id="ng-planets-btn" aria-expanded="false" aria-controls="ng-planets-panel" onclick="ngTogglePanel('planets')">
-            {if isset($cur)}<span class="ng-pl-globe{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$cur.galaxy}" data-s="{$cur.system}" data-p="{$cur.planet}"><img src="{$dpath}planeten/{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}mond{else}{$cur.image}{/if}.webp" alt=""></span>
+            {if isset($cur)}<span class="ng-pl-globe{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$cur.galaxy}" data-s="{$cur.system}" data-p="{$cur.planet}"><img src="{$dpath}planeten/s/{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}mond{else}{$cur.image}{/if}.webp" alt=""></span>
             <span class="ng-planets-name">{if isset($cur.moonInfo) && $cur.moonInfo[0].selected}{$cur.moonInfo[0].name}{else}{$cur.name}{/if}</span>
             <small>[{$cur.galaxy}:{$cur.system}:{$cur.planet}]</small>{/if}
             <span class="ng-fleets-count">{$all_planets|@count}</span>
@@ -115,7 +116,7 @@
             {foreach $all_planets as $p}
             <div class="ng-pl-row{if $p.selected} is-current{/if}">
               <a class="ng-pl-main" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$p.id}">
-                <img{if !$no3d && isset($premium_views.galaxy_system)} class="is-3dwait"{/if} src="{$dpath}planeten/{$p.image}.webp" alt="" data-g="{$p.galaxy}" data-s="{$p.system}" data-p="{$p.planet}">
+                <img{if !$no3d && isset($premium_views.galaxy_system)} class="is-3dwait"{/if} src="{$dpath}planeten/s/{$p.image}.webp" alt="" data-g="{$p.galaxy}" data-s="{$p.system}" data-p="{$p.planet}">
                 <span class="ng-pl-text">
                   <b>{$p.name}{if $p.selected}<i class="bi bi-geo-alt-fill" aria-hidden="true"></i>{/if}</b>
                   <small><span class="ng-pl-coord">{$p.galaxy}:{$p.system}:{$p.planet}</span>{$p.field_current} / {$p.field_max} {$LNG.pm_fields}</small>
@@ -123,7 +124,7 @@
                 </span>
               </a>
               {if isset($p.moonInfo)}{foreach $p.moonInfo as $m}
-              <a class="ng-pl-moon{if $m.selected} is-current{/if}" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$m.id}" title="{$m.name}"><img src="{$dpath}planeten/{$m.image}_small.webp" alt="{$m.name}"></a>
+              <a class="ng-pl-moon{if $m.selected} is-current{/if}" href="game.php?page={if empty($page)}overview{else}{$page}{/if}&amp;cp={$m.id}" title="{$m.name}"><img src="{$dpath}planeten/s/{$m.image}.webp" alt="{$m.name}"></a>
               {/foreach}{/if}
             </div>
             {/foreach}
@@ -150,7 +151,7 @@
           var p = document.getElementById('ng-' + name + '-panel'), b = document.getElementById('ng-' + name + '-btn');
           if (!p) return;
           var open = typeof force === 'boolean' ? force : p.hidden;
-          if (open) ['fleets', 'planets'].forEach(function (n) { if (n !== name) ngTogglePanel(n, false); });
+          if (open) ['fleets', 'planets', 'notify'].forEach(function (n) { if (n !== name) ngTogglePanel(n, false); });
           p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
         document.addEventListener('click', function (e) { if (!e.target.closest('.ng-planets')) ngTogglePanel('planets', false); });
@@ -163,6 +164,16 @@
         document.addEventListener('click', function (e) { if (!e.target.closest('.ng-fleets')) { var p = document.getElementById('ng-fleets-panel'); if (p && !p.hidden) ngToggleFleets(false); } });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ngToggleFleets(false); });
         </script>
+        <li class="ng-notify">
+          <button type="button" class="ng-fleets-btn ng-notify-btn" id="ng-notify-btn" aria-expanded="false" aria-controls="ng-notify-panel" aria-label="{$LNG.nt_title}" title="{$LNG.nt_title}">
+            <i class="bi bi-bell" aria-hidden="true"></i><b id="ng-notify-count"{if $new_reports < 1} hidden{/if}>{if $new_reports > 99}99+{else}{$new_reports}{/if}</b>
+          </button>
+          <div class="ng-fleets-panel ng-planets-panel ng-notify-panel" id="ng-notify-panel" hidden>
+            <div class="ng-pl-head"><i class="bi bi-bell" aria-hidden="true"></i>{$LNG.nt_title}<button type="button" id="ng-notify-read"{if $new_reports < 1} hidden{/if}><i class="bi bi-check2-all" aria-hidden="true"></i>{$LNG.nt_read}</button></div>
+            <div class="ng-notify-list" id="ng-notify-list" data-empty="{$LNG.cc_empty}" aria-live="polite"></div>
+            <a class="ng-notify-all" href="game.php?page=command"><i class="bi bi-broadcast-pin" aria-hidden="true"></i>{$LNG.cc_title}</a>
+          </div>
+        </li>
               {if isModuleAvailable($smarty.const.MODULE_ATTACK_ALERT)}
               <li class="d-flex align-items-center">
                 <span id="attack_alert" class="ng-status" data-state="calm" role="status" tabindex="0" data-calm="{$LNG.aa_status_calm}" data-spy="{$LNG.aa_status_spy}" data-attack="{$LNG.aa_status_attack}" data-none="{$LNG.aa_none}" data-own="{$LNG.aa_own}" data-ships="{$LNG.aa_ships}" data-moon="{$LNG.aa_moon}"><i class="bi bi-shield-check" aria-hidden="true"></i><span class="visually-hidden">{$LNG.aa_status_calm}</span></span>
@@ -173,9 +184,9 @@
 </div>
 <div class="dark-blur-bg menu-container box-shadow-large">
 	<div class="uk-container">
-    <div class="uk-grid" uk-grid>
+    <div class="uk-grid">
       <div class="uk-width-1-1 uk-width-1-5@m uk-text-center"><a href="game.php?page=overview"><img class="logo" src="./styles/resource/images/ultimatexnova.svg"/></a></div>
-      <div class="uk-width-1-1 uk-flex-middle uk-flex-center uk-width-4-5@m uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-expand@m uk-grid-small uk-grid-row-collapse uk-padding-top-remove uk-margin-remove-top " uk-grid>
+      <div class="uk-grid uk-width-1-1 uk-flex-middle uk-flex-center uk-width-4-5@m uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-expand@m uk-grid-small uk-grid-row-collapse uk-padding-top-remove uk-margin-remove-top">
         <!-- New Resource panel -->
        
         {foreach $resource_table as $resourceID => $resourceData}
@@ -259,5 +270,5 @@ $(function() {
 });
 </script>
 <script src="scripts/game/topnav.js?v={$REV}"></script>
-{if $has_gate}<script src="scripts/game/gate.js"></script>{/if}
+{if $has_gate}<script src="scripts/game/gate.js?v={$REV}"></script>{/if}
 {/if}

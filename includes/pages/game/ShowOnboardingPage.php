@@ -98,6 +98,18 @@ class ShowOnboardingPage extends AbstractGamePage
         $this->sendJSON(['ok' => true]);
     }
 
+    /** A new area was shown (tour.js) */
+    public function area(): void
+    {
+        global $USER;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            Onboarding::areaSeen($USER, (string) ($_POST['key'] ?? ''));
+        }
+        $this->sendJSON(['ok' => true]);
+    }
+
     /** From the settings: show the tour again */
     public function again(): void
     {
@@ -105,7 +117,7 @@ class ShowOnboardingPage extends AbstractGamePage
 
         if (Onboarding::state($USER) === Onboarding::DONE)
         {
-            Onboarding::set((int) $USER['id'], Onboarding::TOUR);
+            Onboarding::again($USER);
         }
         $this->redirectTo('game.php?page=overview');
     }

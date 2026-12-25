@@ -88,6 +88,8 @@ class ResourceUpdate
         $hash[] = $this->config->energySpeed;
         $hash[] = $this->user['factor']['Resource'];
         $hash[] = $this->user['factor']['Energy'];
+        $hash[] = $this->user['factor']['Metal'] ?? 0;
+        $hash[] = $this->user['factor']['ResourceStorage'];
         $hash[] = $this->planet[$RESOURCE[22]];
         $hash[] = $this->planet[$RESOURCE[23]];
         $hash[] = $this->planet[$RESOURCE[24]];
@@ -210,9 +212,14 @@ class ResourceUpdate
         $this->planet['deuterium'] = max($this->planet['deuterium'], 0);
     }
 
-    public static function getProd(string $calculation, $element = false): string
+    public static function getProd(?string $calculation, $element = false): string
     {
         global $RESOURCE, $RESLIST, $USER, $PLANET;
+
+        if ($calculation === null || $calculation === '')
+        {
+            return 'return 0;'; // nothing of this resource
+        }
 
         if ($element)
         {
@@ -316,6 +323,11 @@ class ResourceUpdate
 
         foreach ($RESLIST['prod'] as $prod_id)
         {
+            if (!BuildFunctions::isElementAllowed($this->user, $prod_id))
+            {
+                continue;
+            }
+
             $build_level_factor = $this->planet[$RESOURCE[$prod_id].'_percent'];
             $build_level = $this->planet[$RESOURCE[$prod_id]];
 
@@ -360,7 +372,7 @@ class ResourceUpdate
         {
             $prod_level = min(1, $this->planet['energy'] / abs($this->planet['energy_used']));
 
-            $this->planet['metal_perhour'] = ($temp[901]['plus'] * (1 + $this->user['factor']['Resource'] + 0.02 * $this->user[$RESOURCE[131]]) * $prod_level + $temp[901]['minus']) * $this->config->resource_multiplier;
+            $this->planet['metal_perhour'] = ($temp[901]['plus'] * (1 + $this->user['factor']['Resource'] + ($this->user['factor']['Metal'] ?? 0) + 0.02 * $this->user[$RESOURCE[131]]) * $prod_level + $temp[901]['minus']) * $this->config->resource_multiplier;
             $this->planet['crystal_perhour'] = ($temp[902]['plus'] * (1 + $this->user['factor']['Resource'] + 0.02 * $this->user[$RESOURCE[132]]) * $prod_level + $temp[902]['minus']) * $this->config->resource_multiplier;
             $this->planet['deuterium_perhour'] = ($temp[903]['plus'] * (1 + $this->user['factor']['Resource'] + 0.02 * $this->user[$RESOURCE[133]]) * $prod_level + $temp[903]['minus']) * $this->config->resource_multiplier;
         }

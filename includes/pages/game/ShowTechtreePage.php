@@ -51,7 +51,7 @@ class ShowTechtreePage extends AbstractGamePage
             $cats[] = ['id' => $cat, 'name' => $LNG['tech'][$cat] ?? (string) $cat];
             foreach ($ids as $id)
             {
-                if (!isset($RESOURCE[$id]))
+                if (!isset($RESOURCE[$id]) || !BuildFunctions::isElementAllowed($USER, $id))
                 {
                     continue;
                 }
@@ -64,6 +64,7 @@ class ShowTechtreePage extends AbstractGamePage
                     'id'    => (int) $id,
                     'cat'   => $cat,
                     'name'  => $LNG['tech'][$id] ?? (string) $id,
+                    'img'   => template::elementImage($id),
                     'level' => $level($id),
                     'req'   => $req,
                 ];

@@ -61,25 +61,33 @@ function calculateSteal(
         return $steal_res;
     }
 
+    // half of everything, less where the defender protects it (deep bunker), more where nothing is protected
+    $share = 0.5;
+    foreach (Modules::fire('loot.share', $defender_planet, $attack_fleets) as $factor)
+    {
+        $share *= max(0, (float) $factor);
+    }
+    $share = min(1, $share);
+
     // Step 1
-    $steal_res[$metal] = min($capacity / 3, $defender_planet[$RESOURCE[$metal]] / 2);
+    $steal_res[$metal] = min($capacity / 3, $defender_planet[$RESOURCE[$metal]] * $share);
     $capacity -= $steal_res[$metal];
 
     // Step 2
-    $steal_res[$crystal] = min($capacity / 2, $defender_planet[$RESOURCE[$crystal]] / 2);
+    $steal_res[$crystal] = min($capacity / 2, $defender_planet[$RESOURCE[$crystal]] * $share);
     $capacity -= $steal_res[$crystal];
 
     // Step 3
-    $steal_res[$deu] = min($capacity, $defender_planet[$RESOURCE[$deu]] / 2);
+    $steal_res[$deu] = min($capacity, $defender_planet[$RESOURCE[$deu]] * $share);
     $capacity -= $steal_res[$deu];
 
     // Step 4
     $old_metal_booty = $steal_res[$metal];
-    $steal_res[$metal] += min($capacity / 2, $defender_planet[$RESOURCE[$metal]] / 2 - $steal_res[$metal]);
+    $steal_res[$metal] += min($capacity / 2, $defender_planet[$RESOURCE[$metal]] * $share - $steal_res[$metal]);
     $capacity -= $steal_res[$metal] - $old_metal_booty;
 
     // Step 5
-    $steal_res[$crystal] += min($capacity, $defender_planet[$RESOURCE[$crystal]] / 2 - $steal_res[$crystal]);
+    $steal_res[$crystal] += min($capacity, $defender_planet[$RESOURCE[$crystal]] * $share - $steal_res[$crystal]);
 
     if ($simulate)
     {

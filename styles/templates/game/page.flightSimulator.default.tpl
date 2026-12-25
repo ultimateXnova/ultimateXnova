@@ -131,11 +131,9 @@
         </tr>
         <tr>
           <td class="text-center" colspan="4">
-            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearShips();getResult();" type="button" name="button">Clear
-              Ships</button>
-            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearTech();getResult();" type="button" name="button">Clear Tech</button>
-            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearCoordinates();getResult();" type="button" name="button">Clear
-              Coordinates</button>
+            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearShips();getResult();" type="button" name="button">{$LNG.fs_clear_ships}</button>
+            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearTech();getResult();" type="button" name="button">{$LNG.fs_clear_tech}</button>
+            <button class="btn btn-dark py-0 px-1 border border-secondary fs-12 text-yellow" onclick="clearCoordinates();getResult();" type="button" name="button">{$LNG.fs_clear_coords}</button>
           </td>
         </tr>
       </form>

@@ -38,6 +38,19 @@ if (!AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && Onboarding::state($
     HTTP::redirectTo('game.php?page=onboarding');
 }
 
+// a package may need an answer first (the choice of a people)
+if (!AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && Onboarding::state($USER) !== Onboarding::CHOOSE
+    && !in_array(strtolower($page), ['onboarding', 'logout', 'multiverse'], true))
+{
+    foreach (Modules::fire('game.gate', $USER, strtolower($page)) as $gate)
+    {
+        if (is_string($gate) && $gate !== '')
+        {
+            HTTP::redirectTo($gate);
+        }
+    }
+}
+
 $path = Modules::pagePath('game', $page_class) ?? 'includes/pages/game/'.$page_class.'.php';
 
 if (!file_exists($path))

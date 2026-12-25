@@ -79,8 +79,10 @@ require 'includes/classes/BBCode.php';
 require 'includes/classes/ThemeColor.php';
 require 'includes/classes/Modules.php';
 require 'includes/classes/Accounts.php';
+require 'includes/classes/RememberMe.php';
 require 'includes/classes/Multiverse.php';
 require 'includes/classes/Onboarding.php';
+require 'includes/classes/Wiki.php';
 
 /* safe cookie support for old browsers like IE 6 - 9
 // Say Browsers to Allow ThirdParty Cookies (Thanks to morktadela)
@@ -90,6 +92,7 @@ define('AJAX_REQUEST', HTTP::_GP('ajax', 0));
 
 if (MODE === 'INSTALL')
 {
+    define('ASSET_REV', ASSET_VERSION);
     return;
 }
 
@@ -101,9 +104,10 @@ if (!file_exists('includes/config.php')
 
 try
 {
-    $sql = "SELECT dbVersion FROM %%SYSTEM%%;";
-    $db_version = Database::get()->selectSingle($sql, [], 'dbVersion');
-    $db_needs_upgrade = $db_version < DB_VERSION_REQUIRED;
+    $system_row = Database::get()->selectSingle('SELECT * FROM %%SYSTEM%%;');
+    $db_needs_upgrade = ($system_row['dbVersion'] ?? 0) < DB_VERSION_REQUIRED;
+    // version of the css, js and picture files in every address (?v=) and of the store in the browser (sw.js)
+    define('ASSET_REV', ASSET_VERSION.(empty($system_row['asset_rev']) ? '' : '.'.(int) $system_row['asset_rev']));
 }
 catch (Exception $e)
 {
@@ -131,6 +135,12 @@ if (defined('DATABASE_VERSION')
     }
 }
 
+// the session of a player who stays signed in is renewed before anything asks who is playing
+if (MODE !== 'CRON' || !isset($_GET['key']))
+{
+    RememberMe::resume();
+}
+
 $config = Config::get();
 if(isset($config->timezone) && $config->timezone != '') {
 	date_default_timezone_set($config->timezone);
@@ -149,7 +159,8 @@ if (MODE === 'INGAME'
     if (!$session->isValidSession())
     {
         $session->delete();
-        HTTP::redirectTo('index.php?code=3');
+        // the app opened without a sign-in: no error, just the start page
+        HTTP::redirectTo(isset($_GET['pwa']) ? 'index.php' : 'index.php?code=3');
     }
 
     // Staff controlling a bot (admin centre "Bot steuern"): back to their own account

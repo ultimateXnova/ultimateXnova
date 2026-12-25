@@ -183,7 +183,7 @@ class ShowReportPage extends AbstractReportPage
         }
 
         $rid = HTTP::_GP('id', '');
-        $report_data = Database::get()->selectSingle('SELECT raport FROM %%RW%% WHERE rid = :reportID;', [':reportID' => $rid]);
+        $report_data = Database::get()->selectSingle('SELECT raport, attacker, defender FROM %%RW%% WHERE rid = :reportID;', [':reportID' => $rid]);
         if (empty($report_data))
         {
             $this->printMessage($LNG['sys_raport_not_found']);
@@ -223,7 +223,10 @@ class ShowReportPage extends AbstractReportPage
         $koords = $combat_report['koords'] ?? [0, 0, 0, 1];
         // the base of the defender: real planet type, a standard set of buildings (their levels stay private)
         $planet_type = (int) ($koords[3] ?? 1);
-        $planet_image = (string) Database::get()->selectSingle('SELECT image FROM %%PLANETS%% WHERE galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;', [':g' => (int) $koords[0], ':s' => (int) $koords[1], ':p' => (int) $koords[2], ':t' => $planet_type], 'image');
+        // the planet's owner is the last defender of the list (helpers come first); the report also tells the universe
+        $defenders = array_values(array_filter(array_map('intval', explode(',', (string) $report_data['defender']))));
+        $owner = $defenders === [] ? [] : (Database::get()->selectSingle('SELECT * FROM %%USERS%% WHERE id = :id;', [':id' => end($defenders)]) ?: []);
+        $planet_image = (string) Database::get()->selectSingle('SELECT image FROM %%PLANETS%% WHERE universe = :u AND galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;', [':u' => (int) ($owner['universe'] ?? Universe::current()), ':g' => (int) $koords[0], ':s' => (int) $koords[1], ':p' => (int) $koords[2], ':t' => $planet_type], 'image');
         $base_type = $planet_type == 3 ? 'mond' : preg_replace('/planet.*$/', '', $planet_image);
         $base_levels = $planet_type == 3
             ? [41 => 5, 42 => 4, 43 => 2, 14 => 6, 21 => 4, 22 => 3, 23 => 3, 24 => 2]
@@ -233,6 +236,25 @@ class ShowReportPage extends AbstractReportPage
         {
             if ($element_id >= 400 && $element_id < 500) $base_defense[$element_id] = (float) $amount;
         }
+        $base = [
+            'type'       => in_array($base_type, ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'], true) ? $base_type : 'trocken',
+            'site'       => PlayerUtil::landscape((int) $koords[0], (int) $koords[1], (int) $koords[2], $planet_type),
+            'levels'     => $base_levels,
+            'ships'      => (object) [],
+            'defense'    => (object) $base_defense,
+            'attack'     => ['debris' => 0, 'force' => false],
+            'incoming'   => 0,
+            'production' => ['metal' => 1, 'crystal' => 1, 'deuterium' => 1],
+        ];
+        if ($owner !== [])
+        {
+            // the look of the attacked player's buildings; an empty planet stands for the standard set
+            $base = Modules::filter('base.view', $base, $owner, []);
+        }
+        // the attacking fleet has the look of the people of the player who leads it (the first of the list)
+        $attacker = (int) explode(',', (string) $report_data['attacker'])[0];
+        $attacker = $attacker > 0 ? (Database::get()->selectSingle('SELECT * FROM %%USERS%% WHERE id = :id;', [':id' => $attacker]) ?: []) : [];
+        $att_look = $attacker === [] ? '' : (string) (Modules::filter('base.view', [], $attacker, ['id' => 0])['race'] ?? '');
         $result = (string) ($combat_report['result'] ?? 'w');
         $js = ROOT_PATH.'premium/views3d/js/battle3d.js';
         // plunder per resource: after a won attack the transporters land at the storages and load it
@@ -244,16 +266,7 @@ class ShowReportPage extends AbstractReportPage
         }
 
         $this->assign([
-            'replay_data'        => ['rounds' => $rounds, 'result' => $result, 'steal' => (object) $steal, 'base' => [
-                'type'       => in_array($base_type, ['trocken', 'wuesten', 'dschjungel', 'eis', 'wasser', 'normaltemp', 'gas', 'mond'], true) ? $base_type : 'trocken',
-                'site'       => PlayerUtil::landscape((int) $koords[0], (int) $koords[1], (int) $koords[2], $planet_type),
-                'levels'     => $base_levels,
-                'ships'      => (object) [],
-                'defense'    => (object) $base_defense,
-                'attack'     => ['debris' => 0, 'force' => false],
-                'incoming'   => 0,
-                'production' => ['metal' => 1, 'crystal' => 1, 'deuterium' => 1],
-            ]],
+            'replay_data'        => ['rounds' => $rounds, 'result' => $result, 'steal' => (object) $steal, 'base' => $base, 'attLook' => $att_look, 'space' => (int) $koords[2] === PLANET_SPACE ? 1 + ((int) $koords[0] * 31 + (int) $koords[1]) % 97 : 0],
             'replay_names'       => (object) $names,
             'replay_txt'         => ['round' => $LNG['br_round'], 'approach' => $LNG['br_approach'], 'attShot' => $LNG['br_att_shot'], 'defShot' => $LNG['br_def_shot'], 'over' => $LNG['br_over'], 'plunder' => $LNG['br_plunder'] ?? 'Plunder', 'play' => $LNG['br_play'], 'pause' => $LNG['br_pause']],
             'replay_title'       => '['.(int) $koords[0].':'.(int) $koords[1].':'.(int) $koords[2].']',

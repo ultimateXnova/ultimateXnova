@@ -165,6 +165,7 @@ class ShowUniversePage extends AbstractSettingsPage
                 ]],
                 [$LNG['pa_s_trade'], [
                     $f('darkmatter_cost_trader', 'int', 'se_darkmatter_cost_trader', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('trade_charge', 'float', 'se_trader_charge', ['max' => 100, 'unit' => '%']), $f('trade_allowed_ships', 'ships', 'se_trader_ships'),
+                    $f('simulator_cost', 'int', 'se_simulator_cost', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,10,25,50,100,250,500,1000,2500']),
                 ]],
             ]],
             ['combat', 'bi-shield', $LNG['pa_t_combat'], [

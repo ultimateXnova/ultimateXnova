@@ -31,6 +31,9 @@ class template extends Smarty
         $this->smartySettings();
     }
 
+    /** whose look the pictures take; null = the player who is logged in */
+    public static ?array $imageUser = null;
+
     // relative to the theme path ($dpath): gebaeude3d/ID.webp, else gebaeude/ID.gif (officers .jpg)
     public static function elementImage($id): string
     {
@@ -47,6 +50,11 @@ class template extends Smarty
         static $res = [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'];
         if (isset($res[$id])) {
             return 'img/res/' . $res[$id] . '.webp';
+        }
+        foreach (Modules::fire('element.image', $id, self::$imageUser ?? $GLOBALS['USER'] ?? []) as $own) {
+            if (is_string($own) && $own !== '') {
+                return '../../../' . $own; // $dpath is ./styles/theme/nextgen/
+            }
         }
         if (isset($has[$id])) {
             return 'gebaeude3d/' . $id . '.webp?v=' . $ver;
@@ -70,6 +78,7 @@ class template extends Smarty
         $this->registerPlugin("modifier", "number", "smarty_modifier_number_format");
         $this->registerPlugin("modifier", "json", "smarty_modifier_json");
         $this->registerPlugin("modifier", "time", "smarty_modifier_time");
+        $this->registerPlugin("modifier", "say", [Modules::class, 'say']);
         // element image: the 3D render when one exists, the classic picture otherwise
         $this->registerPlugin("modifier", "ngimg", [self::class, 'elementImage']);
 
@@ -136,7 +145,7 @@ class template extends Smarty
             'title'     => $config->game_name.' - '.$LNG['adm_cp_title'],
             'fcm_info'  => $LNG['fcm_info'],
             'lang'      => $LNG->getLanguage(),
-            'REV'       => substr($config->version, -4),
+            'REV'       => ASSET_REV,
             'date'      => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', TIMESTAMP)),
             'Offset'    => $dateTimeUser->getOffset() - $dateTimeServer->getOffset(),
             'VERSION'   => $config->version,

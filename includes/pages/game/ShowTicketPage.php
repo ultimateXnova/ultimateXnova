@@ -63,7 +63,7 @@ class ShowTicketPage extends AbstractGamePage
         $show_faq = isModuleAvailable(MODULE_QUESTIONS);
         if ($show_faq)
         {
-            $LNG->includeData(['FAQ']);
+            $this->assign(['questions' => Wiki::questions($USER)]);
         }
 
         $this->assign([

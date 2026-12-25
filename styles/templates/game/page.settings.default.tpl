@@ -97,6 +97,25 @@
 				</div>
 			</div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.tour_name}</b></div><div class="ng-set-ctl"><a class="ng-mv-btn" data-noajax href="game.php?page=onboarding&amp;mode=again"><i class="bi bi-signpost-split" aria-hidden="true"></i>{$LNG.tour_again}</a></div></div>
+			<div class="ng-set-row is-block" id="ng-gfx">
+				<div class="ng-set-txt"><b>{$LNG.op_gfx}</b><small>{$LNG.op_gfx_hint}</small></div>
+				<div class="ng-set-seg ng-gfx-seg" role="radiogroup" aria-label="{$LNG.op_gfx}">
+					<label><input type="radio" name="gfx_mode" value="auto" checked><span><i class="bi bi-magic" aria-hidden="true"></i>{$LNG.op_gfx_auto}</span></label>
+					<label><input type="radio" name="gfx_mode" value="perf"><span><i class="bi bi-lightning-charge" aria-hidden="true"></i>{$LNG.op_gfx_perf}</span></label>
+					<label><input type="radio" name="gfx_mode" value="quality"><span><i class="bi bi-gem" aria-hidden="true"></i>{$LNG.op_gfx_quality}</span></label>
+					<label><input type="radio" name="gfx_mode" value="eco"><span><i class="bi bi-battery-half" aria-hidden="true"></i>{$LNG.op_gfx_eco}</span></label>
+				</div>
+				<small class="ng-gfx-say" aria-live="polite" data-auto="{$LNG.op_gfx_auto_say}" data-perf="{$LNG.op_gfx_perf_say}" data-quality="{$LNG.op_gfx_quality_say}" data-eco="{$LNG.op_gfx_eco_say}"></small>
+				<script>
+				(function () { // kept on the device only, the 3D views read it (pace3d.js)
+					var box = document.getElementById('ng-gfx'), say = box.querySelector('.ng-gfx-say'), now = 'auto';
+					try { now = localStorage.getItem('ng_gfx') || 'auto'; } catch (e) {}
+					function show(v) { var r = box.querySelector('input[value="' + v + '"]') || box.querySelector('input'); r.checked = true; say.textContent = say.getAttribute('data-' + r.value); }
+					show(now);
+					box.addEventListener('change', function (e) { e.stopPropagation(); try { localStorage.setItem('ng_gfx', e.target.value); } catch (x) {} show(e.target.value); });
+				})();
+				</script>
+			</div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_no3d}</b><small>{$LNG.op_no3d_hint}</small></div><div class="ng-set-ctl"><label class="ng-switch"><input name="no3d" type="checkbox" value="1" {if $no3d}checked{/if}><i></i></label></div></div>
 		</section>
 
@@ -188,7 +207,7 @@
 			return fetch('game.php?page=push&mode=' + mode, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || { }) }).then(function (r) { return r.json(); });
 		}
 		function b64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var raw = atob(s), out = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; }
-		function reg() { return navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; }); }
+		function reg() { return window.ngWorker().then(function () { return navigator.serviceWorker.ready; }); }
 		function show(sub) {
 			var on = !!sub;
 			box.classList.toggle('is-on', on);

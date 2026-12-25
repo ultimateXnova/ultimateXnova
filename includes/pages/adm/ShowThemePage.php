@@ -58,6 +58,7 @@ class ShowThemePage extends AbstractAdminPage
                 'c'
             ),
             'theme_msg'     => HTTP::_GP('msg', ''),
+            'theme_extra'   => implode('', array_filter(Modules::fire('admin.theme', Universe::getEmulated()), 'is_string')),
             'theme_login'   => ThemeColor::loginColor(),
         ]);
         $this->display('page.theme.default.tpl');
@@ -104,6 +105,7 @@ class ShowThemePage extends AbstractAdminPage
         // login and start pages: own key colour or the one of the universe ('' ), saved for all universes
         $config->login_theme_color = HTTP::_GP('login_same', 0) === 1 ? '' : ThemeColor::normalize(HTTP::_GP('login_theme_color', ''));
         $config->save();
+        Modules::fire('admin.theme.save', $universe);
 
         if (HTTP::_GP('reset_players', 0) === 1)
         {

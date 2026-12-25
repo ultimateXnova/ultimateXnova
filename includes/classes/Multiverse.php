@@ -100,6 +100,7 @@ class Multiverse
     /** One password for the whole account */
     public static function setPassword(int $user_id, string $hash): void
     {
+        RememberMe::forgetAll($user_id);
         $account_id = Accounts::ofUser(['id' => $user_id]);
         if ($account_id > 0)
         {

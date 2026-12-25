@@ -80,10 +80,18 @@ class ResearchInfo
                 $add('bi-graph-up-arrow', sprintf($LNG['rs_production'], $LNG['tech'][$id + 770]), $percent(2, $now), $percent(2, $next));
                 break;
         }
+        // research of a premium package: [[icon, label, now, next], ...]
+        foreach (Modules::fire('research.effects', $id, $now, $next) as $rows)
+        {
+            foreach (is_array($rows) ? $rows : [] as [$icon, $label, $a, $b])
+            {
+                $add($icon, $label, $a, $b);
+            }
+        }
 
         if (in_array($id, [115, 117, 118], true))
         {
-            foreach ($GLOBALS['RESLIST']['fleet'] as $ship)
+            foreach (FleetFunctions::withoutCopies($GLOBALS['RESLIST']['fleet']) as $ship)
             {
                 $a = FleetFunctions::GetFleetMaxSpeedByID((int) $ship, $before);
                 $b = FleetFunctions::GetFleetMaxSpeedByID((int) $ship, $after);

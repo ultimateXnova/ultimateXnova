@@ -1387,7 +1387,7 @@ $LNG['chat_censored'] = 'Bazı kelimeler veya bağlantılar filtrelendi.';
 $LNG['chat_fullscreen'] = 'Büyük aç';
 $LNG['chat_close'] = 'Kapat';
 $LNG['chat_verify_subject'] = '%s: e-posta adresini onayla';
-$LNG['chat_verify_body'] = 'Hello %s,<br><br>please confirm your e-mail address to write in the chat:<br><a href="%s">%s</a><br><br>If you did not ask for this, ignore this mail.';
+$LNG['chat_verify_body'] = 'Merhaba %s,<br><br>sohbette yazmak için e-posta adresini onayla.<br><br><a href="%s">E-postayı onayla</a><br><br>Bunu sen istemediysen bu e-postayı dikkate alma.';
 $LNG['chat_verify_done'] = 'E-posta adresin onaylandı. Artık sohbete yazabilirsin.';
 $LNG['chat_verify_invalid'] = 'Bu onay bağlantısı geçersiz veya süresi dolmuş.';
 $LNG['login_locked'] = 'Çok fazla hatalı deneme. Lütfen %d dakika bekleyip tekrar dene.';
@@ -1411,7 +1411,7 @@ $LNG['oauth_link_sent'] = 'Bu adrese ait bir hesap varsa bağlantı yola çıkt�
 $LNG['oauth_link_invalid_mail'] = 'Lütfen geçerli bir e-posta adresi gir.';
 $LNG['oauth_link_expired'] = 'Bu giriş bağlantısının süresi dolmuş veya zaten kullanılmış.';
 $LNG['oauth_link_subject'] = '%s için giriş bağlantın';
-$LNG['oauth_link_body'] = 'Hello %s,<br><br>use this link to sign in (valid for 15 minutes, once):<br><a href="%s">%s</a><br><br>If this was not you, ignore this mail.';
+$LNG['oauth_link_body'] = 'Merhaba %s,<br><br>bu bağlantıyla giriş yaparsın. 15 dakika ve yalnızca bir kez geçerlidir.<br><br><a href="%s">Giriş yap</a><br><br>Bunu sen istemediysen bu e-postayı dikkate alma.';
 $LNG['twofa_title'] = 'Onay kodu';
 $LNG['twofa_intro'] = '%s adresine altı haneli bir kod gönderdik. 10 dakika geçerli.';
 $LNG['twofa_code'] = 'Kod';

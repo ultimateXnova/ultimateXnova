@@ -170,9 +170,9 @@
 {if $recaptchaEnable && $use_recaptcha_on_register}
 <script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
 {/if}
-<script type="text/javascript" src="scripts/login/register.js"></script>
+<script type="text/javascript" src="scripts/login/register.js?v={$REV}"></script>
 {/block}
 
 {block name="script" append}
-<script type="text/javascript" src="./scripts/base/avoid_submit_on_refresh.js"></script>
+<script type="text/javascript" src="./scripts/base/avoid_submit_on_refresh.js?v={$REV}"></script>
 {/block}

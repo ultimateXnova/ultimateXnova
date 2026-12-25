@@ -100,7 +100,6 @@
 	function rebind() {
 		if (!window.jQuery) return;
 		var $ = window.jQuery;
-		if ($.fn.fancybox) $('#content .fancybox').fancybox({ type: 'iframe', padding: 1 });
 		if (window.LoginConfig && LoginConfig.isMultiUniverse && typeof window.updateUrls === 'function') {
 			$('#content .changeAction').each(function () { updateUrls($(this)); }).on('change', function () { updateUrls($(this)); });
 		}

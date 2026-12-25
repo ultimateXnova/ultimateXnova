@@ -374,27 +374,24 @@ class LoginService
     private function shouldVerifyWithMail(): bool
     {
         $config = Config::get();
-        return $config->user_valid === 1
-                && $config->mail_active === 1
-                && $config->mail_use === 1;
+        return (int) $config->user_valid === 1
+                && (int) $config->mail_active === 1
+                && (int) $config->mail_use !== 1; // 1 was sendmail, which is gone
     }
 
     private function sendVerificationMail($email, $user_name): void
     {
         global $LNG;
         $config = Config::get();
-        $password = 'password';
         require_once 'includes/classes/Mail.php';
         $MailRAW = $LNG->getTemplate('email_vaild_reg');
         $MailContent = str_replace([
             '{USERNAME}',
-            '{PASSWORD}',
             '{GAMENAME}',
             '{VERIFYURL}',
             '{GAMEMAIL}',
         ], [
             $user_name,
-            $password,
             $config->game_name.' - '.$config->uni_name,
             HTTP_PATH.$this->verify_url,
             $config->smtp_sendmail,

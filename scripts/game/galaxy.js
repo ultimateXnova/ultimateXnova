@@ -131,6 +131,8 @@ function ngGxApply(doc) {
 		if (typeof window.ngZoomSync === 'function') window.ngZoomSync();
 	}
 
+	var extra = document.getElementById('ng-gx-extra'), nextra = doc.getElementById('ng-gx-extra');
+	if (extra && nextra) extra.innerHTML = nextra.innerHTML;
 	var list = document.getElementById('ng-gx-list'), nlist = doc.getElementById('ng-gx-list');
 	if (list && nlist) {
 		list.innerHTML = nlist.innerHTML;

@@ -28,7 +28,7 @@
 	</table>
 </section>
 <section class="ng-ally-card">
-	<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.pl_fightstats}</h2>
+	<h2><i class="bi bi-bullseye" aria-hidden="true"></i>{$LNG.pl_fightstats}</h2>
 	<table class="ng-aa-table">
 		<thead><tr><th></th><th class="is-num">{$LNG.pl_fights}</th><th class="is-num">{$LNG.pl_fprocent}</th></tr></thead>
 		<tbody>

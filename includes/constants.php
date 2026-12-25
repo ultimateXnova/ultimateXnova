@@ -111,6 +111,10 @@ define('ENABLE_SIMULATOR_LINK', true);
 // Max. User Session in Seconds
 define('SESSION_LIFETIME', 43200);
 
+// Version of all css, js and picture files. Raise it with every update of these files: browsers and the installed app
+// then drop what they have kept and load everything anew. The admin centre ("clear cache") does the same without an update.
+define('ASSET_VERSION', '20261225.6');
+
 // ENABLE Mutlialert on sending fleets
 define('ENABLE_MULTIALERT', false);
 
@@ -244,6 +248,9 @@ define('MODULE_THEME_CHOICE', 71);
 define('MODULE_BOT_MESSAGES', 72);
 define('MODULE_MULTIVERSE', 73);
 define('MODULE_AMOUNT', 74);
+
+// position of things that drift through a system without being a planet
+define('PLANET_SPACE', 99);
 
 // FLEET STATE
 define('FLEET_OUTWARD', 0);

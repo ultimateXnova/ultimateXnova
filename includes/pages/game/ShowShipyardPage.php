@@ -269,7 +269,7 @@ class ShowShipyardPage extends AbstractGamePage
         }
         else
         {
-            $element_ids = $RESLIST['fleet'];
+            $element_ids = FleetFunctions::withoutCopies($RESLIST['fleet']);
         }
 
         $missiles = [];
@@ -341,7 +341,7 @@ class ShowShipyardPage extends AbstractGamePage
 
         // data for the low-poly hangar / defence scene above the list
         $hangar_counts = [];
-        foreach ($element_ids as $hangar_element)
+        foreach ($mode == 'defense' ? $element_ids : $RESLIST['fleet'] as $hangar_element)
         {
             $hangar_counts[$hangar_element] = (float) $PLANET[$RESOURCE[$hangar_element]];
         }
@@ -375,24 +375,21 @@ class ShowShipyardPage extends AbstractGamePage
         }
         if ($mode == 'defense')
         {
-            // the defence page shows the planet's base with the turrets around the buildings
-            $hangar_view['site'] = PlayerUtil::landscape((int) $PLANET['galaxy'], (int) $PLANET['system'], (int) $PLANET['planet'], (int) $PLANET['planet_type']);
-            $hangar_view['levels'] = [];
-            $hangar_view['names'] = [];
-            foreach ([1, 2, 3, 4, 6, 12, 14, 15, 21, 22, 23, 24, 31, 33, 34, 41, 42, 43, 44] as $base_element)
+            // the defence page shows the same base as the buildings page, the view goes on from one to the other
+            require_once ROOT_PATH.'includes/pages/game/ShowBuildingsPage.php';
+            $base_view = ShowBuildingsPage::baseView(ShowBuildingsPage::baseConstruction());
+            foreach ($base_view['levels'] as $base_element => $base_level)
             {
-                $hangar_view['levels'][$base_element] = isset($RESOURCE[$base_element], $PLANET[$RESOURCE[$base_element]]) ? (int) $PLANET[$RESOURCE[$base_element]] : 0;
-                $hangar_view['names'][$base_element] = $LNG['tech'][$base_element] ?? (string) $base_element;
+                $base_view['names'][$base_element] = $LNG['tech'][$base_element] ?? (string) $base_element;
             }
-            $hangar_view['defense'] = $hangar_counts;
-            $hangar_view['ships'] = [];
-            $hangar_view['attack'] = ['debris' => (float) ($PLANET['debris_metal'] ?? 0) + (float) ($PLANET['debris_crystal'] ?? 0), 'force' => false];
-            $hangar_view['incoming'] = (int) Database::get()->selectSingle('SELECT COUNT(*) AS n FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now;', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 'n');
-            $hangar_view['production'] = [
-                'metal'     => $PLANET['metal'] < $PLANET['metal_max'] ? max(0, (float) $PLANET['metal_perhour']) : 0.0,
-                'crystal'   => $PLANET['crystal'] < $PLANET['crystal_max'] ? max(0, (float) $PLANET['crystal_perhour']) : 0.0,
-                'deuterium' => $PLANET['deuterium'] < $PLANET['deuterium_max'] ? max(0, (float) $PLANET['deuterium_perhour']) : 0.0,
-            ];
+            $hangar_view += $base_view;
+        }
+
+        if ($mode != 'defense')
+        {
+            // the hall only needs the look of the ships
+            $hangar_view['race'] = Modules::filter('base.view', [], $USER, $PLANET)['race'] ?? '';
+            $hangar_view['info'] = $this->screens($element_queue ?: [], $element_list, $hangar_counts);
         }
 
         $this->assign([
@@ -410,5 +407,50 @@ class ShowShipyardPage extends AbstractGamePage
         ]);
 
         $this->display('page.shipyard.default.tpl');
+    }
+
+    /** what the screens in the hall show: queue, ships, fleets under way */
+    private function screens(array $queue, array $elements, array $counts): array
+    {
+        global $USER, $PLANET, $LNG, $RESOURCE, $COMBATCAPS, $PRICELIST;
+
+        $db = Database::get();
+        $line = [];
+        foreach (array_slice(array_values($queue), 0, 12) as $row)
+        {
+            $line[] = [$LNG['tech'][$row[0]] ?? (string) $row[0], (float) $row[1], (float) BuildFunctions::getBuildingTime($USER, $PLANET, $row[0])];
+        }
+
+        $stats = [];
+        foreach (array_keys(array_filter($counts)) as $id)
+        {
+            $stats[$id] = [
+                (float) ($COMBATCAPS[$id]['attack'] ?? 0), (float) ($COMBATCAPS[$id]['shield'] ?? 0),
+                (float) (($PRICELIST[$id]['cost'][901] ?? 0) + ($PRICELIST[$id]['cost'][902] ?? 0)),
+                (float) ($PRICELIST[$id]['capacity'] ?? 0), (float) FleetFunctions::GetFleetMaxSpeedByID($id, $USER),
+            ];
+        }
+
+        $next = $db->selectSingle('SELECT fleet_mission, fleet_mess, fleet_start_galaxy AS sg, fleet_start_system AS ss, fleet_start_planet AS sp, fleet_end_galaxy AS eg, fleet_end_system AS es, fleet_end_planet AS ep, CASE fleet_mess WHEN 0 THEN fleet_start_time WHEN 2 THEN fleet_end_stay ELSE fleet_end_time END AS at FROM %%FLEETS%% WHERE fleet_owner = :u HAVING at > :now ORDER BY at LIMIT 1;', [':u' => $USER['id'], ':now' => TIMESTAMP]);
+        $alarm = (int) $db->selectSingle('SELECT MIN(fleet_start_time) AS t FROM %%FLEETS%% WHERE fleet_end_id = :pid AND fleet_owner != :u AND fleet_mess = 0 AND fleet_mission IN (1, 2, 9, 10) AND fleet_start_time > :now'.Modules::fleetFilter('fleet_id').';', [':pid' => $PLANET['id'], ':u' => $USER['id'], ':now' => TIMESTAMP], 't');
+        $home = $next && (int) $next['fleet_mess'] === 1;
+
+        return [
+            'planet' => $PLANET['name'].' ['.$PLANET['galaxy'].':'.$PLANET['system'].':'.$PLANET['planet'].']',
+            'level'  => (int) $PLANET[$RESOURCE[21]],
+            'queue'  => $line,
+            'done'   => (float) $PLANET['b_shipyard'],
+            'alarm'  => $alarm > 0 ? $alarm - TIMESTAMP : 0,
+            'fleets' => [
+                'used' => (int) FleetFunctions::GetCurrentFleets((int) $USER['id']), 'max' => (int) FleetFunctions::GetMaxFleetSlots($USER),
+                'next' => $next ? [($LNG['type_mission_'.$next['fleet_mission']] ?? '').($home ? ' '.$LNG['fl_r'] : ''), '['.($home ? $next['sg'].':'.$next['ss'].':'.$next['sp'] : $next['eg'].':'.$next['es'].':'.$next['ep']).']', (int) $next['at'] - TIMESTAMP] : null,
+            ],
+            'stats'  => (object) $stats,
+            'txt'    => [
+                'queue' => $LNG['cc_f_build'], 'idle' => $LNG['sy_idle'], 'ships' => $LNG['lv_ships'], 'none' => $LNG['fl_no_ships'], 'fleets' => $LNG['ov_moving_fleets'],
+                'calm'  => $LNG['sy_calm'], 'alarm' => $LNG['bv_incoming'], 'level' => $LNG['bd_lvl'],
+                'stats' => [$LNG['in_attack_pt'], $LNG['in_shield_pt'], $LNG['in_struct_pt'], $LNG['in_capacity'], $LNG['sy_speed']],
+            ],
+        ];
     }
 }

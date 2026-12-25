@@ -95,6 +95,7 @@ class ShowPlayersPage extends AbstractAdminPage
                 'reason'  => (int) $row['bana'] === 1 ? self::esc($row['reason']) : '',
             ];
         }
+        $tags = Modules::playerTags(array_column($rows, 'id'), $uni)['tags'];
         $counts = PlayerAdmin::counts($uni);
         $chips = [];
         foreach (['players', 'online', 'inactive', 'banned', 'vacation', 'leaving', 'unverified', 'staff', 'bots'] as $key)
@@ -106,6 +107,7 @@ class ShowPlayersPage extends AbstractAdminPage
 
         $this->assign([
             'rows'    => $rows,
+            'tags'    => $tags,
             'chips'   => $chips,
             'filter'  => $filter,
             'q'       => self::esc($search),
@@ -231,6 +233,7 @@ class ShowPlayersPage extends AbstractAdminPage
                 'points' => pretty_number((float) ($points['total_points'] ?? 0)), 'rank' => (int) ($points['total_rank'] ?? 0),
                 'wins' => pretty_number((float) $player['wons']), 'losses' => pretty_number((float) $player['loos']), 'draws' => pretty_number((float) $player['draws']),
                 'banned' => (int) $player['bana'] === 1,
+                'tag' => Modules::playerTags([$id], (int) $player['universe'])['tags'][$id] ?? '',
             ],
             'ban' => $ban === [] ? [] : ['reason' => self::esc($ban['theme']), 'by' => self::esc($ban['author']), 'since' => $this->when($ban['time']),
                 'until' => (int) $ban['longer'] >= 2147483647 ? $LNG['pa_forever'] : $this->when($ban['longer'])],

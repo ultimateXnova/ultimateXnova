@@ -1,9 +1,5 @@
-﻿Servus {USERNAME},
+Servus {USERNAME},
 
-s letzte Moi warst du am {LASTDATE} bei {GAMENAME} eigloggt. Mia vermissn di scho, da Stammtisch is ganz traurig! Wennst weiterhin bei da Gmoa dabei sei mogst, logg di bitte mit deine Datn wieder ei, damit dei Account ned verfällt.
+du warst zletzt am {LASTDATE} bei {GAMENAME}. Meld di wieder o, damit dei Konto bleibt.
 
-Host dei Passwort vergessn, dann geh auf {HTTPPATH} und klick auf "Passwort vergessen". Innerhalb vo a paar Minutn kriagst a E-Mail mit deim neia Passwort – gschwinder ois a Maß ozapft is.
-
-Pfiat di und bis boid
-
-Dei {GAMENAME} Team
+[Jetzt omeldn]({HTTPPATH})

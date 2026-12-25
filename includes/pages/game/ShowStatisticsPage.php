@@ -158,6 +158,7 @@ class ShowStatisticsPage extends AbstractGamePage
                         'ranking'          => $c_stat[$old_rank] - $c_stat[$rank],
                     ];
                 }
+                $this->assign(['player_tags' => Modules::playerTags(array_column($range_list, 'id'), Universe::current())]);
 
                 break;
             case 2:

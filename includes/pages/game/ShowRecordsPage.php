@@ -76,6 +76,10 @@ class ShowRecordsPage extends AbstractGamePage
             }
         }
 
+        // buildings of a package that is off or belongs to others: only when somebody has one
+        $build_list = array_filter($build_list, static fn (array $r, int $id): bool => $r !== [] || BuildFunctions::isElementAllowed($GLOBALS['USER'], $id), ARRAY_FILTER_USE_BOTH);
+        $fleet_list = array_filter($fleet_list, static fn (array $r, int $id): bool => $r !== [] || !isset($RESLIST['copy'][$id]), ARRAY_FILTER_USE_BOTH);
+
         return [
             0   => $build_list,
             100 => $research_list,

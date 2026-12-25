@@ -12,7 +12,7 @@
 	</nav>
 
 	<section class="ng-ally-card">
-		<h2><i class="bi bi-crosshair" aria-hidden="true"></i>{$LNG.fl_send_fleet}</h2>
+		<h2><i class="bi bi-bullseye" aria-hidden="true"></i>{$LNG.fl_send_fleet}</h2>
 		<div class="ng-fl-target">
 			<label><span>{$LNG.fl_destiny}</span>
 				<span class="ng-fl-coords">
@@ -89,6 +89,7 @@
 
 	<div class="ng-aa-save">
 		<a class="ng-aa-btn is-ghost" href="game.php?page=fleetTable"><i class="bi bi-arrow-left" aria-hidden="true"></i>{$LNG.al_back}</a>
+		{if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<button type="button" class="ng-sim-btn" data-sim="form" data-sim-ships="{$sim_ships|json_encode|escape:'html'}"><i class="bi bi-controller" aria-hidden="true"></i>{$LNG.sim_run}</button>{/if}
 		<button type="submit" class="ng-aa-btn"><i class="bi bi-arrow-right" aria-hidden="true"></i>{$LNG.fl_continue}</button>
 	</div>
 </form>

@@ -1,5 +1,5 @@
 {block name="title" prepend}
-    Tittle test battle
+    {$LNG.type_mission_1}
 {/block}
 
 {block name="content"}
@@ -29,26 +29,26 @@
         <form action="?page=testBattle&mode=send" method="post">
             <table class="table table-gow table-sm fs-12">
                 <thead>
-                    <th colspan="2">Planet Info</th>
+                    <th colspan="2">{$LNG.gl_planet}</th>
                 </thead>
                 <tbody>
                     <tr>
                         <td>
                             <table class="table table-gow table-sm fs-12">
                                 <thead>
-                                    <th colspan="2">Attacker Coordinates:</th>
+                                    <th colspan="2">{$LNG.sys_attack_attacker_pos}</th>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Galaxy:</td>
+                                        <td>{$LNG.gl_galaxy}</td>
                                         <td><input type="number" name="galaxy_attacker" value="0"></td>
                                     </tr>
                                     <tr>
-                                        <td>System:</td>
+                                        <td>{$LNG.gl_solar_system}</td>
                                         <td><input type="number" name="system_attacker" value="0"></td>
                                     </tr>
                                     <tr>
-                                        <td>Planet:</td>
+                                        <td>{$LNG.gl_planet}</td>
                                         <td><input type="number" name="planet_attacker" value="0"></td>
                                     </tr>
                                 </tbody>
@@ -57,19 +57,19 @@
                         <td>
                             <table class="table table-gow table-sm fs-12">
                                 <thead>
-                                    <th colspan="2">Defender Coordinates:</th>
+                                    <th colspan="2">{$LNG.sys_attack_defender_pos}</th>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Galaxy:</td>
+                                        <td>{$LNG.gl_galaxy}</td>
                                         <td><input type="number" name="galaxy_defender" value="0"></td>
                                     </tr>
                                     <tr>
-                                        <td>System:</td>
+                                        <td>{$LNG.gl_solar_system}</td>
                                         <td><input type="number" name="system_defender" value="0"></td>
                                     </tr>
                                     <tr>
-                                        <td>Planet:</td>
+                                        <td>{$LNG.gl_planet}</td>
                                         <td><input type="number" name="planet_defender" value="0"></td>
                                     </tr>
                                 </tbody>
@@ -84,7 +84,7 @@
                         <table>
                             <thead>
                                 <th colspan="2">
-                                    Attacker
+                                    {$LNG.sys_attack_attacker_pos}
                                     <button id="attacker_add_1000" type="button">+</button>
                                 </th>
                             </thead>
@@ -102,7 +102,7 @@
                         <table>
                             <thead>
                                 <th colspan="2">
-                                    Defender
+                                    {$LNG.sys_attack_defender_pos}
                                     <button id="defender_ships_add_1000" type="button">+</button>
                                 </th>
                             </thead>
@@ -120,7 +120,7 @@
                         <table>
                             <thead>
                                 <th colspan="2">
-                                    Defender
+                                    {$LNG.sys_attack_defender_pos}
                                     <button id="defender_defs_add_1000" type="button">+</button>
                                 </th>
                             </thead>
@@ -139,7 +139,7 @@
             <table class="table table-gow table-sm fs-12">
                 <tr>
                     <td>
-                        <button type="submit">Start fleets</button>
+                        <button type="submit">{$LNG.type_mission_1}</button>
                     </td>
                 </tr>
             </table>

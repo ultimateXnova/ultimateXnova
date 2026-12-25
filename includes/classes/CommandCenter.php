@@ -104,6 +104,65 @@ class CommandCenter
         };
     }
 
+    /** one message as the page needs it */
+    private static function item(array $row): array
+    {
+        $data = self::data($row['message_text']);
+        $kind = self::kind($row, $data);
+        if (!isset($data['g']) && preg_match('/\[(\d+):(\d+):(\d+)\]/', strip_tags($row['message_text']), $m)) {
+            // older reports: take the target from the text (for a spy alert the last coordinate is ours, the first the spy's)
+            $data += ['g' => (int) $m[1], 's' => (int) $m[2], 'p' => (int) $m[3]];
+        }
+        if ($kind === 'battle' && !isset($data['role'])
+            && preg_match_all('/class="(raport(?:Win|Lose|Draw))"/', $row['message_text'], $cls) && count($cls[1]) >= 3) {
+            // older combat reports: the title has the reader's colour, the losses line attacker then defender
+            [$mine, $att, $def] = $cls[1];
+            $data['role'] = $mine === $def && $mine !== $att ? 'def' : 'att';
+            $data['won'] = $mine === 'raportDraw' ? 'w' : ((($mine === 'raportWin') === ($data['role'] === 'att')) ? 'a' : 'r');
+            $data['old'] = true;
+            // store it on the report, so the attack and defence views sort it right from now on
+            Database::get()->update('UPDATE %%MESSAGES%% SET message_text = CONCAT(message_text, :p) WHERE message_id = :id;', [
+                ':p'  => self::payload(['k' => 'battle', 'role' => $data['role'], 'won' => $data['won'], 'old' => true]),
+                ':id' => (int) $row['message_id'],
+            ]);
+        }
+        if ($kind === 'battle' && empty($data['rid'])
+            && preg_match('/(?:page=raport&(?:amp;)?raport|page=report&(?:amp;)?id)=([a-f0-9]{32})/', $row['message_text'], $rm)) {
+            // older combat reports link the report differently: report and replay buttons all the same
+            $data['rid'] = $rm[1];
+        }
+        if ((empty($data['k']) || !empty($data['old'])) && $kind !== 'spy' && $kind !== 'expedition') {
+            $data['text'] = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $row['message_text'])), ENT_QUOTES)));
+        }
+
+        return [
+            'id'     => (int) $row['message_id'],
+            'time'   => (int) $row['message_time'],
+            'date'   => _date($GLOBALS['LNG']['php_tdformat'], (int) $row['message_time'], $GLOBALS['USER']['timezone']),
+            'unread' => (int) $row['message_unread'] === 1,
+            'kind'   => $kind,
+            'title'  => $row['message_subject'],
+            'from'   => trim(strip_tags((string) $row['message_from'])),
+            'sender' => (int) $row['message_sender'],
+            'd'      => $data,
+            'html'   => preg_replace('/<i hidden class="ng-cc"[^>]*><\/i>/', '', $row['message_text']),
+        ];
+    }
+
+    /** the newest messages for the bell in the top bar; they stay unread */
+    public static function latest(int $uid, int $count = 15): array
+    {
+        return array_map(self::item(...), Database::get()->select('SELECT message_id, message_time, message_type, message_unread, message_subject, message_from, message_sender, message_text
+            FROM %%MESSAGES%% WHERE message_owner = :u AND message_deleted IS NULL AND message_type IN ('.implode(',', self::TYPES).')
+            ORDER BY message_time DESC, message_id DESC LIMIT '.$count.';', [':u' => $uid]));
+    }
+
+    /** marks all messages as read */
+    public static function read(int $uid): void
+    {
+        Database::get()->update('UPDATE %%MESSAGES%% SET message_unread = 0 WHERE message_owner = :u AND message_unread = 1;', [':u' => $uid]);
+    }
+
     /** reports of a player for one filter and page: [list, pages, counts per filter] */
     public static function reports(int $uid, string $filter, int $page): array
     {
@@ -125,48 +184,10 @@ class CommandCenter
         $list = [];
         $ids = [];
         foreach ($rows as $row) {
-            $data = self::data($row['message_text']);
-            $kind = self::kind($row, $data);
-            if (!isset($data['g']) && preg_match('/\[(\d+):(\d+):(\d+)\]/', strip_tags($row['message_text']), $m)) {
-                // older reports: take the target from the text (for a spy alert the last coordinate is ours, the first the spy's)
-                $data += ['g' => (int) $m[1], 's' => (int) $m[2], 'p' => (int) $m[3]];
-            }
-            if ($kind === 'battle' && !isset($data['role'])
-                && preg_match_all('/class="(raport(?:Win|Lose|Draw))"/', $row['message_text'], $cls) && count($cls[1]) >= 3) {
-                // older combat reports: the title has the reader's colour, the losses line attacker then defender
-                [$mine, $att, $def] = $cls[1];
-                $data['role'] = $mine === $def && $mine !== $att ? 'def' : 'att';
-                $data['won'] = $mine === 'raportDraw' ? 'w' : ((($mine === 'raportWin') === ($data['role'] === 'att')) ? 'a' : 'r');
-                $data['old'] = true;
-                // store it on the report, so the attack and defence views sort it right from now on
-                $db->update('UPDATE %%MESSAGES%% SET message_text = CONCAT(message_text, :p) WHERE message_id = :id;', [
-                    ':p'  => self::payload(['k' => 'battle', 'role' => $data['role'], 'won' => $data['won'], 'old' => true]),
-                    ':id' => (int) $row['message_id'],
-                ]);
-            }
-            if ($kind === 'battle' && empty($data['rid'])
-                && preg_match('/(?:page=raport&(?:amp;)?raport|page=report&(?:amp;)?id)=([a-f0-9]{32})/', $row['message_text'], $rm)) {
-                // older combat reports link the report differently: report and replay buttons all the same
-                $data['rid'] = $rm[1];
-            }
-            if ((empty($data['k']) || !empty($data['old'])) && $kind !== 'spy' && $kind !== 'expedition') {
-                $data['text'] = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $row['message_text'])), ENT_QUOTES)));
-            }
-            $list[] = [
-                'id'     => (int) $row['message_id'],
-                'time'   => (int) $row['message_time'],
-                'date'   => _date($GLOBALS['LNG']['php_tdformat'], (int) $row['message_time'], $GLOBALS['USER']['timezone']),
-                'unread' => (int) $row['message_unread'] === 1,
-                'kind'   => $kind,
-                'title'  => $row['message_subject'],
-                'from'   => trim(strip_tags((string) $row['message_from'])),
-                'sender' => (int) $row['message_sender'],
-                'd'      => $data,
-                'html'   => preg_replace('/<i hidden class="ng-cc"[^>]*><\/i>/', '', $row['message_text']),
-            ];
+            $list[] = $item = self::item($row);
             if ((int) $row['message_unread'] === 1) {
                 $ids[] = (int) $row['message_id'];
-                if ($kind === 'battle' && ($data['role'] ?? '') === 'def') {
+                if ($item['kind'] === 'battle' && ($item['d']['role'] ?? '') === 'def') {
                     self::$markedAttacks++;
                 }
             }
@@ -186,7 +207,7 @@ class CommandCenter
         $rows = Database::get()->select('SELECT f.fleet_id, f.fleet_mission, f.fleet_amount, f.fleet_start_time, f.fleet_end_galaxy, f.fleet_end_system, f.fleet_end_planet,
             f.fleet_start_galaxy, f.fleet_start_system, f.fleet_start_planet, u.username
             FROM %%FLEETS%% f LEFT JOIN %%USERS%% u ON u.id = f.fleet_owner
-            WHERE f.fleet_target_owner = :u AND f.fleet_owner != :u AND f.fleet_mess = 0 AND f.fleet_mission IN (1, 2, 6, 9, 10)
+            WHERE f.fleet_target_owner = :u AND f.fleet_owner != :u AND f.fleet_mess = 0 AND f.fleet_mission IN (1, 2, 6, 9, 10)'.Modules::fleetFilter('f.fleet_id').'
             ORDER BY f.fleet_start_time ASC LIMIT 10;', [':u' => $uid]);
         $out = [];
         foreach ($rows as $r) {
@@ -222,5 +243,37 @@ class CommandCenter
         if (in_array($filter, self::FILTERS, true)) {
             $db->update($base.self::where($filter).';', $params);
         }
+    }
+
+    /** the head of the command centre with its areas; pages of modules that live there show it too */
+    public static function head(): array
+    {
+        global $USER, $PLANET, $LNG;
+
+        $fights = (int) $USER['wons'] + (int) $USER['loos'] + (int) $USER['draws'];
+        $unread = (int) ($USER['reports_unread'] ?? 0);
+        $areas = array_merge([], ...array_values(array_filter(Modules::fire('command.areas'), 'is_array')));
+
+        return [
+            'cc_incoming' => self::incoming((int) $USER['id']),
+            'cc_planet'   => $PLANET['name'],
+            'cc_unread'   => $unread,
+            'cc_rate'     => $fights ? (int) round((int) $USER['wons'] * 100 / $fights) : 0,
+            'cc_balance'  => ['wins' => (int) $USER['wons'], 'losses' => (int) $USER['loos'], 'draws' => (int) $USER['draws']],
+            'cc_probes'   => (int) $PLANET[$GLOBALS['RESOURCE'][210]],
+            'cc_sections' => array_merge([['page' => 'command', 'icon' => 'bi-inboxes', 'label' => $LNG['cc_reports'], 'badge' => $unread ?: '']], $areas),
+        ];
+    }
+
+    /** the data of the latest own spy report about a place, with its time; [] when there is none */
+    public static function lastSpy(int $uid, int $g, int $s, int $p, int $t): array
+    {
+        $row = Database::get()->selectSingle(
+            'SELECT message_time, message_text FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = 0 AND message_universe = :u AND message_text LIKE :like ORDER BY message_id DESC LIMIT 1;',
+            [':id' => $uid, ':u' => Universe::current(), ':like' => '%'.htmlspecialchars('{"k":"spy","g":'.$g.',"s":'.$s.',"p":'.$p.',"t":'.$t.',', ENT_QUOTES).'%']
+        );
+        $data = $row ? self::data((string) $row['message_text']) : [];
+
+        return $data ? $data + ['time' => (int) $row['message_time']] : [];
     }
 }

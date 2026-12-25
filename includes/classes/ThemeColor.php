@@ -150,10 +150,14 @@ class ThemeColor
     }
 
     /** Colour variables plus the background for a page; the player's own background choice wins */
-    public static function style(int $universe = 0, ?array $user = null, string $override = ''): string
+    public static function style(int $universe = 0, ?array $user = null, string $override = '', bool $login = false): string
     {
         $color = $override !== '' ? $override : self::resolve($universe, $user);
         $url = $user !== null ? self::gameBackground($universe, $user) : self::universeBackground($universe, $color);
+        if ($login)
+        {
+            $url = 'styles/theme/nextgen/img/login/login_cabin.webp'; // a still of the 3D cabin, whatever the universe shows
+        }
         $url = './'.str_replace(['"', '\\', "\n"], '', $url);
 
         $css = self::css($color);
@@ -200,6 +204,11 @@ class ThemeColor
         {
             $config = Config::get($universe);
             $color = isset($config->theme_color) ? self::normalize($config->theme_color) : '';
+            if ($user !== null)
+            {
+                // a package can suggest a colour (the people of the player); the player's own choice still wins
+                $color = self::normalize((string) Modules::filter('theme.default', $color, $user)) ?: $color;
+            }
             if ($user !== null && isset($config->theme_user_choice) && (int) $config->theme_user_choice === 1
                 && isModuleAvailable(MODULE_THEME_CHOICE, $universe))
             {

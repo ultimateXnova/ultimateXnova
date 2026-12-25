@@ -109,7 +109,7 @@ class GalaxyRows
         ORDER BY f3.start_time ASC
         LIMIT 1
         )
-		WHERE p.universe = :universe AND p.galaxy = :galaxy AND p.system = :system AND p.planet_type = :planetTypePlanet
+		WHERE p.universe = :universe AND p.galaxy = :galaxy AND p.system = :system AND p.planet_type = :planetTypePlanet AND p.planet <> '.PLANET_SPACE.'
 		GROUP BY p.id;';
 
         $galaxy_result = Database::get()->select($sql, [

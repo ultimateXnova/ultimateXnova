@@ -44,22 +44,11 @@ body {
 }
 
 .login-background .bg-1 {
-    background-image: url("../img/login/login_background_2.webp");
+    background-image: url("../img/login/login_cabin.webp"); /* a still of the 3D cabin */
     animation: moveAnimation 80s infinite ease;
 }
 
-@keyframes moveAnimation {
-    0% {
-        transform: scale(1) translateX(0) translateY(20%);
-    }
-    50% {
-        transform: scale(1.1) translateX(-5%) translateY(0%);
-    }
-    100% {
-        transform: scale(1) translateX(0) translateY(20%);
-    }
-}
-
+@keyframes moveAnimation { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
 .login-background .bg-2 {
     background-image: url("../img/login/login_overlay_dark.webp");
@@ -1105,10 +1094,8 @@ body.login .login-footer {
 .login-background.is-3d { inset: 0; overflow: hidden; background: #010305; }
 .login-background.is-3d canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .login-background.is-3d .bg-1, .login-background.is-3d .bg-2, .login-background.is-3d .bg-3 { display: none; }
-/* no WebGL: the old picture background comes back */
-html.uxn-login-3d-failed .login-background.is-3d .bg-1,
-html.uxn-login-3d-failed .login-background.is-3d .bg-2,
-html.uxn-login-3d-failed .login-background.is-3d .bg-3 { display: block; }
+/* no WebGL: a still of the same cabin */
+html.uxn-login-3d-failed .login-background.is-3d .bg-1 { display: block; }
 .login-background.is-3d::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background:
@@ -1199,3 +1186,40 @@ html[lang="zh"] body { font-family: var(--primary-font-family, Rajdhani), "Micro
 .ng-phone-menu .ng-btn .bi { font-size: 1.3rem; color: rgb(var(--ng-a-l)); }
 .ng-phone-menu .ng-btn.active { --edge: rgb(var(--ng-a-s)); --line: rgba(var(--ng-a), .7); --fill-top: rgba(var(--ng-a), .6); --fill-mid: rgba(var(--ng-a-d), .7); --fill-bottom: rgba(var(--ng-a-dd), .95); }
 .ng-phone-menu .ng-btn.active .bi { color: #fff; }
+
+/* ---------- Large screens: the boxes grow with the window ---------- */
+@media (min-width: 1100px) {
+    body.login .uk-container { max-width: min(1680px, 92vw); }
+    .description-container, .login-container { max-width: clamp(340px, 23vw, 460px); padding: clamp(24px, 1.7vw, 34px); }
+    .login-stage { gap: 40px; font-size: clamp(1rem, .72rem + .36vw, 1.16rem); }
+    .login-stage .ng-input, .login-stage .ng-btn { min-height: clamp(44px, 2.7vw, 54px); font-size: 1em; }
+    .login-stage-single .login-container { max-width: clamp(420px, 27vw, 540px); }
+}
+
+/* ---------- Notices, lists ---------- */
+.ng-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.ng-notice { text-align: center; }
+.ng-notice-ico { display: block; margin-bottom: 12px; font-size: 2.4rem; line-height: 1; color: var(--ng-accent); }
+.ng-notice-text { margin: 0 0 20px; font-size: 1.1em; line-height: 1.55; color: #fff; overflow-wrap: anywhere; }
+.ng-notice .ng-btn + .ng-btn { margin-top: 10px; }
+.login-stage-single .ng-list-box { max-width: 1000px; }
+.ng-list-uni { max-width: 280px; margin-bottom: 16px; }
+.ng-list-scroll { overflow-x: auto; }
+.ng-list { width: 100%; border-collapse: collapse; color: rgba(255, 255, 255, .88); }
+.ng-list th { padding: 8px 12px; text-align: left; font-size: .78em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ng-accent); border-bottom: 1px solid var(--ng-line); }
+.ng-list td { padding: 11px 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.ng-list tbody tr:hover { background: rgba(255, 255, 255, .04); }
+.ng-list .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ng-list a { color: #fff; } .ng-list i { font-style: normal; color: rgba(255, 255, 255, .5); }
+.ng-list .is-won { color: #7ee29a; } .ng-list .is-lost { color: #ff8b7e; }
+.ng-list-none { display: flex; align-items: center; gap: 12px; margin: 0; padding: 18px 0 6px; font-size: 1.05em; } .ng-list-none i { font-size: 1.7rem; color: var(--ng-accent); }
+.ng-list-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ng-list-pages a { min-width: 40px; padding: 8px 10px; text-align: center; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .05); border: 1px solid var(--ng-line); }
+.ng-list-pages a.is-on { background: var(--ng-accent-soft); border-color: var(--ng-accent); }
+@media (max-width: 750px) {
+    .ng-list thead { display: none; }
+    .ng-list tr { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .ng-list td, .ng-list .is-num { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; text-align: right; border: 0; }
+    .ng-list td::before { content: attr(data-l); color: rgba(255, 255, 255, .55); text-align: left; }
+}
+.login-stage-single .login-options { margin-top: 14px; }

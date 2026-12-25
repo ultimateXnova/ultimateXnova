@@ -175,7 +175,7 @@ class MissionCaseAttack extends MissionFunctions implements Mission
 
         $fleet_defend[0]['unit'] = [];
 
-        foreach (array_merge($RESLIST['fleet'], $RESLIST['defense']) as $element_id)
+        foreach (array_merge($RESLIST['fleet'], $RESLIST['npc'], $RESLIST['defense']) as $element_id)
         {
             if (empty($target_planet[$RESOURCE[$element_id]]))
             {
@@ -195,7 +195,9 @@ class MissionCaseAttack extends MissionFunctions implements Mission
         require_once 'includes/classes/missions/functions/reportParties.php';
         $parties = reportParties($fleet_attack, $fleet_defend, $target_planet);
 
+        $before = [array_map(static fn ($f) => $f['unit'], $fleet_attack), array_map(static fn ($f) => $f['unit'], $fleet_defend)];
         $combat_result = calculateAttack($fleet_attack, $fleet_defend, $fleet_into_debris, $def_into_debris);
+        $ships_lost = $this->shipsLost($before, [$fleet_attack, $fleet_defend]);
 
         foreach ($fleet_attack as $fleet_id => $fleet_detail)
         {
@@ -625,6 +627,7 @@ class MissionCaseAttack extends MissionFunctions implements Mission
             ':destroyedUnits' => $combat_result['unitLost']['attacker'],
         ]);
 
+        Modules::fire('battle.losses', $ships_lost, $this->_fleet);
         // packages may react to the fight (bots write a few words)
         Modules::fire('battle.after',
             $user_attack,

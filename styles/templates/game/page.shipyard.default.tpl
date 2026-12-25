@@ -1,6 +1,6 @@
 {block name="title" prepend}{if $mode == "defense"}{$LNG.lm_defenses}{else}{$LNG.lm_shipyard}{/if}{/block}
 {block name="content"}
-<script src="./scripts/base/avoid_submit_on_refresh.js" type="text/javascript"></script>
+<script src="./scripts/base/avoid_submit_on_refresh.js?v={$REV}" type="text/javascript"></script>
 <script>
   function showItem(id) {
     var big = $('#item_big_' + id), open = big.hasClass('hidden');
@@ -9,6 +9,7 @@
     if (open) { big.removeClass('hidden'); $('#item_small_' + id).addClass('border-color-active'); }
     $('.items_wrapper > .top').toggleClass('has-info', open);
     var stage = document.getElementById('ng-hangar');
+    if (stage && stage.__base3d) stage.__base3d[open ? 'focus' : 'unfocus'](id);
     if (open && stage && window.innerWidth >= 768) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function ngSyAmount(id, step, max) {
@@ -42,7 +43,7 @@
           <h3>{$LNG.tech.{$ID}}</h3>
           <span class="ng-lvl"><i class="bi bi-stack" aria-hidden="true"></i><span id="val_{$ID}"> ({$LNG.bd_available}{$Element.available|number})</span></span>
         </div>
-        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="Info"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
         <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </header>
       <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
@@ -139,7 +140,7 @@
         </div>
         <form action="game.php?page=shipyard&amp;mode={$mode}" method="post" class="ng-q-cancel" onsubmit="return ngSyCancelAsk(this, event)">
           <input type="hidden" name="action" value="delete"><input type="hidden" name="auftr[]" value="0">
-          <button type="submit" title="{$LNG.bd_cancel}" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i>{$LNG.bd_cancel}</button>
         </form>
       </div>
       {if !$q@last}<div class="ng-q-next">{/if}
@@ -205,7 +206,7 @@ function ngSyCancelAsk(form, ev) {
 }
 </script>
 {if !empty($BuildList)}
-<script src="scripts/base/bcmath.js"></script>
+<script src="scripts/base/bcmath.js?v={$REV}"></script>
 <script src="scripts/game/shipyard.js?v={$REV|default:1}"></script>
 <script type="text/javascript">
 $(function() { ShipyardInit(); });

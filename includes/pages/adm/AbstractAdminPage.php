@@ -486,6 +486,7 @@ abstract class AbstractAdminPage
 
         $this->assign([
             'lang'       => $LNG->getLanguage(),
+            'REV'        => ASSET_REV,
             'scripts'    => $this->tpl_obj->jsscript,
             'execscript' => implode("\n", $this->tpl_obj->script),
             'basepath'   => PROTOCOL.HTTP_HOST.HTTP_BASE,

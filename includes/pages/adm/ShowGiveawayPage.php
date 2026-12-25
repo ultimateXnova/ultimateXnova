@@ -19,7 +19,7 @@ class ShowGiveawayPage extends AbstractAdminPage
     {
         global $RESLIST;
 
-        return ['pa_resources' => array_merge($RESLIST['resstype'][1], $RESLIST['resstype'][3]), 'pa_p_fleet' => $RESLIST['fleet'], 'pa_p_defs' => $RESLIST['defense'],
+        return ['pa_resources' => array_merge($RESLIST['resstype'][1], $RESLIST['resstype'][3]), 'pa_p_fleet' => FleetFunctions::withoutCopies($RESLIST['fleet']), 'pa_p_defs' => $RESLIST['defense'],
             'pa_p_build' => $RESLIST['build'], 'pa_p_tech' => $RESLIST['tech'], 'pa_officers' => $RESLIST['officers']];
     }
 

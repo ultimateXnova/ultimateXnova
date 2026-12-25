@@ -59,7 +59,7 @@
 	<div class="offcanvas offcanvas-start ng-phone-menu" id="phoneMenu" tabindex="-1" aria-label="{$gameName}">
 		<div class="offcanvas-header">
 			<img class="logo" src="styles/resource/images/ultimatexnova.svg" alt="{$gameName}">
-			<button type="button" class="ng-phone-close" aria-label="Close" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+			<button type="button" class="ng-phone-close" aria-label="{$LNG.nav_close}" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
 		</div>
 		<ul class="offcanvas-body">
 		<li class="menu-item"><a class="ng-btn {if $page == 'index' || $page == ''}active{/if}" href="index.php?page=index"><i class="bi bi-house" aria-hidden="true"></i><span>{$LNG.siteTitleIndex}</span></a></li>

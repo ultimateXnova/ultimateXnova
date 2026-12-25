@@ -156,6 +156,8 @@ class ShowFleetStep2Page extends AbstractGamePage
         $this->tpl_obj->execscript('calculateTransportCapacity();');
         $this->assign([
             'fleet_data'          => $fleet_data,
+            'sim_ships'           => (object) $fleet_array,
+            'sim_at'              => $target_galaxy.':'.$target_system.':'.$target_planet.':'.(int) $target_type,
             'consumption'         => floatToString($consumption),
             'mission'             => $target_mission,
             'galaxy'              => $PLANET['galaxy'],

@@ -204,4 +204,28 @@ class MissionFunctions
         $this->SaveFleet();
     }
 
+    /** Ships every player lost in a fight, for packages that react to it: [user id => [ship id => amount]] */
+    protected function shipsLost(array $before, array $after): array
+    {
+        global $RESLIST;
+
+        $lost = [];
+        foreach ($after as $side => $fleets)
+        {
+            foreach ($fleets as $fleet_id => $fleet)
+            {
+                foreach ($before[$side][$fleet_id] as $element_id => $amount)
+                {
+                    $gone = $amount - ($fleet['unit'][$element_id] ?? 0);
+                    if ($gone > 0 && in_array($element_id, $RESLIST['fleet']))
+                    {
+                        $owner = (int) $fleet['player']['id'];
+                        $lost[$owner][$element_id] = ($lost[$owner][$element_id] ?? 0) + $gone;
+                    }
+                }
+            }
+        }
+
+        return $lost;
+    }
 }

@@ -1434,7 +1434,7 @@ $LNG['chat_censored'] = 'A paar Wörter oder Links san gfiltert worn.';
 $LNG['chat_fullscreen'] = 'Groß aufmacha';
 $LNG['chat_close'] = 'Zuamacha';
 $LNG['chat_verify_subject'] = '%s: E-Mail-Adress bestätign';
-$LNG['chat_verify_body'] = 'Servus %s,<br><br>bitte bestätig dei E-Mail-Adress, damit du im Ratsch mitschreim derfst:<br><a href="%s">%s</a><br><br>Wennst des ned warst, ignorier de Mail oafach.';
+$LNG['chat_verify_body'] = 'Servus %s,<br><br>bitte bestätig dei E-Mail-Adress, damit du im Ratsch mitschreim derfst.<br><br><a href="%s">E-Mail bestätign</a><br><br>Wennst des ned warst, ignorier de Mail oafach.';
 $LNG['chat_verify_done'] = 'Dei E-Mail-Adress is bestätigt. Jetzt derfst im Ratsch mitschreim.';
 $LNG['chat_verify_invalid'] = 'Der Bestätigungslink is ungültig oder abglaffa.';
 $LNG['login_locked'] = 'Z\'vui falsche Versuch. Bitte wart %d Minutn und probier\'s dann nomoi.';
@@ -1458,7 +1458,7 @@ $LNG['oauth_link_sent'] = 'Wenn\'s a Konto mit dera Adress gibt, is da Link unte
 $LNG['oauth_link_invalid_mail'] = 'Bitte gib a gültige E-Mail-Adress ei.';
 $LNG['oauth_link_expired'] = 'Der Anmelde-Link is abglaffa oder scho benutzt.';
 $LNG['oauth_link_subject'] = 'Dei Anmelde-Link für %s';
-$LNG['oauth_link_body'] = 'Servus %s,<br><br>mit dem Link kimmst eine (gilt 15 Minutn, bloß oamoi):<br><a href="%s">%s</a><br><br>Wennst des ned warst, ignorier de Mail oafach.';
+$LNG['oauth_link_body'] = 'Servus %s,<br><br>mit dem Link kimmst eine. Er guit 15 Minutn und bloß oamoi.<br><br><a href="%s">Omeldn</a><br><br>Wennst des ned warst, ignorier de Mail oafach.';
 $LNG['twofa_title'] = 'Bestätigungscode';
 $LNG['twofa_intro'] = 'Mir ham dir an sechsstelligen Code an %s gschickt. Er gilt 10 Minutn.';
 $LNG['twofa_code'] = 'Code';

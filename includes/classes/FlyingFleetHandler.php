@@ -21,6 +21,9 @@ class FlyingFleetHandler
 {
     protected string $token;
 
+    /** fleets a package turned round while others were settled: [fleet id => true] */
+    public static array $turned = [];
+
     public static array $mission_obj_pattern = [
         1  => 'MissionCaseAttack',
         2  => 'MissionCaseACS',
@@ -53,7 +56,8 @@ class FlyingFleetHandler
         $sql = 'SELECT %%FLEETS%%.*
 		FROM %%FLEETS_EVENT%%
 		INNER JOIN %%FLEETS%% ON fleetID = fleet_id
-		WHERE `lock` = :token;';
+		WHERE `lock` = :token
+		ORDER BY `time`, fleetID;';
 
         $fleet_result = $db->select($sql, [
             ':token' => $this->token,
@@ -61,6 +65,11 @@ class FlyingFleetHandler
 
         foreach ($fleet_result as $c_fleet)
         {
+            if (isset(self::$turned[(int) $c_fleet['fleet_id']]))
+            {
+                continue;
+            }
+
             if (!isset(self::$mission_obj_pattern[$c_fleet['fleet_mission']]))
             {
                 $sql = 'DELETE FROM %%FLEETS%% WHERE fleet_id = :fleet_id;';

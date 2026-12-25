@@ -6,6 +6,7 @@
 		{foreach $an_ranges as $r}<a class="adm-an-chip{if $r == $an_days} is-active{/if}" href="admin.php?page=analytics&amp;days={$r}">{$r} {$LNG.an_days}</a>{/foreach}
 	</div>
 </div>
+{include file="page.analytics.tabs.tpl"}
 
 <div class="adm-tiles adm-an-tiles">
 	{foreach $an_tiles as $t}

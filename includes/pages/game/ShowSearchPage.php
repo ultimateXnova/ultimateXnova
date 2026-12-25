@@ -46,7 +46,7 @@ class ShowSearchPage extends AbstractGamePage
 				INNER JOIN %%PLANETS%% as b ON b.id = a.id_planet
 				LEFT JOIN %%USER_POINTS%% as c ON c.id_owner = a.id
 				LEFT JOIN %%ALLIANCE%% as d ON d.id = a.ally_id
-				WHERE a.universe = :universe AND a.username LIKE :search_text_like
+				WHERE a.universe = :universe AND a.is_bot < 2 AND a.username LIKE :search_text_like
 				ORDER BY (
 				  IF(a.username = :search_text, 1, 0)
 				  + IF(a.username LIKE :search_text_like, 1, 0)

@@ -121,6 +121,23 @@ class Modules
      *   settings.save($user)         the settings form was sent
      *   admin.nav()                  [section key => [[label, icon, params, permission], …]]
      *   tick()                       on game page loads (background work)
+     *   vars.elements()              buildings a package brings along (see vars.php)
+     *   lang.tech($lang, $texts)     their names and texts: ['tech' => [id => name], 'shortDescription' => …]
+     *   element.allowed($user, $id)  false = this player cannot build that element
+     *   element.image($id)           web path of a picture
+     *   player.tags($ids, $universe)      a label beside the players: ['label' => 'Volk', 'tags' => [user id => html]]
+     *   filter chat.group($group, $user)  a room of the chat for a group of players: ['id' => 1, 'name' => '…']
+     *   admin.theme($universe), admin.theme.save($universe)  more panels on the page for colour and background
+     *   game.gate($user)             address the player has to see first, or ''
+     *   loot.share($planet)          factor on what attackers may take (1 = all of it)
+     *   fleet.hidden($column)        SQL condition that is true for fleets the target may already see
+     *   fleet.seen($column, $from, $to)  SQL condition for fleets that came into sight in that time (push messages)
+     *   filter fleet.missions($missions, $info, $planet), spy.classes($classes, $user, $planet)
+     *   filter spy.photo($url, $target)  picture on the spy card for a place that is no planet
+     *   spy.after($fleet, $planet)   probes have looked at a planet
+     *   galaxy.view($galaxy, $system)    HTML above the planets of a system
+     *   battle.losses($lost, $fleet) ships every player lost: [user id => [ship id => amount]]
+     *   filter tour.steps, tour.areas, base.view, build.group, theme.default: value first, see filter()
      */
     public static function on(string $event, callable $callback): void
     {
@@ -144,6 +161,36 @@ class Modules
         }
 
         return $out;
+    }
+
+    /** Hands a value through all callbacks of an event; each gets what the one before returned (null = unchanged) */
+    public static function filter(string $event, $value, ...$args)
+    {
+        foreach (self::$hooks[$event] ?? [] as $callback)
+        {
+            try
+            {
+                $value = $callback($value, ...$args) ?? $value;
+            }
+            catch (Throwable $e)
+            {
+                reportError($e, 'premium:'.$event, true);
+            }
+        }
+
+        return $value;
+    }
+
+    /** SQL that leaves out fleets their target cannot see yet, to append to a WHERE */
+    public static function fleetFilter(string $column): string
+    {
+        return implode('', array_map(static fn (string $sql): string => ' AND '.$sql, array_filter(self::fire('fleet.hidden', $column), 'is_string')));
+    }
+
+    /** SQL that adds fleets which came into sight between two times */
+    public static function fleetSeen(string $column, int $from, int $to): string
+    {
+        return implode('', array_map(static fn (string $sql): string => ' OR '.$sql, array_filter(self::fire('fleet.seen', $column, $from, $to), 'is_string')));
     }
 
     /** Joined HTML of an event */
@@ -193,6 +240,37 @@ class Modules
     public static function url(string $file): string
     {
         return str_replace(ROOT_PATH, '', str_replace('\\', '/', $file));
+    }
+
+    /**
+     * Text of a premium admin page. The German text is the key; the other languages
+     * come from premium/<name>/lang/admin/<language>.php, missing ones appear in English.
+     */
+    public static function say(string $text, mixed ...$args): string
+    {
+        $LNG = $GLOBALS['LNG'] ?? null;
+        $say = self::texts($LNG instanceof Language ? $LNG->getLanguage() : 'en')[$text] ?? $text;
+
+        return $args ? vsprintf($say, $args) : $say;
+    }
+
+    /** All texts of the premium admin pages in one language */
+    public static function texts(string $language): array
+    {
+        static $cache = [];
+        if (!isset($cache[$language]))
+        {
+            $cache[$language] = [];
+            foreach (array_unique([in_array($language, ['de', 'bar'], true) ? 'de' : 'en', basename($language)]) as $code)
+            {
+                foreach (glob(ROOT_PATH.self::PREMIUM_DIR.'*/lang/admin/'.$code.'.php') ?: [] as $file)
+                {
+                    $cache[$language] = (array) (include $file) + $cache[$language];
+                }
+            }
+        }
+
+        return $cache[$language];
     }
 
     /** Installed premium packages: module id => manifest */
@@ -299,7 +377,7 @@ class Modules
             if ($id >= MODULE_AMOUNT)
             {
                 $names = (array) ($manifest['names'] ?? []);
-                $list['premium'][$id] = $entry($id, (string) ($names[$id] ?? $manifest['name'] ?? 'Premium '.$id));
+                $list['premium'][$id] = $entry($id, self::say((string) ($names[$id] ?? $manifest['name'] ?? 'Premium '.$id)));
             }
         }
 
@@ -336,5 +414,24 @@ class Modules
         }
 
         return $list;
+    }
+
+    /** Labels the packages show beside players: ['label' => heading, 'tags' => [user id => html]] */
+    public static function playerTags(array $ids, int $universe): array
+    {
+        $out = ['label' => '', 'tags' => []];
+        foreach (self::fire('player.tags', $ids, $universe) as $part)
+        {
+            if (!empty($part['tags']))
+            {
+                $out['label'] = $out['label'] !== '' ? $out['label'] : (string) $part['label'];
+                foreach ($part['tags'] as $id => $html)
+                {
+                    $out['tags'][$id] = trim(($out['tags'][$id] ?? '').' '.$html);
+                }
+            }
+        }
+
+        return $out;
     }
 }

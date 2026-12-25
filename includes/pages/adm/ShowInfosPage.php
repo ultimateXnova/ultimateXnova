@@ -119,6 +119,8 @@ class ShowInfosPage extends AbstractAdminPage
         global $LNG;
         self::requirePost();
         ClearCache();
+        // and the files kept by the browsers and apps of all players
+        Database::get()->update('UPDATE %%SYSTEM%% SET asset_rev = asset_rev + 1;');
         $this->done($LNG['cc_cache_clear'], 'admin.php?page=infos');
     }
 

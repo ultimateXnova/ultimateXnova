@@ -31,7 +31,7 @@ class ShowTestBattlePage extends AbstractGamePage
 
         $ships_list = $defense_list = [];
 
-        foreach ($RESLIST['fleet'] as $c_ship_id)
+        foreach (FleetFunctions::withoutCopies($RESLIST['fleet']) as $c_ship_id)
         {
             $ships_list[] = [
                 'id'   => $c_ship_id,

@@ -6,7 +6,7 @@
 		<div class="ng-fl-route">
 			<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{$from}</span>
 			<i class="bi bi-arrow-right" aria-hidden="true"></i>
-			<span class="is-target"><i class="bi bi-crosshair" aria-hidden="true"></i>{$destination}</span>
+			<span class="is-target"><i class="bi bi-bullseye" aria-hidden="true"></i>{$destination}</span>
 			<span class="ng-aa-chip">{$LNG["type_mission_{$target_mission}"]}</span>
 		</div>
 		<div class="ng-fl-kpis">

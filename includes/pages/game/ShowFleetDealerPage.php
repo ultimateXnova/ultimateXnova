@@ -26,13 +26,21 @@ class ShowFleetDealerPage extends AbstractGamePage
         parent::__construct();
     }
 
+    /** ids the admin allows, and the same ships of other peoples */
+    private static function allowed(): array
+    {
+        $ids = array_filter(explode(',', (string) Config::get()->trade_allowed_ships));
+
+        return array_merge($ids, array_keys(array_filter($GLOBALS['RESLIST']['copy'], static fn ($base): bool => in_array((string) $base, $ids, true))));
+    }
+
     public function send(): void
     {
         global $USER, $PLANET, $LNG, $PRICELIST, $RESOURCE;
 
         $ship_id = HTTP::_GP('shipID', 0);
         $count = max(0, round(HTTP::_GP('count', 0.0)));
-        $allowed_ship_ids = explode(',', Config::get()->trade_allowed_ships);
+        $allowed_ship_ids = self::allowed();
 
         if (!empty($ship_id)
             && !empty($count)
@@ -78,7 +86,7 @@ class ShowFleetDealerPage extends AbstractGamePage
 
         $cost = [];
 
-        $allowed_ship_ids = explode(',', Config::get()->trade_allowed_ships);
+        $allowed_ship_ids = self::allowed();
 
         foreach ($allowed_ship_ids as $c_ship_id)
         {

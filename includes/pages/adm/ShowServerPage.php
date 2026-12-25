@@ -14,6 +14,7 @@
  */
 
 require_once 'includes/pages/adm/AbstractSettingsPage.php';
+require_once 'includes/classes/ServerStore.php';
 
 /** Settings that count for every universe */
 class ShowServerPage extends AbstractSettingsPage
@@ -24,6 +25,33 @@ class ShowServerPage extends AbstractSettingsPage
     public function __construct()
     {
         parent::__construct();
+    }
+
+    /** Fingerprints of the Android app, one per line; null when something else was entered */
+    public static function prints(string $text): ?string
+    {
+        preg_match_all('/\b(?:[0-9A-F]{2}:){31}[0-9A-F]{2}\b/i', $text, $found);
+
+        return $text !== '' && $found[0] === [] ? null : strtoupper(implode("\n", array_unique($found[0])));
+    }
+
+    /** The values of the Android app are kept by the server, not by a universe */
+    protected function read(string $name): string
+    {
+        return str_starts_with($name, 'android.') ? ServerStore::get($name) : parent::read($name);
+    }
+
+    protected function write(array $changed): void
+    {
+        foreach ($changed as $name => $value)
+        {
+            if (str_starts_with($name, 'android.'))
+            {
+                ServerStore::set($name, $value);
+                unset($changed[$name]);
+            }
+        }
+        parent::write($changed);
     }
 
     protected function tabs(): array
@@ -37,6 +65,10 @@ class ShowServerPage extends AbstractSettingsPage
                 [$LNG['pa_s_game'], [
                     $f('game_name', 'text', 'se_game_name', ['len' => 30]), $f('timezone', 'select', 'se_timzone', ['options' => get_timezone_selector()]),
                     $f('ga_active', 'bool', 'pa_s_ga'), $f('ga_key', 'text', 'se_google_key', ['len' => 42]),
+                ]],
+                [$LNG['app_title'], [
+                    $f('android.package', 'text', 'app_package', ['len' => 150, 'check' => static fn (string $v): ?string => $v === '' || preg_match('/^[a-z]\w*(\.[a-z]\w*)+$/i', $v) ? $v : null]),
+                    $f('android.prints', 'area', 'app_prints', ['len' => 1000, 'check' => [self::class, 'prints']]),
                 ]],
                 [$LNG['pa_s_cleanup'], [
                     $f('del_oldstuff', 'int', 'se_del_oldstuff', ['unit' => $days, 'max' => 255]), $f('message_delete_behavior', 'select', 'se_message_delete_behavior', ['options' => [0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']]]),

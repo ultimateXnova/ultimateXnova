@@ -8,6 +8,7 @@
 			{/if}
 
 			<a class="font-size-12 px-2 border-end text-white hover-underline" href="index.php?page=rules" onclick="Dialog.modal(this.href, 820); return false;">{$LNG.lm_rules}</a>
+			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page=wiki">{$LNG.wiki}</a>
 			{if isModuleAvailable($smarty.const.MODULE_SUPPORT) || isModuleAvailable($smarty.const.MODULE_QUESTIONS)}
 			<a class="font-size-12 px-2 border-end text-white hover-underline" href="game.php?page={if isModuleAvailable($smarty.const.MODULE_SUPPORT)}ticket{else}questions{/if}" onclick="Dialog.modal(this.href, 900); return false;">{$LNG.lm_help}</a>
 			{/if}

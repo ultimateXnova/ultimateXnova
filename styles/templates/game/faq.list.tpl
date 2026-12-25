@@ -3,13 +3,13 @@
 		<label class="ng-faqx-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="{$LNG.faq_search}" aria-label="{$LNG.faq_search}" oninput="ngFaqFilter(this.value)"></label>
 		<div class="ng-faqx-chips" role="tablist">
 			<button type="button" class="ng-faqx-chip is-active" data-cat="all" onclick="ngFaqCat('all')"><i class="bi bi-grid" aria-hidden="true"></i>{$LNG.faq_all|default:'Alle'}</button>
-			{foreach $LNG.questions as $categoryID => $categoryRow}
+			{foreach $questions as $categoryID => $categoryRow}
 			<button type="button" class="ng-faqx-chip" data-cat="{$categoryID}" onclick="ngFaqCat({$categoryID})"><i class="bi {$categoryRow.icon|default:'bi-question-circle'}" aria-hidden="true"></i>{$categoryRow.category}</button>
 			{/foreach}
 		</div>
 	</div>
 	<div class="ng-faqx-grid">
-		{foreach $LNG.questions as $categoryID => $categoryRow}
+		{foreach $questions as $categoryID => $categoryRow}
 		<section class="ng-faqx-cat" data-cat="{$categoryID}">
 			<h3><i class="bi {$categoryRow.icon|default:'bi-question-circle'}" aria-hidden="true"></i>{$categoryRow.category}<small>{count($categoryRow) - 2}</small></h3>
 			{foreach $categoryRow as $questionID => $questionRow}

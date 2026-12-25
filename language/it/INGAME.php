@@ -1439,7 +1439,7 @@ $LNG['chat_censored'] = 'Alcune parole o link sono stati filtrati.';
 $LNG['chat_fullscreen'] = 'Apri in grande';
 $LNG['chat_close'] = 'Chiudi';
 $LNG['chat_verify_subject'] = '%s: conferma il tuo indirizzo e-mail';
-$LNG['chat_verify_body'] = 'Hello %s,<br><br>please confirm your e-mail address to write in the chat:<br><a href="%s">%s</a><br><br>If you did not ask for this, ignore this mail.';
+$LNG['chat_verify_body'] = 'Ciao %s,<br><br>conferma il tuo indirizzo e-mail per scrivere in chat.<br><br><a href="%s">Conferma e-mail</a><br><br>Se non sei stato tu, ignora questa e-mail.';
 $LNG['chat_verify_done'] = 'Il tuo indirizzo e-mail è confermato. Ora puoi scrivere in chat.';
 $LNG['chat_verify_invalid'] = 'Questo link di conferma non è valido o è scaduto.';
 $LNG['login_locked'] = 'Troppi tentativi errati. Aspetta %d minuto/i e riprova.';
@@ -1463,7 +1463,7 @@ $LNG['oauth_link_sent'] = 'Se esiste un account con questo indirizzo, il link è
 $LNG['oauth_link_invalid_mail'] = 'Inserisci un indirizzo e-mail valido.';
 $LNG['oauth_link_expired'] = 'Questo link di accesso è scaduto o già usato.';
 $LNG['oauth_link_subject'] = 'Il tuo link di accesso per %s';
-$LNG['oauth_link_body'] = 'Hello %s,<br><br>use this link to sign in (valid for 15 minutes, once):<br><a href="%s">%s</a><br><br>If this was not you, ignore this mail.';
+$LNG['oauth_link_body'] = 'Ciao %s,<br><br>con questo link accedi. È valido per 15 minuti e una sola volta.<br><br><a href="%s">Accedi</a><br><br>Se non sei stato tu, ignora questa e-mail.';
 $LNG['twofa_title'] = 'Codice di conferma';
 $LNG['twofa_intro'] = 'Abbiamo inviato un codice di sei cifre a %s. Vale 10 minuti.';
 $LNG['twofa_code'] = 'Codice';

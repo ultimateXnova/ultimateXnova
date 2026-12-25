@@ -1431,7 +1431,7 @@ $LNG['chat_censored'] = '部分词语或链接已被过滤。';
 $LNG['chat_fullscreen'] = '放大打开';
 $LNG['chat_close'] = '关闭';
 $LNG['chat_verify_subject'] = '%s：确认你的邮箱地址';
-$LNG['chat_verify_body'] = '你好 %s，<br><br>请确认你的邮箱地址，以便在聊天中发言：<br><a href="%s">%s</a><br><br>如果这不是你本人的请求，请忽略此邮件。';
+$LNG['chat_verify_body'] = '%s，你好！<br><br>请确认你的电子邮箱，以便在聊天中发言。<br><br><a href="%s">确认邮箱</a><br><br>如果不是你本人操作，请忽略此邮件。';
 $LNG['chat_verify_done'] = '你的邮箱地址已确认。现在你可以在聊天中发言了。';
 $LNG['chat_verify_invalid'] = '此确认链接无效或已过期。';
 $LNG['login_locked'] = '错误尝试次数过多。请等待 %d 分钟后再试。';
@@ -1455,7 +1455,7 @@ $LNG['oauth_link_sent'] = '如果存在使用该地址的账号，链接已在�
 $LNG['oauth_link_invalid_mail'] = '请输入有效的邮箱地址。';
 $LNG['oauth_link_expired'] = '此登录链接已过期或已被使用。';
 $LNG['oauth_link_subject'] = '你的 %s 登录链接';
-$LNG['oauth_link_body'] = '你好 %s，<br><br>使用此链接登录（15 分钟内有效，仅限一次）：<br><a href="%s">%s</a><br><br>如果这不是你本人操作，请忽略此邮件。';
+$LNG['oauth_link_body'] = '%s，你好！<br><br>点击此链接登录，15 分钟内有效，仅可使用一次。<br><br><a href="%s">登录</a><br><br>如果不是你本人操作，请忽略此邮件。';
 $LNG['twofa_title'] = '验证码';
 $LNG['twofa_intro'] = '我们已向 %s 发送了一个六位数验证码，10 分钟内有效。';
 $LNG['twofa_code'] = '验证码';

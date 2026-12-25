@@ -69,14 +69,14 @@ class FlyingFleetsTable
         }
         elseif ($this->missions)
         {
-            $where = '(fleet_owner = :userId OR (fleet_target_owner = :userId AND fleet_mission != 8)) AND fleet_mission IN ('.$this->missions.')';
+            $where = '(fleet_owner = :userId OR (fleet_target_owner = :userId AND fleet_mission != 8)) AND fleet_mission IN ('.$this->missions.')'.Modules::fleetFilter('fleet.fleet_id');
             $param = [
                 ':userId' => $this->user_id,
             ];
         }
         else
         {
-            $where = 'fleet_owner = :userId OR (fleet_target_owner = :userId AND fleet_mission != 8)';
+            $where = '(fleet_owner = :userId OR (fleet_target_owner = :userId AND fleet_mission != 8))'.Modules::fleetFilter('fleet.fleet_id');
             $param = [
                 ':userId' => $this->user_id,
             ];

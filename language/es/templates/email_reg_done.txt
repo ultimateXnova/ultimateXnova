@@ -1,9 +1,5 @@
-Hola {USERNAME},
-¡Gracias por registrarse en {GAMENAME}!
+Hola {USERNAME}:
 
-Nos complace que haya elegido nuestra comunidad para jugar 
-esperamos que lo disfrute mucho.
+tu cuenta en {GAMENAME} está activa. ¡Mucha suerte con tu imperio!
 
-Saludos cordiales,
-
-{GAMENAME}
+[Ir al juego]({HTTPPATH})

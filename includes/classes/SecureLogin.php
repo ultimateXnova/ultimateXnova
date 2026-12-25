@@ -129,6 +129,7 @@ class SecureLogin
         $session->userId = $user_id;
         $session->adminAccess = 0;
         $session->save();
+        RememberMe::signedIn($user_id);
         Accounts::touch(Accounts::ofUser(['id' => $user_id]));
     }
 

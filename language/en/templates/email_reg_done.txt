@@ -1,10 +1,5 @@
 Hello {USERNAME},
 
+your account at {GAMENAME} is active. Good luck building your empire!
 
-Thank you for registering at {GAMENAME}
-
-We are glad that you chose to become a part of our community 
-and we hope you will enjoy yourself!
-
-Regards,
-{GAMENAME} - Team
+[To the game]({HTTPPATH})

@@ -262,7 +262,7 @@ class ShowOverviewPage extends AbstractGamePage
             ':id' => $USER['id'],
         ], 'c');
         $hostile_fleets = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE fleet_target_owner = :id
-            AND fleet_owner <> :id2 AND fleet_mission IN (1, 2, 9) AND fleet_mess = 0;', [':id' => $USER['id'], ':id2' => $USER['id']], 'c');
+            AND fleet_owner <> :id2 AND fleet_mission IN (1, 2, 9) AND fleet_mess = 0'.Modules::fleetFilter('fleet_id').';', [':id' => $USER['id'], ':id2' => $USER['id']], 'c');
 
         $dash_queues = [
             ['key' => 'buildings', 'url' => 'game.php?page=buildings', 'label' => $LNG['lm_buildings'], 'icon' => 'bi-buildings', 'job' => $build_info['buildings']],

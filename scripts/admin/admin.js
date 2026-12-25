@@ -137,4 +137,8 @@
 		});
 		field.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 	});
+	// names of countries in the language of the page
+	document.querySelectorAll('[data-region]').forEach(function (el) {
+		try { el.textContent = new Intl.DisplayNames([document.documentElement.lang.replace('bar', 'de') || 'en'], { type: 'region' }).of(el.dataset.region); } catch (e) { /* the code stays */ }
+	});
 })();

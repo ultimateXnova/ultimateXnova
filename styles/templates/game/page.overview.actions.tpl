@@ -2,7 +2,7 @@
 {block name="content"}
 <div class="ng-pw-edit">
 	<div class="ng-pw-head">
-		<span class="ng-pl-globe ng-pw-ball" data-g="{$planet_pos.0}" data-s="{$planet_pos.1}" data-p="{$planet_pos.2}"><img src="{$dpath}planeten/{$planet_image}.webp" alt="" width="72" height="72"></span>
+		<span class="ng-pl-globe ng-pw-ball" data-g="{$planet_pos.0}" data-s="{$planet_pos.1}" data-p="{$planet_pos.2}"><img src="{$dpath}planeten/s/{$planet_image}.webp" alt="" width="72" height="72"></span>
 		<div><h2>{$planet_name}</h2><span>[{":"|implode:$planet_pos}]</span></div>
 	</div>
 	<form class="ng-pw-form" id="ng-pw-rename" data-mode="rename">
@@ -39,7 +39,7 @@
 					msg.hidden = false; msg.classList.toggle('is-bad', bad); msg.textContent = bad ? d.join(' ') : d;
 					btn.disabled = false;
 					// the new name stands in several places: fetch the page behind the window again
-					if (!bad) setTimeout(function () { Dialog.closeModal(); if (form.dataset.mode === 'rename') location.reload(); else location.href = 'game.php?page=overview'; }, 700);
+					if (!bad) setTimeout(function () { Dialog.closeModal(); if (form.dataset.mode === 'rename') { if (window.ngReload) window.ngReload(); else location.reload(); } else location.href = 'game.php?page=overview'; }, 700);
 				}).catch(function () { btn.disabled = false; msg.hidden = false; msg.classList.add('is-bad'); msg.textContent = '\u2716'; });
 		});
 	});

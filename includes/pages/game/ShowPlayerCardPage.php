@@ -76,6 +76,7 @@ class ShowPlayerCardPage extends AbstractGamePage
             'id'            => $uid,
             'yourid'        => $USER['id'],
             'name'          => $query['username'],
+            'player_tag'    => Modules::playerTags([(int) $uid], Universe::current())['tags'][(int) $uid] ?? '',
             'homeplanet'    => $query['name'],
             'galaxy'        => $query['galaxy'],
             'system'        => $query['system'],

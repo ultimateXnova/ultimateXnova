@@ -17,7 +17,8 @@ class ShowFlightSimulatorPage extends AbstractGamePage
         foreach ($RESLIST['fleet'] as $c_id)
         {
             if ($c_id == 212
-                || $c_id == 221)
+                || $c_id == 221
+                || isset($RESLIST['copy'][$c_id]) && $PLANET[$RESOURCE[$c_id]] < 1)
             {
                 continue;
             }

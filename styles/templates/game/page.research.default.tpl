@@ -26,7 +26,7 @@
           <h3>{$LNG.tech.{$ID}}</h3>
           <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$Element.level}{if $Element.levelToBuild < $Element.maxLevel}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$Element.levelToBuild + 1}</b>{/if}{if $Element.maxLevel != 255}<small>/{$Element.maxLevel}</small>{/if}</span>
         </div>
-        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="Info"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
         <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </header>
       <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
@@ -112,9 +112,10 @@
                 <span class="ng-q-end"><i class="bi bi-flag-fill" aria-hidden="true"></i>{$LNG.bd_q_done} {$List.display}</span>
                 <div id="progressbar" class="ng-q-bar" data-time="{$List.resttime}"></div>
               </div>
-              <form action="game.php?page=research" method="post" class="ng-q-cancel">
+              <button type="button" class="ng-q-min" title="{$LNG.bd_q_min}" aria-label="{$LNG.bd_q_min}"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+              <form action="game.php?page=research" method="post" class="ng-q-cancel" onsubmit="return ngRsCancelAsk(this, event)">
                 <input type="hidden" name="cmd" value="cancel">
-                <button type="submit" title="{$LNG.bd_cancel}" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                <button type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i>{$LNG.bd_cancel}</button>
               </form>
             </div>
             {if !$List@last}<div class="ng-q-next">{/if}
@@ -133,6 +134,15 @@
         {/foreach}
       </aside>
       <script>
+function ngRsCancelAsk(form, ev) {
+  if (form.dataset.ok) return true;
+  ev.preventDefault();
+  Dialog.ask({
+    icon: 'bi-exclamation-triangle', title: '{$LNG.bd_cancel}?', html: '<p class="ng-ask-lead"><b>' + form.closest('.ng-q-now').querySelector('strong').textContent + '</b></p>',
+    ok: '{$LNG.bd_cancel|escape:"javascript"}', cancel: '{$LNG.gl_no|escape:"javascript"}', danger: true
+  }).then(function (yes) { if (yes) { form.dataset.ok = 1; form.submit(); } });
+  return false;
+}
         (function () {
           var q = document.getElementById('buildlist'); if (!q) return;
           var ring = q.querySelector('.ng-q-ring'), pct = q.querySelector('.ng-q-pct'), t = q.querySelector('#time'), bar = q.querySelector('#progressbar');

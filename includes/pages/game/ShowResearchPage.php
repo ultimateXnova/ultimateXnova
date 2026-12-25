@@ -556,7 +556,7 @@ class ShowResearchPage extends AbstractGamePage
         }
 
         // 3D lab: every technology with its level, the running research with its remaining time
-        $lab_view = ['levels' => [], 'queue' => null];
+        $lab_view = ['levels' => [], 'queue' => null, 'race' => Modules::filter('base.view', [], $USER, $PLANET)['race'] ?? ''];
         foreach ($RESLIST['tech'] as $lab_id)
         {
             $lab_view['levels'][$lab_id] = (int) $USER[$RESOURCE[$lab_id]];

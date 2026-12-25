@@ -1,26 +1,5 @@
 Servus {USERNAME},
-dank da schee, dass du di in unserm Spui {GAMENAME} registriert host. 
-Bevor dei Benutzerkonto aktiviert und dei Registrierung abgschlossn 
-werdn ko, muasst no an letztn Schritt macha.
 
-Obacht: Der Schritt is zwingend notwendig, damit du 
-a registrierter Spezl werst. Du muasst den Link untn bloß 
-a oanzigs Moi aufrufa, um dei Benutzerkonto z aktiviern.
+griaß di bei {GAMENAME}! Oa Klick no, dann is dei Konto aktiv.
 
-Um dei Registrierung abzschliaßn, klick bitte auf den foigendn 
-Link:
-
-{VERIFYURL}
-
-Deine Logindatn:
-
-Username : {USERNAME}
-Passwort : {PASSWORD}
-
-Wennst immer no Probleme mit da Registrierung host, 
-meld di bitte beim Webmaster unter dera E-Mail-Adress: 
-{GAMEMAIL}
-
-Pfiat di und bis glei im Universum
-
-Dei {GAMENAME} Team
+[Konto freischaltn]({VERIFYURL})

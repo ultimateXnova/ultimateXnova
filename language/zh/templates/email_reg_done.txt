@@ -1,10 +1,5 @@
-{USERNAME}，您好：
+{USERNAME}，你好！
 
+你在 {GAMENAME} 的账号已激活。祝你的帝国蒸蒸日上！
 
-感谢您注册 {GAMENAME}！
-
-我们很高兴您选择加入我们的社区，
-希望您玩得愉快！
-
-此致
-{GAMENAME} 团队
+[进入游戏]({HTTPPATH})

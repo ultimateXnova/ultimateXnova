@@ -28,12 +28,6 @@ class ShowLostPasswordPage extends AbstractLoginPage
 
     public function show(): void
     {
-        $uni_sel = $this->getUniverseSelector();
-
-        $this->assign([
-            'universeSelect' => $uni_sel,
-        ]);
-
         $this->display('page.lostPassword.default.tpl');
     }
 
@@ -79,11 +73,13 @@ class ShowLostPasswordPage extends AbstractLoginPage
             '{GAMENAME}',
             '{GAMEMAIL}',
             '{PASSWORD}',
+            '{HTTPPATH}',
         ], [
             $user_data['username'],
             $config->game_name.' - '.$config->uni_name,
             $config->smtp_sendmail,
             $new_pass,
+            HTTP_PATH,
         ], $mail_raw);
 
         // one password for all universes of the account
@@ -160,10 +156,9 @@ class ShowLostPasswordPage extends AbstractLoginPage
         $db = Database::get();
 
         $sql = "SELECT id FROM %%USERS%% 
-        WHERE universe = :universe AND username = :username AND email_2 = :mail;";
+        WHERE username = :username AND email_2 = :mail ORDER BY universe LIMIT 1;";
 
         $uid = $db->selectSingle($sql, [
-            ':universe' => Universe::current(),
             ':username' => $user_name,
             ':mail'     => $mail,
         ], 'id');
@@ -192,7 +187,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
             ]]);
         }
 
-        $val_key = md5(uniqid());
+        $val_key = bin2hex(random_bytes(16));
 
         $mail_raw = $LNG->getTemplate('email_lost_password_validation');
 
@@ -214,11 +209,8 @@ class ShowLostPasswordPage extends AbstractLoginPage
         }
         else
         {
-            $validurl = HTTP_PATH .
-            'index.php?page=lostPassword&mode=newPassword&u='.$uid.'&k=' .
-            $val_key;
-
-            echo '<meta http-equiv="refresh" content="0; url='.$validurl.'"/>';
+            // without mail nobody can prove whose account it is
+            $this->printMessage($LNG['oauth_err_unavailable'], [['label' => $LNG['passwordBack'], 'url' => 'index.php']]);
         }
 
         $sql = "INSERT INTO %%LOSTPASSWORD%% 

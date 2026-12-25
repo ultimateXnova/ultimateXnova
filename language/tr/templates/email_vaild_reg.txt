@@ -1,23 +1,5 @@
 Merhaba {USERNAME},
 
+{GAMENAME} dünyasına hoş geldin! Bir tık daha ve hesabın etkin.
 
- {GAMENAME} kayit oldugunuz icin tesekkur ederiz.
-
-Hesabinizin aktiflestirilmesine son bir adim kaldi;
-Lutfen unutmayin oyuna baslayabilmeniz icin bu adim zorunludur.Asagidaki linke tiklayip mail adresinizi onaylamaniz gerekmektedir.
-
-Kayıt isleminizi tamamlamak icin asgidaki aktivasyon linkine tiklayiniz:
-
-{VERIFYURL}
-
-Bilgileriniz:
-
-Kullanici adi : {USERNAME}
-Sifre : {PASSWORD}
-
-Eger otomatik kayit islemi ile ilgili problem yasiyorsaniz lutfen admin yada webmaster
-ile asagidaki adresten irtibata geciniz:
-{GAMEMAIL}
-
-Saygilarla,
-{GAMENAME} Takimi
+[Hesabı etkinleştir]({VERIFYURL})

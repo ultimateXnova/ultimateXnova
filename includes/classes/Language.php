@@ -201,6 +201,29 @@ class Language implements ArrayAccess
 
         ob_end_clean();
 
+        // names and texts of elements from premium packages
+        if (in_array('TECH', $files, true))
+        {
+            foreach (Modules::fire('lang.tech', $this->getLanguage(), $LNG) as $add)
+            {
+                foreach (is_array($add) ? $add : [] as $key => $texts)
+                {
+                    $LNG[$key] = $texts + ($LNG[$key] ?? []);
+                }
+            }
+            // the only number in the descriptions that is a setting of the universe
+            if (defined('MODE') && MODE === 'INGAME')
+            {
+                foreach (['shortDescription', 'longDescription'] as $key)
+                {
+                    if (isset($LNG[$key][6]))
+                    {
+                        $LNG[$key][6] = preg_replace('/\d+(?=\s*%)/u', (string) (float) Config::get()->factor_university, $LNG[$key][6]);
+                    }
+                }
+            }
+        }
+
         $this->addData($LNG);
     }
 

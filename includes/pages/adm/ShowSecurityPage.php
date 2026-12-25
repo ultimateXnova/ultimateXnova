@@ -99,7 +99,7 @@ class ShowSecurityPage extends AbstractAdminPage
         try
         {
             Mail::send($USER['email'], $USER['username'], Config::get()->game_name.': Testmail',
-                'Diese Testmail bestätigt, dass das SMTP-Postfach funktioniert.<br>This test mail confirms that the SMTP mailbox works.');
+                'Diese Testmail bestätigt, dass das SMTP-Postfach funktioniert.<br><br>This test mail confirms that the SMTP mailbox works.');
             HTTP::redirectTo('admin.php?page=security&msg=testok');
         }
         catch (Throwable $e)

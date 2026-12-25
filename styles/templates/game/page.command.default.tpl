@@ -1,22 +1,7 @@
 {block name="title" prepend}{$LNG.cc_title}{/block}
 {block name="content"}
 <div class="ng-cc" id="ng-cc" data-filter="{$cc_filter}" data-ask="{$LNG.cc_ask_delete}" data-cancel="{$LNG.cc_cancel}">
-	<header class="ng-cc-hero{if $cc_incoming} is-alert{/if}">
-		<div class="ng-cc-hero-ico"><i class="bi bi-broadcast-pin" aria-hidden="true"></i></div>
-		<div class="ng-cc-hero-txt">
-			<h1>{$LNG.cc_title}</h1>
-			<p>
-				<button type="button" class="ng-cc-pill is-planet" onclick="return Dialog.PlanetAction();" title="{$LNG.ov_planet_rename}"><i class="bi bi-globe2" aria-hidden="true"></i>{$cc_planet|escape}<i class="bi bi-pencil-square" aria-hidden="true"></i></button>
-				<span class="ng-cc-pill {if $cc_incoming}is-alert{else}is-ok{/if}"><i class="bi {if $cc_incoming}bi-exclamation-triangle-fill{else}bi-shield-check{/if}" aria-hidden="true"></i>{if $cc_incoming}{$LNG.cc_threat|sprintf:count($cc_incoming)}{else}{$LNG.cc_quiet}{/if}</span>
-				{if $cc_unread > 0}<span class="ng-cc-pill is-new"><i class="bi bi-envelope-paper" aria-hidden="true"></i>{$LNG.cc_new_reports|sprintf:$cc_unread}</span>{/if}
-			</p>
-		</div>
-		<div class="ng-cc-hero-stats">
-			<div><b>{$cc_rate}%</b><span>{$LNG.cc_rate}</span></div>
-			<div><b>{$cc_balance.wins|number}</b><span>{$LNG.cc_wins}</span></div>
-			<div><b>{$cc_probes|number}</b><span>{$LNG.tech.210}</span></div>
-		</div>
-	</header>
+	{include file="shared.command.head.tpl"}
 
 	<div class="ng-cc-layout">
 		<div class="ng-cc-feed">
@@ -31,7 +16,7 @@
 			<h2 class="ng-cc-day"><span>{$grp.label}</span><em>{count($grp.cards)}</em></h2>
 			<div class="ng-cc-list">
 				{foreach $grp.cards as $c}
-				<article class="ng-cc-card is-{$c.tone}{if $c.unread} is-new{/if}" data-id="{$c.id}" data-g="{$c.g}" data-s="{$c.s}" data-p="{$c.p}">
+				<article class="ng-cc-card is-{$c.tone}{if $c.unread} is-new{/if}" id="cc-{$c.id}" data-id="{$c.id}" data-g="{$c.g}" data-s="{$c.s}" data-p="{$c.p}">
 					<div class="ng-cc-ico"><i class="bi {$c.icon}" aria-hidden="true"></i></div>
 					<div class="ng-cc-main">
 						<header>
@@ -40,6 +25,7 @@
 							{if $c.unread}<span class="ng-cc-new">{$LNG.cc_hint_new}</span>{/if}
 							<time title="{$c.date}">{$c.clock}</time>
 						</header>
+						{if !empty($c.photo)}<figure class="ng-cc-aerial"><img src="{$c.photo}" alt=""></figure>{/if}
 						{if !empty($c.aerial)}<figure class="ng-cc-aerial"><canvas class="ng-aerial" width="320" height="200" data-seed="{$c.aerial.seed}" data-kind="{$c.aerial.kind}" data-img="{if $c.aerial.img}{$dpath}planeten/{$c.aerial.img}.webp{/if}" data-build="{$c.aerial.build}"{if !empty($c.aerial.base)} data-base="{$c.aerial.base|escape:'html'}" data-base3d="{$cc_aerial3d}" data-models="./premium/views3d/models/"{/if} data-shield="{$c.aerial.shield}" data-def="{$c.aerial.def}" data-fleet="{$c.aerial.fleet}" data-label="{$c.aerial.label}" data-time="{$c.aerial.time}"></canvas></figure>{/if}
 						<h3>{$c.title}</h3>
 						{if $c.sub}<p class="ng-cc-sub">{$c.sub|escape}</p>{/if}
@@ -49,6 +35,7 @@
 						<div class="ng-cc-actions">
 							{foreach $c.actions as $a}
 							{if $a.act == 'link'}<a class="ng-cc-act" href="{$a.href}"{if !empty($a.blank)} target="_blank" rel="noopener"{/if}><i class="bi {$a.icon}" aria-hidden="true"></i>{$a.label}</a>
+							{elseif $a.act == 'sim'}<button type="button" class="ng-cc-act" data-sim="{$a.at}"><i class="bi {$a.icon}" aria-hidden="true"></i>{$a.label}</button>
 							{else}<button type="button" class="ng-cc-act" data-cc="{$a.act}"{if !empty($a.uid)} data-uid="{$a.uid}" data-name="{$a.name|escape}"{/if}{if !empty($a.at)} data-g="{$a.at.0}" data-s="{$a.at.1}" data-p="{$a.at.2}"{/if}><i class="bi {$a.icon}" aria-hidden="true"></i>{$a.label}</button>{/if}
 							{/foreach}
 							<span class="ng-cc-tools">
@@ -72,7 +59,7 @@
 
 		<aside class="ng-cc-side">
 			<section class="ng-cc-box ng-cc-situation{if $cc_incoming} is-alert{/if}">
-				<h2><i class="bi bi-radar" aria-hidden="true"></i>{$LNG.cc_situation}</h2>
+				<h2><i class="bi bi-broadcast" aria-hidden="true"></i>{$LNG.cc_situation}</h2>
 				<div class="ng-cc-radar" aria-hidden="true"><i></i>{foreach $cc_incoming as $f}<b style="--a:{$f@index * 67 + 30}deg;--r:{30 + $f@index * 11 % 55}"></b>{/foreach}</div>
 				{if $cc_incoming}
 				<ul class="ng-cc-incoming">
@@ -89,9 +76,9 @@
 				<h2><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.cc_launch}</h2>
 				<label class="ng-cc-lbl">{$LNG.cc_target}</label>
 				<form class="ng-cc-coords" onsubmit="return false">
-					<input type="number" min="1" name="g" value="{$cc_home.g}" aria-label="Galaxy"><span>:</span>
-					<input type="number" min="1" name="s" value="{$cc_home.s}" aria-label="System"><span>:</span>
-					<input type="number" min="1" name="p" value="{$cc_home.p}" aria-label="Planet">
+					<input type="number" min="1" name="g" value="{$cc_home.g}" aria-label="{$LNG.gl_galaxy}"><span>:</span>
+					<input type="number" min="1" name="s" value="{$cc_home.s}" aria-label="{$LNG.gl_solar_system}"><span>:</span>
+					<input type="number" min="1" name="p" value="{$cc_home.p}" aria-label="{$LNG.gl_planet}">
 				</form>
 				<div class="ng-cc-launch-btns">
 					<button type="button" class="ng-btn" data-cc="spy" data-from-form="1"><i class="bi bi-binoculars" aria-hidden="true"></i>{$LNG.cc_spy}</button>

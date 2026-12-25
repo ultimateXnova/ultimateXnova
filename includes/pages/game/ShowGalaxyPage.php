@@ -167,6 +167,7 @@ class ShowGalaxyPage extends AbstractGamePage
             'ngRelocate'            => $relocate,
             'ngExpedition'          => $expedition,
             'galaxy_rows'           => $result,
+            'galaxy_extra'          => Modules::html('galaxy.view', $galaxy, $system),
             'planet_count'          => sprintf($LNG['gl_populed_planets'], count($result)),
             'action'                => $action,
             'galaxy'                => $galaxy,

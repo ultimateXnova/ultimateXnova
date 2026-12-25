@@ -121,7 +121,7 @@ abstract class AbstractLoginPage
             'lang'                   => $LNG->getLanguage(),
             'UNI'                    => Universe::current(),
             'VERSION'                => $config->version,
-            'REV'                    => substr($config->version, -4),
+            'REV'                    => ASSET_REV,
             'languages'              => Language::getAllowedLangs(false),
             'loginInfo'              => sprintf($LNG['loginInfo'], '<a href="index.php?page=rules">'.$LNG['menu_rules'].'</a>'),
             'universeSelect'         => $this->getUniverseSelector(),
@@ -189,7 +189,7 @@ abstract class AbstractLoginPage
 
         $this->assign([
             'lang'            => $LNG->getLanguage(),
-            'theme_style'     => ThemeColor::style(0, null, ThemeColor::loginColor()),
+            'theme_style'     => ThemeColor::style(0, null, ThemeColor::loginColor(), true),
             'premium_views'   => Modules::views(),
             'bodyclass'       => $this->getWindow(),
             'basepath'        => $base_path,

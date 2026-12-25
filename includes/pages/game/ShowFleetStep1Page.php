@@ -93,6 +93,7 @@ class ShowFleetStep1Page extends AbstractGamePage
 
         $this->assign([
             'token'         => $token,
+            'sim_ships'     => (object) $fleet_array,
             'mission'       => $mission,
             'shortcut_list' => $shortcut_list,
             'shortcut_max'  => $shortcut_amount,
