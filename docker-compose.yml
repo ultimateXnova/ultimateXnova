@@ -1,45 +1,51 @@
-# Author: Pfahli
-# Version: 0.2
-# Project: ultimateXnova
-
 version: '3.8'
 
 services:
-  web:
-    build: .
-    ports:
-      - "3838:80"
+  phpunit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ultimaxnova-tests
     volumes:
-      - .:/var/www/html/
-    depends_on:
-      - db
-    # This service serves the PHP application via Apache
-
-  db:
-    image: mysql:5.7
-    ports:
-    - 3308:3306
+      - .:/app
+      - ./build:/app/build
     environment:
-      MYSQL_ROOT_PASSWORD: uxn_root_password
-      MYSQL_DATABASE: ultimatexnova
-      MYSQL_USER: uxn_user
-      MYSQL_PASSWORD: uxn_password
+      - XDEBUG_MODE=coverage
+      - PHP_IDE_CONFIG=serverName=ultimaxnova
+    command: composer test
+
+  # For running specific test suites
+  phpunit-unit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ultimaxnova-tests-unit
     volumes:
-      - dbdata:/var/lib/mysql
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: pma
-    links:
-      - db
+      - .:/app
+      - ./build:/app/build
     environment:
-      PMA_HOST: db
-      PMA_PORT: 3306
-      PMA_ARBITRARY: 1
-    restart: always
-    ports:
-      - 3839:80
-    # MySQL database service with persistent storage
+      - XDEBUG_MODE=coverage
+    command: composer test:unit
 
-volumes:
-  dbdata:
-    # Persistent volume for MySQL database
+  phpunit-integration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ultimaxnova-tests-integration
+    volumes:
+      - .:/app
+      - ./build:/app/build
+    command: composer test:integration
+
+  # Coverage with Xdebug
+  phpunit-coverage:
+    build:
+      context: .
+      dockerfile: Dockerfile.coverage
+    container_name: ultimaxnova-coverage
+    volumes:
+      - .:/app
+      - ./build:/app/build
+    environment:
+      - XDEBUG_MODE=coverage
+    command: composer test:coverage

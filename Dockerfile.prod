@@ -1,0 +1,24 @@
+FROM php:8.6-cli
+
+# Minimal dependencies only
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+
+COPY . .
+
+# Install production dependencies only
+RUN composer install --no-dev --no-interaction --no-progress --optimize-autoloader \
+    && rm -rf .git composer.lock
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD php -v || exit 1
+
+CMD ["php", "-S", "0.0.0.0:8000"]

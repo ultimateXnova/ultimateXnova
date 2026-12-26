@@ -1,0 +1,67 @@
+name: Tests
+
+on:
+  push:
+    branches: [ master, main, develop ]
+  pull_request:
+    branches: [ master, main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      
+      - name: Build Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: false
+          load: true
+          tags: ultimaxnova-tests:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      
+      - name: Run tests
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/app \
+            ultimaxnova-tests:latest \
+            composer test
+      
+      - name: Generate coverage report
+        if: always()
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/app \
+            ultimaxnova-tests:latest \
+            composer test:coverage
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./build/coverage/index.html
+          fail_ci_if_error: false
+        if: always()
+
+  code-style:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          tools: composer
+      
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+      
+      - name: Check PHP code style
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
