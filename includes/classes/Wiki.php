@@ -26,7 +26,7 @@ class Wiki
             2 => [4 => $on(MODULE_COLLECT_MINES), 5 => $on(MODULE_IMPERIUM)],
             3 => [1 => $on(MODULE_FLEET_TABLE), 3 => $on(MODULE_SHIPYARD_DEFENSIVE), 4 => (float) $config->moon_factor > 0 && (int) $config->moon_chance > 0, 5 => $on(MODULE_MISSION_ACS), 6 => $on(MODULE_MISSION_RECYCLE)],
             4 => [1 => $on(MODULE_ALLIANCE), 2 => $on(MODULE_CHAT), 4 => $on(MODULE_BOTS)],
-            5 => [3 => $on(MODULE_TWOFA), 6 => $on(MODULE_SUPPORT)],
+            5 => [3 => $on(MODULE_TWOFA), 6 => $on(MODULE_SUPPORT), 7 => $on(MODULE_GUEST), 8 => (int) $config->first_steps && (int) $config->quick_start],
         ];
         $matter = '';
         foreach (self::darkMatter($user) as $label => $names)

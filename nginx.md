@@ -16,4 +16,11 @@ Insert them into the `server` block of your configuration, before the block that
     location ~* ^/premium/.*\.(php|tpl|sql|md|json)$ { deny all; }
 ```
 
+To get short addresses (`/news`, `/game/buildings`), add these lines to the same block, and `fastcgi_param UXN_PRETTY 1;` where PHP is called:
+
+```
+    rewrite ^/game/[A-Za-z0-9-]+(/[A-Za-z0-9_-]+)?/?$ /game.php last;
+    rewrite ^/(register|news|wiki|rules|disclaimer|privacy|ban-list|battle-hall|screens|lost-password)/?$ /index.php last;
+```
+
 The rules are for a game at the root of the domain. If it lives in a folder, put the folder in front of each path.

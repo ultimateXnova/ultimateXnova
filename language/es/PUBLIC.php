@@ -17,19 +17,19 @@
 // Copyright (C) 2010-2012 Jän Kropke
 
 // Site Title
-$LNG['siteTitleIndex'] = 'Indice';
-$LNG['siteTitleRegister'] = 'Registro';
-$LNG['siteTitleScreens'] = 'Imagenes del Juego';
+$LNG['siteTitleIndex'] = 'Inicio';
+$LNG['siteTitleRegister'] = 'Registrarse';
+$LNG['siteTitleScreens'] = 'Imágenes del juego';
 $LNG['siteTitleBanList'] = 'Baneados';
 $LNG['siteTitleBattleHall'] = 'Salón de la Fama';
 $LNG['siteTitleRules'] = 'Reglas';
 $LNG['siteTitleNews'] = 'Noticias';
-$LNG['siteTitleDisclaimer'] = 'Contactar';
-$LNG['siteTitleLostPassword'] = 'Olvidaste tu contraseña?';
+$LNG['siteTitleDisclaimer'] = 'Aviso legal';
+$LNG['siteTitleLostPassword'] = '¿Olvidaste tu contraseña?';
 
 // Menu
 $LNG['forum'] = 'Foro';
-$LNG['menu_index'] = 'Indice';
+$LNG['menu_index'] = 'Inicio';
 $LNG['menu_news'] = 'Noticias';
 $LNG['menu_rules'] = 'Reglas';
 $LNG['menu_banlist'] = 'Baneados';
@@ -45,7 +45,7 @@ $LNG['uni_closed'] = ' (cerrado)';
 // Button
 $LNG['buttonRegister'] = 'Registrate Ahora!';
 $LNG['buttonScreenshot'] = 'Imagenes del Juego';
-$LNG['buttonLostPassword'] = 'Recuperar contraseña?';
+$LNG['buttonLostPassword'] = '¿Olvidaste tu contraseña?';
 
 // Start
 $LNG['gameInformations'] = "Un juego de estrategia espacial en tiempo real.\nJuega junto con cientos de jugadores.\nNada de descarga, sólo se requiere un navegador estándar.\nRegistro Gratuito";
@@ -57,7 +57,7 @@ $LNG['loginPassword'] = 'Contraseña';
 $LNG['loginButton'] = 'Iniciar Sesión';
 $LNG['loginInfo'] = 'Con el Inicio de Sesión acepto las %s.';
 $LNG['loginWelcome'] = 'Bienvenido a %s';
-$LNG['loginServerDesc'] = '%s es un juego de estrategia espacial con cientos de jugadores jugando juntos <strong>al mismo tiempo</strong> tratando de ser el mejor. Todo lo que necesitas para jugar es un navegador estándar.';
+$LNG['loginServerDesc'] = '%s es un juego de estrategia espacial para el navegador. Conquista planetas, construye tu flota y lucha contra otros jugadores.<br><b>Código abierto y gratis.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Cuenta Facebook';
@@ -93,7 +93,7 @@ $LNG['registerErrorMailInvalid'] = 'Dirección de E-Mail invalida!';
 $LNG['registerErrorMailSame'] = 'Has introducido 2 direcciones de email diferentes!';
 $LNG['registerErrorMailExist'] = 'La dirección de E-Mail ya esta en uso!';
 $LNG['registerErrorRules'] = 'Tienes que aceptar las Reglas!';
-$LNG['registerErrorCaptcha'] = 'El Codigo de seguridad no es correcto!';
+$LNG['registerErrorCaptcha'] = '¡El código de seguridad no es correcto!';
 
 $LNG['registerMailVerifyTitle'] = 'Activa tu cuenta en %s';
 $LNG['registerMailVerifyError'] = 'Fallo en el envio del mail: %s';
@@ -118,14 +118,14 @@ $LNG['passwordMail'] = 'Correo';
 $LNG['passwordCaptcha'] = 'Codigo de Seguridad';
 $LNG['passwordSubmit'] = 'Enviar';
 $LNG['passwordErrorUsernameEmpty'] = 'No has especificado el nombre de usuario!';
-$LNG['passwordErrorMailEmpty'] = 'Ha introducido una dirección de e-mail desconocida!';
+$LNG['passwordErrorMailEmpty'] = '¡No has introducido ninguna dirección de correo!';
 $LNG['passwordErrorUnknown'] = 'No se pudo encontrar con los datos de la cuenta.';
 $LNG['passwordErrorOnePerDay'] = 'Contraseña para esta cuenta de usuario solicitada en las últimas 24. Sólo se puede solicitar la contraseña para esta cuenta de usuario cada 24 horas. ';
 
 $LNG['passwordValidMailTitle'] = 'Nueva contraseña para %s';
 $LNG['passwordValidMailSend'] = 'Recibirás un correo electrónico en breve con información adicional.';
 
-$LNG['passwordValidInValid'] = 'Solicitud no valida!';
+$LNG['passwordValidInValid'] = '¡Solicitud no válida!';
 $LNG['passwordChangedMailSend'] = 'Recibirás un correo electrónico en breve con tu nueva contraseña.';
 $LNG['passwordChangedMailTitle'] = 'Tu nueva contraseña para %s';
 
@@ -136,7 +136,7 @@ $LNG['passwordNext'] = 'Siguiente';
 
 $LNG['login_error_1'] = "¡No se ha introducido el correo electrónico!";
 $LNG['login_error_2'] = "¡No se ha introducido la contraseña!";
-$LNG['login_error_3'] = "¡No se encuentra el usuario!";
+$LNG['login_error_3'] = "Tu sesión ha caducado. Inicia sesión de nuevo.";
 $LNG['login_error_4'] = "¡ReCaptcha no es correcto!";
 $LNG['login_error_5'] = "¡La contraseña ingresada es incorrecta!";
 //Rules
@@ -156,16 +156,14 @@ $LNG['loginOr'] = 'o';
 $LNG['loginShowPassword'] = 'Mostrar contraseña';
 $LNG['registerSectionAccount'] = 'Datos de acceso';
 $LNG['registerSectionSecurity'] = 'Seguridad de la cuenta';
-$LNG['auth_google_btn_text'] = 'Continuar con Google';
-$LNG['auth_discord_btn_text'] = 'Continuar con Discord';
-$LNG['disclamerLabelNotice'] = 'Información de Contacto';
+$LNG['disclamerLabelNotice'] = 'Más información';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'Correo / Nombre de usuario';
-$LNG['log_err_0'] = 'id no está definido.';
+$LNG['log_err_0'] = 'No se ha podido iniciar sesión. Inténtalo de nuevo.';
 $LNG['log_err_1'] = 'CSRF incorrecto, actualiza la página e inténtalo de nuevo.';
 $LNG['log_err_2'] = 'La contraseña está vacía.';
-$LNG['log_err_3'] = 'El correo está vacío.';
+$LNG['log_err_3'] = 'El correo / nombre de usuario está vacío.';
 $LNG['log_err_4'] = '¡No se encontraron los datos de acceso!';
 $LNG['log_err_5'] = 'Datos incorrectos, la verificación ha fallado.';
 $LNG['log_err_6'] = 'El captcha de inicio de sesión es incorrecto.';
@@ -279,3 +277,13 @@ $LNG['registerErrorPrivacy'] = 'Confirma que has leído la política de privacid
 $LNG['meta_title'] = 'ultimateXnova | Estrategia espacial en tu navegador';
 $LNG['meta_desc'] = 'Juego gratis de estrategia espacial en tu navegador: desarrolla planetas, construye flotas y lucha con alianzas. En PC y móvil.';
 $LNG['nav_close'] = 'Cerrar';
+
+$LNG['regTitle'] = 'Nueva partida';
+$LNG['regStart'] = 'Jugar ahora mismo';
+$LNG['regStartHint'] = 'El nombre, el correo y la contraseña los eliges después, dentro del juego.';
+$LNG['regWith'] = 'o con';
+$LNG['regGoOn'] = 'Continuar con %s';
+$LNG['regHave'] = 'Ya tengo una cuenta';
+$LNG['regConsent'] = 'Al empezar aceptas las %s y confirmas que has leído la %s.';
+$LNG['regErrShield'] = 'No se pudo comprobar tu navegador. Vuelve a cargar la página e inténtalo de nuevo.';
+$LNG['regErrMany'] = 'Hoy ya se han iniciado varias partidas desde tu conexión. Usa uno de los servicios o inténtalo mañana.';

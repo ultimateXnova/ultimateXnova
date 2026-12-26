@@ -177,7 +177,6 @@ class ShowAlliancePage extends AbstractGamePage
             'ally_max_members'             => $this->alliance_data['ally_max_members'],
             'ally_name'                    => $this->alliance_data['ally_name'],
             'ally_tag'                     => $this->alliance_data['ally_tag'],
-            'ally_stats'                   => $this->alliance_data['ally_stats'],
             'ally_diplo'                   => $this->alliance_data['ally_diplo'],
             'ally_request'                 => !$this->has_ally && !$this->has_apply && $this->alliance_data['ally_request_notallow'] == 0 && $this->alliance_data['ally_max_members'] > $this->alliance_data['ally_members'],
             'ally_request_min_points'      => $user_points >= $this->alliance_data['ally_request_min_points'],
@@ -254,42 +253,16 @@ class ShowAlliancePage extends AbstractGamePage
             ':userId' => $USER['id'],
         ], 'total_points');
 
-        // every alliance of this universe with its members' total and average points
-        AllianceEmblem::ensureColumn();
-        $sql = 'SELECT a.id, a.ally_name, a.ally_tag, a.ally_members, a.ally_request_notallow, a.ally_emblem,
-            COALESCE(SUM(p.total_points), 0) AS points, COALESCE(AVG(p.total_points), 0) AS avg_points
-            FROM %%ALLIANCE%% a
-            LEFT JOIN %%USERS%% u ON u.ally_id = a.id
-            LEFT JOIN %%USER_POINTS%% p ON p.id_owner = u.id
-            WHERE a.ally_universe = :universe
-            GROUP BY a.id;';
-        $rows = $db->select($sql, [':universe' => Universe::current()]);
-
-        $map = function (array $r): array {
-            return [
-                'id'      => (int) $r['id'],
-                'name'    => $r['ally_name'],
-                'tag'     => $r['ally_tag'],
-                'members' => (int) $r['ally_members'],
-                'points'  => pretty_number((float) $r['points']),
-                'avg'     => pretty_number((float) $r['avg_points']),
-                'open'    => empty($r['ally_request_notallow']),
-                'emblem'  => AllianceEmblem::svg($r['ally_emblem'] ?? '', 30),
-            ];
-        };
-
+        $rows = AllianceFinder::all(Universe::current());
         $top = $rows;
-        usort($top, fn($a, $b) => $b['points'] <=> $a['points']);
-
-        // suggestions: open alliances whose members are on the player's level
-        $near = array_filter($rows, fn($r) => empty($r['ally_request_notallow']));
-        usort($near, fn($a, $b) => abs($a['avg_points'] - $my_points) <=> abs($b['avg_points'] - $my_points));
+        usort($top, static fn (array $a, array $b): int => $b['points'] <=> $a['points']);
+        $map = [AllianceFinder::class, 'view'];
 
         $min_points = (float) Config::get()->alliance_create_min_points;
 
         $this->assign([
             'allyTop'         => array_map($map, array_slice($top, 0, 8)),
-            'allySuggest'     => array_map($map, array_slice($near, 0, 6)),
+            'allySuggest'     => array_map($map, array_slice(AllianceFinder::suggest($rows, (string) $USER['lang'], $my_points), 0, 6)),
             'myPoints'        => pretty_number($my_points),
             'canCreate'       => $my_points >= $min_points,
             'createMinPoints' => pretty_number($min_points),
@@ -423,7 +396,6 @@ class ShowAlliancePage extends AbstractGamePage
         $this->assign([
             'allyid'           => $ally_id,
             'applytext'        => $ally_result['ally_request'],
-            'al_write_request' => sprintf($LNG['al_write_request'], $ally_result['ally_tag']),
             'allyName'         => $ally_result['ally_name'],
             'allyTag'          => $ally_result['ally_tag'],
             'allyMembers'      => $ally_result['ally_members'],
@@ -770,7 +742,6 @@ class ShowAlliancePage extends AbstractGamePage
             'ah_web_host'      => $this->alliance_data['ally_web'] ? (parse_url($this->alliance_data['ally_web'], PHP_URL_HOST) ?: $this->alliance_data['ally_web']) : '',
             'ah_rate'          => $fights ? round($stats_result['wons'] / $fights * 100) : 0,
             'ah_bar'           => $fights ? ['w' => round($stats_result['wons'] / $fights * 100, 1), 'd' => round($stats_result['draws'] / $fights * 100, 1), 'l' => round($stats_result['loos'] / $fights * 100, 1)] : ['w' => 0, 'd' => 0, 'l' => 0],
-            'DiploInfo'        => $this->getDiplomatic(),
             'ally_web'         => $this->alliance_data['ally_web'],
             'ally_tag'         => $this->alliance_data['ally_tag'],
             'ally_members'     => $this->alliance_data['ally_members'],
@@ -781,7 +752,6 @@ class ShowAlliancePage extends AbstractGamePage
             'ally_description' => BBCode::parse($this->alliance_data['ally_description'] ?? ''),
             'ally_text'        => BBCode::parse($this->alliance_data['ally_text'] ?? ''),
             'rankName'         => $rank_name,
-            'requests'         => sprintf($LNG['al_new_requests'], $apply_count),
             'applyCount'       => $apply_count,
             'totalfight'       => $stats_result['wons'] + $stats_result['loos'] + $stats_result['draws'],
             'fightwon'         => $stats_result['wons'],
@@ -2203,7 +2173,7 @@ class ShowAlliancePage extends AbstractGamePage
         {
             PlayerUtil::sendMessage($target_ally['ally_owner'], 
             $USER['id'], $LNG['al_circular_alliance'] . 
-            $this->alliance_data['ally_tag'], 1, $LNG['al_diplo_war'], 
+            $this->alliance_data['ally_tag'], 1, $LNG['al_diplo_ask'], 
             sprintf($LNG['al_diplo_ask_mes'], $LNG['al_diplo_level'][$level], 
             "[" . $this->alliance_data['ally_tag'] . "] " . 
             $this->alliance_data['ally_name'], "[" . $target_ally['ally_tag'] 
@@ -2224,7 +2194,7 @@ class ShowAlliancePage extends AbstractGamePage
 
         $this->sendJSON([
             'error'   => false,
-            'message' => $LNG['al_diplo_create_done'],
+            'message' => $LNG[$level == 5 ? 'al_diplo_war_done' : 'al_diplo_create_done'],
         ]);
     }
 }

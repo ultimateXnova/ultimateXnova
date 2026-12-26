@@ -6,10 +6,11 @@
 	var bar = form.querySelectorAll('.ob-bar i'), of = form.querySelector('.ob-of'), back = form.querySelector('.is-back'), next = form.querySelector('.is-main span');
 	var checked = function (name) { return form.querySelector('input[name="' + name + '"]:checked'); };
 
-	// a universe may not allow own colours: that step is left out then
+	// a universe may not allow own colours: they are left out then, and the step with them when there is nothing else on it
+	var tint = form.querySelector('.ob-tint');
 	function steps() {
-		var uni = checked('uni');
-		return all.filter(function (s) { return s.dataset.step !== 'color' || !uni || uni.dataset.own === '1'; });
+		var uni = checked('uni'), own = !uni || uni.dataset.own === '1'; if (tint) tint.hidden = !own;
+		return all.filter(function (s) { return s.dataset.step !== 'design' || own || !!s.querySelector('.ob-cards'); });
 	}
 	function show(n, dir) {
 		var list = steps(); at = Math.max(0, Math.min(n, list.length - 1));
@@ -35,8 +36,33 @@
 		e.target.closest('.ob-color').style.setProperty('--c', e.target.value); paint();
 	});
 	back.addEventListener('click', function () { show(at - 1, -1); });
+	// name, address and password are checked by the server before the step is left
+	var asking = false;
+	function ask(step, then) {
+		var data = new URLSearchParams(), fields = step.querySelectorAll('.ob-field input');
+		[].forEach.call(fields, function (i) { data.set(i.name, i.value.trim()); });
+		if (asking) return; asking = true; form.classList.add('is-asking');
+		fetch('game.php?page=onboarding&mode=check&ajax=1', { method: 'POST', body: data, credentials: 'same-origin' }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (bad) {
+			asking = false; form.classList.remove('is-asking');
+			var first = null;
+			[].forEach.call(fields, function (i) {
+				var text = bad[i.name] || '', p = step.querySelector('.ob-bad[data-for="' + i.name + '"]');
+				p.textContent = text; p.hidden = !text; i.setAttribute('aria-invalid', text ? 'true' : 'false');
+				if (text && !first) first = i;
+			});
+			if (first) first.focus(); else then();
+		});
+	}
+	var checkedAll = false;
 	form.addEventListener('submit', function (e) {
-		if (at < steps().length - 1) { e.preventDefault(); show(at + 1, 1); return; }
+		var step = steps()[at], kind = step.dataset.step, last = at === steps().length - 1;
+		var later = e.submitter && e.submitter.name === 'later';
+		// nothing typed: the game can be saved later as well
+		if (kind === 'save' && step.dataset.must !== '1' && !form.elements.email.value.trim() && !form.elements.password.value) later = true;
+		if (later) form.elements.email.value = form.elements.password.value = '';
+		var on = function () { if (last) { checkedAll = true; form.requestSubmit ? form.requestSubmit() : form.submit(); } else show(at + 1, 1); };
+		if (!checkedAll && !later && (kind === 'name' || kind === 'save')) { e.preventDefault(); ask(step, on); return; }
+		if (!last) { e.preventDefault(); show(at + 1, 1); return; }
 		if (sent) { e.preventDefault(); return; }
 		sent = true; form.classList.add('is-sent');
 		try { sessionStorage.removeItem('uxnTour'); } catch (x) {}

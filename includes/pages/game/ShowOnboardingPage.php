@@ -34,30 +34,74 @@ class ShowOnboardingPage extends AbstractGamePage
         $universes = Onboarding::universes($USER);
         $designs = Onboarding::designs($USER);
         $colors = $universes !== [] ? in_array(true, array_column($universes, 'own'), true) : Onboarding::colorAllowed((int) $USER['universe']);
-        $steps = array_keys(array_filter(['uni' => $universes !== [], 'design' => $designs !== [], 'color' => $colors]));
-        if ($steps === [])
-        {
-            Onboarding::claim((int) $USER['id']);
-            $this->redirectTo('game.php?page=overview');
-        }
+        $steps = array_keys(array_filter(['name' => true, 'uni' => $universes !== [], 'design' => $designs !== [] || $colors, 'save' => Accounts::isGuest($USER)]));
 
         $this->assign([
             'ob_steps'     => $steps,
             'ob_universes' => $universes,
             'ob_designs'   => $designs,
+            'ob_colors_on' => $colors,
             'ob_alt_on'    => in_array(true, array_column($designs, 'on'), true),
             'ob_presets'   => array_map(static fn ($key) => $LNG[$key], ThemeColor::PRESETS),
             'ob_uni_color' => ThemeColor::resolve((int) $USER['universe']),
             'ob_own'       => ThemeColor::normalize((string) $USER['theme_color']),
             'ob_user'      => (string) $USER['username'],
+            'ob_must_save' => !isModuleAvailable(MODULE_GUEST, (int) $USER['universe']),
+            'ob_extra'     => Accounts::isGuest($USER) ? Modules::html('register.fields') : '',
+            'ob_pw_hint'   => $this->passwordHint(),
         ]);
         $this->display('page.onboarding.default.tpl');
+    }
+
+    private function passwordHint(): string
+    {
+        require_once 'includes/classes/SecureLogin.php';
+
+        return SecureLogin::passwordHint();
+    }
+
+    /** '' = the name is fine, otherwise a language key */
+    private function nameProblem(string $name): string
+    {
+        global $USER;
+        if (mb_strlen($name) < 3 || mb_strlen($name) > 25 || !PlayerUtil::isNameValid($name))
+        {
+            return 'ob_name_bad';
+        }
+
+        return Accounts::nameTaken($name, Accounts::ofUser($USER), (int) $USER['id']) ? 'ob_name_taken' : '';
+    }
+
+    /** What the player typed, as text (not HTTP::_GP: that one turns characters into HTML) */
+    private static function typed(string $field): string
+    {
+        return is_string($_POST[$field] ?? null) ? trim($_POST[$field]) : '';
+    }
+
+    /** Asked by onboarding.js before a step is left: [field => text] of what is wrong */
+    public function check(): void
+    {
+        global $USER, $LNG;
+
+        $bad = [];
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && Onboarding::state($USER) === Onboarding::CHOOSE)
+        {
+            $bad = isset($_POST['username']) ? array_filter(['username' => $this->nameProblem(self::typed('username'))])
+                : Accounts::secureProblems($USER, self::typed('email'), (string) ($_POST['password'] ?? ''));
+        }
+        $this->sendJSON(array_map(static fn (string $key): string => $LNG[$key], $bad));
     }
 
     public function choose(): void
     {
         global $USER;
 
+        $guest = Accounts::isGuest($USER);
+        $save = $guest && (self::typed('email') !== '' || !isModuleAvailable(MODULE_GUEST, (int) $USER['universe']));
+        if ($save && $_SERVER['REQUEST_METHOD'] === 'POST' && Accounts::secureProblems($USER, self::typed('email'), (string) ($_POST['password'] ?? '')) !== [])
+        {
+            HTTP::redirectTo('game.php?page=onboarding');
+        }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Onboarding::claim((int) $USER['id']))
         {
             HTTP::redirectTo('game.php?page=overview');
@@ -74,6 +118,16 @@ class ShowOnboardingPage extends AbstractGamePage
         catch (Throwable $e)
         {
             reportError($e, 'onboarding', true);
+        }
+        $name = self::typed('username');
+        if ($name !== (string) $USER['username'] && $this->nameProblem($name) === '')
+        {
+            Accounts::rename($USER, $name);
+            $USER['username'] = $name;
+        }
+        if ($save)
+        {
+            Accounts::secure($USER, self::typed('email'), (string) $_POST['password']);
         }
         Modules::fire('onboarding.design', $USER, (string) ($_POST['design'] ?? ''));
         if (Onboarding::colorAllowed($universe))
@@ -94,8 +148,25 @@ class ShowOnboardingPage extends AbstractGamePage
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && Onboarding::state($USER) === Onboarding::TOUR)
         {
             Onboarding::set((int) $USER['id'], Onboarding::DONE);
+            if (!empty($_POST['skip']))
+            {
+                Onboarding::mute($USER);
+            }
         }
         $this->sendJSON(['ok' => true]);
+    }
+
+    /** The reward of a first step */
+    public function step(): void
+    {
+        global $USER, $PLANET;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            FirstSteps::take($USER, $PLANET);
+        }
+        $from = (string) ($_POST['from'] ?? '');
+        $this->redirectTo('game.php?page='.(in_array($from, ['buildings', 'research', 'shipyard'], true) ? $from : 'overview'));
     }
 
     /** A new area was shown (tour.js) */
@@ -105,7 +176,7 @@ class ShowOnboardingPage extends AbstractGamePage
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST')
         {
-            Onboarding::areaSeen($USER, (string) ($_POST['key'] ?? ''));
+            empty($_POST['off']) ? Onboarding::areaSeen($USER, (string) ($_POST['key'] ?? '')) : Onboarding::mute($USER);
         }
         $this->sendJSON(['ok' => true]);
     }

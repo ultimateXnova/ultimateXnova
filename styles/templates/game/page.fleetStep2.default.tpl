@@ -77,7 +77,7 @@
 		<h2><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{$LNG.fl_exchange}</h2>
 		<div class="ng-aa-grid">
 			<label><span>{$LNG.fl_resources}</span><select name="resEx"><option value="1">{$LNG.tech.901}</option><option value="2">{$LNG.tech.902}</option><option value="3">{$LNG.tech.903}</option></select></label>
-			<label><span>{$LNG.fl_exchange}</span><input name="exchange" type="text" inputmode="numeric"></label>
+			<label><span>{$LNG.fl_exchange_amount}</span><input name="exchange" type="text" inputmode="numeric"></label>
 			<label><span>{$LNG.fl_visibility}</span><select name="visibility"><option value="2" selected>{$LNG.fl_visibility_no_enemies}</option><option value="1">{$LNG.fl_visibility_alliance}</option><option value="0">{$LNG.fl_visibility_all}</option></select></label>
 			<label><span>{$LNG.fl_market_type}</span><select name="markettype"><option value="0" selected>{$LNG.fl_mt_resources}</option><option value="1">{$LNG.fl_mt_fleet}</option></select></label>
 		</div>
@@ -87,7 +87,7 @@
 	<div class="ng-aa-save">
 		<a class="ng-aa-btn is-ghost" href="game.php?page=fleetTable"><i class="bi bi-x-lg" aria-hidden="true"></i>{$LNG.al_back}</a>
 		{if isModuleAvailable($smarty.const.MODULE_SIMULATOR) && (in_array(1, $mission_selector) || in_array(2, $mission_selector) || in_array(9, $mission_selector))}<button type="button" class="ng-sim-btn" data-sim="form" data-sim-at="{$sim_at}" data-sim-ships="{$sim_ships|json_encode|escape:'html'}"><i class="bi bi-controller" aria-hidden="true"></i>{$LNG.sim_run}</button>{/if}
-		<button type="submit" class="ng-aa-btn"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.fl_continue}</button>
+		<button type="submit" class="ng-aa-btn"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.fl_send_fleet}</button>
 	</div>
 </form>
 <script>

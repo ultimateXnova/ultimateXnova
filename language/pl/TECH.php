@@ -153,7 +153,7 @@ $LNG['tech'] = [
     902 => 'Kryształ',
     903 => 'Deuterium',
     911 => 'Energia',
-    921 => 'Czarna materia',
+    921 => 'Ciemna materia',
 ];
 
 $LNG['shortDescription'] = [
@@ -215,7 +215,7 @@ $LNG['shortDescription'] = [
     217 => 'Powstał dzięki potrzebie transportu większych ładunków i szybszego transportu.',
     218 => 'Można powiedzieć, iż to przedstawiciel koszmaru na tym świecie, niestety strasznie powolny.',
     219 => 'Ogromna ładowność, a dzięki nowym technologiom porusza się znacznie szybciej od standardowego recyklera .',
-    220 => 'Po długich latach badań nad Czarną materią można ją teraz pozyskać z księżyców.',
+    220 => 'Po długich latach badań nad Ciemną materią można ją teraz pozyskać z księżyców.',
 
     401 => 'Wyrzutnia rakiet to podstawowa struktura obronna, tania i efektywna.',
     402 => 'Wiązki laserowe - dzięki specjalnym systemom namierzania i podążania za celem - są kierowane tak, by przebijać kadłub.',
@@ -260,7 +260,7 @@ $LNG['shortDescription'] = [
     902 => 'Główny surowiec do budowy elementów elektronicznych i stopów metali.',
     903 => 'Deuter jest izotopem wodoru, paliwo dla statków kosmicznych, nawigatorów i naukowców.',
     911 => 'Czysta energia napędzająca przemysł wydobywczy.',
-    921 => 'Czarna Materia jest rzadką substancją niewiadomego pochodzenia.',
+    921 => 'Ciemna Materia jest rzadką substancją niewiadomego pochodzenia.',
 
 ];
 
@@ -323,7 +323,7 @@ $LNG['longDescription'] = [
     217 => 'Powstał dzięki potrzebie transportu większych ładunków, jak również szybszego transportu.',
     218 => 'Można powiedzieć, iż to przedstawiciel koszmaru na tym świecie, niestety strasznie powolny.',
     219 => 'Ogromna ładowność, a dzięki nowym technologiom porusza się znacznie szybciej od standardowego recyklera.',
-    220 => 'Dzięki temu statkowi jesteś w stanie zbierać Czarną materię z księżyca.',
+    220 => 'Dzięki temu statkowi jesteś w stanie zbierać Ciemną materię z księżyca.',
 
     401 => 'Twoja pierwsza linia obrony. Po walce i zniszczeniu jest 70% szans, że zostanie naprawiona.',
     402 => 'Wiązki laserowe dzięki specjalnym systemom namierzania i podążania za celem są kierowane tak, by przebijać kadłub. Po walce i zniszczeniu jest 70% szans, że zostanie naprawiona.',
@@ -355,19 +355,19 @@ $LNG['longDescription'] = [
     614 => 'Członek cesarskiej armii. Jego zdolności to nawigacja flotą - jest w tym niezastąpiony.',
     615 => 'Pod jego dowództwem znajdują się wszyscy inni oficerowie. To on decyduje, kto i kiedy wspiera Cię w tworzeniu Imperium, jakiego świat nie widział!',
 
-    701 => 'Bonus jest tymczasowy!',
-    702 => 'Bonus jest tymczasowy!',
-    703 => 'Bonus jest tymczasowy!',
-    704 => 'Bonus jest tymczasowy!',
-    705 => 'Bonus jest tymczasowy!',
-    706 => 'Bonus jest tymczasowy!',
-    707 => 'Bonus jest tymczasowy!',
+    701 => 'Podnosi siłę ataku statków i obrony. Bonus działa tylko przez pewien czas.',
+    702 => 'Podnosi siłę osłon statków i obrony. Bonus działa tylko przez pewien czas.',
+    703 => 'Skraca czas budowy budynków. Bonus działa tylko przez pewien czas.',
+    704 => 'Zwiększa wydobycie surowców. Bonus działa tylko przez pewien czas.',
+    705 => 'Zwiększa produkcję energii. Bonus działa tylko przez pewien czas.',
+    706 => 'Skraca czas badań. Bonus działa tylko przez pewien czas.',
+    707 => 'Skraca czas lotu floty, z wyjątkiem ekspedycji. Bonus działa tylko przez pewien czas.',
 
     901 => 'Główny surowiec do budowy konstrukcji nośnych budynków i statków kosmicznych. Metal jest najtańszym surowcem mineralnym, dlatego jest częściej wykorzystywany niż inne.',
     902 => 'Główny surowiec do budowy elementów elektronicznych i stopów metali. Kryształy wykorzystywane są we wszystkich statkach kosmicznych i budynkach. Najczęściej używane w przemyśle stoczniowym kryształy są jednak bardzo rzadkie i podobnie jak metale znajdują się w większych ilościach w głębokich warstwach.',
     903 => 'Deuter jest izotopem wodoru. Jego separacja z wody jest procesem zużywającym duże ilości energii. Deuter jest wykorzystywany jako paliwo dla statków kosmicznych, dla prawie wszystkich badań naukowych, do podglądu galaktyki jak i skanowania z wykorzystaniem falangi czujników.',
     911 => 'Czysta energia napędzająca przemysł wydobywczy. Aby zapewnić zaopatrzenie kopalń i ekstraktorów, wymagane są ogromne ilości czystej energii. Prawie wszystkie budynki potrzebują energii do ich eksploatacji. Energia jest niewymienialna.',
-    921 => 'Czarna Materia jest rzadką substancją niewiadomego pochodzenia. Pojawia się w przypadkowych miejscach Uniwersum. Jest wykorzystywana do opłacania najznakomitszych oficerów we wszechświecie.',
+    921 => 'Ciemna Materia jest rzadką substancją niewiadomego pochodzenia. Pojawia się w przypadkowych miejscach Uniwersum. Jest wykorzystywana do opłacania najznakomitszych oficerów we wszechświecie.',
 ];
 
 // Translated into Polish by Sirgomo . All rights reversed (C) 2012

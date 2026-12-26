@@ -504,7 +504,7 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
 
         $db->insert($sql, [
             ':report_id'   => $report_id,
-            ':report_data' => serialize($report_data),
+            ':report_data' => ReportStore::pack($report_data),
             ':time'        => $this->_fleet['fleet_start_time'],
             ':attackers'   => implode(',', array_keys($user_attack)),
             ':defenders'   => implode(',', array_keys($user_defend)),

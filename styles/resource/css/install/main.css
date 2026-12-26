@@ -86,19 +86,4 @@ span > a{
 	text-decoration:none;
 }
 
-.noborder {
-	border:0 none !important;
-}
 
-.fatalerror {
-	background-color:#FFEEEE;
-	border: 1px solid #CC0000;
-    color: #CC0000;
-	padding:7px 10px 7px 45px
-}
-.noerror { 
-	background-color: #EEFFEE;
-	border: 1px solid #009900;
-	color: #009900;
-	padding:7px 10px 7px 45px
-}

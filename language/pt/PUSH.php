@@ -9,6 +9,7 @@ $LNG['spy_b'] = 'Sondas de %s em %s · chegada %s';
 $LNG['message'] = 'Nova mensagem de %s';
 $LNG['build'] = 'Construção concluída';
 $LNG['build_b'] = '%s em %s está pronto';
+$LNG['shipyard'] = 'O hangar terminou';
 $LNG['research'] = 'Pesquisa concluída';
 $LNG['research_b'] = '%s está pesquisado';
 $LNG['fleet'] = 'Frota a regressar';

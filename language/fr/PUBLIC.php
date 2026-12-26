@@ -8,13 +8,13 @@
 //General
 // Site Title
 $LNG['siteTitleIndex'] = 'Accueil';
-$LNG['siteTitleRegister'] = 'S\'enregistrer';
-$LNG['siteTitleScreens'] = 'Capture d\'écran';
+$LNG['siteTitleRegister'] = 'S\'inscrire';
+$LNG['siteTitleScreens'] = 'Captures d\'écran';
 $LNG['siteTitleBanList'] = 'Bannis';
-$LNG['siteTitleBattleHall'] = 'Hall of Fame';
+$LNG['siteTitleBattleHall'] = 'Panthéon';
 $LNG['siteTitleRules'] = 'Règles';
 $LNG['siteTitleNews'] = 'Actualités';
-$LNG['siteTitleDisclaimer'] = 'Contacter un administrateur';
+$LNG['siteTitleDisclaimer'] = 'Mentions légales';
 $LNG['siteTitleLostPassword'] = 'Mot de passe perdu ?';
 /* ------------------------------------------------------------------------------------------ */
 // Menu
@@ -47,7 +47,7 @@ $LNG['loginPassword'] = 'Mot de passe';
 $LNG['loginButton'] = 'Se connecter';
 $LNG['loginInfo'] = 'En me connectant j\'accepte les %s.';
 $LNG['loginWelcome'] = 'Bienvenue sur %s';
-$LNG['loginServerDesc'] = '%s est un jeu de stratégie spatial regroupant des milliers d\'utilisateurs par univers <strong>en meme temps</strong> essayez d\'être le meilleur, d\'etre le maître de votre univers. La seule chose dont vous avez besoin c\'est un navigateur internet (ou application du PlayStore).';
+$LNG['loginServerDesc'] = '%s est un jeu de stratégie spatiale pour le navigateur. Conquérez des planètes, construisez votre flotte et combattez d\'autres joueurs.<br><b>Open source et gratuit.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Se connecter avec son compte Facebook';
@@ -62,7 +62,7 @@ $LNG['registerEmailDesc'] = 'Entrer votre adresse e-Mail s\'il vous plaît!';
 $LNG['registerEmailReplay'] = 'Répéter l\'adresse e-Mail';
 $LNG['registerEmailReplayDesc'] = 'S\'il vous plaît entrez une seconde fois l\'adresse e-Mail!';
 $LNG['registerLanguage'] = 'Langue';
-$LNG['registerReferral'] = 'Parrain du joueur:';
+$LNG['registerReferral'] = 'Parrainé par :';
 $LNG['registerCaptcha'] = 'Code de sècuritè:';
 $LNG['registerCaptchaDesc'] = 'S\'il vous plaît entrez les caractères ci-dessous dans le champ vide. Il n\'y a pas de sensibilitè à la casse';
 $LNG['registerCaptchaReload'] = 'Recharger Captcha.';
@@ -83,7 +83,7 @@ $LNG['registerErrorMailInvalid'] = 'Adresse e-Mail invalide!';
 $LNG['registerErrorMailSame'] = 'Les deux adresses e-Mail renseignèes ne sont pas les mêmes!';
 $LNG['registerErrorMailExist'] = 'L\'adresse e-mail est dèjà enregistrè!';
 $LNG['registerErrorRules'] = 'Vous devez accepter les règles!';
-$LNG['registerErrorCaptcha'] = 'Le code de sècuritè est incorrect!';
+$LNG['registerErrorCaptcha'] = 'Le code de sécurité est incorrect !';
 
 $LNG['registerMailVerifyTitle'] = 'Active ton compte sur %s';
 $LNG['registerMailVerifyError'] = 'Impossible d\'envoyer l\'e-Mail: %s';
@@ -103,12 +103,12 @@ $LNG['verify_success'] = 'Le login "%s" est actif!';
 
 //lostpassword
 $LNG['passwordInfo'] = 'Saisis ton nom d\'utilisateur et ton adresse e-mail. Nous t\'enverrons un lien.';
-$LNG['passwordUsername'] = 'login';
+$LNG['passwordUsername'] = 'Nom d\'utilisateur';
 $LNG['passwordMail'] = 'E-mail';
 $LNG['passwordCaptcha'] = 'Code de sécurité';
 $LNG['passwordSubmit'] = 'Envoyer';
 $LNG['passwordErrorUsernameEmpty'] = 'Vous n\'avez pas spécifié le login!';
-$LNG['passwordErrorMailEmpty'] = 'Vous avez spécifié une adresse électronique inconnue!';
+$LNG['passwordErrorMailEmpty'] = 'Vous n\'avez pas saisi d\'adresse e-mail !';
 $LNG['passwordErrorUnknown'] = 'Votre compte n\'a pas pu être trouvé avec les donnéces fournies (veuillez contrôller les champs renseignécs).';
 $LNG['passwordErrorOnePerDay'] = 'Le mot de passe de ce compte a été demandé 24 heures avant. Vous ne pouvez donc pas demander de mot de passe pour ce compte pendant les prochaines 24 heures.';
 
@@ -126,7 +126,7 @@ $LNG['passwordNext'] = 'Suivant';
 
 $LNG['login_error_1'] = "E-mail non saisi !";
 $LNG['login_error_2'] = "Le mot de passe n'est pas saisi !";
-$LNG['login_error_3'] = "L'utilisateur est introuvable !";
+$LNG['login_error_3'] = "Votre session a expiré. Veuillez vous reconnecter.";
 $LNG['login_error_4'] = "ReCaptcha n'est pas correct !";
 $LNG['login_error_5'] = "Le mot de passe saisi est erroné !";
 //Rules
@@ -134,7 +134,7 @@ $LNG['rulesHeader'] = 'Règles';
 
 //NEWS
 $LNG['news_overview'] = 'News';
-$LNG['news_from'] = 'Sur %s par %s';
+$LNG['news_from'] = 'Le %s par %s';
 $LNG['news_does_not_exist'] = 'Pas de news disponible!';
 
 //Impressum
@@ -146,16 +146,14 @@ $LNG['loginOr'] = 'ou';
 $LNG['loginShowPassword'] = 'Afficher le mot de passe';
 $LNG['registerSectionAccount'] = 'Identifiants';
 $LNG['registerSectionSecurity'] = 'Sécurité du compte';
-$LNG['auth_google_btn_text'] = 'Continuer avec Google';
-$LNG['auth_discord_btn_text'] = 'Continuer avec Discord';
 $LNG['disclamerLabelNotice'] = 'Plus d\'informations';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'E-mail / Nom d\'utilisateur';
-$LNG['log_err_0'] = 'id non défini.';
+$LNG['log_err_0'] = 'La connexion a échoué. Veuillez réessayer.';
 $LNG['log_err_1'] = 'Jeton CSRF invalide, actualisez la page et réessayez.';
 $LNG['log_err_2'] = 'Le mot de passe est vide.';
-$LNG['log_err_3'] = 'L\'e-mail est vide.';
+$LNG['log_err_3'] = 'L\'e-mail / nom d\'utilisateur est vide.';
 $LNG['log_err_4'] = 'Identifiants introuvables !';
 $LNG['log_err_5'] = 'Données incorrectes, la vérification a échoué.';
 $LNG['log_err_6'] = 'Le captcha de connexion est incorrect.';
@@ -269,3 +267,13 @@ $LNG['registerErrorPrivacy'] = 'Confirme que tu as lu la politique de confidenti
 $LNG['meta_title'] = 'ultimateXnova | Stratégie spatiale dans ton navigateur';
 $LNG['meta_desc'] = 'Jeu de stratégie spatiale gratuit sur navigateur : développe tes planètes, construis des flottes, combats avec des alliances. Sur PC et mobile.';
 $LNG['nav_close'] = 'Fermer';
+
+$LNG['regTitle'] = 'Nouvelle partie';
+$LNG['regStart'] = 'Jouer tout de suite';
+$LNG['regStartHint'] = 'Tu choisis ton nom, ton e-mail et ton mot de passe plus tard, dans le jeu.';
+$LNG['regWith'] = 'ou avec';
+$LNG['regGoOn'] = 'Continuer avec %s';
+$LNG['regHave'] = 'J’ai déjà un compte';
+$LNG['regConsent'] = 'En commençant, tu acceptes les %s et confirmes avoir lu la %s.';
+$LNG['regErrShield'] = 'Ton navigateur n’a pas pu être vérifié. Recharge la page et réessaie.';
+$LNG['regErrMany'] = 'Plusieurs parties ont déjà été lancées aujourd’hui depuis ta connexion. Utilise l’un des services ou réessaie demain.';

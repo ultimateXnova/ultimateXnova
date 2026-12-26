@@ -18,6 +18,9 @@
 					</li>
 					{/if}
 					<li class="menu-item">
+						<a class="uk-preserve-width {if $page == 'wiki'}uk-active{/if}" href="index.php?page=wiki">{$LNG.wiki}</a>
+					</li>
+					<li class="menu-item">
 						<a class="uk-preserve-width {if $page == 'rules'}uk-active{/if}" href="index.php?page=rules">{$LNG.siteTitleRules}</a>
 					</li>
 					<li class="menu-item">
@@ -67,6 +70,7 @@
 		{if isModuleAvailable(MODULE_LOGIN_NEWS)}
 		<li class="menu-item"><a class="ng-btn {if $page == 'news'}active{/if}" href="index.php?page=news"><i class="bi bi-newspaper" aria-hidden="true"></i><span>{$LNG.siteTitleNews}</span></a></li>
 		{/if}
+		<li class="menu-item"><a class="ng-btn {if $page == 'wiki'}active{/if}" href="index.php?page=wiki"><i class="bi bi-book" aria-hidden="true"></i><span>{$LNG.wiki}</span></a></li>
 		<li class="menu-item"><a class="ng-btn {if $page == 'rules'}active{/if}" href="index.php?page=rules"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{$LNG.siteTitleRules}</span></a></li>
 		{if isModuleAvailable(MODULE_LOGIN_DISCLAIMER)}
 		<li class="menu-item"><a class="ng-btn {if $page == 'disclaimer'}active{/if}" href="index.php?page=disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i><span>{$LNG.siteTitleDisclaimer}</span></a></li>

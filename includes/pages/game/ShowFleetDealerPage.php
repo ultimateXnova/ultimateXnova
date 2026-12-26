@@ -129,8 +129,6 @@ class ShowFleetDealerPage extends AbstractGamePage
         $this->assign([
             'ft_ships'   => $ships,
             'ft_res'     => [901 => ['metal', $LNG['tech'][901]], 902 => ['crystal', $LNG['tech'][902]], 903 => ['deuterium', $LNG['tech'][903]], 921 => ['darkmatter', $LNG['tech'][921]]],
-            'ship_ids'   => $allowed_ship_ids,
-            'cost_infos' => $cost,
             'charge'     => Config::get()->trade_charge,
         ]);
 

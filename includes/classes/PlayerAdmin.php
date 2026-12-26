@@ -91,6 +91,87 @@ class PlayerAdmin
         return ['rows' => $db->select($sql, self::used($sql, $params)), 'total' => $total, 'pages' => $pages, 'page' => $page];
     }
 
+    /** one person = one account; players without an account (very old ones) stand for themselves */
+    private const PERSON = 'IF(u.account_id > 0, CAST(u.account_id AS SIGNED), -CAST(u.id AS SIGNED))';
+
+    /** filter => condition on the persons (g) */
+    public const PERSON_FILTERS = [
+        'players'  => '1 = 1',
+        'online'   => 'g.seen >= :online',
+        'inactive' => 'g.seen < :inactive',
+        'several'  => 'g.unis > 1',
+    ];
+
+    public const PERSON_SORTS = [
+        'name'   => ['g.name', 'ASC'],
+        'unis'   => ['g.unis', 'DESC'],
+        'online' => ['g.seen', 'DESC'],
+        'joined' => ['g.joined', 'DESC'],
+    ];
+
+    /**
+     * Everybody who plays, over all universes: one entry per person with the players in the single universes.
+     * Filter: one of PERSON_FILTERS or "u" and the number of a universe.
+     *
+     * @return array{rows: array, counts: array<string, int>, total: int, pages: int, page: int}
+     */
+    public static function everywhere(array $universes, string $filter, string $search, string $sort, string $dir, int $page): array
+    {
+        $db = Database::get();
+        $base = 'SELECT '.self::PERSON.' AS who, MIN(u.username) AS name, COUNT(DISTINCT u.universe) AS unis, MAX(u.onlinetime) AS seen, MIN(u.register_time) AS joined';
+        foreach ($universes as $id)
+        {
+            $base .= ', MAX(u.universe = '.(int) $id.') AS u'.(int) $id;
+        }
+        $base .= " FROM %%USERS%% u WHERE u.is_bot = 0 AND u.password <> '' GROUP BY who";
+        $filters = self::PERSON_FILTERS;
+        foreach ($universes as $id)
+        {
+            $filters['u'.(int) $id] = 'g.u'.(int) $id.' = 1';
+        }
+        $parts = array_map(static fn (string $key, string $where): string => 'COALESCE(SUM('.$where.'), 0) AS `'.$key.'`', array_keys($filters), $filters);
+        $sql = 'SELECT '.implode(', ', $parts).' FROM ('.$base.') g;';
+        $counts = array_map('intval', $db->selectSingle($sql, self::used($sql, self::times())));
+
+        $where = $filters[$filter] ?? '1 = 1';
+        $params = self::times();
+        if (preg_match('/^\[?(\d+):(\d+)(?::(\d+))?\]?$/', $search, $at))
+        {
+            $where .= ' AND EXISTS (SELECT 1 FROM %%USERS%% u INNER JOIN %%PLANETS%% c ON c.id_owner = u.id WHERE '.self::PERSON.' = g.who AND c.galaxy = :g AND c.system = :s'.(isset($at[3]) ? ' AND c.planet = :p' : '').')';
+            $params += [':g' => $at[1], ':s' => $at[2], ':p' => $at[3] ?? '0'];
+        }
+        elseif ($search !== '')
+        {
+            $where .= " AND EXISTS (SELECT 1 FROM %%USERS%% u WHERE u.is_bot = 0 AND ".self::PERSON." = g.who AND (u.id = :id OR CONCAT_WS(' ', u.username, u.email, u.email_2, u.user_lastip) LIKE :q))";
+            $params += [':id' => ctype_digit(ltrim($search, '#')) ? ltrim($search, '#') : '0', ':q' => '%'.addcslashes($search, '%_\\').'%'];
+        }
+        $sql = 'SELECT COUNT(*) AS c FROM ('.$base.') g WHERE '.$where.';';
+        $total = (int) $db->selectSingle($sql, self::used($sql, $params), 'c');
+        $pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $page = min(max(1, $page), $pages);
+        [$column] = self::PERSON_SORTS[$sort] ?? self::PERSON_SORTS['online'];
+        $sql = 'SELECT g.who, g.seen, g.joined FROM ('.$base.') g WHERE '.$where.' ORDER BY '.$column.($dir === 'ASC' ? ' ASC' : ' DESC').', g.who ASC
+            LIMIT '.(($page - 1) * self::PER_PAGE).', '.self::PER_PAGE.';';
+        $rows = [];
+        foreach ($db->select($sql, self::used($sql, $params)) as $row)
+        {
+            $rows[(int) $row['who']] = $row + ['players' => []];
+        }
+        if ($rows)
+        {
+            $list = $db->select('SELECT '.self::PERSON.' AS who, u.id, u.universe, u.username, u.email, u.authlevel, u.is_bot, u.bana, u.vacation_mode, u.delete_mode, u.email_verified,
+                    u.onlinetime, s.total_points, s.total_rank, h.image
+                FROM %%USERS%% u LEFT JOIN %%USER_POINTS%% s ON s.id_owner = u.id LEFT JOIN %%PLANETS%% h ON h.id = u.id_planet
+                WHERE u.is_bot = 0 AND u.password <> \'\' AND '.self::PERSON.' IN ('.implode(',', array_keys($rows)).') ORDER BY u.onlinetime DESC;');
+            foreach ($list as $player)
+            {
+                $rows[(int) $player['who']]['players'][] = $player;
+            }
+        }
+
+        return ['rows' => $rows, 'counts' => $counts, 'total' => $total, 'pages' => $pages, 'page' => $page];
+    }
+
     public static function get(int $id, int $universe): array
     {
         return Database::get()->selectSingle('SELECT u.*, a.ally_name, a.ally_tag, h.image, h.name AS planet_name,

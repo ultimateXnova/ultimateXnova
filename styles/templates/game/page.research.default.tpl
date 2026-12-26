@@ -6,7 +6,11 @@
     var big = $('#item_big_' + id), open = big.hasClass('hidden');
     $('.items_wrapper .item_big').addClass('hidden');
     $('.items_wrapper .item_small').removeClass('border-color-active');
-    if (open) { big.removeClass('hidden'); $('#item_small_' + id).addClass('border-color-active'); }
+    if (open) {
+      var small = $('#item_small_' + id).addClass('border-color-active')[0];
+      big.removeClass('hidden');
+      if (small && small.hidden) ngLabTab(small.dataset.cat); // chosen in the 3D view
+    }
     $('.items_wrapper > .top').toggleClass('has-info', open);
   }
 </script>
@@ -26,8 +30,8 @@
           <h3>{$LNG.tech.{$ID}}</h3>
           <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$Element.level}{if $Element.levelToBuild < $Element.maxLevel}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$Element.levelToBuild + 1}</b>{/if}{if $Element.maxLevel != 255}<small>/{$Element.maxLevel}</small>{/if}</span>
         </div>
-        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
-        <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}" aria-label="{$LNG.fcm_info}"><i class="bi bi-info-lg" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" title="{$LNG.mn_close}" aria-label="{$LNG.mn_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </header>
       <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
       <div class="ng-bi-stats">
@@ -83,10 +87,10 @@
           <form action="game.php?page=research" method="post" class="build_form">
             <input type="hidden" name="cmd" value="insert">
             <input type="hidden" name="tech" value="{$ID}">
-            <button type="submit" class="button-upgrade"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
+            <button type="submit" class="button-upgrade"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_research}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
           </form>
         {else}
-          <button type="button" class="button-upgrade" disabled title="{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
+          <button type="button" class="button-upgrade" disabled title="{$LNG.bd_tech_next_level}{$Element.levelToBuild + 1}"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_research}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
         {/if}
       </div>
     </div>
@@ -126,7 +130,7 @@
                 <form action="game.php?page=research" method="post">
                   <input type="hidden" name="listid" value="{$List@iteration}">
                   <input type="hidden" name="cmd" value="remove">
-                  <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x" aria-hidden="true"></i></button>
+                  <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                 </form>
               </div>
             {if $List@last}</div>{/if}
@@ -163,7 +167,7 @@ function ngRsCancelAsk(form, ev) {
         <i class="bi bi-cpu" aria-hidden="true"></i>
         <div class="ng-bstat-body">
           
-          <div class="ng-bstat-row"><span>{$LNG.lm_research}</span><b>{$rsTotal|number}</b><em>{count($ResearchList)} {$LNG.lm_technology}</em></div>
+          <div class="ng-bstat-row"><span>{$LNG.lm_research}</span><b>{$rsTotal|number}</b></div>
         </div>
       </div>
       <div class="ng-bstat ng-bstat-points">
@@ -173,9 +177,13 @@ function ngRsCancelAsk(form, ev) {
         </div>
       </div>
     </div>
+    <div class="ng-btabs" role="tablist">
+      <button type="button" role="tab" class="ng-btab" data-group="all" onclick="ngLabTab('all')"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>{$LNG.rs_cat_all}<span>{count($ResearchList)}</span></button>
+      {foreach $rs_cats as $cat => $c}<button type="button" role="tab" class="ng-btab" data-group="{$cat}" onclick="ngLabTab('{$cat}')"><i class="bi {$c.icon}" aria-hidden="true"></i>{$c.name}<span>{$c.count}</span></button>{/foreach}
+    </div>
     <div class="list">
       {foreach $ResearchList as $ID => $Element}
-        <div class="item_small" onclick="showItem({$ID})" id="item_small_{$ID}">
+        <div class="item_small" onclick="showItem({$ID})" id="item_small_{$ID}" data-cat="{$Element.cat}">
           <div class="tooltip tooltip_top">
             <table class="table table-gow table-sm fs-12">
               <thead><tr><th colspan="2">{$LNG.tech.{$ID}}</th></tr></thead>
@@ -210,4 +218,15 @@ function ngRsCancelAsk(form, ev) {
     </div>
   </div>
 </div>
+<script>
+  function ngLabTab(g) {
+    document.querySelectorAll('.ng-btab').forEach(function (b) { var on = b.dataset.group === g; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.items_wrapper .item_small[data-cat]').forEach(function (i) { i.hidden = g !== 'all' && i.dataset.cat !== g; });
+    try { localStorage.setItem('ngLabTab', g); } catch (e) {}
+  }
+  (function () {
+    var g = null; try { g = localStorage.getItem('ngLabTab'); } catch (e) {}
+    ngLabTab(g && document.querySelector('.ng-btab[data-group="' + g + '"]') ? g : 'all');
+  })();
+</script>
 {/block}

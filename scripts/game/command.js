@@ -44,7 +44,14 @@
 		}
 		else if (act === 'reply') { if (window.Dialog && Dialog.PM) Dialog.PM(+b.dataset.uid, '', '', b.dataset.name || ''); }
 		else if (act === 'details') {
-			var raw = card.querySelector('.ng-cc-raw');
+			var raw = card.querySelector('.ng-cc-raw'), full = card.querySelector('.ng-cc-full');
+			if (!raw && full) { // the full report only becomes part of the page when it is opened
+				raw = document.createElement('div'); raw.className = 'ng-cc-raw'; raw.hidden = true;
+				raw.appendChild(document.importNode(full.content, true));
+				raw.querySelectorAll('img:not([alt])').forEach(function (i) { i.alt = ''; }); // older reports; the name stands beside it
+				full.replaceWith(raw);
+			}
+			if (!raw) return;
 			raw.hidden = !raw.hidden;
 			b.classList.toggle('is-open', !raw.hidden);
 		}

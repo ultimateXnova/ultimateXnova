@@ -94,8 +94,8 @@ class SecureLogin
 
     public static function needsSecondFactor(int $user_id): bool
     {
-        $user = Database::get()->selectSingle('SELECT authlevel, twofa_mail FROM %%USERS%% WHERE id = :id;', [':id' => $user_id]);
-        if (empty($user) || (int) Config::get()->mail_active !== 1 || !isModuleAvailable(MODULE_TWOFA))
+        $user = Database::get()->selectSingle('SELECT authlevel, twofa_mail, email FROM %%USERS%% WHERE id = :id;', [':id' => $user_id]);
+        if (empty($user) || (string) $user['email'] === '' || (int) Config::get()->mail_active !== 1 || !isModuleAvailable(MODULE_TWOFA))
         {
             return false; // without mail there is no way to deliver the code
         }

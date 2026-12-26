@@ -101,17 +101,6 @@ input[type="radio"] {
 	background-position: 0 -18px;
 }
 
-.buildItemSmall{
-	border: 3px solid #276094;
-	width: 86px;
-	height: 86px;
-	margin: 2px;
-	background: #000;
-	transition: 0.2s ease;
-}
-.buildItemSmall:hover{
-	border-color: #aa8719;
-}
 .black-screen{
 	width: 100%;
 	height: 100%;
@@ -119,35 +108,10 @@ input[type="radio"] {
 	background: rgb(0,0,0,0.8)!important;
 	z-index:2;
 }
-.queueItemFirst{
-	width: 86px;
-	height: 86px;
-	border: 3px solid #276094;
-	margin: 2px;
-	background: #000;
-	margin: 5px;
-}
 
 .levelInfo{
 	height: 20px;
 	width: 20px;
-}
-.itemShow{
-	height: 200px;
-	margin-bottom: 5px;
-}
-.buildItemBig{
-	display: flex;
-	width: 100%;
-	height: 200px;
-	max-height: 200px;
-	background-color: #ddd;
-}
-.buildItemBig .itemTop{
-	height: 110px;
-}
-.buildItemBig .itemInfo{
-	height: 90px;
 }
 
 /**/
@@ -161,14 +125,8 @@ input[type="radio"] {
 .border-color-passive{
 	border-color: #276094;
 }
-.with-fancybox{
-	overflow-y: scroll!important;
-}
 .fancybox__slide{
 	margin: 0!important;
-}
-.fancybox__content{
-	padding: 0!important;
 }
 .popover-header{
 	padding: 0!important;
@@ -242,9 +200,6 @@ input[type="radio"] {
 	background: linear-gradient(0deg, rgba(1,1,9,1) 0%, rgba(18,18,22,1) 35%);
 }
 
-.bg-blue{
-	background-color: #0D263D;
-}
 .bg-light-black{
 	background-color: #222426;
 }
@@ -326,7 +281,7 @@ table{
 	
 }
 
-.table-gow, .resourceWrapper, .menu-button {
+.table-gow, .resourceWrapper{
 	backdrop-filter: blur(10px);
 }
 
@@ -345,12 +300,6 @@ table{
 }
 .font-size-12{
 	font-size: 12px;
-}
-.font-size-11{
-	font-size: 11px;
-}
-.font-size-10{
-	font-size: 10px;
 }
 
 
@@ -377,9 +326,6 @@ table{
 .mod {
 	color:yellow;
 }
-.ops {
-	color:skyblue;
-}
 
 .messages_body .admin {
 	font-weight:700;
@@ -388,10 +334,6 @@ table{
 .messages_body .mod {
 	font-weight:700;
 	color:yellow;
-}
-.messages_body .ops {
-	font-weight:700;
-	color:skyblue;
 }
 
 .res_max {
@@ -531,32 +473,11 @@ table{
 
 /** MENU **/
 
-.menu-head a{
-	height:78px;
-	background:none !important;
-	padding:0 !important;
-	text-indent: -1000em;
-}
 
-.menu-head {
-	background: url('./img/menu-top.png') no-repeat scroll 0 -22px transparent;
-}
 
-.menucat1-head {
-	background-image: url('./img/menu_wirt.png');
-}
 
-.menucat2-head {
-	background-image: url('./img/menu_com.png');
-}
 
-.menucat3-head {
-	background-image: url('./img/menu_acc.png');
-}
 
-.menu-footer{
-	background-image: url('./img/menu-foot.png');
-}
 
 /* PLANETMENU */
 
@@ -591,32 +512,8 @@ table{
 }
 
 /*button test */
-.menu-button a{
-	width: 100%;
-	height: 100%;
-	color: #ddd;
-	text-align: center;
-}
-.menu-button a:hover{
-	color: #999999;
-}
 
-.menu-button {
-  cursor: pointer;
-  color: #12405f;
-	background: rgba(0,0,0,0.5);
 
-  clip-path:
-      polygon(0 0, calc(100% - 10px) 0, 100% 10px,
-              100% 100%, 10px 100%,0 calc(100% - 10px)
-             );
-	transition: 0.3 ease;
-margin-bottom: 5px;
-}
-
-.menu-button:hover{
-	background:#2a2f36;
-}
 
 .tooltip-inner{
 	background: rgb(36,33,34);
@@ -742,101 +639,14 @@ margin-bottom: 5px;
 	font-size: 1.5em;
 }
 
-@media only screen and (min-width: 576px) {
-
-	.contentLeft{
-	width: 144px;
-	}
-	.contentRight{
-	 width: 144px;
-	}
-	.contentMiddle{
-		width: 288px;
-	}
-	.topnavWrapper{
-		width: 576px;
-	}
-	.contentLeft,.contentRight{
-		margin-top:50px;
-	}
-	.contentMiddle{
-		margin-top:15px;
-	}
-
-}
-
-
-@media only screen and (min-width: 768px) {
-	.contentLeft{
-	width: 192px;
-	}
-	.contentRight{
-	 width: 192px;
-	}
-	.contentMiddle{
-		width: 384px;
-	}
-
-	.topnavWrapper{
-		width: 768px;
-	}
-
-
-}
-
-
-@media only screen and (min-width: 992px) {
-	.contentLeft{
-	width: 248px;
-	}
-	.contentRight{
-	 width: 248px;
-	}
-	.contentMiddle{
-		width: 496px;
-	}
-
-	.topnavWrapper{
-		width: 992px;
-	}
-
-}
 
 
 
-@media only screen and (min-width: 1200px) {
-	.contentLeft{
-	width: 300px;
-	}
-	.contentRight{
-	 width: 300px;
-	}
-	.contentMiddle{
-		width: 600px;
-	}
 
-	.topnavWrapper{
-		width: 1200px;
-	}
 
-}
 
-@media only screen and (min-width: 1400px) {
-.contentLeft{
-width: 350px;
-}
-.contentRight{
- width: 350px;
-}
-.contentMiddle{
-	width: 684px;
-}
 
-.topnavWrapper{
-	width: 1400px;
-}
 
-}
 
 /* report: open the 3D replay */
 .ng-br-open { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; color: #fff; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; background: rgba(255, 128, 0, .2); border: 1px solid #ff8000; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }

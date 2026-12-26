@@ -19,6 +19,36 @@ class Multiverse
         return count(Universe::getAvailableUniverses()) > 1 && isModuleAvailable(MODULE_MULTIVERSE, ROOT_UNI);
     }
 
+    /** universe => players of the last seven days, counted once an hour */
+    public static function active(): array
+    {
+        $list = json_decode(ServerStore::get('universe_active'), true);
+        if (!is_array($list))
+        {
+            $list = array_map('intval', array_column(Database::get()->select('SELECT universe, COUNT(*) AS c FROM %%USERS%%
+                WHERE is_bot = 0 AND onlinetime > :t GROUP BY universe;', [':t' => TIMESTAMP - 7 * 86400]), 'c', 'universe'));
+            ServerStore::set('universe_active', (string) json_encode($list), 3600);
+        }
+
+        return $list;
+    }
+
+    /** The one of these universes where most people play; the first one if nobody plays anywhere */
+    public static function busiest(array $universes): int
+    {
+        $active = self::active();
+        $best = (int) reset($universes);
+        foreach ($universes as $uni)
+        {
+            if (($active[$uni] ?? 0) > ($active[$best] ?? 0))
+            {
+                $best = (int) $uni;
+            }
+        }
+
+        return $best;
+    }
+
     /** universe => game state (id, username, universe, bana, onlinetime) of this account */
     public static function accounts(array $user): array
     {
@@ -80,7 +110,8 @@ class Multiverse
             return 0;
         }
 
-        [$user_id] = PlayerUtil::createPlayer($universe, self::freeName($user), (string) $user['password'], (string) $user['email'], (string) $user['lang']);
+        [$user_id] = PlayerUtil::createPlayer($universe, self::freeName($user), (string) $user['password'], (string) $user['email'], (string) $user['lang'],
+            account_id: Accounts::ofUser($user));
         return (int) $user_id;
     }
 

@@ -33,10 +33,10 @@ $LNG['js_tdformat'] = '[d] [M] [D] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
 $LNG['php_tdformat'] = 'd. M Y, H:i:s';
-$LNG['short_day'] = 'd';
-$LNG['short_hour'] = 'h';
-$LNG['short_minute'] = 'm';
-$LNG['short_second'] = 's';
+$LNG['short_day'] = 'g';
+$LNG['short_hour'] = 'sa';
+$LNG['short_minute'] = 'dk';
+$LNG['short_second'] = 'sn';
 
 //Note for the translators, use the phpBB Translation file (LANG/common.php) instead of your own translations
 

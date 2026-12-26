@@ -38,8 +38,8 @@
               <h3>{$LNG.tech.{$id}}</h3>
               <span class="ng-lvl">{$LNG.bd_lvl}&nbsp;{$element.level}{if $element.level_to_build < $element.max_level}<i class="bi bi-arrow-right" aria-hidden="true"></i><b>{$element.level_to_build + 1}</b>{/if}{if $element.max_level != 255}<small>/{$element.max_level}</small>{/if}</span>
             </div>
-            <button type="button" class="ng-bi-info" onclick="return Dialog.info({$id})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
-            <button type="button" class="ng-bi-close button_close" onclick="showItem({$id});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            <button type="button" class="ng-bi-info" onclick="return Dialog.info({$id})" title="{$LNG.fcm_info}" aria-label="{$LNG.fcm_info}"><i class="bi bi-info-lg" aria-hidden="true"></i></button>
+            <button type="button" class="ng-bi-close button_close" onclick="showItem({$id});" title="{$LNG.mn_close}" aria-label="{$LNG.mn_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
           </header>
           <p class="ng-bi-desc">{$LNG.shortDescription[$id]}</p>
           <div class="ng-bi-stats">
@@ -143,7 +143,7 @@
                   <form action="game.php?page=buildings" method="post">
                     <input type="hidden" name="listid" value="{$List@iteration}">
                     <input type="hidden" name="cmd" value="remove">
-                    <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x" aria-hidden="true"></i></button>
+                    <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                   </form>
                 </div>
               {if $List@last}</div>{/if}

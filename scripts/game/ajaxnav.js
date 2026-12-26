@@ -101,9 +101,11 @@
 	}
 
 	// ---------- which clicks and forms are handled here ----------
+	// inside, every page has its long address (game.php?page=…); only the address bar shows the short one, see keep.js
+	function here() { return ngPlain(location.href); }
 	function gameUrl(href) {
 		try {
-			var u = new URL(href, location.href);
+			var u = new URL(ngPlain(href));
 			if (u.origin !== location.origin || !/\/game\.php$/.test(u.pathname)) return null;
 			var q = u.searchParams;
 			if (q.get('ajax') || q.has('cp') || q.has('bot_control_end')) return null;
@@ -131,7 +133,7 @@
 		var form = ev.target;
 		if (!form || form.nodeName !== 'FORM' || form.hasAttribute('data-noajax') || form.target && form.target !== '_self') return;
 		var sub = ev.submitter || null;
-		var action = sub && sub.hasAttribute('formaction') ? sub.formAction : (form.getAttribute('action') ? form.action : location.href);
+		var action = sub && sub.hasAttribute('formaction') ? sub.formAction : (form.getAttribute('action') ? form.action : here());
 		var u = gameUrl(action); if (!u) return;
 		if (form.closest('.ui-dialog, .modal')) return;
 		var method = ((sub && sub.getAttribute('formmethod')) || form.getAttribute('method') || 'get').toLowerCase();
@@ -146,7 +148,7 @@
 
 	window.addEventListener('popstate', function (ev) {
 		if (!ev.state || !ev.state.ngAjax) { if (ev.state === null && location.hash) return; }
-		go(location.href, { push: false, scroll: ev.state && ev.state.y });
+		go(here(), { push: false, scroll: ev.state && ev.state.y });
 	});
 	try { history.replaceState({ ngAjax: 1, y: window.scrollY }, '', location.href); } catch (e) {}
 	if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -178,9 +180,9 @@
 			host.parentNode.replaceChild(n, host); n.__scene.wake();
 		}
 	};
-	function pageOf(url) { return (new URL(url, location.href).searchParams.get('page') || 'overview').toLowerCase(); }
+	function pageOf(url) { return (new URL(ngPlain(url)).searchParams.get('page') || 'overview').toLowerCase(); }
 	/** loads a page of the game like a click on its link; for scripts, in place of location.reload() */
-	window.ngReload = function (href) { var u = gameUrl(href || location.href); if (u) go(u.href, { push: !!href }); else if (href) location.href = href; else location.reload(); };
+	window.ngReload = function (href) { var u = gameUrl(href || here()); if (u) go(u.href, { push: !!href }); else if (href) location.href = href; else location.reload(); };
 
 	// ---------- the swap ----------
 	var ctrl = null, seq = 0;
@@ -200,8 +202,8 @@
 		progress(25);
 		// the same page with its 3D view again (an order was given): nothing fades and nothing moves
 		var family = function (u) { var p = pageOf(u); return p === 'buildings' || p === 'shipyard' && /[?&]mode=defense/.test(u) ? 'base' : p + (/[?&]mode=(\w+)/.exec(u) || ['', ''])[1]; };
-		opts.soft = !!wrap && family(url) === 'base' && family(location.href) === 'base' && pageOf(url) !== pageOf(location.href); // buildings and defence share one view
-		opts.same = !!(wrap && (opts.soft || pageOf(url) === pageOf(location.href)) && Array.prototype.some.call(wrap.querySelectorAll('[data-scene]'), function (n) { return n.__scene; }));
+		opts.soft = !!wrap && family(url) === 'base' && family(here()) === 'base' && pageOf(url) !== pageOf(here()); // buildings and defence share one view
+		opts.same = !!(wrap && (opts.soft || pageOf(url) === pageOf(here())) && Array.prototype.some.call(wrap.querySelectorAll('[data-scene]'), function (n) { return n.__scene; }));
 		if (opts.same) opts.scroll = window.scrollY;
 		if (wrap && !reduce) { wrap.classList.remove('ng-ajax-in'); if (!opts.same) wrap.classList.add('ng-ajax-out'); }
 		var t = setTimeout(function () { progress(60); }, 250);
@@ -272,7 +274,7 @@
 				if (type && !/javascript|module/.test(type)) return;
 				var src = old.getAttribute('src');
 				if (src && type !== 'module') {
-					var abs = new URL(src, location.href);
+					var abs = new URL(src, document.baseURI);
 					var known = Array.prototype.some.call(document.querySelectorAll('script[src]'), function (s) { return s !== old && s.src.split('?')[0] === abs.href.split('?')[0]; });
 					if (known) { if (old.parentNode) old.remove(); return; }
 				}
@@ -307,7 +309,7 @@
 			// scripts of the old page leave with it, those of the new page run again after the swap
 			document.querySelectorAll('head script[data-ng-page]').forEach(function (s) { s.remove(); });
 			if (opts.push) {
-				if (url !== location.href || opts.method === 'POST') { try { history[url === location.href ? 'replaceState' : 'pushState']({ ngAjax: 1, y: 0 }, '', url); } catch (e) {} }
+				var nice = ngNice(url); if (nice !== location.href || opts.method === 'POST') { try { history[nice === location.href ? 'replaceState' : 'pushState']({ ngAjax: 1, y: 0 }, '', nice); } catch (e) {} }
 			}
 			headVars(doc);
 			document.title = doc.title; window.Gamename = doc.title;
@@ -319,7 +321,7 @@
 				if (!cur || !nu) return null;
 				var imp = document.importNode(nu, true);
 				cur.parentNode.replaceChild(imp, cur);
-				imp.querySelectorAll('script').forEach(function (s) { scripts.push(s); if (s.getAttribute('src')) regionJs[new URL(s.getAttribute('src'), location.href).href.split(/[?#]/)[0]] = 1; });
+				imp.querySelectorAll('script').forEach(function (s) { scripts.push(s); if (s.getAttribute('src')) regionJs[new URL(s.getAttribute('src'), document.baseURI).href.split(/[?#]/)[0]] = 1; });
 				return imp;
 			}
 			replace('.top-bar');

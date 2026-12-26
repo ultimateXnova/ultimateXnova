@@ -32,7 +32,7 @@
 	}
 	function keys(e) {
 		if (!root) return;
-		if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); finish(); }
+		if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); finish(null, true); }
 		else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
 		else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
 		else if (e.key === 'Tab') { // the focus stays in the card
@@ -66,10 +66,12 @@
 		for (var d = 0; d < n; d++) dots.append(el('i', d < k ? 'is-on' : ''));
 		var foot = el('div', 'ngt-foot');
 		if (find(i - 1, -1) >= 0) { var b = el('button', 'ngt-btn', T.t.back); b.type = 'button'; b.onclick = function () { step(-1); }; foot.append(b); }
-		var main = el('button', 'ngt-btn is-main', last ? (s.go ? s.go_text : T.t.done) : T.t.next); main.type = 'button';
-		main.onclick = function () { if (last) finish(s.go); else step(1); }; foot.append(main);
+		var push = last && s.press && document.querySelector(s.press); // the card presses a button of the page
+		var main = el('button', 'ngt-btn is-main', last ? (s.go || push ? s.go_text : T.t.done) : T.t.next); main.type = 'button';
+		main.onclick = function () { if (last) finish(s.go, false, push); else step(1); }; foot.append(main);
 		card.append(head); if (pic) card.append(pic); card.append(el('p', '', m && s.m_text || s.text)); if (n > 1) card.append(dots); card.append(foot);
-		if (!last || s.go) { var skip = el('button', 'ngt-skip', last && !area ? T.t.done : T.t.skip); skip.type = 'button'; skip.onclick = function () { finish(); }; card.append(skip); }
+		if (!last || s.go || push) { var skip = el('button', 'ngt-skip', last && !area ? T.t.done : T.t.skip); skip.type = 'button'; skip.onclick = function () { finish(null, !last || !!area); }; card.append(skip); }
+		if (area && T.t.off) { var off = el('button', 'ngt-skip is-off', T.t.off); off.type = 'button'; off.onclick = function () { mute = true; finish(); }; card.append(off); }
 		root.classList.toggle('is-live', !!s.live); document.documentElement.classList.toggle('ngt-live', !!s.live);
 		card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in');
 		cur = target(s);
@@ -103,20 +105,22 @@
 	}
 	function follow(go) { var a = el('a', ''); a.href = go; a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); }
 	function post(mode, data) { return fetch('game.php?page=onboarding&mode=' + mode + '&ajax=1', { method: 'POST', body: data, credentials: 'same-origin', keepalive: true }).catch(function () {}); }
-	function finish(go) {
+	var mute = false; // no more explanations
+	function finish(go, skipped, push) {
 		if (area) {
 			var A = area; close(); area = null;
 			if (go) { try { sessionStorage.setItem(WENT, A.key); } catch (e) {} if (A.steps.length) { follow(go); return; } }
-			window.UXN_AREA = null; var d = new FormData(); d.append('key', A.key); var sent = post('area', d); if (go) sent.then(function () { follow(go); });
+			window.UXN_AREA = null; var d = new FormData(); d.append('key', A.key); if (mute) d.append('off', 1); var sent = post('area', d); if (go) sent.then(function () { follow(go); });
 			return;
 		}
 		if (over) return; over = true; close(); mem(null);
-		var done = post('done');
+		var how = new FormData(); if (skipped) how.append('skip', 1); var done = post('done', how);
+		if (push) { done.then(function () { if (push.isConnected) push.click(); if (free) free(); }); return; }
 		if (go) { done.then(function () { follow(go); if (free) free(); }); return; }
 		if (free) free();
 	}
 	function here(page) { // is that the page we are on
-		var a = new URLSearchParams('page=' + page), b = new URLSearchParams(location.search), ok = true;
+		var a = new URLSearchParams('page=' + page), b = ngQuery(), ok = true;
 		a.forEach(function (v, k) { if ((b.get(k) || (k === 'mode' ? 'fleet' : '')).toLowerCase() !== v.toLowerCase()) ok = false; }); return ok;
 	}
 	function showArea() {

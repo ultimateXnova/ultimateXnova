@@ -132,7 +132,7 @@
 			</div>
 			<label class="adm-check"><input type="checkbox" name="on_login" value="1"{if $news_edit.on_login} checked{/if}> {$LNG.nws_on_login}</label>
 			<div class="adm-actions">
-				<button type="submit" class="btn btn-primary">{$LNG.button_submit}</button>
+				<button type="submit" class="btn btn-primary">{$LNG.pa_save}</button>
 				{if $news_edit.id}<a class="btn btn-secondary" href="?page=news">{$LNG.nws_create}</a>{/if}
 			</div>
 		</form>

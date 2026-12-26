@@ -12,13 +12,13 @@ setlocale(LC_NUMERIC, 'C');
 $LNG['dir'] = 'ltr';
 $LNG['week_day'] = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 $LNG['months'] = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
-$LNG['js_tdformat'] = '[M] [D] [d] [H]:[i]:[s]';
+$LNG['js_tdformat'] = '[D] [d] [M] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
 $LNG['php_tdformat'] = 'd. M Y, H:i:s';
-$LNG['short_day'] = 'd';
+$LNG['short_day'] = 'j';
 $LNG['short_hour'] = 'h';
-$LNG['short_minute'] = 'm';
+$LNG['short_minute'] = 'min';
 $LNG['short_second'] = 's';
 
 //Note for the translators, use the phpBB Translation file (LANG/common.php) instead of your own translations

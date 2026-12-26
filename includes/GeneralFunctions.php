@@ -570,7 +570,7 @@ function isModuleAvailable(int $id, int $universe = 0): bool
 
     if (!isset($modules[$id]))
     {
-        $modules[$id] = 1;
+        $modules[$id] = Modules::first($id);
     }
 
     return $modules[$id] == 1; // || (isset($USER['authlevel']) && $USER['authlevel'] > AUTH_USR);

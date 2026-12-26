@@ -16,10 +16,7 @@
 // ---- translations added 2026-12 ----
 $LNG['ub_points'] = 'النقاط';
 $LNG['ub_fleets'] = 'الأسطول';
-$LNG['ub_researh'] = 'الأبحاث';
-$LNG['ub_buildings'] = 'المباني';
-$LNG['ub_defenses'] = 'الدفاعات';
 $LNG['ub_fights'] = 'المعارك';
-$LNG['ub_quote'] = 'النسبة';
+$LNG['ub_quote'] = 'نسبة الفوز';
 $LNG['ub_rank'] = 'الترتيب';
 $LNG['ub_wins'] = 'الانتصارات';

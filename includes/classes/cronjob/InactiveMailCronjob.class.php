@@ -43,6 +43,10 @@ class InactiveMailCronjob
 
             foreach ($inactiveUsers as $user)
             {
+                if ((string) $user['email'] === '')
+                {
+                    continue; // guests and players of other services
+                }
                 if (!isset($langObjects[$user['lang']]))
                 {
                     $langObjects[$user['lang']] = new Language($user['lang']);

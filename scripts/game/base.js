@@ -96,15 +96,6 @@ function dezInt(num, size, prefix) {
 	return result;
 }
 
-function getFormatedTime(time) {
-	hours = Math.floor(time / 3600);
-	timeleft = time % 3600;
-	minutes = Math.floor(timeleft / 60);
-	timeleft = timeleft % 60;
-	seconds = timeleft;
-	return dezInt(hours, 2) + ":" + dezInt(minutes, 2) + ":" + dezInt(seconds, 2);
-}
-
 function GetRestTimeFormat(Secs) {
 	var s = Secs;
 	var m = 0;
@@ -470,7 +461,7 @@ $(function () {
 		var end = Date.now() + (+el.dataset.ngLeft) * 1000;
 		(function tick() {
 			var s = Math.max(0, Math.round((end - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-			el.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+			el.textContent = (d ? d + (document.documentElement.dataset.day || 'd') + ' ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
 			if (s > 0) setTimeout(tick, 30000);
 		})();
 	});

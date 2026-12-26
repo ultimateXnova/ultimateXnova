@@ -1,6 +1,7 @@
 {block name="title" prepend}{$LNG.lm_overview}{/block}
 {block name="content"}
 <div class="ng-dash">
+	{if !empty($away)}{include file="shared.away.tpl"}{/if}
 	{if !empty($news)}
 	<div class="ng-pins" id="ng-pins">
 		{foreach $news as $n}
@@ -30,6 +31,7 @@
 	})();</script>
 	{/if}
 
+	{$overview_top nofilter}
 	{* ---------- Planet ---------- *}
 	<section class="ng-dash-hero">
 		<a class="ng-dash-planet{if !$no3d && isset($premium_views.galaxy_system)} is-3dwait{/if}" data-g="{$galaxy}" data-s="{$system}" data-p="{$planet}" href="game.php?page=galaxy&amp;galaxy={$galaxy}&amp;system={$system}" title="{$LNG.lm_galaxy}">
@@ -37,7 +39,7 @@
 		</a>
 		{if !$no3d && isset($premium_views.galaxy_system)}<script type="module">
 			// rotating 3D globe when the 3D views are installed; the picture stays otherwise
-			import('./premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) { m.mountGlobe(document.querySelector('.ng-dash-planet'), '{$dpath}planeten/tex/'); }).catch(function () { document.querySelector('.ng-dash-planet').classList.remove('is-3dwait'); });
+			import('{$smarty.const.HTTP_BASE}premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) { m.mountGlobe(document.querySelector('.ng-dash-planet'), '{$dpath}planeten/tex/'); }).catch(function () { document.querySelector('.ng-dash-planet').classList.remove('is-3dwait'); });
 		</script>{/if}
 		<div class="ng-dash-hero-info">
 			<span class="ng-dash-kicker">{$LNG["type_planet_{$planet_type}"]}</span>

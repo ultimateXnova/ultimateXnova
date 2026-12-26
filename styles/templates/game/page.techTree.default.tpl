@@ -87,7 +87,7 @@
     b.addEventListener('click', function () {
       document.querySelectorAll('.ng-tt-cat').forEach(function (x) { x.classList.toggle('is-active', x === b); });
       CAT = +b.dataset.cat;
-      history.replaceState(null, '', 'game.php?page=techtree&cat=' + CAT);
+      history.replaceState(null, '', ngNice('game.php?page=techtree&cat=' + CAT));
       render(CAT);
     });
   });

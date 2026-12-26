@@ -5,11 +5,20 @@
  *
  * Players switch it on per device in the settings and pick the events they want and a quiet time.
  * Events are found by a short scan that runs at most once a minute in the background of page views and the cronjob:
- * incoming attacks and spies, new private messages, finished buildings and research, returning fleets.
+ * incoming attacks and spies, new messages, finished buildings, ships and research, returning fleets. Premium packages add
+ * their own kinds ('push.kinds') and what happened ('push.scan').
+ *
+ * The tag of a message begins with its kind ("attack-…"): the Android app sorts them into its channels by that.
  */
 class PushService
 {
-    public const EVENTS = ['attack', 'spy', 'message', 'build', 'research', 'fleet'];
+    /** kind => icon in the settings */
+    private const KINDS = ['attack' => 'bi-shield-exclamation', 'spy' => 'bi-eye', 'message' => 'bi-envelope', 'group' => 'bi-people', 'build' => 'bi-building',
+        'shipyard' => 'bi-rocket', 'research' => 'bi-lightbulb', 'fleet' => 'bi-send'];
+    /** the kinds of the time when only the chosen ones were stored */
+    private const FIRST = ['attack', 'spy', 'message', 'build', 'research', 'fleet'];
+    /** kinds with a picture of their own in img/push */
+    private const SCENES = ['attack', 'spy', 'build', 'shipyard', 'research', 'fleet'];
 
     private const SCAN_EVERY = 60;   // seconds between two scans
     private const FLEET_AHEAD = 90;  // returning fleets are announced this long before they land (the row is gone after)
@@ -19,6 +28,19 @@ class PushService
     private static function t(string $name): string
     {
         return '`'.DB_PREFIX.'push_'.$name.'`';
+    }
+
+    /** what can be chosen: kind => [icon, label] */
+    public static function kinds(): array
+    {
+        global $LNG;
+        $kinds = [];
+        foreach (self::KINDS as $kind => $icon) {
+            if ($kind !== 'group' || class_exists('ChatService')) {
+                $kinds[$kind] = ['icon' => $icon, 'label' => $LNG['push_ev_'.$kind] ?? $kind];
+            }
+        }
+        return Modules::filter('push.kinds', $kinds);
     }
 
     /** Devices and choices of a player who leaves */
@@ -137,7 +159,7 @@ class PushService
             ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), p256dh = VALUES(p256dh), auth = VALUES(auth), agent = VALUES(agent);',
             [':u' => $user_id, ':h' => sha1($endpoint), ':e' => $endpoint, ':p' => $p256dh, ':a' => $auth, ':g' => mb_substr($agent, 0, 120), ':t' => TIMESTAMP]);
         // first device: everything on, the player trims it in the settings
-        $db->insert('INSERT IGNORE INTO '.self::t('prefs').' SET user_id = :u, events = :e;', [':u' => Accounts::ids($user_id)[0], ':e' => implode(',', self::EVENTS)]);
+        $db->insert('INSERT IGNORE INTO '.self::t('prefs').' SET user_id = :u, events = :e;', [':u' => Accounts::ids($user_id)[0], ':e' => implode(',', array_keys(self::kinds()))]);
         return true;
     }
 
@@ -158,16 +180,23 @@ class PushService
         self::ensureTables();
         $row = Database::get()->selectSingle('SELECT * FROM '.self::t('prefs').' WHERE user_id IN ('.self::ids($user_id).') ORDER BY user_id LIMIT 1;');
         if (empty($row)) {
-            return ['events' => self::EVENTS, 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
+            return ['events' => array_keys(self::kinds()), 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
         }
-        return ['events' => array_values(array_intersect(self::EVENTS, explode(',', $row['events']))),
+        // "kind" = wanted, "-kind" = not wanted; a kind that came later and was never asked about is on
+        $stored = explode(',', $row['events']);
+        $on = static fn (string $kind): bool => in_array($kind, $stored, true) || (!in_array('-'.$kind, $stored, true) && !in_array($kind, self::FIRST, true));
+        return ['events' => array_values(array_filter(array_keys(self::kinds()), $on)),
             'quiet_from' => (int) $row['quiet_from'], 'quiet_to' => (int) $row['quiet_to'], 'quiet_attacks' => (int) $row['quiet_attacks']];
     }
 
     public static function savePrefs(int $user_id, array $events, int $from, int $to, bool $quiet_attacks): void
     {
         self::ensureTables();
-        $events = array_values(array_intersect(self::EVENTS, $events));
+        $kinds = array_map('strval', array_keys(self::kinds()));
+        $old = (string) Database::get()->selectSingle('SELECT events FROM '.self::t('prefs').' WHERE user_id = :u;', [':u' => Accounts::ids($user_id)[0]], 'events');
+        // the choice for a package that is switched off right now is kept
+        $keep = array_filter(explode(',', $old), static fn (string $k): bool => $k !== '' && !in_array(ltrim($k, '-'), $kinds, true));
+        $events = array_merge(array_map(static fn (string $k): string => (in_array($k, $events, true) ? '' : '-').$k, $kinds), $keep);
         $from = $from >= 0 && $from <= 23 ? $from : -1;
         $to = $to >= 0 && $to <= 23 ? $to : -1;
         $user_id = Accounts::ids($user_id)[0];
@@ -178,8 +207,11 @@ class PushService
 
     // ---------------------------------------------------------------- sending
 
-    /** push one message to every device of a player that wants this kind of event; returns the devices reached */
-    public static function notify(int $user_id, string $event, string $title, string $body, string $url, string $tag = ''): int
+    /**
+     * push one message to every device of a player that wants this kind of event; returns the devices reached
+     * $image: a wide picture, by default the one of the kind; $art: a cut-out picture the device puts in front of it
+     */
+    public static function notify(int $user_id, string $event, string $title, string $body, string $url, string $tag = '', string $image = '', string $art = ''): int
     {
         if (!self::available()) return 0;
         self::ensureTables();
@@ -201,7 +233,11 @@ class PushService
                 if (Multiverse::enabled() && preg_match('/[?&]page=([A-Za-z]+)/', $url, $m)) $url = '/game.php?page=multiverse&mode=switch&uni='.$uni.'&go='.$m[1];
             }
         }
-        $payload = json_encode(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($image === '' && in_array($event, self::SCENES, true)) {
+            $image = 'styles/theme/nextgen/img/push/'.$event.'.webp?v='.ASSET_VERSION;
+        }
+        $tag = $event === 'test' ? $tag : $event.'-'.$tag;
+        $payload = json_encode(array_filter(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag, 'image' => self::path($image), 'art' => self::path($art)]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $sent = 0;
         foreach ($subs as $s) {
             $code = self::send($s['endpoint'], $s['p256dh'], $s['auth'], $payload, in_array($event, ['attack', 'spy'], true) ? 'high' : 'normal');
@@ -213,6 +249,22 @@ class PushService
             }
         }
         return $sent;
+    }
+
+    /** a picture of this server as an address from the root */
+    private static function path(string $file): string
+    {
+        return $file === '' ? '' : '/'.preg_replace('#^(?:\./|/)+#', '', $file);
+    }
+
+    /** the picture of a building, ship or research as this player sees it */
+    private static function art(array $user, int $element): string
+    {
+        if ($element <= 0) return '';
+        template::$imageUser = $user;
+        $img = template::elementImage($element);
+        template::$imageUser = null;
+        return str_starts_with($img, '../../../') ? substr($img, 9) : 'styles/theme/nextgen/'.$img;
     }
 
     private static function quietNow(int $user_id, int $from, int $to): bool
@@ -345,7 +397,7 @@ class PushService
             }
             $ids = implode(',', array_map(static fn ($r) => (int) $r['user_id'], $users));
             $info = [];
-            foreach ($db->select('SELECT id, lang, timezone FROM %%USERS%% WHERE id IN ('.$ids.');') as $u) $info[(int) $u['id']] = $u;
+            foreach ($db->select('SELECT * FROM %%USERS%% WHERE id IN ('.$ids.');') as $u) $info[(int) $u['id']] = $u;
             $time = static function (int $uid, int $ts) use ($info): string {
                 $d = new DateTime('@'.$ts);
                 try { $d->setTimezone(new DateTimeZone((string) ($info[$uid]['timezone'] ?? ''))); }
@@ -396,7 +448,7 @@ class PushService
                     WHERE m.joined = 0 AND m.user_id IN ('.$ids.') AND m.since > :f2 AND m.since <= :n2;', [':f' => $from, ':n' => $now, ':f2' => $from, ':n2' => $now]);
                 foreach ($rows as $r) {
                     $uid = (int) $r['uid'];
-                    self::notify($uid, 'message', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth($r['name'].($r['text'] !== '' ? ': '.$r['text'] : ''), 0, 140, '…'), '/game.php?page=overview', 'dm');
+                    self::notify($uid, 'group', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth($r['name'].($r['text'] !== '' ? ': '.$r['text'] : ''), 0, 140, '…'), '/game.php?page=overview', 'chat');
                 }
             }
 
@@ -417,12 +469,28 @@ class PushService
                 $q = @unserialize((string) $r['q']);
                 $el = is_array($q) && isset($q[0][0]) ? (int) $q[0][0] : 0;
                 $nm = $names($lang)[$el] ?? '';
-                self::notify($uid, 'build', self::txt($lang)['build'], sprintf(self::txt($lang)['build_b'], $nm ?: '…', $r['name'].' '.$coord($r['galaxy'], $r['system'], $r['planet'])), '/game.php?page=buildings', 'build-'.$r['galaxy'].':'.$r['system'].':'.$r['planet']);
+                self::notify($uid, 'build', self::txt($lang)['build'], sprintf(self::txt($lang)['build_b'], $nm ?: '…', $r['name'].' '.$coord($r['galaxy'], $r['system'], $r['planet'])), '/game.php?page=buildings', $r['galaxy'].':'.$r['system'].':'.$r['planet'], '', self::art($info[$uid], $el));
             }
             $rows = $db->select('SELECT id AS uid, b_tech_id AS el FROM %%USERS%% WHERE id IN ('.$ids.') AND b_tech > :f AND b_tech <= :n;', [':f' => $from, ':n' => $now]);
             foreach ($rows as $r) {
                 $uid = (int) $r['uid']; $lang = (string) ($info[$uid]['lang'] ?? 'de');
-                self::notify($uid, 'research', self::txt($lang)['research'], sprintf(self::txt($lang)['research_b'], $names($lang)[(int) $r['el']] ?? '…'), '/game.php?page=research', 'research');
+                self::notify($uid, 'research', self::txt($lang)['research'], sprintf(self::txt($lang)['research_b'], $names($lang)[(int) $r['el']] ?? '…'), '/game.php?page=research', '', '', self::art($info[$uid], (int) $r['el']));
+            }
+
+            // the shipyard is through with its whole list; the list is only worked off when the player comes by
+            $rows = $db->select('SELECT * FROM %%PLANETS%% WHERE id_owner IN ('.$ids.') AND b_shipyard_id <> \'\' AND last_update > :x;', [':x' => $now - 30 * 86400]);
+            foreach ($rows as $p) {
+                $uid = (int) $p['id_owner']; $lang = (string) ($info[$uid]['lang'] ?? 'de');
+                $q = @unserialize((string) $p['b_shipyard_id'], ['allowed_classes' => false]);
+                if (!is_array($q) || $q === [] || (int) $info[$uid]['vacation_mode'] === 1) continue;
+                $info[$uid]['factor'] ??= getFactors($info[$uid]);
+                $end = (int) $p['last_update'] - (int) $p['b_shipyard'];
+                foreach ($q as $item) $end += (int) $item[1] * BuildFunctions::getBuildingTime($info[$uid], $p, (int) $item[0]);
+                if ($end <= $from || $end > $now) continue;
+                $made = [];
+                foreach ($q as $item) $made[(int) $item[0]] = ($made[(int) $item[0]] ?? 0) + (int) $item[1];
+                $list = implode(', ', array_map(static fn (int $id, int $n): string => pretty_number($n).' × '.($names($lang)[$id] ?? '…'), array_keys($made), $made));
+                self::notify($uid, 'shipyard', self::txt($lang)['shipyard'], mb_strimwidth($list, 0, 110, '…').' · '.$p['name'].' '.$coord($p['galaxy'], $p['system'], $p['planet']), '/game.php?page=shipyard&mode=fleet', $p['galaxy'].':'.$p['system'].':'.$p['planet'], '', self::art($info[$uid], (int) $q[0][0]));
             }
 
             // own fleets on the way home: announced shortly before they land
@@ -431,11 +499,14 @@ class PushService
                 WHERE fleet_owner IN ('.$ids.') AND fleet_mess = 1 AND fleet_end_time > :f AND fleet_end_time <= :u;', [':f' => max((int) $state['fleet_until'], $now - 60), ':u' => $until]);
             foreach ($rows as $r) {
                 $uid = (int) $r['uid'];
-                self::notify($uid, 'fleet', $T($uid)['fleet'], sprintf($T($uid)['fleet_b'], $coord($r['g'], $r['s'], $r['p']), $time($uid, (int) $r['at'])), '/game.php?page=fleetTable', 'fleet-'.$r['id']);
+                self::notify($uid, 'fleet', $T($uid)['fleet'], sprintf($T($uid)['fleet_b'], $coord($r['g'], $r['s'], $r['p']), $time($uid, (int) $r['at'])), '/game.php?page=fleetTable', (string) $r['id']);
             }
             $db->update('UPDATE '.self::t('state').' SET fleet_until = :u WHERE id = 1;', [':u' => $until]);
+
+            // what the premium packages have to tell: [[player, kind, title, body, url, tag, image, art]]
+            foreach (Modules::filter('push.scan', [], $info, $from, $now) as $n) self::notify(...array_values($n));
         } catch (Throwable $e) {
-            // notifications must never break a page
+            error_log('push: '.$e->getMessage().' '.basename($e->getFile()).':'.$e->getLine()); // notifications must never break a page
         }
     }
 }

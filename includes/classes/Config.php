@@ -184,9 +184,4 @@ class Config
         $this->update_records = [];
         return true;
     }
-
-    public function getAll(): array
-    {
-        return $this->config_data;
-    }
 }

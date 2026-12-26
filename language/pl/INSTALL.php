@@ -109,3 +109,4 @@ $LNG['ins_mod_stealth'] = 'Tryb stealth';
 $LNG['ins_mod_races'] = 'Ludy';
 $LNG['ins_mod_pirates'] = 'Piraci';
 $LNG['ins_mod_traders'] = 'Wędrowni handlarze';
+$LNG['ins_mod_events'] = 'Wydarzenia';

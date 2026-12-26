@@ -71,61 +71,14 @@ class ShowIndexPage extends AbstractLoginPage
             'login_news'             => array_map(static fn ($n) => ['text' => News::html((string) $n['text'])] + $n, News::forLogin()),
             'use_recaptcha_on_login' => $config->use_recaptcha_on_login,
             'mem_uni_id'             => Universe::current(),
-            'google_auth_enabled'    => $this->isGoogleAuthConfigured(),
-            'discord_auth_enabled'   => $this->isDiscordAuthConfigured(),
-            // more sign-in providers come from the premium package "oauth"
-            'oauth_providers'        => class_exists('OAuthLogin', false) ? array_map(fn ($p) => ['name' => $p['name'], 'icon' => $p['icon']], array_diff_key(OAuthLogin::enabled(), array_flip(OAuthLogin::LEGACY))) : [],
-            'mail_link_enabled'      => (int) Config::get()->mail_active === 1,
+            'services'               => LoginService::services(),
+            'login_shield'           => BotShield::fields('login'),
+            'link_shield'            => BotShield::fields('link'),
+            'mail_link_enabled'      => (int) Config::get()->mail_active === 1 && class_exists('OAuthLogin', false),
         ]);
 
+        require_once 'includes/pages/login/ShowRegisterPage.php';
+        $this->assign(ShowRegisterPage::box());
         $this->display('page.index.default.tpl');
-    }
-
-    // The login buttons are only shown once the admin has entered the credentials,
-    // using the same checks as ShowGoogleAuthPage/ShowDiscordAuthPage::show().
-    private function isGoogleAuthConfigured(): bool
-    {
-        if (class_exists('OAuthLogin', false))
-        {
-            return OAuthLogin::config('google') !== null;
-        }
-
-        if (!isModuleAvailable(MODULE_AUTH_GOOGLE)
-            || !class_exists('Google_Client'))
-        {
-            return false;
-        }
-
-        $auth_info = Database::get()->selectSingle(
-            "SELECT client_id, client_secret, callback_url FROM %%GOOGLE_AUTH%% LIMIT 1;"
-        );
-
-        return $auth_info
-            && !empty($auth_info['client_id'])
-            && !empty($auth_info['client_secret'])
-            && !empty($auth_info['callback_url']);
-    }
-
-    private function isDiscordAuthConfigured(): bool
-    {
-        if (class_exists('OAuthLogin', false))
-        {
-            return OAuthLogin::config('discord') !== null;
-        }
-
-        if (!isModuleAvailable(MODULE_AUTH_DISCORD))
-        {
-            return false;
-        }
-
-        $auth_info = Database::get()->selectSingle(
-            "SELECT client_id, client_secret, redirect_url, callback_url FROM %%DISCORD_AUTH%% LIMIT 1;"
-        );
-
-        return $auth_info
-            && !empty($auth_info['client_id'])
-            && !empty($auth_info['client_secret'])
-            && !empty($auth_info['redirect_url'])
-            && !empty($auth_info['callback_url']);
     }
 }

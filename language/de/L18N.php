@@ -23,8 +23,8 @@ setlocale(LC_NUMERIC, 'C');
 //SERVER GENERALS
 $LNG['dir'] = 'ltr';
 $LNG['week_day'] = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']; # Start with So!
-$LNG['months'] = ['Jan', 'Feb', 'Mar', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-$LNG['js_tdformat'] = '[M] [D] [d] [H]:[i]:[s]';
+$LNG['months'] = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+$LNG['js_tdformat'] = '[D], [d]. [M] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
 $LNG['php_tdformat'] = 'd. M Y, H:i:s';

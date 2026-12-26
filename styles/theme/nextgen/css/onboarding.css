@@ -50,6 +50,17 @@ body.onboard { min-height: 100vh; min-height: 100dvh; margin: 0; background: tra
 .ob-color > input:checked + span { border-color: #fff; box-shadow: 0 0 0 3px #080a10, 0 0 0 5px var(--c), 0 0 22px var(--c); }
 .ob-color > input:focus-visible + span { outline: 2px solid #fff; outline-offset: 6px; }
 .ob-color small { font-size: .88rem; line-height: 1.15; color: #c3c8d2; }
+.ob-fields { display: grid; gap: 12px; width: min(440px, 100%); margin: 0 auto; }
+.ob-field { display: flex; align-items: center; gap: 12px; min-height: 54px; margin: 0; padding: 0 16px; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .2); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.ob-field:focus-within { border-color: rgb(var(--ng-a)); background: rgba(var(--ng-a), .12); }
+.ob-field i { font-size: 1.2rem; color: rgb(var(--ng-a-l)); }
+.ob-field input { flex: 1; min-width: 0; height: 52px; padding: 0; font: 600 1.2rem Rajdhani, sans-serif; color: #fff; background: none; border: 0; outline: 0; }
+.ob-field input::placeholder { color: #9aa1af; }
+.ob-bad { margin: -4px 0 0; font-size: .98rem; color: #ff9d9d; }
+.ob-small { font-size: .92rem; color: #aab0bd; }
+.ob-fields .ng-check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 0; font-size: 1rem; color: #cfd4de; }
+.ob-skip { padding: 8px 14px; font: 600 1.05rem Rajdhani, sans-serif; color: rgb(var(--ng-a-s)); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.is-asking .ob-btn { opacity: .6; pointer-events: none; }
 .ob-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
 .ob-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; font: 700 1.05rem Rajdhani, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: rgba(40, 43, 50, .9); border: 1px solid rgba(255, 255, 255, .16); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); cursor: pointer; transition: background .2s, filter .2s; }
 .ob-btn.is-main { min-width: 190px; background: linear-gradient(180deg, rgb(var(--ng-a)), rgb(var(--ng-a-d))); border-color: rgb(var(--ng-a-l)); }
@@ -119,3 +130,29 @@ html.ngt-live content.content-wrapper * { pointer-events: none !important; }
 	.has-guide .ngt-head { min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .ob-box, .ob-step, .ngt-card { animation: none !important; } }
+.ob-in .ob-best { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; color: #fff; background: rgba(var(--ng-a), .3); border: 1px solid rgba(var(--ng-a), .7); }
+.ngt-skip.is-off { margin-top: 0; font-size: .88rem; }
+/* low windows (small laptops): the buttons stay in view */
+@media (max-height: 760px) and (min-width: 701px) {
+	.ob { padding: 10px 20px; }
+	.ob-box { padding: 16px 34px 16px; }
+	.ob-logo { height: 40px; }
+	.ob-hello { margin: 6px 0 10px; }
+	.ob-steps { min-height: min(420px, calc(100dvh - 270px)); }
+	.ob-step { margin-top: 8px; }
+	.ob-step legend { margin-bottom: 12px; }
+}
+/* view and colour on one page */
+.ob-sub { margin: 20px 0 12px; text-align: center; font-size: 1.15rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ob-lead { margin: -8px 0 16px; text-align: center; font-size: 1.05rem; color: #cfd4de; }
+.ob-tint .ob-colors { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 6px; }
+.ob-tint .ob-color > span { width: 40px; height: 40px; }
+.ob-tint .ob-color small { margin: 0 -8px; font-size: .78rem; }
+@media (min-width: 768px) { .ob-cards.is-wide img { max-height: 210px; object-fit: cover; object-position: 50% 0; } }
+@media (max-width: 767.98px) {
+	.ob-cards.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ob-cards.is-wide .ob-in { padding: 10px 8px; }
+	.ob-cards.is-wide img { height: 104px; }
+	.ob-tint .ob-colors { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 4px; }
+	.ob-tint .ob-color small { margin: 0 -4px; font-size: .72rem; }
+}

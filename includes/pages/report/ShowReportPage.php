@@ -102,7 +102,7 @@ class ShowReportPage extends AbstractReportPage
 
         $info = [$report_data["attacker"], $report_data["defender"]];
 
-        $combat_report = unserialize($report_data['raport']);
+        $combat_report = ReportStore::unpack($report_data['raport']);
         $combat_report['time'] = _date(
             $LNG['php_tdformat'],
             $combat_report['time'],
@@ -189,7 +189,7 @@ class ShowReportPage extends AbstractReportPage
             $this->printMessage($LNG['sys_raport_not_found']);
         }
 
-        $combat_report = $this->BCWrapperPreRev2321(unserialize($report_data['raport']));
+        $combat_report = $this->BCWrapperPreRev2321(ReportStore::unpack($report_data['raport']));
         $rounds = [];
         $ids = [];
         $side_names = ['attacker' => [], 'defender' => []];
@@ -317,7 +317,7 @@ class ShowReportPage extends AbstractReportPage
             $this->printMessage($LNG['sys_raport_not_found']);
         }
 
-        $combat_report = unserialize($report_data['raport']);
+        $combat_report = ReportStore::unpack($report_data['raport']);
         if ($isAttacker
             && !$isDefender
             && $combat_report['result'] == 'r'

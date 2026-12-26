@@ -46,7 +46,7 @@ class Modules
             MODULE_SERVER_INFO, MODULE_CHANGELOG, MODULE_THEME_CHOICE],
         'bots'      => [MODULE_BOTS, MODULE_BOT_CHAT, MODULE_BOT_MESSAGES],
         'login'     => [MODULE_LOGIN_NEWS, MODULE_LOGIN_SCREENSHOTS, MODULE_LOGIN_BANLIST, MODULE_LOGIN_BATTLEHALL,
-            MODULE_LOGIN_DISCLAIMER, MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA],
+            MODULE_LOGIN_DISCLAIMER, MODULE_GUEST, MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA, MODULE_SHIELD],
         'system'    => [MODULE_BACKUP, MODULE_MULTIVERSE, MODULE_DISCORD_BRIDGE],
     ];
 
@@ -63,7 +63,7 @@ class Modules
         'help'     => [MODULE_SUPPORT, MODULE_QUESTIONS, MODULE_INFORMATION, MODULE_SERVER_INFO, MODULE_CHANGELOG],
         'bots'     => [MODULE_BOTS, MODULE_BOT_CHAT, MODULE_BOT_MESSAGES],
         'loginpages' => [MODULE_LOGIN_NEWS, MODULE_LOGIN_SCREENSHOTS, MODULE_LOGIN_BANLIST, MODULE_LOGIN_BATTLEHALL, MODULE_LOGIN_DISCLAIMER],
-        'signin'   => [MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA],
+        'signin'   => [MODULE_GUEST, MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA, MODULE_SHIELD],
     ];
 
     /** Standard modules: the game needs them, they are always on */
@@ -112,8 +112,9 @@ class Modules
 
     /**
      * Hook points of the core:
-     *   register.fields()            HTML for the sign-up form (inputs with data-register-extra are sent along)
-     *   register.sent($email, $ok)   after a sign-up was stored
+     *   register.fields()            HTML below e-mail and password in the introduction and on the page that secures a game
+     *   account.secured($id, $mail, $post) the player gave the account an address and a password
+     *   secure.services($user)       HTML: links to services a guest can connect
      *   register.verified($id, $row) the new player exists now; $row is the stored sign-up
      *   account.created($id, $mail)  a new central account
      *   settings.fields($user)       HTML for the game settings
@@ -121,6 +122,8 @@ class Modules
      *   settings.save($user)         the settings form was sent
      *   admin.nav()                  [section key => [[label, icon, params, permission], …]]
      *   tick()                       on game page loads (background work)
+     *   game.overview.top(), game.overview()  HTML at the top and at the end of the overview
+     *   production.cuts($user, $from, $to)  moments at which the production of a player changed
      *   vars.elements()              buildings a package brings along (see vars.php)
      *   lang.tech($lang, $texts)     their names and texts: ['tech' => [id => name], 'shortDescription' => …]
      *   element.allowed($user, $id)  false = this player cannot build that element
@@ -338,13 +341,19 @@ class Modules
     public const PICTURES = [
         MODULE_CHAT => 'chat', MODULE_BOTS => 'bots', MODULE_BOT_CHAT => 'bots', MODULE_BOT_MESSAGES => 'bots', MODULE_DISCORD_BRIDGE => 'discord', MODULE_AUTH_OAUTH => 'oauth',
         100 => 'newsletter', 101 => 'views3d', 102 => 'shop', 103 => 'achievements', 104 => 'achievements', 106 => 'items', 107 => 'coupons',
-        108 => 'allianceplus', 110 => 'stealth', 111 => 'immersive', 112 => 'races', 113 => 'pirates', 114 => 'traders', 115 => 'chat',
+        108 => 'allianceplus', 110 => 'stealth', 111 => 'immersive', 112 => 'races', 113 => 'pirates', 114 => 'traders', 115 => 'chat', 116 => 'events',
     ];
 
     /** A free module is always installed, a premium one only with its package */
     public static function installed(int $id): bool
     {
         return !self::isPremium($id) || isset(self::packages()[$id]);
+    }
+
+    /** Off until an admin switches it on: a list of switches written before it existed does not count as yes */
+    public static function first(int $id): int
+    {
+        return $id === MODULE_GUEST ? 0 : 1;
     }
 
     /** Highest module id in use, premium packages included */
@@ -367,7 +376,7 @@ class Modules
                 'name'      => $name,
                 'core'      => self::isCore($id),
                 'global'    => self::isGlobal($id),
-                'state'     => self::isCore($id) || ((int) ($state[$id] ?? 1) === 1 && self::installed($id)),
+                'state'     => self::isCore($id) || ((int) ($state[$id] ?? self::first($id)) === 1 && self::installed($id)),
                 'premium'   => self::isPremium($id),
                 'installed' => self::installed($id),
                 'image'     => self::PICTURES[$id] ?? '',

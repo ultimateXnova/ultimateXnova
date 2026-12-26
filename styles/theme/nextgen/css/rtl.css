@@ -1,0 +1,14 @@
+/* ultimateXnova: only for languages written from right to left, on top of the mirrored stylesheets (includes/classes/Rtl.php) */
+/* arrows that mean "back" and "on" point the other way */
+.bi-chevron-right::before, .bi-chevron-left::before, .bi-arrow-right::before, .bi-arrow-left::before, .bi-chevron-double-right::before, .bi-chevron-double-left::before,
+.bi-caret-right-fill::before, .bi-caret-left-fill::before, .bi-arrow-right-short::before, .bi-arrow-left-short::before, .bi-send::before, .bi-reply::before, .bi-box-arrow-right::before { transform: scaleX(-1); }
+/* 3D views and maps are worked out from the left */
+.ng-base canvas, .ng-hangar canvas, .ng-system canvas { left: 0; right: auto; }
+.ng-hangar-label, .ng-base-tip { left: 0; right: auto; }
+/* every piece of text runs in its own direction: "-313", coordinates, times and foreign names keep their order */
+span, b, strong, em, small, time, a, p, h1, h2, h3, h4, li, td, th, label, button { unicode-bidi: plaintext; }
+html[lang="ar"] :is(span, b, strong, a, button, td, li, h1, h2, h3, h4):has(> :is(i, img, svg, span, b, small)) { unicode-bidi: isolate; }
+.ng-pin div:not(:has(div)) { unicode-bidi: plaintext; text-align: right; }
+html[lang="ar"] :is(.res_current, .ng-first-get li, .ng-num, div[data-real]) { unicode-bidi: plaintext; text-align: right; }
+p, h1, h2, h3, h4, li, td, th, label { text-align: right; } .text-center, .text-center td, .text-center th, [style*="text-align:center"], [style*="text-align: center"] { text-align: center; }
+.ng-fl-auto .button-upgrade { width: auto; min-width: 80px; white-space: nowrap; }

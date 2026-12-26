@@ -28,6 +28,7 @@ class ShowInstallPage extends AbstractInstallPage
         'races'        => ['races', 'people', true],
         'pirates'      => ['pirates', 'warn', true],
         'traders'      => ['traders', 'swap', true],
+        'events'       => ['events', 'star', true],
         'stealth'      => ['stealth', 'eye', true],
         'chat'         => ['chat', 'chat', true],
         'discord'      => ['discord-bridge', 'link', true],
@@ -200,7 +201,7 @@ class ShowInstallPage extends AbstractInstallPage
         $config->announcement_text = $LNG['ins_announcement'].$version;
         $config->uni_name = $LNG['fcm_universe'].' '.ROOT_UNI;
         $config->close_reason = $LNG['ins_closed'];
-        $config->moduls = implode(';', array_fill(0, MODULE_AMOUNT, 1));
+        $config->moduls = implode(';', array_map(Modules::first(...), range(0, MODULE_AMOUNT - 1)));
         $config->save();
     }
 

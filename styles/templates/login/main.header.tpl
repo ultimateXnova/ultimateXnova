@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{$lang}" class="no-js">
 <head>
+	{$nice_base|default:"" nofilter}
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#05070c">
 	{assign var="REV" value=$smarty.const.ASSET_REV nocache}
@@ -58,7 +59,7 @@
 	<script>
 		{if isset($code)}var loginError = {$code|json};{/if}
 	</script>
-	<script src="scripts/login/ajaxnav.js?v={$REV}.5" defer></script>
+	<script src="scripts/login/ajaxnav.js?v={$REV}.6" defer></script>
 	<style>#content.ng-content-light { display: contents; } #content > * { transition: opacity .18s ease; } html.ng-nav-busy #content > * { opacity: .35; pointer-events: none; } html.ng-turn-out-right #content > *, html.ng-turn-out-left #content > * { opacity: 0; transition: transform .42s cubic-bezier(.55, 0, .8, .2), opacity .38s ease; } html.ng-turn-out-right #content > * { transform: translateX(-38vw); } html.ng-turn-out-left #content > * { transform: translateX(38vw); } @keyframes ngTurnInR { from { transform: translateX(46vw); opacity: 0; } 30% { opacity: 0; } to { transform: none; opacity: 1; } } @keyframes ngTurnInL { from { transform: translateX(-46vw); opacity: 0; } 30% { opacity: 0; } to { transform: none; opacity: 1; } } html.ng-turn-in-right #content > * { animation: ngTurnInR 1.15s cubic-bezier(.2, .75, .25, 1) both; } html.ng-turn-in-left #content > * { animation: ngTurnInL 1.15s cubic-bezier(.2, .75, .25, 1) both; } html.ng-turn-out-right, html.ng-turn-out-left, html.ng-turn-in-right, html.ng-turn-in-left { overflow-x: hidden; } @media (prefers-reduced-motion: reduce) { #content > * { transition: none; } }</style>
 	<meta name="ng-page-assets" content="">
 	{block name="script"}{/block}

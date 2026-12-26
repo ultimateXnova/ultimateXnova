@@ -127,7 +127,7 @@
 				</tr>
 				{/if}
 				<tr>
-					<td style='width:80px'><img src='{$dpath}planeten/s/{$currentPlanet.planet.image}.webp' height='75' width='75'></td>
+					<td style='width:80px'><img src='{$dpath}planeten/s/{$currentPlanet.planet.image}.webp' height='75' width='75' alt=''></td>
 					<td>
 						<div class='d-flex flex-column'>
 						{if $currentPlanet.missions.6}
@@ -203,7 +203,7 @@
  				{/if}
 				 <tr>
 					 <td style='width:80px'>
-						 <img src='{$dpath}planeten/s/mond.webp' height='75' width='75'>
+						 <img src='{$dpath}planeten/s/mond.webp' height='75' width='75' alt=''>
 					 </td>
 					 <td>
 						 <table class='table table-gow table-sm fs-11' style='width:100%'>
@@ -284,7 +284,7 @@
 					 <button style='height:18px;width:18px;bottom:3px;right:3px;' class='position-absolute p-0 m-0 text-white fs-11' onclick='closePopover();'>X</button>
 				 </tr>
 				 <tr>
-					 <td style='width:80px'><img src='{$dpath}planeten/s/debris.webp' height='75' style='width:75'></td>
+					 <td style='width:80px'><img src='{$dpath}planeten/s/debris.webp' height='75' width='75' alt=''></td>
 					 <td>
 						 <table style='width:100%'>
 							 <tr>

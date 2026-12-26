@@ -149,7 +149,7 @@ class template extends Smarty
             'date'      => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', TIMESTAMP)),
             'Offset'    => $dateTimeUser->getOffset() - $dateTimeServer->getOffset(),
             'VERSION'   => $config->version,
-            'dpath'     => './styles/theme/',
+            'dpath'     => './styles/theme/nextgen/',
             'bodyclass' => 'full',
         ]);
     }
@@ -205,6 +205,11 @@ class template extends Smarty
         global $LNG;
 
         $this->compile_id = $LNG->getLanguage();
+        // written from right to left: the finished page is mirrored
+        if (in_array($this->compile_id, Rtl::LANGUAGES, true) && defined('MODE') && in_array(MODE, ['INGAME', 'LOGIN'], true))
+        {
+            ob_start([Rtl::class, 'page']);
+        }
         parent::display($file);
     }
 
@@ -231,18 +236,9 @@ class template extends Smarty
         $this->show('error_message_body.tpl');
     }
 
-    /**
-     * ultimateXnova: nextgen is the only game/login design.
-     * Admin and install keep the default asset path.
-     */
+    // nextgen is the only design, also for the admin centre and the setup
     public static function getDpath(): string
     {
-        if (defined('MODE')
-            && (MODE === 'ADMIN' || MODE === 'INSTALL'))
-        {
-            return './styles/theme/';
-        }
-
         return './styles/theme/nextgen/';
     }
 

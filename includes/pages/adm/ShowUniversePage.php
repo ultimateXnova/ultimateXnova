@@ -212,6 +212,9 @@ class ShowUniversePage extends AbstractSettingsPage
                 [$LNG['es_darkmatter_yield'], $finds, 'range'],
             ]],
             ['bonus', 'bi-gift', $LNG['pa_t_bonus'], [
+                [$LNG['pa_s_quick'], [
+                    $f('first_steps', 'bool', 'se_first_steps'), $f('quick_start', 'bool', 'se_quick_start'),
+                ]],
                 [$LNG['pa_s_login_bonus'], [
                     $f('darkmatter_start', 'int', 'se_darkmatter_start', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('daily_bonus_dm', 'int', 'se_daily_bonus_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']),
                     $f('daily_bonus_streak_dm', 'int', 'se_daily_bonus_streak_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('daily_bonus_streak_max', 'int', 'se_daily_bonus_streak_max', ['min' => 1, 'max' => 30, 'slide' => [1, 30, 1]]),

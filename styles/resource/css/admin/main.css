@@ -22,9 +22,6 @@ a, select, option,.bg-dark{
 	color: #fff!important;
 }
 
-#leftmenu .menu-active{
-	background-color: #4c4949!important;
-}
 #leftmenu li:hover{
 	background-color: #3b3737!important;
 }
@@ -62,9 +59,6 @@ a, select, option,.bg-dark{
 
 }
 
-.adm-left-menu li {
-	padding-left: 10px !important;
-}
 .topnav {
 	border-radius: 0px 00px 20px 20px;
 	border: 5px solid rgba(255, 0, 0, 0.6) !important;
@@ -87,9 +81,6 @@ a, select, option,.bg-dark{
 
 /*effects*/
 
-.cursor-pointer{
-	cursor: pointer;
-}
 
 .hover-underline:hover{
 	text-decoration: underline;

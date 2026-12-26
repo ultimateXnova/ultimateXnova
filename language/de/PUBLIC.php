@@ -23,7 +23,7 @@ $LNG['siteTitleIndex'] = 'Startseite';
 $LNG['siteTitleRegister'] = 'Registrieren';
 $LNG['siteTitleScreens'] = 'Screenshots';
 $LNG['siteTitleBanList'] = 'Pranger';
-$LNG['siteTitleBattleHall'] = 'BattleHall';
+$LNG['siteTitleBattleHall'] = 'Hall of Fame';
 $LNG['siteTitleRules'] = 'Regeln';
 $LNG['siteTitleNews'] = 'News';
 $LNG['siteTitleDisclaimer'] = 'Impressum';
@@ -31,7 +31,7 @@ $LNG['siteTitleLostPassword'] = 'Passwort vergessen?';
 
 // Menu
 $LNG['forum'] = 'Forum';
-$LNG['menu_index'] = 'IndeX';
+$LNG['menu_index'] = 'Startseite';
 $LNG['menu_news'] = 'News';
 $LNG['menu_rules'] = 'Regeln';
 $LNG['menu_banlist'] = 'Pranger';
@@ -56,7 +56,7 @@ $LNG['gameInformations'] = "Ein Weltraum-Strategiespiel in Echtzeit.\nSpiele zus
 $LNG['loginHeader'] = 'Login';
 $LNG['loginUsername'] = 'Nickname';
 $LNG['login_email'] = "E-Mail / Benutzername";
-$LNG['log_err_0'] = "ID ist nicht gesetzt.";
+$LNG['log_err_0'] = "Anmeldung fehlgeschlagen. Bitte versuche es noch einmal.";
 $LNG['log_err_1'] = "Ungültiges CSRF-Token, bitte die Seite neu laden und erneut versuchen.";
 $LNG['log_err_2'] = "Passwort ist leer.";
 $LNG['log_err_3'] = "E-Mail / Benutzername ist leer.";
@@ -64,18 +64,16 @@ $LNG['log_err_4'] = "Zugangsdaten nicht gefunden!";
 $LNG['log_err_5'] = "Falsche Daten, Überprüfung fehlgeschlagen.";
 $LNG['log_err_6'] = "Das Login-Captcha ist falsch.";
 $LNG['log_suc_1'] = "Erfolgreich.";
-$LNG['auth_google_btn_text'] = "Weiter mit Google.";
 $LNG['loginRememberMe'] = 'Angemeldet bleiben';
 $LNG['loginOr'] = 'oder';
 $LNG['loginShowPassword'] = 'Passwort anzeigen';
 $LNG['registerSectionAccount'] = 'Zugangsdaten';
 $LNG['registerSectionSecurity'] = 'Kontosicherheit';
-$LNG['auth_discord_btn_text'] = 'Weiter mit Discord';
 $LNG['loginPassword'] = 'Passwort';
 $LNG['loginButton'] = 'Login';
 $LNG['loginInfo'] = 'Mit dem Login akzeptiere ich die %s.';
 $LNG['loginWelcome'] = 'Willkommen bei %s';
-$LNG['loginServerDesc'] = '%s ist ein text-basiertes Weltraum-Strategiespiel. Erobere Planeten, baue deine Flotte auf und kämpfe gegen andere Spieler. <br><b>OpenSource und Free2Play!</b>';
+$LNG['loginServerDesc'] = '%s ist ein Weltraum-Strategiespiel für den Browser. Erobere Planeten, baue deine Flotte auf und kämpfe gegen andere Spieler.<br><b>Open Source und kostenlos.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Facebook-Account';
@@ -165,8 +163,8 @@ $LNG['registerSecretQuestionError_3'] = "Die Antwort auf die Geheimfrage darf ni
 
 //Verify
 
-$LNG['verify_no_user_found'] = 'Ungültiger Anfrage!';
-$LNG['verify_success'] = 'Der Username "%s" wurder aktiviert!';
+$LNG['verify_no_user_found'] = 'Ungültige Anfrage!';
+$LNG['verify_success'] = 'Der Benutzername "%s" wurde aktiviert!';
 $LNG['verifyAdminMessage'] = 'Der Benutzername "%s" wurde aktiviert!';
 $LNG['bh_no_battles'] = 'Es gibt noch keine Kämpfe.';
 
@@ -178,13 +176,13 @@ $LNG['passwordCaptcha'] = 'Sicherheitscode';
 $LNG['passwordSubmit'] = 'Absenden';
 $LNG['passwordErrorUsernameEmpty'] = 'Du hast keinen Benuternamen angegeben!';
 $LNG['passwordErrorMailEmpty'] = 'Du hast keine E-Mail-Adresse angegeben!';
-$LNG['passwordErrorUnknown'] = 'Es könnte kein Benutzterkonto mit den Daten gefunden werden.';
+$LNG['passwordErrorUnknown'] = 'Es konnte kein Benutzerkonto mit diesen Daten gefunden werden.';
 $LNG['passwordErrorOnePerDay'] = 'Das Kennwort für dieses Benutzerkonto wurde in den letzten 24 Stunden bereits einmal angefordert. Aus Sicherheitsgründen kann das Kennwort eines Benutzers nur einmal pro Tag angefordert werden. Du kannst das Kennwort für dieses Benutzerkonto in 24 Stunde(n) erneut anfordern. ';
 
 $LNG['passwordValidMailTitle'] = 'Neues Passwort für %s';
 $LNG['passwordValidMailSend'] = 'Du erhälst in Kürze eine E-Mail mit weiteren Informationen.';
 
-$LNG['passwordValidInValid'] = 'Ungültiger Anfrage!';
+$LNG['passwordValidInValid'] = 'Ungültige Anfrage!';
 $LNG['passwordChangedMailSend'] = 'Du erhälst in Kürze eine E-Mail mit deinem neuen Kennwort.';
 $LNG['passwordChangedMailTitle'] = 'Dein neues Passwort für %s';
 
@@ -194,7 +192,7 @@ $LNG['passwordNext'] = 'Weiter';
 //case default
 $LNG['login_error_1'] = "E-Mail wurde nicht eingegeben!";
 $LNG['login_error_2'] = "Passwort wurde nicht eingegeben!";
-$LNG['login_error_3'] = "Benutzer wurde nicht gefunden!";
+$LNG['login_error_3'] = "Deine Sitzung ist abgelaufen. Bitte melde dich neu an.";
 $LNG['login_error_4'] = "ReCaptcha ist nicht korrekt!";
 $LNG['login_error_5'] = "Das eingegebene Passwort ist falsch!";
 $LNG['login_bye_title'] = "Logout erfolgreich, bis bald!";
@@ -239,14 +237,15 @@ $LNG['consentEssential'] = 'Nur notwendige';
 $LNG['privacy_sections'] = [
 	'overview' => ['bi-shield-lock', 'Das Wichtigste in Kürze', 'Wir verarbeiten nur die Daten, die für den Betrieb des Spiels nötig sind. Wir verkaufen keine Daten, zeigen keine Werbung und nutzen keine Tracking- oder Analysedienste.'],
 	'hosting' => ['bi-hdd-network', 'Hosting und Server-Logs', 'Beim Aufruf der Seiten verarbeitet unser Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das dient dem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Server-Logs werden nach spätestens 14 Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls gebraucht werden.'],
-	'account' => ['bi-person-vcard', 'Spielkonto', 'Für die Registrierung speichern wir Benutzernamen, E-Mail-Adresse, Passwort (nur als sicherer Hash), Sprache, Registrierungsdatum und die IP-Adresse beim Login. Dazu kommen die Spieldaten: Planeten, Flotten, Forschung, Nachrichten, Allianz und Punkte. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Die IP-Adressen nutzen wir auch, um Mehrfachkonten und Missbrauch zu erkennen (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'account' => ['bi-person-vcard', 'Spielkonto', 'Du kannst als Gast ohne E-Mail-Adresse und Passwort spielen. Wir speichern Benutzernamen, Sprache, Registrierungsdatum und die IP-Adresse beim Login; sicherst du dein Spiel, kommen E-Mail-Adresse und Passwort (nur als sicherer Hash) dazu. Dazu kommen die Spieldaten: Planeten, Flotten, Forschung, Nachrichten, Allianz und Punkte. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Die IP-Adressen nutzen wir auch, um Mehrfachkonten und Missbrauch zu erkennen (Art. 6 Abs. 1 lit. f DSGVO).'],
 	'chat' => ['bi-chat-dots', 'Chat und Nachrichten', 'Chat- und Ingame-Nachrichten werden gespeichert, damit Empfänger sie lesen können. Gemeldete Nachrichten können von Moderatoren eingesehen werden, um Regelverstöße zu prüfen (Art. 6 Abs. 1 lit. b und f DSGVO). Wenn die Discord-Anbindung aktiv ist, werden Nachrichten aus dem globalen Chat mit Benutzernamen an unseren Discord-Server übertragen.'],
 	'cookies' => ['bi-cookie', 'Cookies und lokaler Speicher', 'Wir setzen nur technisch notwendige Cookies: ein Sitzungs-Cookie für den Login und, wenn du „Angemeldet bleiben“ wählst, ein Cookie zur Wiedererkennung deines Geräts. Einstellungen wie die Belegung der Menüleiste speichern wir im lokalen Speicher deines Browsers. Auch deine Auswahl im Cookie-Hinweis speichern wir dort. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG).'],
 	'mail' => ['bi-envelope', 'E-Mails', 'Wir senden E-Mails für die Registrierung, das Zurücksetzen des Passworts, Anmelde-Links und wichtige Hinweise zum Konto. Neuigkeiten erhältst du nur, wenn du sie in den Einstellungen nicht abgewählt hast; du kannst sie jederzeit abbestellen.'],
-	'security' => ['bi-key', 'Zwei-Faktor-Anmeldung und Anmeldung mit Drittanbietern', 'Wenn du die Zwei-Faktor-Anmeldung einschaltest, speichern wir den geheimen Schlüssel verschlüsselt. Meldest du dich über einen Drittanbieter wie Discord an, erhalten wir von diesem deine Kennung, deinen Namen und gegebenenfalls deine E-Mail-Adresse. Es gelten zusätzlich die Datenschutzbestimmungen des jeweiligen Anbieters.'],
+	'security' => ['bi-key', 'Zwei-Faktor-Anmeldung und Anmeldung mit Drittanbietern', 'Wenn du die Zwei-Faktor-Anmeldung einschaltest, speichern wir den geheimen Schlüssel verschlüsselt. Meldest du dich über einen Drittanbieter wie Discord, Google, Apple oder Steam an, erhalten wir von diesem deine Kennung, deinen Namen und gegebenenfalls deine E-Mail-Adresse. Es gelten zusätzlich die Datenschutzbestimmungen des jeweiligen Anbieters.'],
 	'stats' => ['bi-graph-up', 'Reichweitenmessung ohne Cookies', 'Wir zählen Aufrufe unserer öffentlichen Seiten mit einem eigenen Verfahren auf unserem Server. Um Besucher eines Tages nur einmal zu zählen, bilden wir aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert eine Prüfsumme. Die IP-Adresse wird dabei nicht gespeichert; Zufallswert und Prüfsummen werden am Folgetag gelöscht, sodass kein Rückschluss auf Personen möglich ist. Zusätzlich speichern wir den Namen der Website, von der du gekommen bist. Im Spiel zählen wir pro Spieler und Tag die Seitenaufrufe, um die Aktivität auszuwerten; diese Daten löschen wir nach 180 Tagen. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung des Angebots (Art. 6 Abs. 1 lit. f DSGVO).'],
+	'shield' => ['bi-robot', 'Schutz vor Bots', 'Beim Registrieren und Anmelden löst dein Browser im Hintergrund eine kleine Rechenaufgabe von unserem Server. Das läuft ohne fremde Dienste und ohne Cookies. Die Aufgabe wird kurz gespeichert und danach gelöscht. Viele Versuche vom selben Anschluss bekommen schwerere Aufgaben; dafür zählen wir die Versuche je IP-Adresse für kurze Zeit. Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).'],
 	'recaptcha' => ['bi-robot', 'Google reCAPTCHA', 'Zum Schutz vor automatisierten Anmeldungen nutzen wir Google reCAPTCHA (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei werden unter anderem deine IP-Adresse und Angaben zum Browser an Google übertragen, auch in die USA. Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).'],
-	'storage' => ['bi-hourglass-split', 'Speicherdauer', 'Wir speichern deine Daten, solange dein Konto besteht. Beantragst du die Löschung, werden deine persönlichen Daten 30 Tage nach deinem letzten Besuch gelöscht. Lange inaktive Konten können ebenfalls gelöscht werden. Gesetzliche Aufbewahrungspflichten bleiben unberührt.'],
+	'storage' => ['bi-hourglass-split', 'Speicherdauer', 'Wir speichern deine Daten, solange dein Konto besteht. Beantragst du die Löschung, werden deine persönlichen Daten 30 Tage nach deinem letzten Besuch gelöscht. Spiele von Gästen, die nie gesichert wurden, werden 31 Tage nach dem letzten Besuch genauso behandelt. Lange inaktive Konten können ebenfalls gelöscht werden. Gesetzliche Aufbewahrungspflichten bleiben unberührt.'],
 	'delete' => ['bi-trash3', 'Konto löschen', 'Im Spiel unter Einstellungen findest du „Account löschen“. Kommst du nicht mehr in dein Konto, schreib uns von der hinterlegten E-Mail-Adresse aus an den oben genannten Kontakt. 30 Tage nach deinem letzten Besuch löschen wir endgültig deinen Namen, deine E-Mail-Adresse, dein Passwort, IP-Adressen, verknüpfte Anmeldedienste, Freunde, Notizen, Nachrichten und Chat-Beiträge. Spielst du in dieser Zeit weiter, verschiebt sich die Löschung. Deine Planeten und Punkte bleiben ohne Bezug zu deiner Person im Spiel. In Berichten, die andere Spieler erhalten haben, kann dein früherer Name noch stehen.'],
 	'rights' => ['bi-person-check', 'Deine Rechte', 'Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO). Wende dich dafür an die oben genannte Kontaktadresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).'],
 	'minors' => ['bi-people', 'Kinder und Jugendliche', 'Für die Nutzung des Spiels musst du mindestens 16 Jahre alt sein oder die Einwilligung deiner Eltern haben (Art. 8 DSGVO).'],
@@ -261,3 +260,13 @@ $LNG['news_all'] = 'Alle';
 $LNG['meta_title'] = 'ultimateXnova | Weltraum-Strategie im Browser';
 $LNG['meta_desc'] = 'Kostenloses Weltraum-Strategiespiel im Browser: Planeten ausbauen, Flotten bauen, mit Allianzen kämpfen. Am PC und auf dem Handy.';
 $LNG['nav_close'] = 'Schließen';
+
+$LNG['regTitle'] = 'Neues Spiel';
+$LNG['regStart'] = 'Sofort losspielen';
+$LNG['regStartHint'] = 'Namen, E-Mail und Passwort legst du erst im Spiel fest.';
+$LNG['regWith'] = 'oder mit';
+$LNG['regGoOn'] = 'Weiter mit %s';
+$LNG['regHave'] = 'Ich habe schon ein Konto';
+$LNG['regConsent'] = 'Mit dem Start akzeptierst du die %s und bestätigst, dass du die %s gelesen hast.';
+$LNG['regErrShield'] = 'Dein Browser konnte nicht geprüft werden. Bitte lade die Seite neu und versuche es noch einmal.';
+$LNG['regErrMany'] = 'Von deinem Anschluss wurden heute schon mehrere Spiele gestartet. Nimm einen der Dienste oder versuche es morgen wieder.';

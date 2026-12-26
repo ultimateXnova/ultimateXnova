@@ -9,6 +9,7 @@ $LNG['spy_b'] = '来自 %s 的探测器前往 %s · 到达时间 %s';
 $LNG['message'] = '来自 %s 的新消息';
 $LNG['build'] = '建造完成';
 $LNG['build_b'] = '%s 已在 %s 完成';
+$LNG['shipyard'] = '造船厂：订单已全部完成';
 $LNG['research'] = '研究完成';
 $LNG['research_b'] = '%s 研究完成';
 $LNG['fleet'] = '舰队返航';

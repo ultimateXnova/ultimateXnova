@@ -3,7 +3,7 @@
 /**
  * ultimateXnova: news. Each one says where it appears (public pages, in the game or both), how it looks
  * (default, info, warning, alert) and whether it is also shown as a notice on the login page.
- * In the game the news are pinned on top of the overview, every player can close them.
+ * In the game the newest one is pinned on top of the overview, every player can close it.
  */
 
 class News

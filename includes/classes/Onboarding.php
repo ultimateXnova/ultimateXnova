@@ -72,7 +72,22 @@ class Onboarding
             ];
         }
 
-        return count($list) > 1 ? $list : [];
+        if (count($list) < 2)
+        {
+            return [];
+        }
+        // first the universe of the recruiter, otherwise the one where most people play
+        $friend = (int) $user['ref_id'] > 0 ? (int) Database::get()->selectSingle('SELECT universe FROM %%USERS%% WHERE id = :id;', [':id' => (int) $user['ref_id']], 'universe') : 0;
+        $ids = array_column($list, 'id');
+        $best = in_array($friend, $ids, true) ? $friend : Multiverse::busiest($ids);
+        foreach ($list as &$uni)
+        {
+            $uni['best'] = $uni['id'] === $best ? ($best === $friend ? 'ob_friend' : 'ob_busiest') : '';
+        }
+        unset($uni);
+        usort($list, static fn (array $a, array $b): int => ($a['id'] !== $best) <=> ($b['id'] !== $best));
+
+        return $list;
     }
 
     /** Views besides the normal one, from premium packages: [key, name, hint, image, on] */
@@ -162,6 +177,12 @@ class Onboarding
                 'm_sel' => '.ng-mnav-item:has(.bi-globe2), .ng-mnav-more', 'go' => 'game.php?page=buildings', 'go_text' => $LNG['tour_go'],
             ]),
         ];
+        if (FirstSteps::early($user))
+        {
+            // new players: only what the first minutes need, the rest is explained where it opens. The last card starts the first building.
+            unset($steps['pl'], $steps['fl'], $steps['acc']);
+            $steps['first'] = ['sel' => '.ng-first', 'm_sel' => '.ng-first', 'press' => '.ng-first form button', 'go' => '', 'go_text' => $LNG['bd_build']] + $steps['first'];
+        }
         $steps = Modules::filter('tour.steps', $steps, $user);
 
         return [
@@ -174,6 +195,9 @@ class Onboarding
 
     /** seconds between two areas with 'late' that come up on their own */
     private const REST = 900;
+
+    /** in areas_seen: the player wants no explanations at all */
+    private const MUTE = '*';
 
     /**
      * key => [on, page, title, icon, text, steps on that page, menu entry]; a page of '' = shown wherever the player is.
@@ -270,9 +294,13 @@ class Onboarding
         }
         $first = $user['areas_seen'] === null;
         $seen = $first ? [] : explode(',', (string) $user['areas_seen']);
+        if (in_array(self::MUTE, $seen, true))
+        {
+            return null;
+        }
         $new = [];
         $at = strtolower((string) HTTP::_GP('page', 'overview'));
-        $rest = (int) Session::load()->areaTime > TIMESTAMP - self::REST;
+        $rest = FirstSteps::early($user) || (int) Session::load()->areaTime > TIMESTAMP - self::REST; // nothing in between while the first buildings are made
         $all = Modules::filter('tour.areas', self::areas($user), $user);
         foreach ($all as $key => $area)
         {
@@ -322,8 +350,19 @@ class Onboarding
             'steps' => array_map(static fn (array $s): array => $s + ['guide' => $guide], $area['steps']),
             'nav'   => $page === '' ? '' : '#main-menu-container a[href="game.php?page='.$menu.'"]',
             'm_nav' => $page === '' ? '' : '.ng-mnav a[href="game.php?page='.$menu.'"], .ng-mnav-more',
-            't'     => ['next' => $LNG['ob_next'], 'back' => $LNG['ob_back'], 'skip' => $LNG['area_skip'], 'done' => $LNG['tour_done'], 'of' => $LNG['ob_step'], 'go' => $LNG['area_go']],
+            't'     => ['next' => $LNG['ob_next'], 'back' => $LNG['ob_back'], 'skip' => $LNG['area_skip'], 'off' => $LNG['area_off'], 'done' => $LNG[empty($area['story']) ? 'tour_done' : 'ob_next'], 'of' => $LNG['ob_step'], 'go' => $LNG['area_go']],
         ];
+    }
+
+    /** The introduction was skipped: no explanations of the pages either, until the player starts it again in the settings */
+    public static function mute(array $user): void
+    {
+        $seen = array_filter(explode(',', (string) ($user['areas_seen'] ?? '')));
+        if (!in_array(self::MUTE, $seen, true))
+        {
+            array_unshift($seen, self::MUTE);
+            Database::get()->update('UPDATE %%USERS%% SET areas_seen = :s WHERE id = :id;', [':s' => implode(',', $seen), ':id' => (int) $user['id']]);
+        }
     }
 
     public static function areaSeen(array $user, string $key): void
@@ -343,7 +382,7 @@ class Onboarding
     public static function again(array $user): void
     {
         self::set((int) $user['id'], self::TOUR);
-        $late = array_keys(self::explained($user));
+        $late = [...array_keys(self::explained($user)), self::MUTE];
         Database::get()->update('UPDATE %%USERS%% SET areas_seen = :s WHERE id = :id AND areas_seen IS NOT NULL;', [
             ':s' => implode(',', array_diff(array_filter(explode(',', (string) ($user['areas_seen'] ?? ''))), $late)), ':id' => (int) $user['id'],
         ]);

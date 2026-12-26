@@ -31,14 +31,14 @@ $LNG['bonus'] = [
     'Resource'        => 'Produção de Recursos',
     'Energy'          => 'Produção de Energia',
     'ResourceStorage' => 'Armazenamento de Recursos',
-    'ShipStorage'     => 'Armazenamento de Naves',
+    'ShipStorage'     => 'Capacidade de carga',
     'FlyTime'         => 'Tempo de Voo',
-    'FleetSlots'      => 'Slots de Fleet',
+    'FleetSlots'      => 'Slots de frota',
     'Planets'         => 'Planetas',
     'SpyPower'        => 'Poder de espionagem',
     'Expedition'      => 'Expedições',
-    'GateCoolTime'    => 'Tempo de salto reduzido',
-    'MoreFound'       => 'Possibilidade de Expedição',
+    'GateCoolTime'    => 'Tempo de recarga do portal de salto',
+    'MoreFound'       => 'Achados de expedição',
 ];
 
 // Nomes a aparecer no jogo
@@ -62,7 +62,7 @@ $LNG['tech'] = [
     34 => "Depósito da aliança",
     44 => "Silo de Mísseis",
 
-    40 => 'Edifícios especiais',
+    40 => 'Edifícios lunares',
     41 => 'Base lunar',
     42 => 'Sensor Phalanx',
     43 => 'Portal de Salto Quântico',
@@ -384,7 +384,7 @@ $LNG['longDescription'] = [
 
 $LNG['tech'][901] = 'Metal';
 $LNG['tech'][605] = 'Construtor';
-$LNG['tech'][613] = 'Geral';
+$LNG['tech'][613] = 'General';
 $LNG['shortDescription'][902] = 'O cristal é o principal recurso para construir circuitos eletrónicos e formar certas ligas.';
 $LNG['shortDescription'][911] = 'É necessária energia para produzir qualquer recurso.';
 $LNG['longDescription'][901] = 'O metal é o principal recurso para edifícios e naves. É o recurso mais barato, mas também o mais necessário. Produzir metal é o que gasta menos energia. Quanto maiores as minas, mais fundo escavam.';

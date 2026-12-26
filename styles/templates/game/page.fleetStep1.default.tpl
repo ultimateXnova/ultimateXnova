@@ -70,7 +70,7 @@
 			{foreach $shortcut_list as $id => $c_row}
 			<span class="ng-fl-chip" id="sc_{$id}">
 				<a href="javascript:setTarget({$c_row.galaxy},{$c_row.system},{$c_row.planet},{$c_row.type});updateVars();"><i class="bi bi-bookmark" aria-hidden="true"></i>{$c_row.name}{if $c_row.type == 2} {$LNG.fl_debris_shortcut}{elseif $c_row.type == 3} {$LNG.fl_moon_shortcut}{/if}<em>{$c_row.galaxy}:{$c_row.system}:{$c_row.planet}</em></a>
-				<button type="button" onclick="deleteShortCut({$id})" title="{$LNG.al_dlte}" aria-label="{$LNG.al_dlte}"><i class="bi bi-x" aria-hidden="true"></i></button>
+				<button type="button" onclick="deleteShortCut({$id})" title="{$LNG.al_dlte}" aria-label="{$LNG.al_dlte}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
 			</span>
 			{foreachelse}
 			<span class="ng-aa-muted" id="sc_none">{$LNG.fl_no_shortcuts}</span>

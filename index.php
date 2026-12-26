@@ -43,6 +43,8 @@ if (!file_exists($path))
 // Added Autoload in feature Versions
 require_once $path;
 
+Route::moveOn($page);
+
 $page_obj = new $page_class();
 // PHP 5.2 FIX
 // can't use $pageObj::$require_module
@@ -66,7 +68,7 @@ if (!is_callable([$page_obj, $mode]))
 }
 
 // anonymous visitor count of the public pages (no cookies, no IP stored)
-if ($mode === 'show' && in_array($page, ['index', 'register', 'news', 'rules', 'battleHall', 'disclaimer', 'privacy'], true))
+if ($mode === 'show' && in_array($page, ['index', 'register', 'news', 'wiki', 'rules', 'battleHall', 'disclaimer', 'privacy'], true))
 {
     require_once 'includes/classes/AnalyticsService.php';
     AnalyticsService::trackVisit($page);

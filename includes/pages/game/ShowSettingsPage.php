@@ -61,9 +61,6 @@ class ShowSettingsPage extends AbstractGamePage
         $this->display('page.settings.vacation.tpl');
     }
 
-    private const PUSH_ICONS = ['attack' => 'bi-shield-exclamation', 'spy' => 'bi-eye', 'message' => 'bi-envelope', 'build' => 'bi-building',
-        'research' => 'bi-lightbulb', 'fleet' => 'bi-send'];
-
     public function show(): void
     {
         global $USER, $LNG, $config;
@@ -87,10 +84,13 @@ class ShowSettingsPage extends AbstractGamePage
                 'lang' => $LNG->getAllowedLangs(false),
             ],
             'adminProtection' => $USER['authattack'],
+            // the switch only does something where the universe allows this protection
+            'adminProtectionOn' => (int) Config::get()->adm_attack === 1,
             'userAuthlevel'   => $USER['authlevel'],
             'changeNickTime'  => ($USER['uctime'] + USERNAME_CHANGETIME) - TIMESTAMP,
             'username'        => $USER['username'],
             'email'           => $USER['email'],
+            'auto_password'   => Accounts::autoPassword($USER),
             'permaEmail'      => $USER['email_2'],
             'twofa_mail'      => (int) $USER['twofa_mail'],
             'twofa_available' => $this->twofaAvailable(),
@@ -122,7 +122,6 @@ class ShowSettingsPage extends AbstractGamePage
             'SELF_URL'        => PROTOCOL.HTTP_HOST.HTTP_ROOT,
             'bg_img'          => (string) ($USER['bg_img'] ?? ''),
             'bg_auto'         => ThemeColor::universeBackground(Universe::current(), ThemeColor::resolve(0, $USER)),
-            'bg_images'       => self::BACKGROUND_IMAGES,
             'banner_style'    => StatBanner::style((string) ($USER['banner_style'] ?? '')),
             'banner_styles'   => array_combine(StatBanner::STYLES, array_map(fn ($s) => $LNG['ub_style_'.$s] ?? $s, StatBanner::STYLES)),
         ]);
@@ -131,8 +130,8 @@ class ShowSettingsPage extends AbstractGamePage
         require_once 'includes/classes/PushService.php';
         $push_prefs = PushService::available() ? PushService::prefs((int) $USER['id']) : ['events' => [], 'quiet_from' => -1, 'quiet_to' => -1, 'quiet_attacks' => 1];
         $push_events = [];
-        foreach (PushService::EVENTS as $ev) {
-            $push_events[$ev] = ['label' => $LNG['push_ev_'.$ev], 'icon' => self::PUSH_ICONS[$ev], 'on' => in_array($ev, $push_prefs['events'], true)];
+        foreach (PushService::kinds() as $ev => $kind) {
+            $push_events[$ev] = $kind + ['on' => in_array($ev, $push_prefs['events'], true)];
         }
         $this->assign([
             'push_ok'     => PushService::available(),
@@ -342,7 +341,7 @@ class ShowSettingsPage extends AbstractGamePage
             $bg_img = (string) ($USER['bg_img'] ?? '');
         }
 
-        $adminprotection = ($adminprotection == 1 && $USER['authlevel'] != AUTH_USR) ? $USER['authlevel'] : 0;
+        $adminprotection = ($adminprotection == 1 && $USER['authlevel'] != AUTH_USR && (int) Config::get()->adm_attack === 1) ? $USER['authlevel'] : 0;
 
         $spycount = min(max(round($spycount), 1), 4294967295);
         $fleetactions = min(max($fleetactions, 1), 99);

@@ -17,13 +17,13 @@
 
 // Заголовки
 $LNG['siteTitleIndex'] = 'Главная';
-$LNG['siteTitleRegister'] = 'Регистрация';
+$LNG['siteTitleRegister'] = 'Зарегистрироваться';
 $LNG['siteTitleScreens'] = 'Скриншоты';
 $LNG['siteTitleBanList'] = 'Заблокированные';
 $LNG['siteTitleBattleHall'] = 'Зал славы';
 $LNG['siteTitleRules'] = 'Правила';
 $LNG['siteTitleNews'] = 'Новости';
-$LNG['siteTitleDisclaimer'] = 'Контакты';
+$LNG['siteTitleDisclaimer'] = 'Правовая информация';
 $LNG['siteTitleLostPassword'] = 'Восстановление пароля';
 
 // Меню
@@ -56,7 +56,7 @@ $LNG['loginPassword'] = 'Пароль';
 $LNG['loginButton'] = 'Войти';
 $LNG['loginInfo'] = 'Со входом в игру я принимаю %s.';
 $LNG['loginWelcome'] = 'Добро пожаловать в %s';
-$LNG['loginServerDesc'] = '%s - это стратегический космический симулятор в реальном времени. Сражайтесь с тысячами игроков во всём мире одновременно, чтобы стать лучшим.';
+$LNG['loginServerDesc'] = '%s — космическая стратегия для браузера. Завоёвывайте планеты, стройте флот и сражайтесь с другими игроками.<br><b>Открытый код, бесплатно.</b>';
 
 // Регистрация
 $LNG['registerFacebookAccount'] = 'Аккаунт Facebook';
@@ -71,7 +71,7 @@ $LNG['registerEmailDesc'] = 'Пожалуйста, введите адрес э�
 $LNG['registerEmailReplay'] = 'Электронная почта (подтверждение)';
 $LNG['registerEmailReplayDesc'] = 'Пожалуйста, повторите ввод адреса электронной почты.';
 $LNG['registerLanguage'] = 'Язык';
-$LNG['registerReferral'] = 'Пригласил';
+$LNG['registerReferral'] = 'Пригласил:';
 $LNG['registerCaptcha'] = 'Защитный код';
 $LNG['registerCaptchaDesc'] = 'Пожалуйста, введите ниже буквы, которые показаны на картинке. Верхний и нижний регистр букв нужно соблюдать. Если вы не разобрали буквы на изображении даже после многократных обновлений кода, пожалуйста, свяжитесь с администратором игры.';
 $LNG['registerCaptchaReload'] = 'Обновить код.';
@@ -133,7 +133,7 @@ $LNG['passwordNext'] = 'Далее';
 // Ошибки авторизации
 $LNG['login_error_1'] = "E-mail не введен!";
 $LNG['login_error_2'] = "Пароль не введен!";
-$LNG['login_error_3'] = "Пользователь не найден!";
+$LNG['login_error_3'] = "Сеанс истёк. Войди снова.";
 $LNG['login_error_4'] = "ReCaptcha неверна!";
 $LNG['login_error_5'] = "Введен неверный пароль!";
 // Правила
@@ -153,16 +153,14 @@ $LNG['loginOr'] = 'или';
 $LNG['loginShowPassword'] = 'Показать пароль';
 $LNG['registerSectionAccount'] = 'Данные для входа';
 $LNG['registerSectionSecurity'] = 'Безопасность аккаунта';
-$LNG['auth_google_btn_text'] = 'Продолжить с Google';
-$LNG['auth_discord_btn_text'] = 'Продолжить с Discord';
 $LNG['disclamerLabelNotice'] = 'Дополнительная информация';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'E-mail / Имя пользователя';
-$LNG['log_err_0'] = 'id не задан.';
+$LNG['log_err_0'] = 'Не удалось войти. Попробуй ещё раз.';
 $LNG['log_err_1'] = 'Неверный csrf, обновите страницу и попробуйте снова.';
 $LNG['log_err_2'] = 'Пароль не указан.';
-$LNG['log_err_3'] = 'E-mail не указан.';
+$LNG['log_err_3'] = 'E-mail / имя пользователя не указаны.';
 $LNG['log_err_4'] = 'Данные для входа не найдены!';
 $LNG['log_err_5'] = 'Неверные данные, проверка не пройдена.';
 $LNG['log_err_6'] = 'Неверная капча при входе.';
@@ -276,3 +274,13 @@ $LNG['registerErrorPrivacy'] = 'Подтверди, что прочитал по
 $LNG['meta_title'] = 'ultimateXnova | Космическая стратегия в браузере';
 $LNG['meta_desc'] = 'Бесплатная космическая стратегия в браузере: развивай планеты, строй флоты, сражайся с альянсами. На ПК и телефоне.';
 $LNG['nav_close'] = 'Закрыть';
+
+$LNG['regTitle'] = 'Новая игра';
+$LNG['regStart'] = 'Играть сразу';
+$LNG['regStartHint'] = 'Имя, почту и пароль ты выберешь уже в игре.';
+$LNG['regWith'] = 'или через';
+$LNG['regGoOn'] = 'Продолжить через %s';
+$LNG['regHave'] = 'У меня уже есть аккаунт';
+$LNG['regConsent'] = 'Начиная игру, ты принимаешь %s и подтверждаешь, что прочитал документ «%s».';
+$LNG['regErrShield'] = 'Не удалось проверить браузер. Обнови страницу и попробуй ещё раз.';
+$LNG['regErrMany'] = 'С твоего подключения сегодня уже начато несколько игр. Войди через один из сервисов или попробуй завтра.';

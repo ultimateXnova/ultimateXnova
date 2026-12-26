@@ -142,6 +142,25 @@ class ResourceUpdate
 
     public function UpdateResource(int $time, bool $hash = false): void
     {
+        // a bonus for everybody that began or ended meanwhile counts only for its own time
+        $from = (int) $this->planet['last_update'];
+        $cuts = $time > $from ? array_unique(array_merge([], ...array_filter(Modules::fire('production.cuts', $this->user, $from, $time), 'is_array'))) : [];
+        if ($cuts !== [])
+        {
+            sort($cuts);
+            $factor = $this->user['factor'];
+            foreach ($cuts as $cut)
+            {
+                $this->user['factor'] = getFactors($this->user, 'basic', $cut - 1);
+                $this->produce($cut, $hash);
+            }
+            $this->user['factor'] = $factor;
+        }
+        $this->produce($time, $hash);
+    }
+
+    private function produce(int $time, bool $hash): void
+    {
         $this->production_time = ($time - $this->planet['last_update']);
 
         if ($this->production_time > 0)

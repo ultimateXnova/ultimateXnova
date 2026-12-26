@@ -43,7 +43,7 @@
 								<button type="button" class="ng-cc-tool is-del" data-cc="delete" title="{$LNG.cc_delete}" aria-label="{$LNG.cc_delete}"><i class="bi bi-trash3" aria-hidden="true"></i></button>
 							</span>
 						</div>
-						{if $c.html}<div class="ng-cc-raw" hidden>{$c.html nofilter}</div>{/if}
+						{if $c.html}<template class="ng-cc-full">{$c.html nofilter}</template>{/if}
 					</div>
 				</article>
 				{/foreach}

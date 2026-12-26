@@ -16,7 +16,7 @@ define('ROOT_PATH', str_replace('\\', '/', dirname(__FILE__)).'/');
 set_include_path(ROOT_PATH);
 
 require 'includes/common.php';
-require 'includes/classes/ServerStore.php';
+require_once 'includes/classes/ServerStore.php';
 
 $prints = preg_split('/\s+/', ServerStore::get('android.prints'), -1, PREG_SPLIT_NO_EMPTY);
 $links = $prints ? [[

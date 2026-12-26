@@ -28,6 +28,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
 
     public function show(): void
     {
+        $this->assign(['lost_shield' => BotShield::fields('lost')]);
         $this->display('page.lostPassword.default.tpl');
     }
 
@@ -132,7 +133,14 @@ class ShowLostPasswordPage extends AbstractLoginPage
 
         $config = Config::get();
 
-        if ($config->google_recaptcha_active == 1)
+        if (BotShield::on())
+        {
+            if (!BotShield::passed('lost'))
+            {
+                $error_arr[] = $LNG['regErrShield'];
+            }
+        }
+        elseif ($config->google_recaptcha_active == 1)
         {
             require_once('includes/libs/reCAPTCHA/src/autoload.php');
 

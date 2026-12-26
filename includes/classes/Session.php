@@ -65,12 +65,6 @@ class Session
         return true;
     }
 
-    private static function getTempPath()
-    {
-        require_once 'includes/libs/wcf/BasicFileUtil.class.php';
-        return BasicFileUtil::getTempFolder();
-    }
-
     /**
      * Create an empty session
      *
@@ -218,6 +212,7 @@ class Session
         if (empty($this->data['userId']))
         {
             $this->delete();
+            return;
         }
 
         $user_ip_address = self::getClientIp();
@@ -242,6 +237,12 @@ class Session
         if (empty($created))
         {
             $created = time();
+        }
+
+        // signing in or changing the universe: the last visit counts before it is overwritten
+        if (Away::unknown($this, (int) $this->data['userId']))
+        {
+            Away::notice($this, (int) $this->data['userId'], (int) $db->selectSingle('SELECT onlinetime FROM %%USERS%% WHERE id = :id;', [':id' => $this->data['userId']], 'onlinetime'));
         }
 
         $db->replace($sql, [
@@ -310,11 +311,6 @@ class Session
 
     public function isValidSession()
     {
-        // if($this->compareIpAddress($this->data['user_ip_address'], self::getClientIp(), COMPARE_IP_BLOCKS) === false)
-        // {
-        // return false;
-        // }
-
         if (!isset($_SESSION["obj"]))
         {
             return false;
@@ -364,45 +360,5 @@ class Session
     private function getRequestPath()
     {
         return HTTP_ROOT.(!empty($_SERVER['QUERY_STRING']) ? '?'.$_SERVER['QUERY_STRING'] : '');
-    }
-
-    private function compareIpAddress($ip1, $ip2, $blockCount)
-    {
-        if (strpos($ip2, ':') !== false && strpos($ip1, ':') !== false)
-        {
-            $s_ip = $this->short_ipv6($ip1, $blockCount);
-            $u_ip = $this->short_ipv6($ip2, $blockCount);
-        }
-        else
-        {
-            $s_ip = implode('.', array_slice(explode('.', $ip1), 0, $blockCount));
-            $u_ip = implode('.', array_slice(explode('.', $ip2), 0, $blockCount));
-        }
-
-        return ($s_ip == $u_ip);
-    }
-
-    private function short_ipv6($ip, $length)
-    {
-        if ($length < 1)
-        {
-            return '';
-        }
-
-        $blocks = substr_count($ip, ':') + 1;
-        if ($blocks < 9)
-        {
-            $ip = str_replace('::', ':' . str_repeat('0000:', 9 - $blocks), $ip);
-        }
-        if ($ip[0] == ':')
-        {
-            $ip = '0000' . $ip;
-        }
-        if ($length < 4)
-        {
-            $ip = implode(':', array_slice(explode(':', $ip), 0, 1 + $length));
-        }
-
-        return $ip;
     }
 }

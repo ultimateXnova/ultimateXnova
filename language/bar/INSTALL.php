@@ -109,3 +109,4 @@ $LNG['ins_mod_stealth'] = 'Tarnmodus';
 $LNG['ins_mod_races'] = 'Völka';
 $LNG['ins_mod_pirates'] = 'Piratn';
 $LNG['ins_mod_traders'] = 'Fliagade Standlleit';
+$LNG['ins_mod_events'] = 'Gaudi';

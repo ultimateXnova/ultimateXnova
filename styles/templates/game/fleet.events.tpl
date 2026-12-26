@@ -43,9 +43,10 @@
 </div>
 <script>
 // one ticker for all fleet cards: the next step's countdown, done / current steps and the line between them
-if (!window.ngFcTick) window.ngFcTick = (function () {
+// it starts anew with every list: a page change stops the timers of the old page, and the times count from this page on
+(function () {
   var t0 = Date.now();
-  function fmt(s) { s = Math.max(0, Math.floor(s)); var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (d ? d + 'd ' : '') + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (d ? d + (document.documentElement.dataset.day || 'd') + ' ' : '') + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function tick() {
     var el = (Date.now() - t0) / 1000;
     document.querySelectorAll('.ng-fc[data-rests]').forEach(function (c) {
@@ -60,7 +61,7 @@ if (!window.ngFcTick) window.ngFcTick = (function () {
       c.querySelector('.ng-fc-tl-fill').style.width = (f * 100) + '%';
     });
   }
-  tick(); setInterval(tick, 1000);
-  return true;
+  if (window.ngFcTimer) clearInterval(window.ngFcTimer);
+  tick(); window.ngFcTimer = setInterval(tick, 1000);
 })();
 </script>

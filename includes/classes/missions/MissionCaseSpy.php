@@ -238,10 +238,10 @@ class MissionCaseSpy extends MissionFunctions implements Mission
 
         if ($this->_fleet['fleet_start_type'] == 3)
         {
-            $target_message .= $LNG['sys_mess_spy_report_moon'].' ';
+            $target_message .= ' '.$LNG['sys_mess_spy_report_moon'];
         }
 
-        $text = '<a href="game.php?page=galaxy&amp;galaxy=%1$s&amp;system=%2$s">[%1$s:%2$s:%3$s]</a> %7$s
+        $text = ' <a href="game.php?page=galaxy&amp;galaxy=%1$s&amp;system=%2$s">[%1$s:%2$s:%3$s]</a> %7$s
 		%8$s <a href="game.php?page=galaxy&amp;galaxy=%4$s&amp;system=%5$s">[%4$s:%5$s:%6$s]</a>';
 
         $target_message .= sprintf(

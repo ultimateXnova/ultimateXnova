@@ -7,6 +7,7 @@
 	<h2><i class="bi bi-sliders" aria-hidden="true"></i>{$header}</h2>
 	<button type="submit" class="ng-rs-save"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>{$LNG.rs_calculate}</button>
 </div>
+{include file="shared.collect.tpl"}
 <div class="ng-rs-sum">
 	{foreach $ngRes as $rid => $ico}
 	<div class="ng-rs-tile">
@@ -23,7 +24,7 @@
 		<tr>
 			<th></th>
 			{foreach $ngRes as $rid => $ico}<th><span><img src="{$dpath}img/res/{$ico}.webp" alt="">{$LNG.tech.$rid}</span></th>{/foreach}
-			<th>{$LNG.rs_lvl}</th>
+			<th>{$LNG.rs_load}</th>
 		</tr>
 	</thead>
 	<tbody>

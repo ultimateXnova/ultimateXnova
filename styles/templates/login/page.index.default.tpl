@@ -48,10 +48,15 @@
 			recaptchaResponse = grecaptcha.getResponse();
 		}
 
+		var form = document.getElementById('login'), button = $('#loginButton').addClass('is-loading');
+		(window.uxnShield && form.shield ? uxnShield.take('login') : Promise.resolve('')).catch(function () { return ''; }).then(function (answer) {
 		$.ajax({
 			type: "POST",
 			url: 'index.php?page=login&mode=validate&ajax=1',
+			complete: function () { button.removeClass('is-loading'); },
 			data: {
+				shield: answer,
+				website: form.website ? form.website.value : '',
 				email: $("#email").val(),
 				password: $("#password").val(),
 				g_recaptcha_response: recaptchaResponse,
@@ -90,20 +95,23 @@
 			}
 
 		});
+		});
 	}
 
 	function sendLoginLink(form) {
 		var hint = form.querySelector('.ng-hint');
 		var button = form.querySelector('button');
 		button.disabled = true;
-		$.post('index.php?page=oauth&mode=mail&ajax=1', {
-			email: form.email.value,
-			uni: $('#universe').val()
-		}, function(data) {
-			var r = typeof data === 'string' ? JSON.parse(data) : data;
-			hint.textContent = r.message;
-			button.disabled = false;
-		});
+		(window.uxnShield && form.shield ? uxnShield.take('link') : Promise.resolve('')).then(function (answer) {
+			return $.post('index.php?page=oauth&mode=mail&ajax=1', {
+				email: form.email.value,
+				uni: $('#universe').val(),
+				shield: answer
+			}).then(function (data) {
+				var r = typeof data === 'string' ? JSON.parse(data) : data;
+				hint.textContent = r.message;
+			});
+		}).then(function () { button.disabled = false; }, function () { button.disabled = false; });
 		return false;
 	}
 
@@ -148,18 +156,22 @@
 	{/foreach}
 </div>
 {/if}
+<script>{* did anybody play here before? then the sign-in stays first on phones *}
+(function () { var k = {(!empty($logged_out))|json}; try { k = k || Object.keys(localStorage).some(function (n) { return n === 'uxnKnown' || n === 'ngHomeBg' || n.indexOf('ng_') === 0; }); } catch (e) {} if (k) document.documentElement.classList.add('is-known'); })();
+</script>
 <div class="login-stage">
-	<section class="box-border description-container dark-blur-bg box-shadow-large">
+	<section class="box-border description-container dark-blur-bg box-shadow-large ng-start">
 		<p class="description-text">{sprintf($LNG.loginServerDesc, $gameName)}</p>
-		<a class="ng-btn ng-btn-primary w-100" href="index.php?page=register">{$LNG.buttonRegister}</a>
+		{if $reg_open}{include file="shared.start.tpl"}{/if}
 	</section>
 
 	<section class="box-border login-container dark-blur-bg box-shadow-large" aria-labelledby="login-heading">
 		<h1 id="login-heading" class="login-heading">{$LNG.loginHeader}</h1>
 		{if !empty($logged_out)}<div class="ng-bye" role="status"><i class="bi bi-check2-circle" aria-hidden="true"></i><div><b>{$LNG.login_bye_title}</b><span>{$LNG.login_bye_text}</span></div></div>{/if}
-		<form id="login" action="" method="post" novalidate
+		<form id="login" action="" method="post" novalidate data-shield-own
 			onsubmit="loginSubmit('{$recaptchaEnable}', '{$use_recaptcha_on_login}'); return false;">
 
+			{$login_shield nofilter}
 			{* no universe choice: the server sends the player to the universe played last;
 			   the field only carries a default for the e-mail link and the social logins *}
 			<input type="hidden" name="universe" id="universe" value="{if !empty($mem_uni_id)}{$mem_uni_id}{else}{foreach $universeSelect as $universeID => $currentUniverse}{if $currentUniverse@first}{$universeID}{/if}{/foreach}{/if}">
@@ -202,7 +214,7 @@
 				if (app) box.checked = true;
 				document.addEventListener('click', function (e) {
 					if (!e.target.closest || !e.target.closest('.ng-btn-social')) return;
-					document.cookie = 'uxn_stay=' + (box.checked ? 1 : 0) + '; path=' + location.pathname.replace(/[^\/]*$/, '') + '; max-age=900; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+					document.cookie = 'uxn_stay=' + (box.checked ? 1 : 0) + '; path=' + new URL('.', document.baseURI).pathname + '; max-age=900; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
 				}, true);
 			})();
 			</script>
@@ -211,35 +223,15 @@
 			<button id="loginButton" class="ng-btn ng-btn-primary w-100" type="submit">{$LNG.loginButton}</button>
 		</form>
 
-		{if $google_auth_enabled || $discord_auth_enabled || !empty($oauth_providers) || $mail_link_enabled}
+		{if $services || $mail_link_enabled}
 			<div class="ng-divider"><span>{$LNG.loginOr}</span></div>
 		{/if}
-		{if $google_auth_enabled}
-			<a href="index.php?page=googleAuth&amp;mode=show" class="ng-btn ng-btn-social w-100">
-				<img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="18" height="18">
-				<span>{$LNG.auth_google_btn_text}</span>
-			</a>
-		{/if}
-		{if $discord_auth_enabled}
-			<a href="index.php?page=discordAuth&amp;mode=show" class="ng-btn ng-btn-social w-100">
-				<img src="styles/theme/nextgen/img/social/discord-mark-white.svg" alt="" width="18" height="18">
-				<span>{$LNG.auth_discord_btn_text}</span>
-			</a>
-		{/if}
-		{if !empty($oauth_providers)}
-			<div class="ng-social-grid">
-			{foreach $oauth_providers as $key => $provider}
-				<a href="index.php?page=oauth&amp;mode=show&amp;p={$key}" class="ng-btn ng-btn-social" onclick="this.href += '&amp;uni=' + encodeURIComponent($('#universe').val() || '');">
-					<i class="bi {$provider.icon}" aria-hidden="true"></i>
-					<span>{$provider.name}</span>
-				</a>
-			{/foreach}
-			</div>
-		{/if}
+		<div class="ng-social-small">{include file="shared.services.tpl"}</div>
 		{if $mail_link_enabled}
 			<details class="ng-maillink">
 				<summary class="ng-link"><i class="bi bi-envelope-paper" aria-hidden="true"></i> {$LNG.oauth_link_toggle}</summary>
-				<form class="ng-maillink-form" onsubmit="return sendLoginLink(this);">
+				<form class="ng-maillink-form" data-shield-own onsubmit="return sendLoginLink(this);">
+					{$link_shield nofilter}
 					<label class="visually-hidden" for="link_email">{$LNG.oauth_link_mail}</label>
 					<input class="ng-input" id="link_email" type="email" name="email" placeholder="{$LNG.oauth_link_mail}" required autocomplete="email">
 					<button class="ng-btn ng-btn-social" type="submit">{$LNG.oauth_link_send}</button>
@@ -270,4 +262,6 @@
 
 {block name="script" append}
 	<script type="text/javascript" src="./scripts/base/avoid_submit_on_refresh.js?v={$REV}"></script>
+	<script src="scripts/login/shield.js?v={$REV}"></script>
+	<script src="scripts/login/services.js?v={$REV}"></script>
 {/block}

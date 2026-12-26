@@ -29,6 +29,15 @@ class ShowLogoutPage extends AbstractGamePage
 
     public function show(): void
     {
+        global $USER, $LNG;
+        // nobody can sign in to a guest game again: ask once
+        if (Accounts::isGuest($USER ?? []) && HTTP::_GP('sure', 0) !== 1)
+        {
+            $this->printMessage($LNG['sec_leave'], [
+                ['label' => $LNG['sec_go'], 'url' => 'game.php?page=secure'],
+                ['label' => $LNG['sec_leave_yes'], 'url' => 'game.php?page=logout&sure=1'],
+            ]);
+        }
         RememberMe::forget();
         Session::load()->delete();
         // back to the start page, which greets the player with a short notice

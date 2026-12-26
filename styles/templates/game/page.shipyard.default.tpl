@@ -23,14 +23,7 @@
 <div class="ng-sy-alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>{$LNG.bd_building_shipyard}</div>
 {/if}
 
-{if $mode == "defense" && isModuleAvailable($smarty.const.MODULE_COLLECT_MINES)}
-<form class="ng-collect" action="game.php?page=collectMines" method="post">
-  <input type="hidden" name="from" value="defense">
-  <i class="bi bi-box-arrow-in-down ng-collect-icon" aria-hidden="true"></i>
-  <span class="ng-collect-text">{$LNG.cm_collect_hint}</span>
-  <button class="ng-btn ng-btn-primary" type="submit"><i class="bi bi-shield-check" aria-hidden="true"></i> {$LNG.cm_collect_mines_submit|replace:'!':''}</button>
-</form>
-{/if}
+{if $mode == "defense"}{include file="shared.collect.tpl"}{/if}
 
 <div class="items_wrapper ng-sy">
   <div class="top{if isset($premium_views.hangar)} top-base top-hangar{/if}"{if !isset($premium_views.hangar)} style="background:url('{$dpath}images/{if $mode == "defense"}defense{else}hangar{/if}.webp?v={$REV|default:'1'}');"{/if}>
@@ -43,8 +36,8 @@
           <h3>{$LNG.tech.{$ID}}</h3>
           <span class="ng-lvl"><i class="bi bi-stack" aria-hidden="true"></i><span id="val_{$ID}"> ({$LNG.bd_available}{$Element.available|number})</span></span>
         </div>
-        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
-        <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" aria-label="X"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-info" onclick="return Dialog.info({$ID})" title="{$LNG.fcm_info}" aria-label="{$LNG.fcm_info}"><i class="bi bi-info-lg" aria-hidden="true"></i></button>
+        <button type="button" class="ng-bi-close button_close" onclick="showItem({$ID});" title="{$LNG.mn_close}" aria-label="{$LNG.mn_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </header>
       <p class="ng-bi-desc">{$LNG.shortDescription[$ID]}</p>
       <div class="ng-bi-stats">
@@ -132,7 +125,7 @@
           <span class="ng-q-chip-txt"><span>{$q[0]}</span><b>× {$q[1]|number_format:0:',':'.'}</b></span>
           <form action="game.php?page=shipyard&amp;mode={$mode}" method="post" onsubmit="return ngSyCancelAsk(this, event)">
             <input type="hidden" name="action" value="delete"><input type="hidden" name="auftr[]" value="{$q@index}">
-            <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="{$LNG.bd_cancel}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
           </form>
         </div>
       {if $q@last}</div>{/if}

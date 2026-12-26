@@ -48,7 +48,6 @@ class ShowGalaxyPage extends AbstractGamePage
         $system = min(max(HTTP::_GP('system', (int) $PLANET['system']), 1), $config->max_system);
         $planet = min(max(HTTP::_GP('planet', (int) $PLANET['planet']), 1), $config->max_planets);
         $type = HTTP::_GP('type', 1);
-        $current = HTTP::_GP('current', 0);
 
         if (!empty($galaxy_left))
         {
@@ -174,7 +173,6 @@ class ShowGalaxyPage extends AbstractGamePage
             'system'                => $system,
             'planet'                => $planet,
             'type'                  => $type,
-            'current'               => $current,
             'max_fleet_count'       => FleetFunctions::GetCurrentFleets($USER['id']),
             'fleet_max'             => FleetFunctions::GetMaxFleetSlots($USER),
             'current_mip'           => $PLANET[$RESOURCE[503]],
@@ -182,11 +180,7 @@ class ShowGalaxyPage extends AbstractGamePage
             'colony_ships'          => $PLANET[$RESOURCE[208]],
             'spy_probes'            => $PLANET[$RESOURCE[210]],
             'missile_count'         => sprintf($LNG['gl_missil_to_launch'], $PLANET[$RESOURCE[503]]),
-            'spy_ships'             => [210 => $USER['spio_anz']],
             'settings_fleetactions' => $USER['settings_fleetactions'],
-            'current_galaxy'        => $PLANET['galaxy'],
-            'current_system'        => $PLANET['system'],
-            'current_planet'        => $PLANET['planet'],
             'planet_type'           => $PLANET['planet_type'],
             'max_planets'           => $config->max_planets,
             'missile_selector'      => $missile_selector,

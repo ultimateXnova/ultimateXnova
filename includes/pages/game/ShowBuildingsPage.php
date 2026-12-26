@@ -141,7 +141,7 @@ class ShowBuildingsPage extends AbstractGamePage
             $cost_overflow = BuildFunctions::getRestPrice($USER, $PLANET, $c_element, $cost_resources);
             $element_time = BuildFunctions::getBuildingTime($USER, $PLANET, $c_element, $cost_resources);
             $destroy_resources = BuildFunctions::getElementPrice($USER, $PLANET, $c_element, true);
-            $destroy_time = BuildFunctions::getBuildingTime($USER, $PLANET, $c_element, $destroy_resources);
+            $destroy_time = BuildFunctions::getBuildingTime($USER, $PLANET, $c_element, $destroy_resources, true);
             $destroy_overflow = BuildFunctions::getRestPrice($USER, $PLANET, $c_element, $destroy_resources);
             // only what can be paid now, also when the list already holds something
             $buyable = BuildFunctions::isElementBuyable($USER, $PLANET, $c_element, $cost_resources);

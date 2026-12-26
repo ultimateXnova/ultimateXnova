@@ -49,7 +49,7 @@ $LNG['sys_defender_won'] = 'Der Verteidiger hat die Schlacht gewonnen!';
 $LNG['sys_both_won'] = 'Der Kampf endet mit einem Unentschieden!';
 $LNG['sys_stolen_resources'] = 'Er erbeutet';
 $LNG['sys_and'] = 'und';
-$LNG['sys_mess_tower'] = 'Flottenhauptquatier';
+$LNG['sys_mess_tower'] = 'Flottenhauptquartier';
 $LNG['sys_mess_attack_report'] = 'Kampfbericht';
 $LNG['sys_spy_fleet'] = 'Flotte';
 $LNG['sys_spy_defenses'] = 'Verteidigung';
@@ -61,7 +61,7 @@ $LNG['sys_mess_spy_lostproba'] = 'Die Wahrscheinlichkeit der Zerstörung der Spi
 $LNG['sys_mess_spy_control'] = 'Raumüberwachung';
 $LNG['sys_mess_spy_activity'] = 'Spionage-Aktivität';
 $LNG['sys_mess_spy_ennemyfleet'] = 'Eine feindliche Flotte vom Planeten';
-$LNG['sys_mess_spy_seen_at'] = 'wurde in der Nähe deines Planeten';
+$LNG['sys_mess_spy_seen_at'] = 'wurde gesichtet in der Nähe deines Planeten';
 $LNG['sys_mess_spy_destroyed'] = '<font color="red">Deine Spionagesonden wurden zerstört!</font>';
 $LNG['sys_adress_planet'] = '[%s:%s:%s]';
 
@@ -189,7 +189,7 @@ $LNG['sys_mess_fleetback'] = 'Flottenrückkehr';
 $LNG['sys_tran_mess_back'] = 'Eine deiner Flotten kehrt zum Planeten %s %s zurück.';
 $LNG['sys_trade_mess_back'] = 'Eine deiner Handelsflotten kehrte erfolglos zum Planeten %s %s zurück.';
 $LNG['sys_recy_gotten'] = 'Deine Recycler haben %s %s und %s %s Gesammelt.';
-$LNG['sys_gain'] = 'Gewinn';
+$LNG['sys_gain'] = 'Beute';
 $LNG['sys_irak_subject'] = 'Raketeneinschlag';
 $LNG['sys_irak_no_def'] = 'Der Planet hat keine Verteidigung';
 $LNG['sys_irak_no_att'] = 'Alle deine Raketen wurden abgefangen.';

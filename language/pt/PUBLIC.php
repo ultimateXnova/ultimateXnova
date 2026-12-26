@@ -23,11 +23,11 @@ $LNG['siteTitleIndex'] = 'Página Inicial';
 $LNG['siteTitleRegister'] = 'Registar';
 $LNG['siteTitleScreens'] = 'Capturas de ecrã';
 $LNG['siteTitleBanList'] = 'Muro da Vergonha';
-$LNG['siteTitleBattleHall'] = 'Muro da Batalha';
+$LNG['siteTitleBattleHall'] = 'Hall da Fama';
 $LNG['siteTitleRules'] = 'Regras';
 $LNG['siteTitleNews'] = 'Notícias';
-$LNG['siteTitleDisclaimer'] = 'Contatos';
-$LNG['siteTitleLostPassword'] = 'Senha perdida?';
+$LNG['siteTitleDisclaimer'] = 'Aviso legal';
+$LNG['siteTitleLostPassword'] = 'Perdeste a palavra-passe?';
 
 // Menu
 $LNG['forum'] = 'Fórum';
@@ -47,7 +47,7 @@ $LNG['uni_closed'] = ' (fechado)';
 // Button
 $LNG['buttonRegister'] = 'Regista Agora!';
 $LNG['buttonScreenshot'] = 'Screenshots';
-$LNG['buttonLostPassword'] = 'Perdeste a Password?';
+$LNG['buttonLostPassword'] = 'Perdeste a palavra-passe?';
 
 // Start
 $LNG['gameInformations'] = "Um jogo de estratégia em tempo real.\nJogo com centenas de imperadores.\nNenhum download, requer apenas um navegador padrão.\nInscrição gratuita";
@@ -59,7 +59,7 @@ $LNG['loginPassword'] = 'Palavra-passe';
 $LNG['loginButton'] = 'Entrar';
 $LNG['loginInfo'] = 'Com o login eu aceito os %s.';
 $LNG['loginWelcome'] = 'Bem-vindo ao %s';
-$LNG['loginServerDesc'] = '%s é um jogo de estratégia espacial com milhares de jogadores a jogar juntos <strong>ao mesmo tempo</strong> a tentar ser o melhor do Universo. Tudo que precisas para o jogo é um navegador padrão.';
+$LNG['loginServerDesc'] = '%s é um jogo de estratégia espacial para o navegador. Conquista planetas, constrói a tua frota e luta contra outros jogadores.<br><b>Código aberto e gratuito.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Conta de Facebook';
@@ -74,7 +74,7 @@ $LNG['registerEmailDesc'] = 'Por favor, digita o teu endereço de E-Mail!';
 $LNG['registerEmailReplay'] = 'Repetir E-Mail';
 $LNG['registerEmailReplayDesc'] = 'Por favor, insere o teu endereço de e-mail mais uma vez!';
 $LNG['registerLanguage'] = 'Língua';
-$LNG['registerReferral'] = 'Anunciado por:';
+$LNG['registerReferral'] = 'Convidado por:';
 $LNG['registerCaptcha'] = 'Código de segurança';
 $LNG['registerCaptchaDesc'] = 'Por favor, insere os caracteres abaixo no campo vazio. Não tem diferença maiúsculas de minúsculas';
 $LNG['registerCaptchaReload'] = 'Recarregar Captcha.';
@@ -120,7 +120,7 @@ $LNG['passwordMail'] = 'E-mail';
 $LNG['passwordCaptcha'] = 'Security code';
 $LNG['passwordSubmit'] = 'Enviar';
 $LNG['passwordErrorUsernameEmpty'] = 'You have no specified the Username!';
-$LNG['passwordErrorMailEmpty'] = 'Indicaste um endereço de e-mail desconhecido!';
+$LNG['passwordErrorMailEmpty'] = 'Não indicaste um endereço de e-mail!';
 $LNG['passwordErrorUnknown'] = 'Não foi encontrada nenhuma conta com estes dados.';
 $LNG['passwordErrorOnePerDay'] = 'A palavra-passe desta conta já foi pedida nas últimas 24 horas. Só podes voltar a pedi-la daqui a 24 horas.';
 
@@ -137,7 +137,7 @@ $LNG['passwordNext'] = 'Seguinte';
 //case default
 $LNG['login_error_1'] = "E-mail não inserido!";
 $LNG['login_error_2'] = "Senha não digitada!";
-$LNG['login_error_3'] = "Usuário não encontrado!";
+$LNG['login_error_3'] = "A tua sessão expirou. Inicia sessão novamente.";
 $LNG['login_error_4'] = "ReCaptcha não está correto!";
 $LNG['login_error_5'] = "A senha digitada está errada!";
 //Rules
@@ -145,7 +145,7 @@ $LNG['rulesHeader'] = 'Rules';
 
 //NEWS
 $LNG['news_overview'] = 'News';
-$LNG['news_from'] = 'On %s bt %s';
+$LNG['news_from'] = 'Em %s por %s';
 $LNG['news_does_not_exist'] = 'Não há notícias!';
 
 //Impressum
@@ -157,16 +157,14 @@ $LNG['loginOr'] = 'ou';
 $LNG['loginShowPassword'] = 'Mostrar senha';
 $LNG['registerSectionAccount'] = 'Dados de acesso';
 $LNG['registerSectionSecurity'] = 'Segurança da conta';
-$LNG['auth_google_btn_text'] = 'Continuar com Google';
-$LNG['auth_discord_btn_text'] = 'Continuar com Discord';
 $LNG['disclamerLabelNotice'] = 'Mais informações';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'E-mail / Nome de usuário';
-$LNG['log_err_0'] = 'id não definido.';
+$LNG['log_err_0'] = 'O início de sessão falhou. Tenta novamente.';
 $LNG['log_err_1'] = 'CSRF inválido, atualize a página e tente novamente.';
 $LNG['log_err_2'] = 'A senha está vazia.';
-$LNG['log_err_3'] = 'O e-mail está vazio.';
+$LNG['log_err_3'] = 'O e-mail / nome de utilizador está vazio.';
 $LNG['log_err_4'] = 'Dados de login não encontrados!';
 $LNG['log_err_5'] = 'Dados incorretos, a verificação falhou.';
 $LNG['log_err_6'] = 'O captcha de login está incorreto.';
@@ -280,3 +278,13 @@ $LNG['registerErrorPrivacy'] = 'Confirma que leste a política de privacidade.';
 $LNG['meta_title'] = 'ultimateXnova | Estratégia espacial no teu navegador';
 $LNG['meta_desc'] = 'Jogo grátis de estratégia espacial no navegador: desenvolve planetas, constrói frotas, luta com alianças. No PC e telemóvel.';
 $LNG['nav_close'] = 'Fechar';
+
+$LNG['regTitle'] = 'Novo jogo';
+$LNG['regStart'] = 'Jogar agora mesmo';
+$LNG['regStartHint'] = 'Nome, e-mail e senha você escolhe depois, dentro do jogo.';
+$LNG['regWith'] = 'ou com';
+$LNG['regGoOn'] = 'Continuar com %s';
+$LNG['regHave'] = 'Já tenho uma conta';
+$LNG['regConsent'] = 'Ao começar, você aceita as %s e confirma que leu a %s.';
+$LNG['regErrShield'] = 'Não foi possível verificar seu navegador. Recarregue a página e tente de novo.';
+$LNG['regErrMany'] = 'Hoje já foram iniciados vários jogos a partir da sua conexão. Use um dos serviços ou tente amanhã.';

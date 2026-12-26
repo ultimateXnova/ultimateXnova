@@ -1,5 +1,3 @@
-var acstime = 0;
-
 function updateVars($reset_acs = true)
 {
 	if ($reset_acs) {
@@ -87,12 +85,6 @@ function FleetTime(){
 	var endtime	= starttime + dataFlyTime;
 	$("#arrival").html(getFormatedDate(serverTime.getTime()+1000*starttime, tdformat));
 	$("#return").html(getFormatedDate(serverTime.getTime()+1000*endtime, tdformat));
-}
-
-function setResource(id, val) {
-	if (document.getElementsByName(id)[0]) {
-		document.getElementsByName("resource" + id)[0].value = val;
-	}
 }
 
 function maxResource(id) {
@@ -190,12 +182,6 @@ function noShips() {
 	});
 }
 
-function setNumber(name, number) {
-	if (typeof document.getElementsByName("ship" + name)[0] != "undefined") {
-		document.getElementsByName("ship" + name)[0].value = number;
-	}
-}
-
 function CheckTarget()
 {
 	kolo	= (typeof data.ships[208] == "object") ? 1 : 0;
@@ -208,10 +194,6 @@ function CheckTarget()
 		}
 	});
 	return false;
-}
-
-function EditShortcuts() {
-	window.alert('need to be implemented !');
 }
 
 function AddShortCut() {
@@ -237,7 +219,7 @@ function AddShortCut() {
 				// a chip like the ones the page renders
 				const chip = `<span class="ng-fl-chip" id="sc_${data.id}">
 					<a href="javascript:setTarget(${data.galaxy},${data.system},${data.planet},${data.type});updateVars();"><i class="bi bi-bookmark" aria-hidden="true"></i>${data.name} ${data.type_name}<em>${data.galaxy}:${data.system}:${data.planet}</em></a>
-					<button type="button" onclick="deleteShortCut(${data.id})" aria-label="x"><i class="bi bi-x" aria-hidden="true"></i></button>
+					<button type="button" onclick="deleteShortCut(${data.id})" aria-label="x"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
 				</span>`;
 				$('#sc_none').remove();
 				$('#shortcut_list').append(chip);

@@ -109,3 +109,4 @@ $LNG['ins_mod_stealth'] = 'Gizli mod';
 $LNG['ins_mod_races'] = 'Halklar';
 $LNG['ins_mod_pirates'] = 'Korsanlar';
 $LNG['ins_mod_traders'] = 'Gezgin tüccarlar';
+$LNG['ins_mod_events'] = 'Etkinlikler';

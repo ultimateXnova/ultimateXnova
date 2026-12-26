@@ -82,12 +82,6 @@ class ShowFleetStep1Page extends AbstractGamePage
         $colony_list = $this->GetColonyList();
         $acs_list = $this->GetAvalibleACS();
 
-        $shortcut_amount = 0;
-        if (!empty($shortcut_list))
-        {
-            $shortcut_amount = max(array_keys($shortcut_list));
-        }
-
         $this->tpl_obj->loadscript('flotten.js');
         $this->tpl_obj->execscript('updateVars();FleetTime();var relativeTime3 = Math.floor(Date.now() / 1000);window.setInterval(function() {if(relativeTime3 < Math.floor(Date.now() / 1000)) {FleetTime();relativeTime3++;}}, 25);');
 
@@ -96,7 +90,6 @@ class ShowFleetStep1Page extends AbstractGamePage
             'sim_ships'     => (object) $fleet_array,
             'mission'       => $mission,
             'shortcut_list' => $shortcut_list,
-            'shortcut_max'  => $shortcut_amount,
             'colony_list'   => $colony_list,
             'acs_list'      => $acs_list,
             'galaxy'        => $target_galaxy,
@@ -463,7 +456,7 @@ class ShowFleetStep1Page extends AbstractGamePage
         {
             if ($USER[$RESOURCE[124]] == 0)
             {
-                $this->sendJSON($LNG['fl_target_not_exists']);
+                $this->sendJSON(sprintf($LNG['fl_need_research'], $LNG['tech'][124]));
             }
 
             $active_expedition = FleetFunctions::GetCurrentFleets($USER['id'], 15, true);

@@ -9,6 +9,7 @@ $LNG['spy_b'] = 'مسابير من %s إلى %s · الوصول %s';
 $LNG['message'] = 'رسالة جديدة من %s';
 $LNG['build'] = 'اكتمل البناء';
 $LNG['build_b'] = 'اكتمل %s على %s';
+$LNG['shipyard'] = 'أنهى حوض بناء السفن عمله';
 $LNG['research'] = 'اكتمل البحث';
 $LNG['research_b'] = 'تم بحث %s';
 $LNG['fleet'] = 'الأسطول عائد';

@@ -399,7 +399,6 @@ class ShowShipyardPage extends AbstractGamePage
             'hangar_view'       => $hangar_view,
             'NotBuilding'       => $not_building,
             'BuildList'         => $build_list,
-            'maxlength'         => strlen($config->max_fleet_per_build),
             'mode'              => $mode,
             'SolarEnergy'       => $solar_energy,
             'userFleetPoints'   => pretty_number($USER['fleet_points']),

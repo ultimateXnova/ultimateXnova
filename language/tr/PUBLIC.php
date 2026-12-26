@@ -26,7 +26,7 @@ $LNG['siteTitleBanList'] = 'Banlananlar';
 $LNG['siteTitleBattleHall'] = 'En Büyük Savaşlar';
 $LNG['siteTitleRules'] = 'Kurallar';
 $LNG['siteTitleNews'] = 'Haberler';
-$LNG['siteTitleDisclaimer'] = 'İletişim';
+$LNG['siteTitleDisclaimer'] = 'Künye';
 $LNG['siteTitleLostPassword'] = 'Şifremi Unuttum?';
 
 // Menu
@@ -55,18 +55,18 @@ $LNG['gameInformations'] = "Gerçek zamanlı uzay strateji oyunu.\nBüyük bir r
 // Login
 $LNG['login_error_1'] = "E-posta adresi girilmedi !";
 $LNG['login_error_2'] = "Şifre girmediniz !";
-$LNG['login_error_3'] = "Böyle bir kullanıcı yok !";
+$LNG['login_error_3'] = "Oturumunun süresi doldu. Lütfen tekrar giriş yap.";
 $LNG['login_error_4'] = "ReCaptcha doğru değil !";
 $LNG['login_error_5'] = "Girilen şifre yanlış !";
 
-$LNG['login_email'] = "E-posta adresiniz";
+$LNG['login_email'] = "E-posta / Kullanıcı adı";
 $LNG['loginHeader'] = 'Giriş';
 $LNG['loginUsername'] = 'Kullanıcı Adı';
 $LNG['loginPassword'] = 'Şifre';
-$LNG['loginButton'] = 'Giriş';
+$LNG['loginButton'] = 'Giriş yap';
 $LNG['loginInfo'] = 'Giriş yaparak tüm %si kabul etmiş oluyorsunuz.';
 $LNG['loginWelcome'] = ' %s hoşgeldiniz ';
-$LNG['loginServerDesc'] = '%s tam zamanlı bir uzay strateji oyunu. Yüzlerce oyuncunun <strong>aynı anda beraber oynayabildiği</strong> ve ellerinden geleni yaptığı bir oyun. Tek ihtiyacın olan herhangi bir web tarayıcısı.';
+$LNG['loginServerDesc'] = '%s, tarayıcıda oynanan bir uzay strateji oyunudur. Gezegenleri fethet, filonu kur ve diğer oyunculara karşı savaş.<br><b>Açık kaynak ve ücretsiz.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Facebook Hesabı';
@@ -117,7 +117,7 @@ $LNG['reg_welcome_msg_text'] = ' %s dünyasına hoşgeldin! Öncelikle solar ene
 
 //Verify
 
-$LNG['verify_no_user_found'] = 'Hata!';
+$LNG['verify_no_user_found'] = 'Geçersiz istek!';
 $LNG['verify_success'] = 'Kullanıcı adı "%s" aktif!';
 
 //lostpassword
@@ -127,14 +127,14 @@ $LNG['passwordMail'] = 'E-posta';
 $LNG['passwordCaptcha'] = 'Güvenlik Kodu';
 $LNG['passwordSubmit'] = 'Gönder';
 $LNG['passwordErrorUsernameEmpty'] = 'Kullanıcı adı girmediniz!';
-$LNG['passwordErrorMailEmpty'] = 'Yanlış e-mail adresi girdiniz!';
+$LNG['passwordErrorMailEmpty'] = 'E-posta adresi girmedin!';
 $LNG['passwordErrorUnknown'] = 'Girdiğiniz bilgiler veri tabanında mevcut değil.';
 $LNG['passwordErrorOnePerDay'] = 'Bu hesap için şifre son 24 saat içinde talep edildi. Tekrar şifre talep için 24 saat beklemeniz gerekmekte ';
 
 $LNG['passwordValidMailTitle'] = '%s için yeni şifre';
 $LNG['passwordValidMailSend'] = 'Email gönderildi.';
 
-$LNG['passwordValidInValid'] = 'Hatalı İşlem!';
+$LNG['passwordValidInValid'] = 'Geçersiz istek!';
 $LNG['passwordChangedMailSend'] = 'Yeni şifrenizi mail adresinize gönderdik.';
 $LNG['passwordChangedMailTitle'] = '%s için yeni şifren';
 
@@ -148,7 +148,7 @@ $LNG['rulesHeader'] = 'Kurallar';
 
 //NEWS
 $LNG['news_overview'] = 'Haberler';
-$LNG['news_from'] = 'On %s by %s';
+$LNG['news_from'] = '%s, yazan: %s';
 $LNG['news_does_not_exist'] = 'Yeni haber yok!';
 
 //Impressum
@@ -163,15 +163,13 @@ $LNG['loginOr'] = 'veya';
 $LNG['loginShowPassword'] = 'Şifreyi göster';
 $LNG['registerSectionAccount'] = 'Giriş bilgileri';
 $LNG['registerSectionSecurity'] = 'Hesap güvenliği';
-$LNG['auth_google_btn_text'] = 'Google ile devam et';
-$LNG['auth_discord_btn_text'] = 'Discord ile devam et';
 $LNG['Browser'] = 'Önerilen browser.';
 
 // ---- translations added 2026-12 ----
-$LNG['log_err_0'] = 'id ayarlanmamış.';
+$LNG['log_err_0'] = 'Giriş başarısız oldu. Lütfen tekrar dene.';
 $LNG['log_err_1'] = 'Hatalı csrf, sayfayı yenileyip tekrar dene.';
 $LNG['log_err_2'] = 'Şifre boş.';
-$LNG['log_err_3'] = 'E-posta boş.';
+$LNG['log_err_3'] = 'E-posta / kullanıcı adı boş.';
 $LNG['log_err_4'] = 'Giriş bilgileri bulunamadı !';
 $LNG['log_err_5'] = 'Hatalı bilgi, doğrulama başarısız.';
 $LNG['log_err_6'] = 'Giriş captcha’sı yanlış.';
@@ -285,3 +283,13 @@ $LNG['registerErrorPrivacy'] = 'Lütfen gizlilik politikasını okuduğunu onayl
 $LNG['meta_title'] = 'ultimateXnova | Tarayıcıda uzay stratejisi';
 $LNG['meta_desc'] = 'Tarayıcında ücretsiz uzay strateji oyunu: gezegenlerini geliştir, filolar kur, ittifaklarla savaş. PC’de ve telefonda.';
 $LNG['nav_close'] = 'Kapat';
+
+$LNG['regTitle'] = 'Yeni oyun';
+$LNG['regStart'] = 'Hemen oyna';
+$LNG['regStartHint'] = 'Adını, e-postanı ve parolanı daha sonra oyunda belirlersin.';
+$LNG['regWith'] = 'veya şununla';
+$LNG['regGoOn'] = '%s ile devam et';
+$LNG['regHave'] = 'Zaten bir hesabım var';
+$LNG['regConsent'] = 'Başlayarak %s metnini kabul eder ve %s metnini okuduğunu onaylarsın.';
+$LNG['regErrShield'] = 'Tarayıcın doğrulanamadı. Lütfen sayfayı yenileyip tekrar dene.';
+$LNG['regErrMany'] = 'Bugün bağlantından zaten birden fazla oyun başlatıldı. Hizmetlerden birini kullan veya yarın tekrar dene.';

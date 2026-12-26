@@ -235,16 +235,8 @@ class ShowResourcesPage extends AbstractGamePage
             911 => $total_production[911],
         ];
 
-        $prod_selector = [];
-
-        foreach (range(10, 0) as $percent)
-        {
-            $prod_selector[$percent] = ($percent * 10).'%';
-        }
-
         $this->assign([
             'header'           => sprintf($LNG['rs_production_on_planet'], $PLANET['name']),
-            'prodSelector'     => $prod_selector,
             'productionList'   => $production_list,
             'basicProduction'  => $basic_production,
             'totalProduction'  => $total_production,

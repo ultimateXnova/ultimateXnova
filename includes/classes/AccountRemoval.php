@@ -35,7 +35,11 @@ class AccountRemoval
             AND NOT EXISTS (SELECT 1 FROM %%USERS%% o WHERE o.account_id = u.account_id AND u.account_id > 0
                 AND (o.onlinetime >= :c OR o.delete_mode = 0 OR o.delete_mode >= :d OR o.authlevel > 0));",
             [':a' => $limit, ':b' => $limit, ':c' => $limit, ':d' => $limit]);
-        foreach ($rows as $row)
+        // a guest who has not been here for as long cannot come back in: the key of the device has run out
+        $days = max(self::graceDays(), RememberMe::DAYS + 1) * 86400;
+        $guests = $db->select('SELECT u.id FROM %%USERS%% u INNER JOIN %%ACCOUNTS%% a ON a.id = u.account_id WHERE a.guest = 1 AND u.authlevel = 0 AND u.is_bot = 0
+            AND NOT EXISTS (SELECT 1 FROM %%USERS%% o WHERE o.account_id = a.id AND o.onlinetime >= :t);', [':t' => TIMESTAMP - $days]);
+        foreach (array_merge($rows, $guests) as $row)
         {
             self::safely(static fn () => self::anonymise((int) $row['id']), (int) $row['id']);
         }
@@ -94,11 +98,11 @@ class AccountRemoval
         $db->update('UPDATE %%TOPKB_USERS%% SET username = :n WHERE uid = :id AND username <> \'\';', [':n' => $name] + $me);
         foreach ($db->select('SELECT rid, raport FROM %%RW%% WHERE FIND_IN_SET(:id, attacker) OR FIND_IN_SET(:id2, defender);', [':id' => $id, ':id2' => $id]) as $row)
         {
-            $report = @unserialize($row['raport'], ['allowed_classes' => false]);
-            if (is_array($report) && isset($report['players'][$id]['name']))
+            $report = ReportStore::unpack($row['raport']);
+            if (isset($report['players'][$id]['name']))
             {
                 $report['players'][$id]['name'] = $name;
-                $db->update('UPDATE %%RW%% SET raport = :r WHERE rid = :rid;', [':r' => serialize($report), ':rid' => $row['rid']]);
+                $db->update('UPDATE %%RW%% SET raport = :r WHERE rid = :rid;', [':r' => ReportStore::pack($report), ':rid' => $row['rid']]);
             }
         }
         $db->delete('DELETE FROM %%BANNED%% WHERE who = :w AND universe = :u;', [':w' => $old, ':u' => (int) $user['universe']]);

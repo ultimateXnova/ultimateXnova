@@ -72,16 +72,22 @@ class ShowVerifyPage extends AbstractLoginPage
             $user_data['user_secret_question_answer']
         );
 
-        // Confirmed e-mail: the address came through a mailed link or from Google/Discord
-        $mail_confirmed = ((int) $config->user_valid === 1 && (int) $config->mail_active === 1 && (int) $config->mail_use !== 1)
-            || !empty($user_data['external_auth_method']);
+        // Confirmed: through a mailed link, or the player came from another service; a guest is nobody yet
+        $method = (string) ($user_data['external_auth_method'] ?? '');
+        $has_mail = (string) $user_data['email'] !== '';
+        if ($method !== '')
+        {
+            Accounts::markAuto(Accounts::ofUser(['id' => $user_id]), $method === 'guest');
+        }
+        $mail_confirmed = $method === 'guest' ? false : ((int) $config->user_valid === 1 && (int) $config->mail_active === 1 && (int) $config->mail_use !== 1)
+            || $method !== '';
         $db->update('UPDATE %%USERS%% SET email_verified = :v WHERE id = :id;', [
             ':v' => $mail_confirmed ? 1 : 0, ':id' => $user_id,
         ]);
         Modules::fire('register.verified', (int) $user_id, $user_data);
         Onboarding::begin((int) $user_id);
 
-        if ($config->mail_active == 1)
+        if ($config->mail_active == 1 && $has_mail)
         {
             require_once 'includes/classes/Mail.php';
             $mail_subject = sprintf(
@@ -137,10 +143,8 @@ class ShowVerifyPage extends AbstractLoginPage
     {
         $user_data = $this->_activeUser();
 
-        $session = Session::create();
-        $session->userId = (int) $user_data['user_id'];
-        $session->adminAccess = 0;
-        $session->save();
+        require_once 'includes/classes/SecureLogin.php';
+        SecureLogin::createSession((int) $user_data['user_id']);
 
         HTTP::redirectTo('game.php');
     }

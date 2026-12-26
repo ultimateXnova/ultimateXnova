@@ -90,7 +90,7 @@
 	<div class="ng-aa-danger-row">
 		<div><b>{$LNG.al_disolve_alliance}</b></div>
 		<form action="game.php?page=alliance&amp;mode=admin&amp;action=close" method="post">
-			<button type="submit" class="ng-aa-btn is-danger" onclick="return confirm('{$LNG.al_close_ally|escape:'javascript'}');"><i class="bi bi-trash3" aria-hidden="true"></i>{$LNG.al_continue}</button>
+			<button type="submit" class="ng-aa-btn is-danger" onclick="return confirm('{$LNG.al_close_ally|escape:'javascript'}');"><i class="bi bi-trash3" aria-hidden="true"></i>{$LNG.al_disolve_alliance}</button>
 		</form>
 	</div>
 </section>

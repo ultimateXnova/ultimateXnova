@@ -216,30 +216,4 @@ UNLOCK TABLES;
 
         return filesize($filePath) !== 0;
     }
-
-    public function restoreDatabase($filePath)
-    {
-        // Ugly.
-        $this->setTimelimit();
-        Database::forgetSetup(); // tables added by modules since then are created again
-
-        if ($this->canNative('mysql'))
-        {
-            $database = [];
-            require 'includes/config.php';
-            $sqlDump = shell_exec("mysql --host='".escapeshellarg($database['host'])."' --port=".((int) $database['port'])." --user='".escapeshellarg($database['user'])."' --password='".escapeshellarg($database['userpw'])."' '".escapeshellarg($database['databasename'])."' < ".escapeshellarg($filePath)." 2>&1 1> /dev/null");
-            if (strlen($sqlDump) !== 0) #mysql error
-            {
-                throw new Exception($sqlDump);
-            }
-        }
-        else
-        {
-            $backupQuery = explode(";\r\n", file_get_contents($filePath));
-            foreach ($backupQuery as $query)
-            {
-                Database::get()->nativeQuery($query);
-            }
-        }
-    }
 }

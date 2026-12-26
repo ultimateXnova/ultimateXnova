@@ -40,7 +40,7 @@ class ShowAutoExpeditionPage extends AbstractGamePage
 
         if ($room <= 0)
         {
-            $this->printMessage($LNG['ae_error_1'], [[
+            $this->printMessage($LNG['fl_no_more_slots'], [[
                 'label' => $LNG['sys_back'],
                 'url'   => 'game.php?page=fleetTable',
             ]]);

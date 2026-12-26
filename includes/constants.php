@@ -20,8 +20,6 @@
 //SET TIMEZONE (if Server Timezone are not correct)
 //date_default_timezone_set('America/Chicago');
 
-//TEMPLATES DEFAULT SETTINGS
-//define('DEFAULT_THEME'	 		    , 'EpicBlueXIII');
 define('HTTPS', isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] == 'on');
 define('PROTOCOL', HTTPS ? 'https://' : 'http://');
 if (PHP_SAPI === 'cli')
@@ -38,17 +36,14 @@ if (PHP_SAPI === 'cli')
 }
 else
 {
+    require_once __DIR__.'/classes/Route.php';
+    Route::start(); // short addresses become the long ones
     define('HTTP_BASE', str_replace(['\\', '//'], '/', dirname($_SERVER['SCRIPT_NAME']).'/'));
     define('HTTP_ROOT', str_replace(basename($_SERVER['SCRIPT_FILENAME']), '', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)));
 
     define('HTTP_FILE', basename($_SERVER['SCRIPT_NAME']));
     define('HTTP_HOST', $_SERVER['HTTP_HOST']);
     define('HTTP_PATH', PROTOCOL.HTTP_HOST.HTTP_ROOT);
-}
-
-if (!defined('AJAX_CHAT_PATH'))
-{
-    define('AJAX_CHAT_PATH', ROOT_PATH.'chat/');
 }
 
 if (!defined('CACHE_PATH'))
@@ -98,10 +93,6 @@ define('MESSAGES_PER_PAGE', 10);
 // banned users per page at ban list
 define('BANNED_USERS_PER_PAGE', 25);
 
-// How much IP Block ll be checked
-// 1 = (AAA); 2 = (AAA.BBB); 3 = (AAA.BBB.CCC)
-define('COMPARE_IP_BLOCKS', 2);
-
 // Max Round on Combats
 define('MAX_ATTACK_ROUNDS', 6);
 
@@ -113,7 +104,7 @@ define('SESSION_LIFETIME', 43200);
 
 // Version of all css, js and picture files. Raise it with every update of these files: browsers and the installed app
 // then drop what they have kept and load everything anew. The admin centre ("clear cache") does the same without an update.
-define('ASSET_VERSION', '20261225.14');
+define('ASSET_VERSION', '20261226.33');
 
 // ENABLE Mutlialert on sending fleets
 define('ENABLE_MULTIALERT', false);
@@ -149,14 +140,6 @@ define('SPY_VIEW_FACTOR', 1);
 define('BASH_ON', true);
 define('BASH_COUNT', 20);
 define('BASH_TIME', 86400);
-
-// Bash rule on wars:
-// 0 = NORMAL
-// 1 = ON WAR, BASH RULE IS DEACTIVE
-define('BASH_WAR', 1);
-
-// MINIMUM FLEET TIME MUST HIGHER THEN BASH_TIME
-define('FLEETLOG_AGE', 86400);
 
 // Root IDs
 define('ROOT_UNI', 1);
@@ -247,7 +230,9 @@ define('MODULE_TWOFA', 70);
 define('MODULE_THEME_CHOICE', 71);
 define('MODULE_BOT_MESSAGES', 72);
 define('MODULE_MULTIVERSE', 73);
-define('MODULE_AMOUNT', 74);
+define('MODULE_GUEST', 75);
+define('MODULE_SHIELD', 74);
+define('MODULE_AMOUNT', 76);
 
 // position of things that drift through a system without being a planet
 define('PLANET_SPACE', 99);
@@ -257,25 +242,4 @@ define('FLEET_OUTWARD', 0);
 define('FLEET_RETURN', 1);
 define('FLEET_HOLD', 2);
 
-// ELEMENT FLAGS
-define('ELEMENT_BUILD', 1); # ID 0 - 99
-define('ELEMENT_TECH', 2); # ID 101 - 199
-define('ELEMENT_FLEET', 4); # ID 201 - 399
-define('ELEMENT_DEFENSIVE', 8); # ID 401 - 599
-define('ELEMENT_OFFICERS', 16); # ID 601 - 699
-define('ELEMENT_BONUS', 32); # ID 701 - 799
-define('ELEMENT_RACE', 64); # ID 801 - 899
-define('ELEMENT_PLANET_RESOURCE', 128); # ID 901 - 949
-define('ELEMENT_USER_RESOURCE', 256); # ID 951 - 999
 
-// .. 512, 1024, 2048, 4096, 8192, 16384, 32768
-
-define('ELEMENT_PRODUCTION', 65536);
-define('ELEMENT_STORAGE', 131072);
-define('ELEMENT_ONEPERPLANET', 262144);
-define('ELEMENT_BOUNS', 524288);
-define('ELEMENT_BUILD_ON_PLANET', 1048576);
-define('ELEMENT_BUILD_ON_MOONS', 2097152);
-define('ELEMENT_RESOURCE_ON_TF', 4194304);
-define('ELEMENT_RESOURCE_ON_FLEET', 8388608);
-define('ELEMENT_RESOURCE_ON_STEAL', 16777216);

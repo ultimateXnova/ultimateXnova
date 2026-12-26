@@ -28,7 +28,7 @@ $LNG['bonus'] = [
     'ResearchTime'    => 'Forschungszeit',
     'ShipTime'        => 'Schiffbauzeit',
     'DefensiveTime'   => 'Verteidungsbauzeit',
-    'Resource'        => 'Mienenertrag',
+    'Resource'        => 'Producción de recursos',
     'Energy'          => 'Energieerzeugung',
     'ResourceStorage' => 'Speicher',
     'ShipStorage'     => 'Flottenkapazität',
@@ -123,7 +123,7 @@ $LNG['tech'] = [
     502 => 'Misil de intercepción',
     503 => 'Misil interplanetario',
 
-    600 => "Oficial",
+    600 => "Oficiales",
     601 => "Geólogo",
     602 => "Almirante",
     603 => "Ingeniero",
@@ -152,7 +152,7 @@ $LNG['tech'] = [
     900 => 'Recursos',
     901 => 'Metal',
     902 => 'Cristal',
-    903 => 'Deutério',
+    903 => 'Deuterio',
     911 => 'Energía',
     921 => 'Materia Oscura',
 ];
@@ -249,13 +249,13 @@ $LNG['shortDescription'] = [
     614 => 'El Conquistador posee cualidades innegables de la conquista. Es parte de la armada imperial, siendo el más alto nivel de educación que se puede alcanzar. Conoce como comandar la Estrella Negra.',
     615 => 'Ha demostrado ser el más grande conquistador del universo. El universo es tuyo, siempre que se mantenga haciendo lo que se debe hacer.',
 
-    701 => 'El bono es sólo temporal.',
-    702 => 'El bono es sólo temporal.',
-    703 => 'El bono es sólo temporal.',
-    704 => 'El bono es sólo temporal.',
-    705 => 'El bono es sólo temporal.',
-    706 => 'El bono es sólo temporal.',
-    707 => 'El bono es sólo temporal. No afecta a las expediciones.',
+    701 => 'Aumenta el valor de ataque de las naves y defensas. El bono es solo temporal.',
+    702 => 'Aumenta el valor de los escudos de las naves y defensas. El bono es solo temporal.',
+    703 => 'Reduce el tiempo de construcción de los edificios. El bono es solo temporal.',
+    704 => 'Aumenta la producción de recursos. El bono es solo temporal.',
+    705 => 'Aumenta la producción de energía. El bono es solo temporal.',
+    706 => 'Reduce el tiempo de investigación. El bono es solo temporal.',
+    707 => 'Reduce el tiempo de vuelo, excepto en las expediciones. El bono es solo temporal.',
 
     //PLACEHOLDER MISSING TRANSLATION PREVENTING BUG
     901 => 'Metal is the main resource for Buildings and Ships. It is the cheapest resource, but it is needed the most as well. Producing Metal is the least energy expensive. The bigger the mines are, the deeper they dig into the earth.',
@@ -357,13 +357,13 @@ $LNG['longDescription'] = [
     614 => 'El Conquistador posee cualidades innegables de la conquista. Es parte de la armada imperial, siendo el más alto nivel de educación que se puede alcanzar. Conoce como comandar la Estrella Negra.',
     615 => 'Ha demostrado ser el más grande conquistador del universo. El universo es tuyo, siempre que se mantenga haciendo lo que se debe hacer.',
 
-    701 => 'El bono es sólo temporal.',
-    702 => 'El bono es sólo temporal.',
-    703 => 'El bono es sólo temporal.',
-    704 => 'El bono es sólo temporal.',
-    705 => 'El bono es sólo temporal.',
-    706 => 'El bono es sólo temporal.',
-    707 => 'El bono es sólo temporal. No afecta a las expediciones.',
+    701 => 'Aumenta el valor de ataque de las naves y defensas. El bono es solo temporal.',
+    702 => 'Aumenta el valor de los escudos de las naves y defensas. El bono es solo temporal.',
+    703 => 'Reduce el tiempo de construcción de los edificios. El bono es solo temporal.',
+    704 => 'Aumenta la producción de recursos. El bono es solo temporal.',
+    705 => 'Aumenta la producción de energía. El bono es solo temporal.',
+    706 => 'Reduce el tiempo de investigación. El bono es solo temporal.',
+    707 => 'Reduce el tiempo de vuelo, excepto en las expediciones. El bono es solo temporal.',
 
     //PLACEHOLDER MISSING TRANSLATION PREVENTING BUG
     901 => 'Metal is the main resource for Buildings and Ships. It is the cheapest resource, but it is needed the most as well. Producing Metal is the least energy expensive. The bigger the mines are, the deeper they dig into the earth.',
@@ -386,7 +386,7 @@ $LNG['bonus']['ShipTime'] = 'Tiempo de construcción de naves';
 $LNG['bonus']['DefensiveTime'] = 'Tiempo de construcción de defensas';
 $LNG['bonus']['Energy'] = 'Producción de energía';
 $LNG['bonus']['ResourceStorage'] = 'Almacenamiento de recursos';
-$LNG['bonus']['ShipStorage'] = 'Capacidad de naves';
+$LNG['bonus']['ShipStorage'] = 'Capacidad de carga';
 $LNG['bonus']['FlyTime'] = 'Tiempo de vuelo';
 $LNG['bonus']['FleetSlots'] = 'Huecos de flota';
 $LNG['bonus']['SpyPower'] = 'Poder de espionaje';

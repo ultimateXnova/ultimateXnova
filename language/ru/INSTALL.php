@@ -109,3 +109,4 @@ $LNG['ins_mod_stealth'] = 'Скрытый режим';
 $LNG['ins_mod_races'] = 'Народы';
 $LNG['ins_mod_pirates'] = 'Пираты';
 $LNG['ins_mod_traders'] = 'Странствующие торговцы';
+$LNG['ins_mod_events'] = 'События';

@@ -24,7 +24,7 @@ setlocale(LC_NUMERIC, 'C');
 $LNG['dir'] = 'ltr';
 $LNG['week_day'] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; # Start with Sun!
 $LNG['months'] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-$LNG['js_tdformat'] = '[M] [D] [d] [H]:[i]:[s]';
+$LNG['js_tdformat'] = '[D] [d] [M] [H]:[i]:[s]';
 $LNG['php_timeformat'] = 'H:i:s';
 $LNG['php_dateformat'] = 'd. M Y';
 $LNG['php_tdformat'] = 'd. M Y, H:i:s';

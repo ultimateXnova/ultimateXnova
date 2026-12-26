@@ -131,7 +131,7 @@ abstract class AbstractAdminPage
         return (int) $time > 0 ? _date($LNG['php_tdformat'], (int) $time, $USER['timezone']) : '–';
     }
 
-    /** "5 min", "3 h", "12 d" since then */
+    /** "5 minutes", "3 hours", "12 days" since then */
     protected function ago($time): string
     {
         global $LNG;
@@ -142,10 +142,18 @@ abstract class AbstractAdminPage
         }
         if ($seconds < 3600)
         {
-            return $seconds < 60 ? $LNG['pa_ago_now'] : sprintf($LNG['pa_ago_min'], intdiv($seconds, 60));
+            return $seconds < 60 ? $LNG['pa_ago_now'] : self::span('min', intdiv($seconds, 60));
         }
 
-        return $seconds < 86400 ? sprintf($LNG['pa_ago_hour'], intdiv($seconds, 3600)) : sprintf($LNG['pa_ago_day'], intdiv($seconds, 86400));
+        return $seconds < 86400 ? self::span('hour', intdiv($seconds, 3600)) : self::span('day', intdiv($seconds, 86400));
+    }
+
+    /** "1 hour", "5 hours": unit is min, hour or day */
+    protected static function span(string $unit, int $number): string
+    {
+        global $LNG;
+
+        return $number === 1 ? $LNG['pa_ago_'.$unit.'1'] : sprintf($LNG['pa_ago_'.$unit], $number);
     }
 
     /** Page links for the list templates: [label, address, state] */
@@ -254,12 +262,9 @@ abstract class AbstractAdminPage
             'authlevel'     => $USER['authlevel'],
             'AvailableUnis' => $universe_select,
             'UNI'           => Universe::getEmulated(),
-            'sid'           => session_id(),
             'id'            => $USER['id'],
-            'supportticks'  => $number_tickets,
             'page'          => HTTP::_GP('page', ''),
             'mode'          => HTTP::_GP('mode', ''),
-            'search'        => HTTP::_GP('search', ''),
         ]);
 
         list($nav, $active_section) = $this->buildAdminNav((int) $USER['authlevel'], (int) $number_tickets);
@@ -267,7 +272,6 @@ abstract class AbstractAdminPage
             'adm_nav'      => $nav,
             'adm_section'  => $active_section,
             'adm_uni_name' => Universe::getName(Universe::getEmulated()),
-            'adm_uni_count' => count(Universe::getAvailableUniverses()),
         ]);
     }
 
@@ -375,6 +379,7 @@ abstract class AbstractAdminPage
             ], ''],
             ['adm_grp_players', 'bi-people', [
                 [$l('pa_player'), 'bi-person-lines-fill', ['page' => 'players'], 'ShowPlayersPage', 0, '', [
+                    ...($is_admin ? [[$l('pa_nav_everywhere'), 'bi-globe2', ['page' => 'players', 'mode' => 'everywhere'], 'ShowPlayersPage']] : []),
                     [$l('pa_nav_multi'), 'bi-diagram-3', ['page' => 'players', 'mode' => 'multi'], 'ShowPlayersPage'],
                     [$l('pa_nav_pending'), 'bi-person-exclamation', ['page' => 'players', 'mode' => 'pending'], 'ShowPlayersPage'],
                     [$l('pa_nav_create'), 'bi-person-plus', ['page' => 'players', 'mode' => 'create'], 'players_create'],
@@ -432,17 +437,6 @@ abstract class AbstractAdminPage
         }
 
         return $sections;
-    }
-
-    protected function createButtonBack(): array
-    {
-        global $LNG;
-        $btn = [];
-        $btn[] = [
-            'url'   => $_SERVER['HTTP_REFERER'] ?? '',
-            'label' => $LNG['uvs_back'] ?? '',
-        ];
-        return $btn;
     }
 
     protected function printMessage(

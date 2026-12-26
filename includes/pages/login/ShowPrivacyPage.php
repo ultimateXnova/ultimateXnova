@@ -33,6 +33,11 @@ class ShowPrivacyPage extends AbstractLoginPage
             $skip[] = 'recaptcha';
         }
 
+        if (!isModuleAvailable(MODULE_SHIELD))
+        {
+            $skip[] = 'shield';
+        }
+
         $sections = [];
         foreach ($LNG['privacy_sections'] as $key => $section)
         {

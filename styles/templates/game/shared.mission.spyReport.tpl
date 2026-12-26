@@ -28,7 +28,7 @@
 			</thead>
 			<tbody>
 				<tr>
-					<td><img src='./styles/theme/nextgen/{$elementID|ngimg}'></td>
+					<td><img src='./styles/theme/nextgen/{$elementID|ngimg}' alt=''></td>
 				</tr>
 				<tr>
 					<td>{$LNG.shortDescription.$elementID}</td>

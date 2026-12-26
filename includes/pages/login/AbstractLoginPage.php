@@ -108,13 +108,12 @@ abstract class AbstractLoginPage
         $config = Config::get();
 
         $this->tpl_obj->assign_vars([
-            'recaptchaEnable'        => $config->google_recaptcha_active,
+            'recaptchaEnable'        => $config->google_recaptcha_active && !BotShield::on(), // the own check needs no other service
             'recaptchaPublicKey'     => $config->google_recaptcha_public_key,
             'use_recaptcha_on_login' => $config->use_recaptcha_on_login,
             'gameName'               => $config->game_name,
             'siteUrl'                => PROTOCOL.HTTP_HOST.'/',
             'mailEnable'             => $config->mail_active,
-            'reg_close'              => $config->reg_closed,
             'referralEnable'         => $config->ref_active,
             'analyticsEnable'        => $config->ga_active,
             'analyticsUID'           => $config->ga_key,
@@ -123,7 +122,6 @@ abstract class AbstractLoginPage
             'VERSION'                => $config->version,
             'REV'                    => ASSET_REV,
             'languages'              => Language::getAllowedLangs(false),
-            'loginInfo'              => sprintf($LNG['loginInfo'], '<a href="index.php?page=rules">'.$LNG['menu_rules'].'</a>'),
             'universeSelect'         => $this->getUniverseSelector(),
             'isMultiUniverse'        => $this->isMultiverse(),
             'page'                   => HTTP::_GP('page', ''),
@@ -193,6 +191,7 @@ abstract class AbstractLoginPage
             'premium_views'   => Modules::views(),
             'bodyclass'       => $this->getWindow(),
             'basepath'        => $base_path,
+            'nice_base'       => Route::baseTag('index.php'),
             'isMultiUniverse' => $this->isMultiverse(),
             'unisWildcast'    => UNIS_WILDCAST,
         ]);
@@ -201,6 +200,7 @@ abstract class AbstractLoginPage
             'LNG' => $LNG,
         ], false);
 
+        ob_start(Route::links(...));
         $this->tpl_obj->display('extends:layout.'.$this->getWindow().'.tpl|'.$file);
         exit;
     }

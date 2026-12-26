@@ -29,7 +29,7 @@ class CommandCenter
     {
         $lng = $GLOBALS['LNG'] ?? [];
 
-        return array_values(array_unique(array_filter(['Flottenhauptquatier', 'Fleet Headquarters', 'Flottenrückkehr', 'Fleet return',
+        return array_values(array_unique(array_filter(['Flottenhauptquatier', 'Flottenhauptquartier', 'Filo Raporu', 'Fleet Headquarters', 'Flottenrückkehr', 'Fleet return',
             (string) ($lng['sys_mess_tower'] ?? ''), (string) ($lng['sys_mess_fleetback'] ?? '')])));
     }
 

@@ -52,11 +52,6 @@ class ShowThemePage extends AbstractAdminPage
             'theme_color'   => ThemeColor::resolve(Universe::getEmulated()),
             'theme_user'    => (int) $config->theme_user_choice,
             'theme_presets' => $presets,
-            'theme_players' => (int) Database::get()->selectSingle(
-                "SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :u AND theme_color <> '';",
-                [':u' => Universe::getEmulated()],
-                'c'
-            ),
             'theme_msg'     => HTTP::_GP('msg', ''),
             'theme_extra'   => implode('', array_filter(Modules::fire('admin.theme', Universe::getEmulated()), 'is_string')),
             'theme_login'   => ThemeColor::loginColor(),

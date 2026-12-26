@@ -77,26 +77,31 @@ class Accounts
     }
 
     /**
-     * Links a player row to its account (by e-mail), creating the account when it is new.
-     * Bots get none. Returns the account id or 0.
+     * Links a player row to its account (by e-mail), creating the account when it is new. A player without
+     * an address (guest, Steam) gets an account of its own. Bots and emptied players get none. Returns the account id or 0.
      */
     public static function link(int $user_id): int
     {
         $db = Database::get();
-        $user = $db->selectSingle('SELECT id, email, username, password, lang, theme_color, bg_img, is_bot, register_time
+        $user = $db->selectSingle('SELECT id, email, username, password, lang, theme_color, bg_img, is_bot, register_time, account_id
             FROM %%USERS%% WHERE id = :id;', [':id' => $user_id]);
         $mail = mb_strtolower(trim((string) ($user['email'] ?? '')));
-        if (empty($user) || (int) $user['is_bot'] === 1 || $mail === '' || str_ends_with($mail, '@bots.invalid'))
+        if (empty($user) || (int) $user['is_bot'] !== 0 || ($mail === '' && (string) $user['password'] === '') || str_ends_with($mail, '@bots.invalid'))
         {
             return 0;
         }
 
-        $account_id = (int) $db->selectSingle('SELECT id FROM %%ACCOUNTS%% WHERE email = :m;', [':m' => $mail], 'id');
+        if ($mail === '' && (int) $user['account_id'] > 0)
+        {
+            return (int) $user['account_id']; // nothing to find it by, so it has to be known already
+        }
+
+        $account_id = $mail === '' ? 0 : (int) $db->selectSingle('SELECT id FROM %%ACCOUNTS%% WHERE email = :m;', [':m' => $mail], 'id');
         if ($account_id === 0)
         {
             $db->insert('INSERT INTO %%ACCOUNTS%% SET email = :m, username = :n, password = :p, lang = :l,
                 theme_color = :c, bg_img = :b, created = :t, last_login = :t2;', [
-                ':m' => $mail, ':n' => (string) $user['username'], ':p' => (string) $user['password'],
+                ':m' => $mail === '' ? null : $mail, ':n' => (string) $user['username'], ':p' => (string) $user['password'],
                 ':l' => (string) $user['lang'], ':c' => (string) ($user['theme_color'] ?? ''), ':b' => (string) ($user['bg_img'] ?? ''),
                 ':t' => TIMESTAMP, ':t2' => TIMESTAMP,
             ]);
@@ -118,6 +123,119 @@ class Accounts
         }
 
         return $account_id;
+    }
+
+    /** Another player of a known account, in a further universe */
+    public static function attach(int $user_id, int $account_id): void
+    {
+        $db = Database::get();
+        $db->update('UPDATE %%USERS%% SET account_id = :a WHERE id = :id;', [':a' => $account_id, ':id' => $user_id]);
+        $first = (int) $db->selectSingle('SELECT id FROM %%USERS%% WHERE account_id = :a AND id <> :id ORDER BY id LIMIT 1;', [':a' => $account_id, ':id' => $user_id], 'id');
+        if ($first > 0)
+        {
+            self::share($first, $user_id);
+        }
+    }
+
+    /** The player did not choose the password; a guest has no other way in either, only this device */
+    public static function markAuto(int $account_id, bool $guest): void
+    {
+        Database::get()->update('UPDATE %%ACCOUNTS%% SET auto_password = 1, guest = :g WHERE id = :id;', [':g' => (int) $guest, ':id' => $account_id]);
+    }
+
+    /** Has the player never set a password? Then none is asked for when the address or the password is set */
+    public static function autoPassword(array $user): bool
+    {
+        return (int) (self::get(self::ofUser($user))['auto_password'] ?? 0) === 1;
+    }
+
+    /** Playing without any sign-in: gone with the cookies of this browser */
+    public static function isGuest(array $user): bool
+    {
+        return (string) ($user['email'] ?? '') === '' && (int) ($user['is_bot'] ?? 0) === 0
+            && (int) (self::get((int) ($user['account_id'] ?? 0))['guest'] ?? 0) === 1;
+    }
+
+    /** What is wrong with this address or password for the account? [field => language key], empty when both fit */
+    public static function secureProblems(array $user, string $mail, string $password): array
+    {
+        require_once 'includes/classes/SecureLogin.php';
+        $out = [];
+        $mail = mb_strtolower(trim($mail));
+        if (!PlayerUtil::isMailValid($mail) || mb_strlen($mail) > 64)
+        {
+            $out['email'] = 'op_not_vaild_mail';
+        }
+        elseif ((int) Database::get()->selectSingle('SELECT (SELECT COUNT(*) FROM %%ACCOUNTS%% WHERE email = :m AND id <> :a)
+            + (SELECT COUNT(*) FROM %%USERS%% WHERE (email = :m2 OR email_2 = :m3) AND account_id <> :a2) AS c;', [
+            ':m' => $mail, ':m2' => $mail, ':m3' => $mail, ':a' => self::ofUser($user), ':a2' => self::ofUser($user)], 'c') > 0)
+        {
+            $out['email'] = 'sec_mail_taken';
+        }
+        $problem = mb_strlen($password) > 128 ? 'pw_rule_length' : SecureLogin::passwordProblem($password, (string) $user['username'], $mail);
+        if ($problem !== '')
+        {
+            $out['password'] = $problem;
+        }
+
+        return $out;
+    }
+
+    /** Address and password for a game that had none; check secureProblems() before */
+    public static function secure(array $user, string $mail, string $password): void
+    {
+        $account_id = self::ofUser($user);
+        // an address the service confirmed at the start stays confirmed
+        $same = mb_strtolower(trim($mail)) === mb_strtolower((string) $user['email']);
+        if (!$same)
+        {
+            self::setEmail($account_id, $mail);
+            Database::get()->update('UPDATE %%USERS%% SET email_2 = email, email_verified = 0 WHERE account_id = :a;', [':a' => $account_id]);
+        }
+        self::setPassword($account_id, PlayerUtil::cryptPassword($password));
+        Modules::fire('account.secured', $account_id, mb_strtolower(trim($mail)), $_POST);
+        if (!$same)
+        {
+            self::sendConfirm((int) $user['id']);
+        }
+    }
+
+    /** A service is linked now: the player comes back in with it, and it vouches for a real person */
+    public static function serviceLinked(int $account_id): void
+    {
+        $db = Database::get();
+        if ((int) (self::get($account_id)['guest'] ?? 0) === 1)
+        {
+            $db->update('UPDATE %%ACCOUNTS%% SET guest = 0 WHERE id = :a;', [':a' => $account_id]);
+            $db->update('UPDATE %%USERS%% SET email_verified = 1 WHERE account_id = :a;', [':a' => $account_id]);
+        }
+    }
+
+    /** Mail with the link that confirms the address, when the universe asks for it */
+    public static function sendConfirm(int $user_id): void
+    {
+        global $LNG;
+        $config = Config::get();
+        if ((int) $config->mail_active !== 1 || (int) $config->user_valid !== 1)
+        {
+            return;
+        }
+        $db = Database::get();
+        $user = $db->selectSingle('SELECT username, email FROM %%USERS%% WHERE id = :id;', [':id' => $user_id]);
+        $key = bin2hex(random_bytes(16));
+        $db->update('UPDATE %%USERS%% SET email_verify_key = :k WHERE id = :id;', [':k' => $key, ':id' => $user_id]);
+        self::share($user_id);
+        $link = HTTP_PATH.'game.php?page=secure&mode=confirm&k='.$key;
+        require_once 'includes/classes/Mail.php';
+        try
+        {
+            Mail::send($user['email'], $user['username'], sprintf($LNG['sec_mail_subject'], $config->game_name),
+                sprintf($LNG['sec_mail_body'], htmlspecialchars($user['username']), $link));
+        }
+        catch (Throwable $e)
+        {
+            error_log('Confirmation mail: '.$e->getMessage());
+        }
     }
 
     /** Account of a player row (links it first if needed) */
@@ -172,7 +290,7 @@ class Accounts
     public static function setPassword(int $account_id, string $hash): void
     {
         $db = Database::get();
-        $db->update('UPDATE %%ACCOUNTS%% SET password = :p WHERE id = :id;', [':p' => $hash, ':id' => $account_id]);
+        $db->update('UPDATE %%ACCOUNTS%% SET password = :p, auto_password = 0, guest = 0 WHERE id = :id;', [':p' => $hash, ':id' => $account_id]);
         $db->update('UPDATE %%USERS%% SET password = :p WHERE account_id = :id;', [':p' => $hash, ':id' => $account_id]);
     }
 

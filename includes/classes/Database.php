@@ -36,6 +36,7 @@ class Database
         return self::$instance;
     }
 
+    /** used by the maintenance bridge, which is not part of the repository */
     public function getDbTableNames(): array
     {
         return $this->dbTableNames;
@@ -422,25 +423,5 @@ class Database
     public function quote(string $str)
     {
         return $this->dbHandle->quote($str);
-    }
-
-    public function columnExists(string $table, string $column): bool
-    {
-        $qry = "SHOW COLUMNS FROM {$table} LIKE " . $this->quote($column) . ";";
-        $qry = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
-        $stmt = $this->dbHandle->query($qry);
-        $this->queryCounter++;
-
-        return (bool) $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
-    public function checkAndCreateColumn(string $table, string $column, string $data_type = 'VARCHAR(255)'): void
-    {
-        if ($this->columnExists($table, $column))
-        {
-            return;
-        }
-
-        $this->_query("ALTER TABLE {$table} ADD `{$column}` {$data_type};", [], 'alter');
     }
 }

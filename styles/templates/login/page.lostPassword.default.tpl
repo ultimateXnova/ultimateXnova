@@ -6,6 +6,7 @@
 		<p class="ng-hint">{$LNG.passwordInfo}</p>
 		<form class="ng-form" action="index.php?page=lostPassword" method="post">
 			<input type="hidden" value="send" name="mode">
+			{$lost_shield nofilter}
 			<div class="ng-field">
 				<i class="bi bi-person" aria-hidden="true"></i>
 				<label class="visually-hidden" for="username">{$LNG.passwordUsername}</label>
@@ -24,6 +25,7 @@
 </div>
 {/block}
 {block name="script" append}
+<script src="scripts/login/shield.js?v={$REV}"></script>
 {if $recaptchaEnable}
 <script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
 {/if}

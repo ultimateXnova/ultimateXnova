@@ -63,7 +63,7 @@ class HTTP
         string $value = "",
         int $to_time = 0
     ): void {
-        setcookie($name, $value, $to_time);
+        setcookie($name, $value, $to_time, HTTP_BASE);
     }
 
     public static function _GP(

@@ -51,11 +51,15 @@ define('TIMESTAMP', time());
 require 'includes/constants.php';
 
 ini_set('log_errors', 'On');
-ini_set('error_log', 'includes/error.log');
+ini_set('error_log', __DIR__.'/error.log');
 
 require 'includes/GeneralFunctions.php';
 set_exception_handler('exceptionHandler');
 set_error_handler('errorHandler');
+// work after the page (backup, bot, session) finds its files: some servers change the folder at the end of a script
+register_shutdown_function(static function (): void {
+    chdir(dirname(__DIR__));
+});
 register_shutdown_function('fatalErrorHandler');
 
 require 'includes/classes/ArrayUtil.php';
@@ -80,9 +84,15 @@ require 'includes/classes/ThemeColor.php';
 require 'includes/classes/Modules.php';
 require 'includes/classes/Accounts.php';
 require 'includes/classes/AccountRemoval.php';
+require 'includes/classes/ReportStore.php';
+require 'includes/classes/Rtl.php';
 require 'includes/classes/RememberMe.php';
+require 'includes/classes/BotShield.php';
 require 'includes/classes/Multiverse.php';
 require 'includes/classes/Onboarding.php';
+require 'includes/classes/FirstSteps.php';
+require 'includes/classes/Away.php';
+require 'includes/classes/AllianceFinder.php';
 require 'includes/classes/Wiki.php';
 
 /* safe cookie support for old browsers like IE 6 - 9
@@ -118,22 +128,6 @@ catch (Exception $e)
 if ($db_needs_upgrade)
 {
     HTTP::redirectTo('install/index.php?page=upgrade');
-}
-
-if (defined('DATABASE_VERSION')
-    && DATABASE_VERSION === 'OLD')
-{
-    /* For our old Admin panel */
-    require 'includes/classes/Database_BC.php';
-    $DATABASE = new Database_BC();
-
-    $db_table_names = Database::get()->getDbTableNames();
-    $db_table_names = array_combine($db_table_names['keys'], $db_table_names['names']);
-
-    foreach ($db_table_names as $db_alias => $db_name)
-    {
-        define(substr($db_alias, 2, -2), $db_name);
-    }
 }
 
 // the session of a player who stays signed in is renewed before anything asks who is playing
@@ -210,6 +204,8 @@ if (MODE === 'INGAME'
     {
         HTTP::redirectTo('index.php?code=3');
     }
+
+    Away::notice($session, (int) $USER['id'], (int) $USER['onlinetime']);
 
     // old addresses with uniN/ lead to the short one
     if (MODE === 'INGAME' && !UNIS_WILDCAST && !AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && preg_match('!/uni\d+/$!', HTTP_ROOT))

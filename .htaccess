@@ -60,7 +60,7 @@ AddDefaultCharset utf-8
 AddCharset utf-8 .css .js .xml .json .rss .atom
 
 <IfModule mod_autoindex.c>
-  Options -Indexes
+  Options -Indexes -MultiViews
 </IfModule>
 
 # Own pages for errors. If the game lives in a folder, put it in front: /folder/error.php
@@ -80,6 +80,10 @@ ErrorDocument 504 /error.php?c=504
 <IfModule mod_rewrite.c>
   RewriteEngine on
   RewriteRule "^\.well-known/assetlinks\.json$" assetlinks.php [L]
+  # short addresses (includes/classes/Route.php): /news, /game/buildings
+  RewriteRule "^" "-" [E=UXN_PRETTY:1]
+  RewriteRule "^game/[A-Za-z0-9-]+(/[A-Za-z0-9_-]+)?/?$" game.php [L]
+  RewriteRule "^(register|news|wiki|rules|disclaimer|privacy|ban-list|battle-hall|screens|lost-password)/?$" index.php [L]
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
   RewriteRule "^(cache|includes|language|tests|vendor|install/migrations|styles/templates)(/|$)" - [F]
   RewriteRule "^(install/VERSION|Dockerfile|docker-compose[^/]*|composer\.[a-z]+|test\.txt|[A-Za-z]+\.md)$" - [F,NC]

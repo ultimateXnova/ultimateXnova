@@ -178,7 +178,6 @@ class ShowFleetStep2Page extends AbstractGamePage
                 $LNG['type_mission_11'],
                 $LNG['tech'][921]
             ),
-            'fl_continue' => $LNG['fl_continue'],
             'token'       => $token,
         ]);
 

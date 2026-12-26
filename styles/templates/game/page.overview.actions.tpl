@@ -44,7 +44,7 @@
 		});
 	});
 	// the turning planet, where the page shows planets in 3D
-	if (document.querySelector('.has-globe')) import('./premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) { m.mountGlobe(box.querySelector('.ng-pw-ball'), '{$dpath}planeten/tex/'); }).catch(function () {});
+	if (document.querySelector('.has-globe')) import('{$smarty.const.HTTP_BASE}premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) { m.mountGlobe(box.querySelector('.ng-pw-ball'), '{$dpath}planeten/tex/'); }).catch(function () {});
 	var name = document.getElementById('ng-pw-name');
 	if (window.matchMedia('(hover: hover)').matches) { name.focus(); name.select(); }
 })();

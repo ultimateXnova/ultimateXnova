@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="{$lang}" class="no-js {$bg_img}">
+<html lang="{$lang}" data-day="{$LNG.short_day}" class="no-js {$bg_img}">
 <head>
+	{$nice_base|default:"" nofilter}
 	<script>try {
 		if (sessionStorage.getItem('ngArrive')) {
 			sessionStorage.removeItem('ngArrive');
@@ -77,7 +78,6 @@
 	var Ready		= "{$LNG.ready}";
 	var Skin		= "{$dpath}";
 	var Lang		= "{$lang}";
-	var head_info	= "{$LNG.fcm_info}";
 	var auth		= {$authlevel|default:'0'};
 	var days 		= {$LNG.week_day|json|default:'[]'}
 	var months 		= {$LNG.months|json|default:'[]'} ;
@@ -178,6 +178,7 @@
 	});
 	</script>
 	{/if}
+	<script data-ng-keep>try { localStorage.setItem('uxnKnown', 1); } catch (e) {}</script>
 	{if $space3d && !$no3d && ($bodyclass == 'full' || $bodyclass == 'onboard')}
 	{* live open space with the main planet behind the interface; the rendered picture stays below it
 	   for devices without WebGL, with reduced motion or with little power *}

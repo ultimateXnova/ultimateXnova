@@ -142,7 +142,7 @@ function ngGxApply(doc) {
 		} catch (e) {}
 		if (typeof window.ngPaintGlobes === 'function') window.ngPaintGlobes();
 	}
-	try { history.replaceState({ ngAjax: 1, y: window.scrollY }, '', 'game.php?page=galaxy&galaxy=' + encodeURIComponent(g) + '&system=' + encodeURIComponent(s)); } catch (e) {}
+	try { history.replaceState({ ngAjax: 1, y: window.scrollY }, '', ngNice('game.php?page=galaxy&galaxy=' + encodeURIComponent(g) + '&system=' + encodeURIComponent(s))); } catch (e) {}
 }
 
 function galaxy_submit(value) {

@@ -14,19 +14,19 @@
  */
 
 // Site Title
-$LNG['siteTitleIndex'] = 'Indeks';
-$LNG['siteTitleRegister'] = 'Rejestracja';
+$LNG['siteTitleIndex'] = 'Strona główna';
+$LNG['siteTitleRegister'] = 'Zarejestruj się';
 $LNG['siteTitleScreens'] = 'Zrzuty ekranu';
 $LNG['siteTitleBanList'] = 'Pręgierz';
 $LNG['siteTitleBattleHall'] = 'Hala sław';
 $LNG['siteTitleRules'] = 'Regulamin';
 $LNG['siteTitleNews'] = 'Aktualności';
-$LNG['siteTitleDisclaimer'] = 'Kontakt';
+$LNG['siteTitleDisclaimer'] = 'Nota prawna';
 $LNG['siteTitleLostPassword'] = 'Reset hasła';
 
 // Menu
 $LNG['forum'] = 'Forum';
-$LNG['menu_index'] = 'Indeks';
+$LNG['menu_index'] = 'Strona główna';
 $LNG['menu_news'] = 'News';
 $LNG['menu_rules'] = 'Regulamin';
 $LNG['menu_banlist'] = 'Pręgierz';
@@ -49,13 +49,13 @@ $LNG['buttonCanel'] = 'Wyczyść';
 $LNG['gameInformations'] = "Gra online strategiczno-ekonomiczna czasu rzeczywistego w kosmosie.\nGraj przeciwko innym graczom.\nNic nie musisz sciągać, grasz w przeglądarce !.\nDarmowa rejestracja";
 
 // Login
-$LNG['loginHeader'] = 'Zaloguj';
+$LNG['loginHeader'] = 'Logowanie';
 $LNG['loginUsername'] = 'Nazwa użytkownika';
 $LNG['loginPassword'] = 'Hasło';
-$LNG['loginButton'] = 'Logowanie';
+$LNG['loginButton'] = 'Zaloguj się';
 $LNG['loginInfo'] = 'Logując się akceptujesz %s.';
 $LNG['loginWelcome'] = 'Witaj na %s';
-$LNG['loginServerDesc'] = '%s to gra online, gdzie stajesz naprzeciw innych graczy, <strong>jednocześnie</strong> próbując zostać najlepszym. Wszystko, czego potrzebujesz do gry, to zwykła przeglądarka.';
+$LNG['loginServerDesc'] = '%s to strategiczna gra kosmiczna w przeglądarce. Podbijaj planety, buduj flotę i walcz z innymi graczami.<br><b>Open source i za darmo.</b>';
 
 // Register
 $LNG['registerFacebookAccount'] = 'Konto na Facebooku';
@@ -133,7 +133,7 @@ $LNG['passwordNext'] = 'Dalej';
 //case default
 $LNG['login_error_1'] = "E-mail nie został wprowadzony!";
 $LNG['login_error_2'] = "Hasło nie zostało wprowadzone!";
-$LNG['login_error_3'] = "Nie znaleziono użytkownika!";
+$LNG['login_error_3'] = "Twoja sesja wygasła. Zaloguj się ponownie.";
 $LNG['login_error_4'] = "ReCaptcha jest niepoprawna!";
 $LNG['login_error_5'] = "Wprowadzone hasło jest błędne!";
 //Rules
@@ -141,7 +141,7 @@ $LNG['rulesHeader'] = 'Regulamin';
 
 //NEWS
 $LNG['news_overview'] = 'News';
-$LNG['news_from'] = 'Od %s do %s';
+$LNG['news_from'] = '%s, autor: %s';
 $LNG['news_does_not_exist'] = 'Brak postów!';
 
 //Impressum
@@ -153,16 +153,14 @@ $LNG['loginOr'] = 'lub';
 $LNG['loginShowPassword'] = 'Pokaż hasło';
 $LNG['registerSectionAccount'] = 'Dane logowania';
 $LNG['registerSectionSecurity'] = 'Bezpieczeństwo konta';
-$LNG['auth_google_btn_text'] = 'Kontynuuj z Google';
-$LNG['auth_discord_btn_text'] = 'Kontynuuj z Discord';
 $LNG['disclamerLabelNotice'] = 'Więcej informacji';
 
 // ---- translations added 2026-12 ----
 $LNG['login_email'] = 'E-mail / Nazwa użytkownika';
-$LNG['log_err_0'] = 'Brak id.';
+$LNG['log_err_0'] = 'Logowanie nie powiodło się. Spróbuj ponownie.';
 $LNG['log_err_1'] = 'Nieprawidłowy token CSRF, odśwież stronę i spróbuj ponownie.';
 $LNG['log_err_2'] = 'Hasło jest puste.';
-$LNG['log_err_3'] = 'E-mail jest pusty.';
+$LNG['log_err_3'] = 'Pole e-mail / nazwa użytkownika jest puste.';
 $LNG['log_err_4'] = 'Nie znaleziono danych logowania!';
 $LNG['log_err_5'] = 'Nieprawidłowe dane, weryfikacja nie powiodła się.';
 $LNG['log_err_6'] = 'Captcha logowania jest nieprawidłowa.';
@@ -276,3 +274,13 @@ $LNG['registerErrorPrivacy'] = 'Potwierdź, że znasz politykę prywatności.';
 $LNG['meta_title'] = 'ultimateXnova | Kosmiczna strategia w przeglądarce';
 $LNG['meta_desc'] = 'Darmowa kosmiczna strategia w przeglądarce: rozwijaj planety, buduj floty, walcz z sojuszami. Na PC i telefonie.';
 $LNG['nav_close'] = 'Zamknij';
+
+$LNG['regTitle'] = 'Nowa gra';
+$LNG['regStart'] = 'Zagraj od razu';
+$LNG['regStartHint'] = 'Nazwę, adres e-mail i hasło wybierzesz dopiero w grze.';
+$LNG['regWith'] = 'lub przez';
+$LNG['regGoOn'] = 'Kontynuuj przez %s';
+$LNG['regHave'] = 'Mam już konto';
+$LNG['regConsent'] = 'Rozpoczynając grę, akceptujesz: %s i potwierdzasz zapoznanie się z dokumentem: %s.';
+$LNG['regErrShield'] = 'Nie udało się sprawdzić przeglądarki. Odśwież stronę i spróbuj ponownie.';
+$LNG['regErrMany'] = 'Z twojego łącza rozpoczęto dziś już kilka gier. Użyj jednej z usług albo spróbuj jutro.';

@@ -411,6 +411,8 @@ CREATE TABLE `%PREFIX%config` (
   `collect_mines_under_attack` BOOLEAN NOT NULL DEFAULT 0,
   `collect_mine_time_minutes` INT UNSIGNED NOT NULL DEFAULT 30,
   `user_max_shortcuts` TINYINT UNSIGNED NOT NULL DEFAULT 20,
+  `first_steps` TINYINT(1) NOT NULL DEFAULT 1,
+  `quick_start` TINYINT(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`uni`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -1099,9 +1101,11 @@ CREATE TABLE `%PREFIX%topkb` (
 
 CREATE TABLE IF NOT EXISTS `%PREFIX%accounts` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `email` VARCHAR(64) NOT NULL,
+  `email` VARCHAR(64) DEFAULT NULL,
   `username` VARCHAR(32) NOT NULL DEFAULT '',
   `password` VARCHAR(255) NOT NULL DEFAULT '',
+  `auto_password` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `guest` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   `lang` VARCHAR(5) NOT NULL DEFAULT 'de',
   `theme_color` VARCHAR(7) NOT NULL DEFAULT '',
   `bg_img` VARCHAR(55) NOT NULL DEFAULT '',
@@ -1228,6 +1232,7 @@ CREATE TABLE `%PREFIX%users` (
   `is_bot` BOOLEAN NOT NULL DEFAULT 0,
   `account_id` INT UNSIGNED NOT NULL DEFAULT 0,
   `onboarding` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `first_steps` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   `areas_seen` VARCHAR(255) NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `account_id` (`account_id`),

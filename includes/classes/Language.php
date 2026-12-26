@@ -42,12 +42,13 @@ class Language implements ArrayAccess
 
     public function getUserAgentLanguage(): string
     {
-        if (isset($_REQUEST['lang'])
-            && in_array($_REQUEST['lang'], self::getAllowedLangs()))
+        // the choice in the address first: in $_REQUEST the cookie with the old choice may win
+        $wish = $_GET['lang'] ?? $_POST['lang'] ?? $_REQUEST['lang'] ?? null;
+        if ($wish !== null && in_array($wish, self::getAllowedLangs(), true))
         {
-            HTTP::sendCookie('lang', $_REQUEST['lang'], 2147483647);
-            $this->setLanguage($_REQUEST['lang']);
-            return $_REQUEST['lang'];
+            HTTP::sendCookie('lang', $wish, 2147483647);
+            $this->setLanguage($wish);
+            return $wish;
         }
 
         if ((MODE === 'LOGIN'

@@ -21,12 +21,9 @@
 
 $LNG['ub_points'] = 'Punti';
 $LNG['ub_fleets'] = 'Flotta';
-$LNG['ub_researh'] = 'Ricerca';
-$LNG['ub_buildings'] = 'Edifici';
-$LNG['ub_defenses'] = 'Difese';
 
 $LNG['ub_fights'] = 'Battaglie';
-$LNG['ub_quote'] = 'Citazione';
+$LNG['ub_quote'] = 'Successo';
 $LNG['ub_rank'] = 'Posizione';
 
 // ---- translations added 2026-12 ----

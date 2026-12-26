@@ -55,12 +55,12 @@ html.spaceport {
     background-image:url("../img/background/spaceport.webp");
 }
 /* Headings */
-.uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6, .uk-heading-2xlarge, .uk-heading-3xlarge, .uk-heading-large, .uk-heading-medium, .uk-heading-small, .uk-heading-xlarge, h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4, h5, h6 {
     font-family: "Rajdhani", sans-serif;
   font-weight: 500;
   color: rgba(255,255,255,1);
 }
-.uk-navbar-item, .uk-navbar-nav > li > a, .uk-navbar-toggle {
+.uk-navbar-item, .uk-navbar-nav > li > a{
     font-family: "Rajdhani", sans-serif;
   font-weight: 400;
     font-size: 1.3em;
@@ -116,14 +116,6 @@ img.logo {
     transition: all 0.5s ease;
 }
 /* Navbar */
-.uk-navbar-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    float: left;
-    background-color: rgba(0,0,0,0);
-    margin-bottom: 40px;
-}
 header {
     margin-bottom: 40px;
     z-index:9999;
@@ -524,33 +516,7 @@ position: relative;
 
 /* Buttons */
 
-  .uk-button {
-    
-  border-radius: 25px;
-  background-color: rgba(0, 0, 0, 0.545);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 5px 25px;
-  margin-bottom: 5px;
- 
-  color: rgba(255,255,255,1);
-  font-family: var(--secondary-font-family);
-  font-weight: 700;
-  text-align: center;
-  transition: all 0.5s ease;
-  font-size: 1.2em;
-  }
-  a.uk-button {
-    color: rgba(255,255,255,1);
-  }
-  .uk-button:hover {
-    background-color: rgba(0,0,0,0.5);
-    color: rgba(255,255,255,1);
-    transform: scale(1.1);
-  }
 
-  .uk-button-submit {
-    background-color: rgba(21, 166, 31, 0.545);
-  }
 
   /* Loading Screen */
   .spinner-box {
@@ -679,20 +645,11 @@ position: relative;
     transform: rotate3D(.5, 1, 2, 90deg);
   }
   
-  .three-quarter-spinner {
-    width: 50px;
-    height: 50px;
-    border: 3px solid #fb5b53;
-    border-top: 3px solid transparent;
-    border-radius: 50%;
-    animation: spin .5s linear 0s infinite;
-  }
 
   .uk-grid-small > * {
     padding: 5px;
     margin-top: 0px;
   }
-  .uk-grid-small,
-.uk-grid-column-small {
+  .uk-grid-small{
   margin-left: -5px;
 }

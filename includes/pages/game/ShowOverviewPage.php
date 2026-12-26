@@ -38,22 +38,14 @@ class ShowOverviewPage extends AbstractGamePage
         $this->sendJSON(['ok' => true]);
     }
 
-    public function changeNewsVisibility(): void
+    /** The overview of the time away was read */
+    public function closeAway(): void
     {
-        global $USER;
-
-        $result = 0;
-
-        ($USER['show_news_active']) ? $result = 0 : $result = 1;
-
-        $sql = "UPDATE %%USERS%% SET `show_news_active` = " . $result . " WHERE id = :user_id;";
-
-        Database::get()->update($sql, [
-            ':user_id' => $USER['id'],
-        ]);
-        Accounts::share((int) $USER['id']);
-
-        $this->sendJSON($result);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            Away::close();
+        }
+        $this->sendJSON(['ok' => true]);
     }
 
     public function show(): void
@@ -157,17 +149,6 @@ class ShowOverviewPage extends AbstractGamePage
             $admins_online[$c_admin['id']] = $c_admin['username'];
         }
 
-        $sql = "SELECT userName FROM %%CHAT_ON%% WHERE 
-        dateTime > DATE_SUB(NOW(), interval 2 MINUTE) AND channel = 0";
-
-        $chat_users = $db->select($sql);
-
-        $chat_online = [];
-        foreach ($chat_users as $c_user)
-        {
-            $chat_online[] = $c_user['userName'];
-        }
-
         // recruiting: own link and the players recruited with it
         $ref_links = [];
         $referral = null;
@@ -185,35 +166,16 @@ class ShowOverviewPage extends AbstractGamePage
             ':user_id' => $USER['id'],
         ]);
 
-        if (!$stat_data)
-        {
-            $rank_info = "-";
-        }
-        else
-        {
-            $rank_info = sprintf(
-                $LNG['ov_userrank_info'],
-                pretty_number($stat_data['total_points']),
-                $LNG['ov_place'],
-                $stat_data['total_rank'],
-                $stat_data['total_rank'],
-                $LNG['ov_of'],
-                $config->users_amount
-            );
-        }
-
         $sql = "SELECT COUNT(*) as count FROM %%USERS%% 
         WHERE onlinetime >= UNIX_TIMESTAMP(NOW() - INTERVAL 15 MINUTE);";
 
         $users_online = $db->selectSingle($sql, [], 'count');
 
-        $sql = "SELECT COUNT(*) as count FROM %%FLEETS%%;";
-        $fleets_online = $db->selectSingle($sql, [], 'count');
-
         // get news
 
-        // pinned on top of the overview, each player closes the ones read (remembered with the account)
-        $news = News::notClosed(News::forScope('ingame', 5), Accounts::ofUser($USER));
+        // only the newest is pinned on top of the overview, until the player closes it (remembered with the account); older ones do not follow
+        // (what was new before a player started is not new to them)
+        $news = array_filter(News::notClosed(News::forScope('ingame', 1), Accounts::ofUser($USER)), static fn (array $n): bool => $n['category'] !== 'update' || (int) $n['date'] >= (int) $USER['register_time']);
         foreach ($news as &$c_news)
         {
             $c_news['date'] = _date($LNG['php_tdformat'], $c_news['date'], $USER['timezone']);
@@ -271,6 +233,7 @@ class ShowOverviewPage extends AbstractGamePage
         ];
 
         $this->assign([
+            'away'                 => Away::report($USER),
             'dash_queues'          => $dash_queues,
             'production'           => $production,
             'energy'               => $energy,
@@ -280,10 +243,8 @@ class ShowOverviewPage extends AbstractGamePage
             'stat_rank'            => $stat_data ? (int) $stat_data['total_rank'] : 0,
             'stat_players'         => (int) $config->users_amount,
             'planet_field_pct'     => min(100, round($PLANET['field_current'] / max(1, CalculateMaxPlanetFields($PLANET)) * 100)),
-            'rank_info'            => $rank_info,
             'news'                 => $news,
             'users_online'         => $users_online,
-            'fleets_online'        => $fleets_online,
             'planet_name'          => $PLANET['name'],
             'planet_image'         => $PLANET['image'],
             'galaxy'               => $PLANET['galaxy'],
@@ -292,7 +253,6 @@ class ShowOverviewPage extends AbstractGamePage
             'planet_type'          => $PLANET['planet_type'],
             'username'             => $USER['username'],
             'userid'               => $USER['id'],
-            'build_info'           => $build_info,
             'moon'                 => $moon,
             'admins_online'        => $admins_online,
             'planet_diameter'      => pretty_number($PLANET['diameter']),
@@ -304,15 +264,11 @@ class ShowOverviewPage extends AbstractGamePage
             'planet_temp_b'        => round(max(0, min(100, ($PLANET['temp_max'] + 130) / 3.8)), 1),
             'planet_temp_col'      => ($PLANET['temp_min'] + $PLANET['temp_max']) / 2 < -20 ? '#7fd0ff' : (($PLANET['temp_min'] + $PLANET['temp_max']) / 2 < 60 ? '#9be37a' : '#ff8a3c'),
             'planet_temp_max'      => $PLANET['temp_max'],
-            'planet_id'            => $PLANET['id'],
             'ref_active'           => $config->ref_active,
-            'ref_minpoints'        => $config->ref_minpoints,
             'ref_links'            => $ref_links,
             'referral'             => $referral,
-            'chat_online'          => $chat_online,
+            'overview_top'         => Modules::html('game.overview.top'),
             'overview_extra'       => Modules::html('game.overview'),
-            'path'                 => HTTP_PATH,
-            'show_news_active'     => $USER['show_news_active'],
         ]);
 
         $this->display('page.overview.default.tpl');

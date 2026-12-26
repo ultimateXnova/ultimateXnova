@@ -28,24 +28,6 @@ class ArrayUtil
         return array_combine($keys, array_fill(0, count($keys), $var));
     }
 
-    public static function combineArrayWithKeyElements($keys, $var)
-    {
-        $temp = [];
-        foreach ($keys as $key)
-        {
-            if (isset($var[$key]))
-            {
-                $temp[$key] = $var[$key];
-            }
-            else
-            {
-                $temp[$key] = $key;
-            }
-        }
-
-        return $temp;
-    }
-
     // http://www.php.net/manual/en/function.array-key-exists.php#81659
     public static function arrayKeyExistsRecursive($needle, $haystack)
     {

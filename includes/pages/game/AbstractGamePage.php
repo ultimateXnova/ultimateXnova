@@ -40,6 +40,7 @@ abstract class AbstractGamePage
             $this->setWindow('full');
             if (!$this->disable_eco_system)
             {
+                Away::collect();
                 $this->eco_obj = new ResourceUpdate();
                 $this->eco_obj->CalcResource();
             }
@@ -49,6 +50,40 @@ abstract class AbstractGamePage
         {
             $this->setWindow('ajax');
         }
+    }
+
+    /**
+     * One thing offered at a fitting moment (shared.ask.tpl); the browser remembers a "not now".
+     * Notifications: something takes a while or an attack is on; an alliance: on the overview, once the start is done.
+     */
+    private function ask(bool $attacked): array
+    {
+        global $USER, $PLANET;
+
+        if (!empty($USER['is_bot']) || Onboarding::state($USER) !== Onboarding::DONE)
+        {
+            return [];
+        }
+        require_once 'includes/classes/PushService.php';
+        $asks = [];
+        $long = max((int) $PLANET['b_building'], (int) $USER['b_tech']) - TIMESTAMP >= 600;
+        if (($attacked || $long) && !isset($_COOKIE['ngAsk_push']) && PushService::available() && PushService::devices((int) $USER['id']) === 0)
+        {
+            $asks[] = ['key' => $attacked ? 'push-attack' : 'push-build'];
+        }
+        if (HTTP::_GP('page', 'overview') === 'overview' && !isset($_COOKIE['ngAsk_ally']) && (int) $USER['ally_id'] === 0 && isModuleAvailable(MODULE_ALLIANCE) && !FirstSteps::early($USER)
+            && featureLockedLevel($USER, 'ally_join') === 0
+            && (int) Database::get()->selectSingle('SELECT COUNT(*) AS c FROM %%ALLIANCE_REQUEST%% WHERE user_id = :id;', [':id' => (int) $USER['id']], 'c') === 0)
+        {
+            $points = (float) Database::get()->selectSingle('SELECT total_points FROM %%USER_POINTS%% WHERE id_owner = :id;', [':id' => (int) $USER['id']], 'total_points');
+            $list = array_slice(AllianceFinder::suggest(AllianceFinder::all((int) $USER['universe']), (string) $USER['lang'], $points), 0, 3);
+            if ($list !== [])
+            {
+                $asks[] = ['key' => 'ally', 'list' => array_map([AllianceFinder::class, 'view'], $list)];
+            }
+        }
+
+        return $asks;
     }
 
     protected function GetFleets(): array
@@ -343,6 +378,9 @@ abstract class AbstractGamePage
             'commit_short'     => $commit_short,
             'vacation'         => $USER['vacation_mode'] ? _date($LNG['php_tdformat'], $USER['vacation_until'], $USER['timezone']) : false,
             'delete'           => $USER['delete_mode'] ? sprintf($LNG['tn_delete_mode'], _date($LNG['php_tdformat'], AccountRemoval::due(), $USER['timezone'])) : false,
+            'ng_guest'         => Accounts::isGuest($USER) && !FirstSteps::early($USER),
+            'ng_ask'           => $this->ask($ng_alarm > 0 || (int) ($USER['attacks_unread'] ?? 0) > 0),
+            'ng_first'         => FirstSteps::card($USER, $PLANET, HTTP::_GP('page', 'overview')),
             'darkmatter'       => $USER['darkmatter'],
             'current_pid'      => $PLANET['id'],
             'current_pname'    => $PLANET['name'],
@@ -489,10 +527,6 @@ abstract class AbstractGamePage
             'space_home'            => ThemeColor::uses3d(0, $USER) ? json_encode(PlanetLook::home((int) $USER['id'])) : '',
             'game_name'             => $config->game_name,
             'uni_name'              => $config->uni_name,
-            'game_speed'            => pretty_number($config->game_speed / 2500),
-            'fleet_speed'           => pretty_number($config->fleet_speed / 2500),
-            'production_speed'      => pretty_number($config->resource_multiplier),
-            'storage_multiplier'    => pretty_number($config->storage_multiplier),
             'uni_info'              => $this->universeInfo($config),
             'ga_active'             => $config->ga_active,
             'ga_key'                => $config->ga_key,
@@ -509,7 +543,6 @@ abstract class AbstractGamePage
             'all_planets'           => $all_planets,
             'fleets'                => $fleet_events,
             'fleet_groups'          => $this->fleetGroups($fleet_events),
-            'show_fleets_active'    => $USER['show_fleets_active'],
             'attack_listen_time'    => ATTACK_LISTEN_TIME,
         ]);
     }
@@ -567,8 +600,8 @@ abstract class AbstractGamePage
         $chat_l10n = [];
         foreach (['room_global', 'room_uni', 'room_ally', 'room_dm', 'placeholder', 'send', 'report', 'report_reason', 'block_user', 'block_sure', 'blocked_done', 'blocked', 'unblock',
             'reported', 'delete', 'deleted', 'purge', 'purge_sure', 'mute', 'mute_minutes', 'mute_reason', 'muted_done', 'unmute', 'dm_new',
-            'dm_search', 'dm_none', 'back', 'empty', 'block_unverified', 'block_muted', 'block_disabled', 'block_level', 'verify_send',
-            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms', 'react_up', 'react_heart', 'react_wow', 'react_down', 'react_laugh', 'react', 'quote', 'thread_start', 'threads', 'replies', 'group_new', 'group_name', 'members', 'group_add', 'group_leave', 'group_out', 'group_open', 'group_invite', 'accept', 'decline', 'rename', 'err_group', 'smaller', 'newest', 'fullscreen'] as $key)
+            'dm_search', 'dm_none', 'back', 'empty', 'block_unverified', 'block_guest', 'guest_go', 'block_muted', 'block_disabled', 'block_level', 'verify_send',
+            'verify_sent', 'err_rate', 'err_repeat', 'err_empty', 'err_recipient', 'err_mail', 'censored', 'title', 'you', 'channels', 'dms', 'react_up', 'react_heart', 'react_wow', 'react_down', 'react_laugh', 'react', 'quote', 'thread_start', 'threads', 'replies', 'group_new', 'group_name', 'members', 'group_add', 'group_leave', 'group_out', 'group_open', 'group_invite', 'accept', 'decline', 'rename', 'err_group', 'smaller', 'newest', 'fullscreen', 'translate', 'tr_load', 'tr_same', 'tr_again', 'tr_fail', 'tr_size', 'tr_get'] as $key)
         {
             $chat_l10n[$key] = $LNG['chat_'.$key] ?? $key;
         }
@@ -607,6 +640,7 @@ abstract class AbstractGamePage
             'scripts'    => $this->tpl_obj->jsscript,
             'execscript' => implode("\n", $this->tpl_obj->script),
             'basepath'   => PROTOCOL.HTTP_HOST.HTTP_BASE,
+            'nice_base'  => Route::baseTag('game.php'),
         ]);
 
         $this->assign([

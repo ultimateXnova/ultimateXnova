@@ -1,5 +1,64 @@
 # Changelog
 
+## 2.0.5 (26.12.2026)
+
+- Sofort losspielen: Ein Klick startet das Spiel, Name, E-Mail und Passwort legt man in der Einführung oder später fest. Schalter „Sofort losspielen (Gastzugang)“ bei den Modulen, bei neuen Installationen aus
+- Die Startseite hat die Registrierung und alle Dienste direkt links im Kasten; die Sicherheitsfrage entfällt
+- Gäste können ihr Spiel jederzeit sichern, bis dahin lesen sie im Chat nur mit; ungenutzte Gastspiele verlieren nach 31 Tagen ihre persönlichen Daten
+- Registrieren mit allen eingeschalteten Diensten, auf Android zuerst Google mit der Kontoauswahl des Browsers, auf iPhone, iPad und Mac zuerst Apple (Premium)
+- Erste Schritte: zwölf kleine Ziele mit Belohnung führen neue Spieler bis zum ersten Raumschiff, das letzte wartet am nächsten Tag (abschaltbar je Universum)
+- Die ersten Stufen von Gebäuden und Forschungen sind schneller fertig (abschaltbar je Universum)
+- Kommandozentrum: vollständige Berichte werden erst beim Öffnen aufgebaut, die Seite ist dadurch viel kleiner
+- Kampfberichte liegen verdichtet in der Datenbank und brauchen nur noch rund ein Viertel des Platzes
+- Bilder haben durchgehend eine Beschreibung für Vorleseprogramme
+- Nach einem Update lädt das Gerät nur noch die Dateien neu, die sich wirklich geändert haben
+- Unsichtbarer Schutz vor Bots ohne fremde Dienste beim Registrieren und Anmelden
+- 3D: Ein Klick auf die Allianzflagge öffnet die Allianz, die Rückseite der Flaggen ist nicht mehr gespiegelt
+- 3D: Raumschiffwerft, Labor und Basis fassen ihre Teile vor dem ersten Bild zusammen, die Werft braucht je Bild nur noch ein Drittel der Rechenzeit; langsame Geräte bekommen schneller eine passende Auflösung
+- Arabisch läuft jetzt von rechts nach links, im ganzen Spiel und auf der Anmeldeseite
+- Schilder über den Gebäuden im Immersive Mode: Stufe, Rohstoff und ob ein Ausbau möglich ist; lassen sich ausblenden
+- Forschung nach Kategorien: Grundlagen, Antriebstechnik, Kampftechnik, Erkundung und Produktion
+- „Rohstoffe sichern“ öffnet ein Fenster: Planeten und Rohstoffe wählen, sehen, was ankommt und wann es wieder geht; auch bei den Rohstoffen
+- Chat: Nachrichten in anderen Sprachen übersetzt der Browser selbst auf Knopfdruck (Chrome und Edge), der Text verlässt das Gerät nicht
+- Schließen- und Info-Knöpfe sehen überall gleich aus; das X im Informationsfenster ist wieder zu sehen und anklickbar
+- Events (Premium): wiederkehrende Bonus-Events für alle und eine Raumstation, die alle Spieler gemeinsam gegen Angriffswellen halten; Tage, Uhrzeit, Dauer und Belohnung legt der Admin je Universum fest
+- Das Wiki ist auch ohne Anmeldung zu lesen: im Menü der Startseite
+- Eventkalender im Wiki, Saison-Events und eigene Raumstationen für jedes Volk (Premium)
+- Push-Benachrichtigungen: Gruppenchats und fertige Schiffe einzeln wählbar, mit Bild; Module ergänzen eigene Arten (Hooks `push.kinds` und `push.scan`), zum Beispiel Events und Händler
+- Auf der Übersicht ist nur noch die neueste News angepinnt
+- Fliegende Händler: Menge und Art der Schiffe richten sich nach dem Level; Kaufen geht auch, wenn die Seite über das Menü geöffnet wurde (Premium)
+- Admin: Übersicht aller Spieler über alle Universen, mit letztem Besuch, Punkten und Platz je Universum
+- Nicht baubare Gebäude der Völker sind vollständig ausgegraut
+- 84 doppelte Bilder und Symbole entfernt, das Paket ist kleiner
+- Die tägliche Sicherung läuft auch auf Servern, die beim Beenden einer Seite den Ordner wechseln
+- Die Datei, mit der Android die App der Website zuordnet (`assetlinks.php`), wird wieder ausgeliefert
+- Discord-Anbindung: Ist der Bot auf genau einem Server, legt er seine Kanäle ohne weiteren Klick an und gleicht auch ab, wenn niemand den Chat offen hat (Premium)
+- Chat: Nachrichten lassen sich jetzt auch auf dem Handy, in Firefox und in Safari übersetzen, direkt auf dem Gerät mit Bergamot (Premium)
+- Übersetzungen überarbeitet, vor allem Englisch; falsche Meldungen in mehreren Sprachen berichtigt
+- Übersicht nach längerer Pause: Angriffe, fertige Gebäude, Forschungen, Schiffe, Rohstoffe und Nachrichten seit dem letzten Besuch
+- Benachrichtigungen werden im passenden Moment angeboten: bei einem längeren Auftrag oder nach einem Angriff
+- Allianzsuche: zuerst Allianzen, die die eigene Sprache sprechen; Spieler ohne Allianz sehen Vorschläge auf der Übersicht
+- Neue Spieler starten im Universum mit den meisten aktiven Spielern oder dort, wo der Werbende spielt
+- Gemeinsame Wochenziele für alle Spieler eines Universums, mit Dunkler Materie für jeden, der beigetragen hat (Premium)
+- Bots schweigen im Chat zwei Stunden, nachdem ein Spieler geschrieben hat, und machen längere Pausen, wenn niemand antwortet (Premium)
+- Restzeiten der Flotten laufen auch nach dem Wechsel der Seite weiter; das Gleiche gilt für Links im Wiki und Knöpfe bei den Items
+- Team-Optionen: Der Schutz der eigenen Planeten steht nur noch da, wenn die Regel im Universum eingeschaltet ist
+- Skipping the introduction also turns off the explanations of the single pages; each card can turn them off, too
+- After a browser crash during a 3D view the game starts in the saving graphics mode on that device
+- Introduction: the buttons stay visible in low windows
+- Short addresses: `/news`, `/wiki`, `/game/buildings`; old addresses stay valid. Apache needs mod_rewrite, for nginx see nginx.md
+- Public pages: the language can be changed again when one was chosen before
+- Research: the button says "Research" instead of "Build", and missing requirements read "Requirements not met" in all languages (suggested by mkuh)
+- 3D base: zooming in on a building no longer holds up the page
+- Galaxy view: the camera can be turned and tilted by dragging, with the mouse or a finger, on all levels from the solar system to the universe; a double click brings it back (Premium)
+- Galaxy view: galaxies, sectors and the starry sky are real 3D scenes now, sun and planets have more detail; the asteroid belt also shows after switching to another system (Premium)
+- New players: an opening tells how the sun of Ashara exploded before the faction is chosen, the leader speaks during the landing, and the story goes on in four chapters with the first steps (Premium)
+- New players: one step less before the game starts, a short tour that ends with the first building, no other windows in between
+- Start page on phones: new visitors see the start button first, known players the sign-in
+- Achievements for a place in the ranking count from 1000 points on; before, everybody who registered got them at once (Premium)
+- Chat: new players no longer start with old messages counted as unread (Premium)
+- Aufgeräumt: der alte Chat, alte Skripte, Vorlagen, Texte und Gestaltungsregeln, die nichts mehr benutzt hat, sind entfernt (rund 66.000 Zeilen); Übersicht und Adminbereich fragen die Datenbank seltener
+
 ## 2.0.4 (25.12.2026)
 
 ### Neues Premium-Modul: Völker

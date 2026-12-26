@@ -54,7 +54,7 @@ $LNG['sys_mess_tower'] = 'Командование флотом';
 $LNG['sys_mess_attack_report'] = 'Боевой доклад';
 $LNG['sys_spy_fleet'] = 'Флот';
 $LNG['sys_spy_defenses'] = 'Оборона';
-$LNG['sys_mess_qg'] = 'Постройки';
+$LNG['sys_mess_qg'] = 'Разведка';
 $LNG['sys_mess_spy_report_moon'] = '(Луна)';
 $LNG['sys_mess_spy_report'] = 'Шпионский доклад';
 $LNG['sys_mess_head'] = 'Сканирование %s [%d:%d:%d] от %s';
@@ -66,7 +66,7 @@ $LNG['sys_mess_spy_seen_at'] = 'был обнаружен вблизи от пл
 $LNG['sys_mess_spy_destroyed'] = '<font color="red">Ваши шпионские зонды были уничтожены.</font>';
 $LNG['sys_adress_planet'] = '[%s:%s:%s]';
 
-$LNG['sys_stat_mess_stay'] = 'Удерживающийся флот';
+$LNG['sys_stat_mess_stay'] = 'Флот размещён';
 $LNG['sys_stat_mess'] = 'Ваш флот достиг планеты %s и доставил груз: %s %s, %s %s и %s %s.';
 
 $LNG['sys_colo_mess_from'] = 'Колонизация';
@@ -180,12 +180,12 @@ $LNG['sys_expe_attackname_2'] = 'Инопланетяне';
 $LNG['sys_expe_back_home'] = 'Ваш флот вернулся из экспедиции.<br>Флот доставил груз: %s %s, %s %s, %s %s и %s %s.';
 $LNG['sys_expe_back_home_without_dm'] = 'Ваш флот вернулся из экспедиции ни с чем.';
 $LNG['sys_expe_back_home_with_dm'] = 'Ваш флот вернулся из экспедиции.<br>Найдено %s (%s), но корабли были сильно повреждены и их пришлось покинуть.<br>%s была доставлена на планету в аварийных капсулах.';
-$LNG['sys_mess_transport'] = 'Транспортировка';
+$LNG['sys_mess_transport'] = 'Доклад о транспортировке';
 $LNG['sys_tran_mess_owner'] = 'Ваш флот достиг %s %s и доставил груз: %s %s, %s %s и %s %s.';
 $LNG['sys_tran_mess_user'] = 'Мирный флот из %s %s достиг %s %s и доставил груз: %s %s, %s %s и %s %s.';
 
 $LNG['sys_mess_fleetback'] = 'Возвращение флота';
-$LNG['sys_tran_mess_back'] = 'Флот вернулся на планету %s %s. На борту флота нет ресурсов.';
+$LNG['sys_tran_mess_back'] = 'Флот вернулся на планету %s %s.';
 
 $LNG['sys_recy_gotten'] = 'Ваш флот достиг обозначенных координат и переработал %s %s и %s %s.';
 $LNG['sys_gain'] = 'Добыча';
@@ -217,7 +217,7 @@ $LNG['type_mission_1'] = 'Атака';
 $LNG['type_mission_2'] = 'Совместная атака';
 $LNG['type_mission_3'] = 'Транспорт';
 $LNG['type_mission_4'] = 'Оставить';
-$LNG['type_mission_5'] = 'Держаться';
+$LNG['type_mission_5'] = 'Удерживать';
 $LNG['type_mission_6'] = 'Шпионаж';
 $LNG['type_mission_7'] = 'Колонизировать';
 $LNG['type_mission_8'] = 'Переработать';

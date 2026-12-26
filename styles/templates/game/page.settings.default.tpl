@@ -25,17 +25,24 @@
 			<span class="ng-set-anchor" id="set-account"></span>
 			<h2><i class="bi bi-person" aria-hidden="true"></i>{$LNG.op_user_data}</h2>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_username}</b></div><div class="ng-set-ctl">{if $changeNickTime < 0}<input class="ng-set-input" name="username" type="text" value="{$username}" maxlength="20">{else}<span class="ng-set-val">{$username}</span>{/if}</div></div>
+			{if !$auto_password}
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_email_adress} <i class="bi bi-info-circle ng-set-tip" title="{$LNG.op_email_adress_descrip}"></i></b></div><div class="ng-set-ctl"><input class="ng-set-input" name="email" type="email" value="{$email}" maxlength="64"></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_permanent_email_adress}</b></div><div class="ng-set-ctl"><span class="ng-set-val">{$permaEmail}</span></div></div>
+			{/if}
 			{if $twofa_available}
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_twofa}</b><small>{$LNG.op_twofa_hint}</small></div><div class="ng-set-ctl"><label class="ng-switch"><input name="twofa_mail" type="checkbox" value="1" {if $twofa_mail}checked{/if}><i></i></label></div></div>
 			{/if}
 			{$settings_extra nofilter}
 			{$settings_logins nofilter}
+			{if $auto_password}
+			<h3><i class="bi bi-key" aria-hidden="true"></i>{$LNG.sec_title}</h3>
+			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.sec_set}</b>{if $email}<small>{$email}</small>{/if}</div><div class="ng-set-ctl"><a class="ng-ext-btn" href="game.php?page=secure">{$LNG.sec_go}</a></div></div>
+			{else}
 			<h3><i class="bi bi-key" aria-hidden="true"></i>{$LNG.op_pw_change}</h3>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_old_pass}</b></div><div class="ng-set-ctl"><input class="ng-set-input" name="password" type="password" autocomplete="current-password"></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_new_pass}</b><small>{$pw_hint}</small></div><div class="ng-set-ctl"><input class="ng-set-input" name="newpassword" type="password" maxlength="128" autocomplete="new-password"></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_repeat_new_pass}</b></div><div class="ng-set-ctl"><input class="ng-set-input" name="newpassword2" type="password" maxlength="128" autocomplete="new-password"></div></div>
+			{/if}
 		</section>
 
 		<section class="ng-set-card ng-set-game">
@@ -50,7 +57,7 @@
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_active_spy_messages_mode}</b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="spy_message_mode" type="checkbox" value="1" {if $spy_message_mode == 1}checked{/if}><i></i></label></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_sfx}</b><small>{$LNG.op_sfx_hint}</small></div><div class="ng-set-ctl"><label class="ng-switch"><input type="checkbox" data-sfx-toggle checked><i></i></label></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_block_pm}</b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="blockPM" type="checkbox" value="1" {if $blockPM == 1}checked{/if}><i></i></label></div></div>
-			{if $userAuthlevel > 0}
+			{if $userAuthlevel > 0 && $adminProtectionOn}
 			<h3><i class="bi bi-shield-lock" aria-hidden="true"></i>{$LNG.op_admin_title_options}</h3>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>{$LNG.op_admin_planets_protection}</b></div><div class="ng-set-ctl"><label class="ng-switch"><input name="adminprotection" type="checkbox" value="1" {if $adminProtection > 0}checked{/if}><i></i></label></div></div>
 			{/if}
@@ -151,7 +158,7 @@
 				{/foreach}
 			</div>
 			<script>document.querySelectorAll('input[name="banner_style"]').forEach(function (r) { r.addEventListener('change', function () { var i = document.getElementById('ng-banner-now'); if (i) i.src = 'userpic.php?id={$userid}&s=' + encodeURIComponent(r.value); }); });</script>
-			<div class="ng-set-row"><div class="ng-set-txt"><b>HTML</b></div><div class="ng-set-ctl"><input class="ng-set-input" type="text" readonly value='<a href="{$SELF_URL}{if $ref_active}index.php?ref={$userid}{/if}"><img src="{$SELF_URL}userpic.php?id={$userid}"></a>'></div></div>
+			<div class="ng-set-row"><div class="ng-set-txt"><b>HTML</b></div><div class="ng-set-ctl"><input class="ng-set-input" type="text" readonly value='<a href="{$SELF_URL}{if $ref_active}index.php?ref={$userid}{/if}"><img src="{$SELF_URL}userpic.php?id={$userid}" alt=""></a>'></div></div>
 			<div class="ng-set-row"><div class="ng-set-txt"><b>BBCode</b></div><div class="ng-set-ctl"><input class="ng-set-input" type="text" readonly value="[url={$SELF_URL}{if $ref_active}index.php?ref={$userid}{/if}][img]{$SELF_URL}userpic.php?id={$userid}[/img][/url]"></div></div>
 		</section>
 		{/if}
@@ -203,11 +210,8 @@
 		var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 		var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
 		function say(t) { note.hidden = !t; note.textContent = t || ''; }
-		function post(mode, data) {
-			return fetch('game.php?page=push&mode=' + mode, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || { }) }).then(function (r) { return r.json(); });
-		}
-		function b64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var raw = atob(s), out = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; }
-		function reg() { return window.ngWorker().then(function () { return navigator.serviceWorker.ready; }); }
+		function post(mode, data) { return window.ngPush.post(mode, data); }
+		function reg() { return window.ngPush.reg(); }
 		function show(sub) {
 			var on = !!sub;
 			box.classList.toggle('is-on', on);
@@ -224,14 +228,9 @@
 			reg().then(function (r) {
 				return r.pushManager.getSubscription().then(function (sub) {
 					if (sub) return sub.unsubscribe().then(function () { return post('unsubscribe', { endpoint: sub.endpoint }); }).then(function () { show(null); });
-					return Notification.requestPermission().then(function (p) {
-						if (p !== 'granted') { say(T.tDenied); show(null); return; }
-						return fetch('game.php?page=push', { credentials: 'same-origin' }).then(function (x) { return x.json(); }).then(function (k) {
-							if (!k.ok) { say(T.tServer); show(null); return; }
-							return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }).then(function (s) {
-								return post('subscribe', s.toJSON()).then(function (res) { show(res.ok ? s : null); });
-							});
-						});
+					return window.ngPush.on().then(function (res) {
+						if (res !== 'on') say(res === 'denied' ? T.tDenied : T.tServer);
+						show(res === 'on');
 					});
 				});
 			}).catch(function () { say(T.tUnsupported); show(null); });

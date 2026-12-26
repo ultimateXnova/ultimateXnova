@@ -433,6 +433,19 @@ class ShowResearchPage extends AbstractGamePage
         return ['queue' => $script_data, 'quickinfo' => $quick_info];
     }
 
+    /** the tab a technology belongs to; anything unknown counts as a fundamental */
+    private static function category(int $id): string
+    {
+        return match (true)
+        {
+            in_array($id, [115, 117, 118], true)                          => 'drive',
+            in_array($id, [109, 110, 111, 120, 121, 122, 199], true)      => 'combat',
+            in_array($id, [106, 124], true)                               => 'explore',
+            in_array($id, [131, 132, 133], true)                          => 'prod',
+            default                                                       => 'base',
+        };
+    }
+
     public function show(): void
     {
         global $PLANET, $USER, $LNG, $RESOURCE, $RESLIST, $PRICELIST, $config, $REQUIREMENTS;
@@ -547,6 +560,7 @@ class ShowResearchPage extends AbstractGamePage
                 'costOverflowTotal'   => array_sum($cost_overflow),
                 'elementTime'         => $element_time,
                 'buyable'             => $buyable,
+                'cat'                 => self::category((int) $c_element_id),
                 'levelToBuild'        => $level_to_build,
                 'technologySatisfied' => BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element_id),
                 'requirements'        => $requireArray,
@@ -566,10 +580,22 @@ class ShowResearchPage extends AbstractGamePage
             $lab_view['queue'] = ['id' => (int) $tech_queue[0]['element'], 'rest' => (int) $tech_queue[0]['resttime'], 'total' => (int) $tech_queue[0]['time']];
         }
 
+        $counts = array_count_values(array_column($research_list, 'cat'));
+        $cats = [];
+        foreach (['base' => ['bi-cpu', 'rs_cat_base'], 'drive' => ['bi-rocket-takeoff', 'rs_cat_drive'], 'combat' => ['bi-bullseye', 'rs_cat_combat'],
+            'explore' => ['bi-compass', 'rs_cat_explore'], 'prod' => ['bi-gem', 'bd_tab_production']] as $cat => [$icon, $name])
+        {
+            if (!empty($counts[$cat]))
+            {
+                $cats[$cat] = ['icon' => $icon, 'name' => $LNG[$name], 'count' => $counts[$cat]];
+            }
+        }
+
         $this->assign([
             'lab_view'       => $lab_view,
             'ngResIco'       => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy', 921 => 'darkmatter'],
             'ResearchList'   => $research_list,
+            'rs_cats'        => $cats,
             'rsTotal'        => array_sum(array_column($research_list, 'level')),
             'IsLabinBuild'   => !$continue,
             'IsFullQueue'    => $config->max_elements_tech == 0 || queueLimit((int) $config->max_elements_tech, $USER, 'tech') <= count($tech_queue),

@@ -186,7 +186,6 @@ class ShowEmpirePage extends AbstractGamePage
         }
 
         $this->assign([
-            'colspan'     => count($planets) + 2,
             'planet_list' => $planet_list,
             'empireSum'   => $sum,
             'myPoints'    => $myPoints,

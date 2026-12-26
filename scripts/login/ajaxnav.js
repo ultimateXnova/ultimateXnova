@@ -10,7 +10,7 @@
 	'use strict';
 	if (!window.fetch || !window.history || !history.pushState || !window.DOMParser) return;
 
-	var PAGES = ['', 'index', 'register', 'news', 'rules', 'disclaimer', 'privacy', 'banList', 'battleHall', 'screens', 'lostPassword'];
+	var PAGES = ['', 'index', 'register', 'news', 'wiki', 'rules', 'disclaimer', 'privacy', 'banList', 'battleHall', 'screens', 'lostPassword'];
 	var busy = null;
 	var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// the registration sits on the side wall: the camera turns right to it and back
@@ -19,8 +19,10 @@
 	var loadedExternal = {};
 
 	function pageOf(url) {
-		return url.searchParams.get('page') || 'index';
+		return new URL(ngPlain(url.href)).searchParams.get('page') || 'index';
 	}
+
+	function isOurs(url) { return /(^|\/)(index\.php)?$/.test(new URL(ngPlain(url.href)).pathname); }
 
 	// only links to our own public pages, never language switches, downloads or new tabs
 	function target(a, e) {
@@ -28,11 +30,11 @@
 		if (a.target && a.target !== '_self') return null;
 		if (a.hasAttribute('download') || a.hasAttribute('data-cat') || a.closest('[data-nav-skip]')) return null;
 		var url;
-		try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return null; }
+		try { url = new URL(a.getAttribute('href'), document.baseURI); } catch (err) { return null; }
 		if (url.origin !== location.origin) return null;
-		if (!/(^|\/)(index\.php)?$/.test(url.pathname)) return null;
+		if (!isOurs(url)) return null;
 		if (url.searchParams.has('lang') || url.searchParams.has('mode') || url.searchParams.has('ajax')) return null;
-		if (PAGES.indexOf(url.searchParams.get('page') || '') === -1) return null;
+		if (PAGES.indexOf(pageOf(url)) === -1) return null;
 		// a jump inside the same page stays with the browser
 		if (url.hash && url.pathname === location.pathname && url.search === location.search) return null;
 		return url;
@@ -75,11 +77,11 @@
 	function markNav(page) {
 		document.querySelectorAll('header a[href]').forEach(function (a) {
 			var url;
-			try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+			try { url = new URL(ngPlain(a.getAttribute('href'))); } catch (err) { return; }
 			if (url.origin !== location.origin) return;
 			if (url.searchParams.has('lang')) {
 				url.searchParams.set('page', page === 'index' ? 'index' : page);
-				a.setAttribute('href', '?' + url.searchParams.toString());
+				a.setAttribute('href', ngNice('index.php?' + url.searchParams.toString()));
 				return;
 			}
 			if (a.classList.contains('logo-link')) return;
@@ -134,7 +136,7 @@
 			.then(function (res) {
 				var final = new URL(res.url || url.href);
 				// sent somewhere else (e.g. into the game): load it the normal way
-				if (!res.ok || final.origin !== location.origin || !/(^|\/)(index\.php)?$/.test(final.pathname)) throw new Error('leave');
+				if (!res.ok || final.origin !== location.origin || !isOurs(final)) throw new Error('leave');
 				return res.text();
 			});
 
@@ -143,7 +145,7 @@
 			var next = doc.getElementById('content'), cur = document.getElementById('content');
 			if (!next || !cur) throw new Error('leave');
 
-			if (push) history.pushState({ ngnav: 1 }, '', url.href);
+			if (push) history.pushState({ ngnav: 1 }, '', ngNice(url.href));
 			document.title = doc.title;
 			document.body.id = doc.body.id;
 			document.body.className = doc.body.className;
@@ -185,5 +187,5 @@
 		go(new URL(location.href), false);
 	});
 
-	window.ngNav = { go: function (href) { go(new URL(href, location.href), true); } };
+	window.ngNav = { go: function (href) { go(new URL(href, document.baseURI), true); } };
 })();

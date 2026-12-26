@@ -122,6 +122,77 @@ class ShowPlayersPage extends AbstractAdminPage
         $this->display('page.players.list.tpl');
     }
 
+    /** Everybody over all universes: who plays where. Only administrators may look into every universe. */
+    public function everywhere(): void
+    {
+        global $LNG, $USER;
+        if ((int) $USER['authlevel'] !== AUTH_ADM)
+        {
+            $this->done($LNG['pa_no_right'], self::LIST_URL, false);
+        }
+        $universes = [];
+        foreach (Universe::getAvailableUniverses() as $id)
+        {
+            $universes[(int) $id] = self::esc(Universe::getName((int) $id));
+        }
+        $filter = HTTP::_GP('f', 'players');
+        $filter = isset(PlayerAdmin::PERSON_FILTERS[$filter]) || preg_match('/^u(\d+)$/', $filter, $m) && isset($universes[(int) $m[1]]) ? $filter : 'players';
+        $search = trim((string) (is_string($_GET['q'] ?? null) ? $_GET['q'] : ''));
+        $sort = HTTP::_GP('sort', 'online');
+        $sort = isset(PlayerAdmin::PERSON_SORTS[$sort]) ? $sort : 'online';
+        $dir = strtoupper(HTTP::_GP('dir', PlayerAdmin::PERSON_SORTS[$sort][1])) === 'ASC' ? 'ASC' : 'DESC';
+        $result = PlayerAdmin::everywhere(array_keys($universes), $filter, $search, $sort, $dir, HTTP::_GP('p', 1));
+
+        $rows = [];
+        foreach ($result['rows'] as $person)
+        {
+            $in = array_fill_keys(array_keys($universes), []);
+            $badges = [];
+            foreach ($person['players'] as $player)
+            {
+                $in[(int) $player['universe']][] = [
+                    'id' => (int) $player['id'], 'uni' => (int) $player['universe'], 'name' => self::esc($player['username']), 'state' => self::online($player['onlinetime']),
+                    'ago' => $this->ago($player['onlinetime']), 'online' => $this->when($player['onlinetime']), 'points' => pretty_number((float) $player['total_points']), 'rank' => (int) $player['total_rank'],
+                ];
+                foreach ($this->badges($player) as $badge)
+                {
+                    $badges[$badge[2]] = $badge;
+                }
+            }
+            $first = $person['players'][0];
+            $rows[] = [
+                'name' => self::esc($first['username']), 'email' => self::esc($first['email']), 'image' => $first['image'] ?: 'normaltempplanet01',
+                'id' => (int) $first['id'], 'uni' => (int) $first['universe'], 'state' => self::online($person['seen']), 'badges' => $badges,
+                'in' => array_intersect_key($in, $universes), 'ago' => $this->ago($person['seen']), 'online' => $this->when($person['seen']), 'joined' => $this->when($person['joined']),
+            ];
+        }
+        $url = self::LIST_URL.'&mode=everywhere';
+        $chips = [];
+        foreach (['players' => $LNG['pa_f_players'], 'several' => $LNG['pa_f_several']] + array_combine(array_map(static fn (int $id): string => 'u'.$id, array_keys($universes)), $universes)
+            + ['online' => $LNG['pa_f_online'], 'inactive' => $LNG['pa_f_inactive']] as $key => $label)
+        {
+            $chips[] = [$label, $url.'&f='.$key, $result['counts'][$key], $key === $filter, $key];
+        }
+        $query = ['page' => 'players', 'mode' => 'everywhere', 'f' => $filter, 'q' => $search];
+        $defaults = array_map(static fn (array $s): string => $s[1], PlayerAdmin::PERSON_SORTS);
+        $columns = ['name' => $LNG['pa_player']];
+        foreach ($universes as $id => $name)
+        {
+            $columns['uni'.$id] = $name;
+        }
+        $this->assign([
+            'rows'  => $rows,
+            'chips' => $chips,
+            'filter' => $filter,
+            'q'     => self::esc($search),
+            'total' => sprintf($LNG['pa_total'], pretty_number($result['total'])),
+            'heads' => self::heads($columns + ['online' => $LNG['pa_seen'], 'joined' => $LNG['pa_joined']], $query, $sort, $dir, $defaults),
+            'pager' => self::pager($query + ['sort' => $sort, 'dir' => $dir], $result['page'], $result['pages']),
+        ]);
+        $this->page_scope = 'global';
+        $this->display('page.players.everywhere.tpl');
+    }
+
     /** The player of this request, or the list with a note */
     private function player(): array
     {
@@ -258,11 +329,11 @@ class ShowPlayersPage extends AbstractAdminPage
         $out = [];
         foreach ([1, 6, 12] as $hours)
         {
-            $out[$hours] = sprintf($LNG['pa_ago_hour'], $hours);
+            $out[$hours] = self::span('hour', (int) $hours);
         }
         foreach ([1, 3, 7, 14, 30, 90, 365] as $days)
         {
-            $out[$days * 24] = sprintf($LNG['pa_ago_day'], $days);
+            $out[$days * 24] = self::span('day', (int) $days);
         }
 
         return $out + [0 => $LNG['pa_forever']];

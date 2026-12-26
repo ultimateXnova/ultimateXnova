@@ -33,11 +33,6 @@ class PlayerUtil
     private const NAME_ROMAN = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
     private const NAME_TAG = ['Prime', 'Minor', 'Major', 'Nova', 'Alpha', 'Beta', 'Gamma', 'Secundus'];
 
-    public static function isDefaultPlanetName(string $name): bool
-    {
-        return in_array(trim($name), self::DEFAULT_PLANET_NAMES, true);
-    }
-
     /** A made-up planet name, always the same for the same seed and at most 20 characters long. */
     public static function randomPlanetName(?int $seed = null): string
     {
@@ -223,7 +218,8 @@ class PlayerUtil
         $authlevel = 0,
         $user_ip_addr = null,
         $user_secret_question_id = 0,
-        $user_secret_question_answer = ''
+        $user_secret_question_answer = '',
+        int $account_id = 0
     ): array {
         $config = Config::get($universe);
 
@@ -287,7 +283,7 @@ class PlayerUtil
         $db->insert($sql, $params);
 
         $user_id = $db->lastInsertId();
-        Accounts::link((int) $user_id);
+        $account_id > 0 ? Accounts::attach((int) $user_id, $account_id) : Accounts::link((int) $user_id);
         $planet_id = self::createPlanet($galaxy, $system, $position, $universe, $user_id, $name, true, $authlevel);
 
         $currentUserAmount = $config->users_amount + 1;

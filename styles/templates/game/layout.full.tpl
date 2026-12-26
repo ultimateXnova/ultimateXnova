@@ -36,7 +36,11 @@
 								<div class="infobox">{$delete}</div>
 								{elseif $vacation}
 								<div class="infobox">{$LNG.tn_vacation_mode} {$vacation}</div>
+								{elseif $ng_guest && $page != 'secure'}
+								<div class="ng-guest"><i class="bi bi-shield-exclamation" aria-hidden="true"></i><span>{$LNG.sec_guest}</span><a href="game.php?page=secure">{$LNG.sec_go}</a></div>
 								{/if}
+								{if !empty($ng_first)}{include file="shared.firststeps.tpl"}{/if}
+								{if !empty($ng_ask)}{include file="shared.ask.tpl"}{/if}
 								<div class="dark-blur-bg box-border">
 									{block name="content"}{/block}
 								</div>
@@ -63,11 +67,14 @@
 		var b = document.querySelector('.ng-mnav-more'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
 	}
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ngMore(false); });
-	// phone: a tap outside an open detail sheet closes it
+	// phone: a tap outside an open detail sheet closes it; in the 3D view only when the sheet was open before and the view was not turned
+	var ngDown = null;
+	document.addEventListener('pointerdown', function (e) { var o = document.querySelector('.items_wrapper .item_big:not(.hidden)'); ngDown = [o && o.id, e.clientX, e.clientY]; }, true);
 	document.addEventListener('click', function (e) {
 		if (window.innerWidth >= 768 || typeof showItem !== 'function') return;
 		var open = document.querySelector('.items_wrapper .item_big:not(.hidden)');
 		if (!open || open.contains(e.target) || e.target.closest('.item_small, .ng-mnav, .ng-q, .modal, .ui-dialog')) return;
+		if (e.target.nodeName === 'CANVAS' && ngDown && (ngDown[0] !== open.id || Math.hypot(e.clientX - ngDown[1], e.clientY - ngDown[2]) > 8)) return;
 		showItem(open.id.replace('item_big_', ''));
 	}, true);
 	</script>

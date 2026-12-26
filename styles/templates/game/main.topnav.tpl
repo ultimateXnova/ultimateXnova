@@ -100,7 +100,7 @@
           <script type="module">
             // the same rotating globe as in the overview and the 3D view; the picture stays without the 3D module
             var b = document.querySelector('.ng-pl-globe');
-            if (b{if $no3d || !isset($premium_views.galaxy_system)} && false{/if}) import('./premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) {
+            if (b{if $no3d || !isset($premium_views.galaxy_system)} && false{/if}) import('{$smarty.const.HTTP_BASE}premium/views3d/js/system3d.js?v={$REV|default:1}').then(function (m) {
               m.mountGlobe(b, '{$dpath}planeten/tex/');
               // the list draws the same globes, once, when it is opened the first time
               var btn = document.getElementById('ng-planets-btn');
@@ -185,7 +185,7 @@
 <div class="dark-blur-bg menu-container box-shadow-large">
 	<div class="uk-container">
     <div class="uk-grid">
-      <div class="uk-width-1-1 uk-width-1-5@m uk-text-center"><a href="game.php?page=overview"><img class="logo" src="./styles/resource/images/ultimatexnova.svg"/></a></div>
+      <div class="uk-width-1-1 uk-width-1-5@m uk-text-center"><a href="game.php?page=overview"><img class="logo" src="./styles/resource/images/ultimatexnova.svg" alt="ultimateXnova"/></a></div>
       <div class="uk-grid uk-width-1-1 uk-flex-middle uk-flex-center uk-width-4-5@m uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-expand@m uk-grid-small uk-grid-row-collapse uk-padding-top-remove uk-margin-remove-top">
         <!-- New Resource panel -->
        
@@ -204,7 +204,7 @@
           
               <!-- Picture -->
               <div class="resource-picture">
-                <img onclick="return Dialog.info({$resourceID});" src="{$dpath}img/res/{$resourceData.name}.webp">
+                <img onclick="return Dialog.info({$resourceID});" src="{$dpath}img/res/{$resourceData.name}.webp" alt="{$LNG.tech.$resourceID}">
               </div>
               <!-- Text -->
               <div class="resource-content">

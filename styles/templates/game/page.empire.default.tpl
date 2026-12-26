@@ -9,7 +9,7 @@
 	{* key figures *}
 	<div class="ng-emp-kpis">
 		<div class="ng-emp-kpi"><i class="bi bi-trophy"></i><span><small>{$LNG.st_points}</small><b>{($myPoints.total_points|default:0)|number}</b></span></div>
-		<div class="ng-emp-kpi"><i class="bi bi-globe2"></i><span><small>{$LNG.emp_planets}</small><b>{$empireSum.planets}{if $empireSum.moons} <em>+ {$empireSum.moons} {$LNG.emp_moons}</em>{/if}</b></span></div>
+		<div class="ng-emp-kpi"><i class="bi bi-globe2"></i><span><small>{$LNG.emp_planets}</small><b>{$empireSum.planets}{if $empireSum.moons} <em>+ {$empireSum.moons} {if $empireSum.moons == 1}{$LNG.fcm_moon}{else}{$LNG.emp_moons}{/if}</em>{/if}</b></span></div>
 		<div class="ng-emp-kpi"><i class="bi bi-grid-3x3"></i><span><small>{$LNG.lv_fields}</small><b>{$empireSum.fields} <em>/ {$empireSum.fieldsMax}</em></b></span></div>
 		<div class="ng-emp-kpi"><i class="bi bi-rocket"></i><span><small>{$LNG.lv_ships}</small><b>{$empireSum.fleet|number}</b></span></div>
 		<div class="ng-emp-kpi"><i class="bi bi-shield"></i><span><small>{$LNG.lv_defenses}</small><b>{$empireSum.defense|number}</b></span></div>

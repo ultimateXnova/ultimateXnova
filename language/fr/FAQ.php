@@ -23,7 +23,7 @@ $LNG['questions'][2][2]['body'] = '<p>L’usine de robots, puis l’usine de nan
 $LNG['questions'][2][3]['title'] = 'Qu’est-ce que la matière noire ?';
 $LNG['questions'][2][3]['body'] = '<p>La matière noire est une monnaie spéciale.</p>{dm}';
 $LNG['questions'][2][4]['title'] = 'Comment récupérer les ressources d’autres planètes ?';
-$LNG['questions'][2][4]['body'] = '<p>Sur la page de défense, le bouton de collecte ramène aussitôt les ressources de vos autres planètes sur la planète actuelle.</p>';
+$LNG['questions'][2][4]['body'] = '<p>Sur les pages de défense et de ressources : « Sécuriser les ressources » ramène aussitôt les ressources de tes autres planètes sur la planète actuelle. Tu choisis les planètes et les ressources.</p>';
 
 $LNG['questions'][1]['icon'] = 'bi-rocket-takeoff';
 $LNG['questions'][1][4]['title'] = 'Comment utiliser la vue 3D ?';
@@ -50,7 +50,7 @@ $LNG['questions'][4]['icon'] = 'bi-people';
 $LNG['questions'][4][1]['title'] = 'Comment fonder ou rejoindre une alliance ?';
 $LNG['questions'][4][1]['body'] = '<p>Sous Alliance, vous pouvez fonder votre propre alliance avec un tag et un nom, ou chercher des alliances existantes et postuler.</p>';
 $LNG['questions'][4][2]['title'] = 'Où se trouve le chat ?';
-$LNG['questions'][4][2]['body'] = '<p>Ouvrez le chat avec le bouton en bas à droite. Il est partagé par tous les joueurs de votre univers.</p>';
+$LNG['questions'][4][2]['body'] = '<p>Ouvrez le chat avec le bouton en bas à droite. Il est partagé par tous les joueurs de votre univers.</p><p>Le bouton « Traduire » d’un message le traduit dans ta langue. Cela fonctionne dans Chrome et Edge et prend un instant la première fois.</p>';
 $LNG['questions'][4][3]['title'] = 'Comment garder une vue d\'ensemble sur mes messages ?';
 $LNG['questions'][4][3]['body'] = '<p>Les rapports et messages arrivent au centre de commandement, triés par type. La cloche en haut compte les nouveautés.</p>';
 $LNG['questions'][4][4]['title'] = 'Que sont les bots ?';
@@ -69,5 +69,9 @@ $LNG['questions'][5][5]['title'] = 'Puis-je avoir plusieurs comptes ?';
 $LNG['questions'][5][5]['body'] = '<p>Non, un seul compte par personne. Les détails figurent dans le règlement.</p>';
 $LNG['questions'][5][6]['title'] = 'J\'ai trouvé un bug.';
 $LNG['questions'][5][6]['body'] = '<p>Les pages d\'erreur affichent un code d\'erreur et le signalent automatiquement à l\'équipe. Vous pouvez aussi ouvrir un ticket sous Aide & support.</p>';
+$LNG['questions'][5][7]['title'] = 'Je joue en tant qu’invité. Comment protéger ma partie ?';
+$LNG['questions'][5][7]['body'] = '<p>Avec « Protéger maintenant » dans les paramètres, tu définis une adresse e-mail et un mot de passe ou tu associes un service. Sinon, ta partie est perdue si tu te déconnectes ou si tu ne joues pas pendant 31 jours.</p>';
+$LNG['questions'][5][8]['title'] = 'À quoi servent les premiers pas ?';
+$LNG['questions'][5][8]['body'] = '<p>La barre du haut indique ton prochain objectif. Une fois atteint, récupères-y ta récompense. Elle suffit pour l’objectif suivant. Les premiers niveaux de chaque bâtiment et de chaque recherche sont aussi terminés plus vite.</p>';
 
 $LNG['questions'][4]['category'] = 'Alliance et communication';

@@ -226,7 +226,6 @@ class Quads {
 // ambient-occlusion presets: the side of a part that touches its support is darkened
 const aoBaseZ = (p) => (p.z < 0 ? 0.38 : 1);      // boxes standing on the bulkhead
 const aoBaseY = (p) => (p.y > 0 ? 0.38 : 1);      // boxes standing on a tunnel panel
-const aoExtrude = (p) => (p.z < 1e-3 ? 0.42 : 1); // extruded rings: back edge in the dark
 
 function zMatrix(x, y, z, rotZ) {
 	_q.setFromAxisAngle(V3(0, 0, 1), rotZ);

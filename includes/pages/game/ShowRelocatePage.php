@@ -174,12 +174,6 @@ class ShowRelocatePage extends AbstractGamePage
         {
             $fleet_speed = 10;
 
-            $target_planet_data = [
-                'id'         => $PLANET['id'],
-                'id_owner'   => $PLANET['id_owner'],
-                'planettype' => $PLANET['planet_type'],
-            ];
-
             $game_speed_factor = FleetFunctions::GetGameSpeedFactor();
 
             $distance = FleetFunctions::GetTargetDistance(
@@ -187,7 +181,7 @@ class ShowRelocatePage extends AbstractGamePage
                 [$galaxy, $system, $planet]
             );
 
-            $consumption = $stay_time = $stay_duration = 0;
+            $stay_time = $stay_duration = 0;
 
             $fleet_resource = [
                 901 => 0,
@@ -376,7 +370,6 @@ class ShowRelocatePage extends AbstractGamePage
         $this->assign([
             'info'      => sprintf($LNG['rl_info'], pretty_number($config->relocate_price)),
             'page'      => HTTP::_GP('page', ''),
-            'planet_id' => $PLANET['id'],
             'galaxy'    => $PLANET['galaxy'],
             'system'    => $PLANET['system'],
             'planet'    => $PLANET['planet'],

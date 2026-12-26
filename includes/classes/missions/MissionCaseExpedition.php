@@ -669,7 +669,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
 
                 Database::get()->insert($sql, [
                     ':reportId'   => $reportID,
-                    ':reportData' => serialize($reportData),
+                    ':reportData' => ReportStore::pack($reportData),
                     ':time'       => $this->_fleet['fleet_start_time'],
                     ':attacker'   => $this->_fleet['fleet_owner'],
                 ]);

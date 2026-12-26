@@ -29,7 +29,7 @@
 			</td>
 			<td>
 				<p><input name="username" type="text"></p>
-				<p><input type="submit" value="{$LNG.fl_continue}"></p>
+				<p><input type="submit" value="{$LNG.fl_invite_members}"></p>
 			</td>
 		</tr>
 	</table>

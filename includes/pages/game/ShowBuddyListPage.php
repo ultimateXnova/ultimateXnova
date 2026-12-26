@@ -86,7 +86,6 @@ class ShowBuddyListPage extends AbstractGamePage
 
         $this->initTemplate();
         $this->setWindow('popup');
-        $this->tpl_obj->execscript('window.setTimeout(parent.$.fancybox.close, 2000);');
 
         $id = HTTP::_GP('id', 0);
         $text = HTTP::_GP('text', '', UTF8_SUPPORT);
@@ -177,7 +176,7 @@ class ShowBuddyListPage extends AbstractGamePage
 
         if ($is_allowed)
         {
-            $sql = "SELECT COUNT(*) as count FROM %%BUDDY_REQUEST%% WHERE :id;";
+            $sql = "SELECT COUNT(*) as count FROM %%BUDDY_REQUEST%% WHERE id = :id;";
             $is_request = $db->selectSingle($sql, [
                 ':id' => $id,
             ], 'count');

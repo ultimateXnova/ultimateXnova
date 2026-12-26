@@ -2,7 +2,7 @@
   <div class="ng-more-head">
     <a href="game.php?page=overview" class="ng-more-logo" aria-label="{$LNG.lm_overview}"><img src="./styles/resource/images/ultimatexnova.svg" alt="ultimateXnova"></a>
     <button type="button" class="ng-more-edit" onclick="if (window.ngMnavEdit) ngMnavEdit();"><i class="bi bi-layout-three-columns" aria-hidden="true"></i>{$LNG.mn_edit}</button>
-    <button type="button" onclick="ngMore(false)" aria-label="{$LNG.mn_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <button type="button" class="ng-more-x" onclick="ngMore(false)" aria-label="{$LNG.mn_close}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
   <div class="ng-more-quick">
     {if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<a href="game.php?page=statistics"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>{$LNG.lm_statistics}</span></a>{/if}

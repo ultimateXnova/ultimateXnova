@@ -32,14 +32,14 @@ $LNG['bonus'] = [
     'Resource'        => 'Production of Resources',
     'Energy'          => 'Production of Energy',
     'ResourceStorage' => 'Resource storage',
-    'ShipStorage'     => 'Ships storage',
+    'ShipStorage'     => 'Cargo capacity',
     'FlyTime'         => 'Flying time',
     'FleetSlots'      => 'Fleet Slots',
     'Planets'         => 'Planets',
     'SpyPower'        => 'Espionage power',
     'Expedition'      => 'Expeditions',
     'GateCoolTime'    => 'Jump gate charging time',
-    'MoreFound'       => 'Expedition Found',
+    'MoreFound'       => 'Expedition finds',
 ];
 
 $LNG['tech'] = [
@@ -99,7 +99,7 @@ $LNG['tech'] = [
     210 => 'Spy Probe',
     211 => 'Planet Bomber',
     212 => 'Solar Satellite',
-    213 => 'Star Fighter',
+    213 => 'Destroyer',
     214 => 'Battle Fortress',
     215 => 'Battle Cruiser',
     216 => 'Black Moon',
@@ -283,7 +283,7 @@ $LNG['longDescription'] = [
     33 => 'The Terraformer increases the usable area on the planet. For each level of Terraformer you get 5 additional fields to use and one extra field every even level, one field is occupied by Terraformer itself.<br>To start building Terraformer you don\'t need the energy available, you just need to be capable to produce enough energy to start the building.',
     34 => 'With an Alliance Depot you can supply fuel to friendly fleets in orbit. The Alliance Depot allows you to support friendly fleets so they can remain stationed at your planet for a time. The depot can launch a support-rocket that brings deuterium to the fleet in the orbit. The amount of deuterium is 20,000 deuterium for each Alliance Depot Level.',
     41 => 'The moon has no atmosphere therefore a lunar base must be built before the settlement of other buildings. Each level of Moon Base gives 3 extra fields. Once built, the Moon Base can never be deconstructed. ',
-    42 => 'The sensor array allows you to monitor fleet movements. The higher the stage, the greater is the range of the Phalanx. One use costs 5.000 deuterium. Note that moons cannot be scanned with Phalanx due to their lack of the atmosphere<br><br>What Sensor Phalanx can see:<li>Attacking fleets (including ACS)</li><li>Trading fleets</li><li>Fleets on deployment mission</li><li>Spying fleets<li>Fleets with the mission hold (ACS)</li><br>If you scan the home planet of the fleet:<li>Fleets coming home from any mission (except Recalled deployment)</li><li>Fleets on a hold or expedition mission</li> ',
+    42 => 'The sensor array allows you to monitor fleet movements. The higher the stage, the greater is the range of the Phalanx. One use costs 5.000 deuterium. Note that moons cannot be scanned with Phalanx due to their lack of the atmosphere<br><br>What Sensor Phalanx can see:<li>Attacking fleets (including alliance attacks)</li><li>Trading fleets</li><li>Fleets on deployment mission</li><li>Spying fleets<li>Fleets on a holding mission</li><br>If you scan the home planet of the fleet:<li>Fleets coming home from any mission (except Recalled deployment)</li><li>Fleets on a hold or expedition mission</li> ',
     43 => 'Jump gates are huge transmitters that are able to send large fleets without loss of time through the universe. You can\'t transfer your resources this way. There is a sixty minute cooldown time on both Jumpgates that were used.',
     44 => 'Missile silos is used for storage of rockets. For each level of the missile silo an extra 10 slots are made available. An Interceptor missile occupies 1 slot, while an interplanetary missile occupies 2.',
 

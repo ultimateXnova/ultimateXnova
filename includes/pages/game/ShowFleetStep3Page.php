@@ -125,7 +125,7 @@ class ShowFleetStep3Page extends AbstractGamePage
             && $market_type == 1
             && $transport_metal + $transport_crystal + $transport_deuterium != 0)
         {
-            $this->printMessage($LNG['fl_resources'], [[
+            $this->printMessage($LNG['fl_fleetmarket_no_resources'], [[
                 'label' => $LNG['sys_back'],
                 'url'   => 'game.php?page=fleetStep2',
             ]]);
@@ -335,7 +335,7 @@ class ShowFleetStep3Page extends AbstractGamePage
         if ($target_mission != 8
             && inVacationMode($target_player_data))
         {
-            $this->printMessage($LNG['fl_target_exists'], [[
+            $this->printMessage($LNG['fl_in_vacation_player'], [[
                 'label' => $LNG['sys_back'],
                 'url'   => 'game.php?page=fleetStep1',
             ]]);

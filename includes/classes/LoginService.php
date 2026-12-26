@@ -77,7 +77,9 @@ class LoginService
             return Register::user_name_empty;
         }
 
-        if (empty($email))
+        // started through a service or as a guest: the address can follow in the game
+        $no_mail = $this->external_method !== null && $email === '';
+        if (empty($email) && !$no_mail)
         {
             return Register::mail_empty;
         }
@@ -87,7 +89,7 @@ class LoginService
             return Register::user_name_not_valid;
         }
 
-        if (!PlayerUtil::isMailValid($email))
+        if (!$no_mail && !PlayerUtil::isMailValid($email))
         {
             return Register::mail_not_valid;
         }
@@ -125,16 +127,12 @@ class LoginService
 
     private function createUserName(&$user_name): void
     {
-        $num = random_int(1000, 9999);
-        $upper_case = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        $user_name = 'userext_';
-        // 4 upper case letters.
-        for ($i = 0; $i < 4; $i++)
+        // only until the player picks a name in the introduction
+        do
         {
-            $user_name .= $upper_case[random_int(0, strlen($upper_case) - 1)];
+            $user_name = 'Pilot '.random_int(1000, 99999);
         }
-
-        $user_name .= '_' . $num;
+        while ($this->existsUserNameInDB($user_name));
     }
 
     private function createPassword(&$password): void
@@ -232,8 +230,9 @@ class LoginService
     {
         $config = Config::get();
 
-        if ($external_auth === true
-            || $config->google_recaptcha_active !== '1'
+        if (($external_auth === true && $this->external_method !== 'guest')
+            || BotShield::on()
+            || (int) $config->google_recaptcha_active !== 1
             || !$config->use_recaptcha_on_register)
         {
             return true;
@@ -424,19 +423,22 @@ class LoginService
             return Register::register_disabled;
         }
 
-        if ($external_auth === true)
+        // nobody is asked for a secret question any more, and the name can follow in the introduction
+        if ((string) $user_secret_question_answer === '')
         {
             $this->createSecretQuestionAndAnswer(
                 $user_secret_question_id,
                 $user_secret_question_answer
             );
+        }
 
-            // the form for new external players sends the chosen name along
-            while ((string) $user_name === '' || str_starts_with((string) $user_name, 'userext_') && $this->existsUserNameInDB($user_name))
-            {
-                $this->createUserName($user_name);
-            }
+        if ((string) $user_name === '')
+        {
+            $this->createUserName($user_name);
+        }
 
+        if ($external_auth === true)
+        {
             $this->createPassword($password);
             $this->setRulesAsChecked($rules_checked);
         }
@@ -464,12 +466,12 @@ class LoginService
         }
 
         // TODO: inform, someone tried to register with your mail..
-        if ($this->existsEmailInDB($email, $universe))
+        if ($email !== '' && $this->existsEmailInDB($email, $universe))
         {
             return Register::email_exists_in_db;
         }
 
-        if ($this->existsEmailInVerificationTable($email, $universe))
+        if ($email !== '' && $this->existsEmailInVerificationTable($email, $universe))
         {
             return Register::register_success_verify_with_mail_existing;
         }
@@ -496,13 +498,47 @@ class LoginService
         '&k=' .
         $this->validation_key;
 
-        if ($this->shouldVerifyWithMail())
+        // a service has confirmed its address itself
+        if ($this->external_method === null && $this->shouldVerifyWithMail())
         {
             $this->sendVerificationMail($email, $user_name);
             return Register::register_success_verify_with_mail;
         }
 
         return Register::register_success_no_verify;
+    }
+
+    /** Services a player can sign in with: [key, name, icon, url]; $new = from the page for new players, starts right away */
+    public static function services(bool $new = false): array
+    {
+        $out = [];
+        if (class_exists('OAuthLogin', false))
+        {
+            // the account that is on the device anyway comes first
+            $agent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+            $own = str_contains($agent, 'Android') ? 'google' : (preg_match('/iPhone|iPad|Macintosh/', $agent) ? 'apple' : '');
+            $all = OAuthLogin::enabled();
+            foreach ((isset($all[$own]) ? [$own => $all[$own]] : []) + $all as $key => $p)
+            {
+                $out[] = ['own' => $key === $own, 'key' => $key, 'name' => $p['name'], 'icon' => $p['icon'], 'url' => 'index.php?page=oauth&mode=show&p='.$key.($new ? '&new=1' : '')];
+            }
+
+            return $out;
+        }
+        foreach (['google' => [MODULE_AUTH_GOOGLE, 'GOOGLE_AUTH', 'Google'], 'discord' => [MODULE_AUTH_DISCORD, 'DISCORD_AUTH', 'Discord']] as $key => [$module, $table, $name])
+        {
+            if (!isModuleAvailable($module) || ($key === 'google' && !class_exists('Google_Client')))
+            {
+                continue;
+            }
+            $row = Database::get()->selectSingle('SELECT * FROM %%'.$table.'%% LIMIT 1;') ?: [];
+            if (!empty($row['client_id']) && !empty($row['client_secret']) && !empty($row['callback_url']))
+            {
+                $out[] = ['own' => false, 'key' => $key, 'name' => $name, 'icon' => 'bi-'.$key, 'url' => 'index.php?page='.$key.'Auth&mode=show'];
+            }
+        }
+
+        return $out;
     }
 
     public function getJsonDataByResult($result): array
@@ -750,6 +786,10 @@ class LoginService
 
     public function verifyLoginCaptcha(): bool
     {
+        if (BotShield::on())
+        {
+            return BotShield::passed('login');
+        }
         $config = Config::get();
         if ($config->google_recaptcha_active === '1'
             && $config->use_recaptcha_on_login)

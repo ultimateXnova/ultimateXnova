@@ -93,7 +93,6 @@ class ShowPlayerCardPage extends AbstractGamePage
             'total_rank'    => pretty_number($query['total_rank']),
             'total_points'  => pretty_number($query['total_points']),
             'allyname'      => $query['ally_name'],
-            'playerdestory' => sprintf($LNG['pl_destroy'], $query['username']),
             'wons'          => pretty_number($query['wons']),
             'loos'          => pretty_number($query['loos']),
             'draws'         => pretty_number($query['draws']),

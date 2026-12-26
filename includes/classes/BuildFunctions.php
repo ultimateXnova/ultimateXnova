@@ -191,6 +191,21 @@ class BuildFunctions
         return true;
     }
 
+    /** The first levels are done faster, so that a new planet gets going. The level comes from the price: every caller has that one */
+    private static function quickStart(Config $config, int $element, float $cost, array $share): float
+    {
+        global $PRICELIST;
+
+        $first = ($PRICELIST[$element]['cost'][901] ?? 0) + ($PRICELIST[$element]['cost'][902] ?? 0);
+        $factor = (float) ($PRICELIST[$element]['factor'] ?? 0);
+        if (!(int) ($config->quick_start ?? 0) || $first <= 0 || $factor <= 1 || $cost <= 0)
+        {
+            return 1;
+        }
+
+        return $share[max(0, (int) round(log($cost / $first, $factor)))] ?? 1;
+    }
+
     public static function getBuildingTime(
         array $USER,
         array $PLANET,
@@ -230,7 +245,8 @@ class BuildFunctions
 
         if (in_array($element, $RESLIST['build']))
         {
-            $time = $element_cost / ($config->game_speed * (1 + $PLANET[$RESOURCE[14]])) * pow(0.5, $PLANET[$RESOURCE[15]]) * (1 + $USER['factor']['BuildTime']);
+            $time = $element_cost / ($config->game_speed * (1 + $PLANET[$RESOURCE[14]])) * pow(0.5, $PLANET[$RESOURCE[15]]) * (1 + $USER['factor']['BuildTime'])
+                * ($for_destroy ? 1 : self::quickStart($config, $element, $element_cost, [0.15, 0.3, 0.45, 0.6, 0.8]));
         }
         elseif (in_array($element, $RESLIST['fleet']))
         {
@@ -263,7 +279,8 @@ class BuildFunctions
                 }
             }
 
-            $time = $element_cost / (1000 * (1 + $Level)) / ($config->game_speed / 2500) * pow(1 - $config->factor_university / 100, $PLANET[$RESOURCE[6]]) * (1 + $USER['factor']['ResearchTime']);
+            $time = $element_cost / (1000 * (1 + $Level)) / ($config->game_speed / 2500) * pow(1 - $config->factor_university / 100, $PLANET[$RESOURCE[6]]) * (1 + $USER['factor']['ResearchTime'])
+                * self::quickStart($config, $element, $element_cost, [0.25, 0.5, 0.75]);
         }
 
         if ($for_destroy)

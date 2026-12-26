@@ -24,6 +24,7 @@ class DailyCronJob implements CronjobTask
     public function run()
     {
         AccountRemoval::run();
+        ReportStore::shrink();
         $this->optimizeTables();
         $this->clearCache();
         $this->reCalculateCronjobs();

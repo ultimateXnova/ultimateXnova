@@ -109,3 +109,4 @@ $LNG['ins_mod_stealth'] = 'Mode furtif';
 $LNG['ins_mod_races'] = 'Peuples';
 $LNG['ins_mod_pirates'] = 'Pirates';
 $LNG['ins_mod_traders'] = 'Marchands itinérants';
+$LNG['ins_mod_events'] = 'Événements';
