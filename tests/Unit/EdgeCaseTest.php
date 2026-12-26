@@ -155,10 +155,11 @@ class EdgeCaseTest extends TestCase
 
     // ===== Type Coercion Edge Cases =====
 
-    public function testReferralWithNullValues(): void
+    public function testReferralResolveWithEmptyString(): void
     {
-        $result = \Referral::resolve(null, 1);
+        $result = \Referral::resolve('', 1);
         $this->assertIsInt($result);
+        $this->assertEquals(0, $result);
     }
 
     public function testReferralActiveBoundaryUniverse(): void
@@ -219,23 +220,19 @@ class EdgeCaseTest extends TestCase
         }
     }
 
-    // ===== Null Safety =====
+    // ===== Input Validation =====
 
-    public function testLinkDoesntBreakWithNullInput(): void
+    public function testLinkWithEmptyString(): void
     {
-        try {
-            $link = \Referral::link(null);
-            $this->assertIsString($link);
-        } catch (\Throwable $e) {
-            // If it throws, that's also valid behavior
-            $this->assertTrue(true);
-        }
+        $link = \Referral::link('');
+        $this->assertIsString($link);
+        $this->assertStringContainsString('ref=', $link);
     }
 
-    public function testFleetRoomWithBadInput(): void
+    public function testFleetRoomWithEmptyArray(): void
     {
-        $result = \FleetFunctions::GetFleetRoom(['invalid' => 'data']);
-        $this->assertTrue(is_int($result) || is_array($result) || $result === null);
+        $result = \FleetFunctions::GetFleetRoom([]);
+        $this->assertEquals(0, $result);
     }
 
     // ===== Consistency Over Time =====

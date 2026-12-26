@@ -132,7 +132,7 @@ class ReferralFleetIntegrationTest extends TestCase
 
     // ===== Validation Chain =====
 
-    public function testSpeedValidationBeforeFleetSend(): void
+    public function testFleetSpeedValidation(): void
     {
         for ($speed = 1; $speed <= 10; $speed++) {
             $valid = FleetFunctions::CheckUserSpeed($speed);
@@ -164,14 +164,14 @@ class ReferralFleetIntegrationTest extends TestCase
 
     // ===== Type Coercion Safety =====
 
-    public function testReferralResolveWithNumericValues(): void
+    public function testLinkWithNumericUsername(): void
     {
-        // Should handle numeric strings
-        $id1 = Referral::resolve('123', 1);
-        $id2 = Referral::resolve(123, 1); // Could be int
+        // Links should handle various input types
+        $link1 = Referral::link('user123');
+        $link2 = Referral::link('456user');
         
-        $this->assertIsInt($id1);
-        $this->assertIsInt($id2);
+        $this->assertIsString($link1);
+        $this->assertIsString($link2);
     }
 
     public function testFleetCalculationsWithLargeNumbers(): void

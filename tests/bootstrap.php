@@ -25,6 +25,9 @@ if (!defined('DB_PREFIX')) {
     define('DB_PREFIX', 'os_');
 }
 
+// Load Mock Config FIRST (before anything that uses it)
+require_once ROOT_PATH . 'tests/MockConfig.php';
+
 // Define global test data
 $GLOBALS['RESOURCE'] = array_fill(0, 500, 'resource_' . rand(1000, 9999));
 $GLOBALS['RESLIST'] = [
