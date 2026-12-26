@@ -83,10 +83,10 @@
           <form action="game.php?page=research" method="post" class="build_form">
             <input type="hidden" name="cmd" value="insert">
             <input type="hidden" name="tech" value="{$ID}">
-            <button type="submit" class="button-upgrade"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
+            <button type="submit" class="button-upgrade"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_research}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
           </form>
         {else}
-          <button type="button" class="button-upgrade" disabled title="{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_build}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
+          <button type="button" class="button-upgrade" disabled title="{$LNG.bd_build_next_level}{$Element.levelToBuild + 1}"><i class="bi bi-cpu" aria-hidden="true"></i>{$LNG.bd_research}<span class="ng-btn-lvl">{$Element.levelToBuild}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{$Element.levelToBuild + 1}</span></button>
         {/if}
       </div>
     </div>

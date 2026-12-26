@@ -689,7 +689,7 @@ $LNG['sys_nomore_level'] = 'Du versuchst, ein Gebäude abzureißen, das du nicht
 $LNG['sys_buildlist'] = 'Bauliste';
 $LNG['sys_techlist'] = 'Forschungsliste';
 $LNG['sys_buildlist_fail'] = 'Bau nicht möglich';
-$LNG['tech_not_satisfied'] = "Technologie ist nicht zufrieden!";
+$LNG['tech_not_satisfied'] = "Voraussetzungen nicht erfüllt";
 
 //----------------------------------------------------------------------------//
 //RESOURCES
