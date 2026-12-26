@@ -1,51 +1,20 @@
 version: '3.8'
 
+# Production services only
+# For development & testing, use: composer test (local)
+# See: LOCAL_TESTING.md
+
 services:
-  phpunit:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: ultimaxnova-tests
-    volumes:
-      - .:/app
-      - ./build:/app/build
-    environment:
-      - XDEBUG_MODE=coverage
-      - PHP_IDE_CONFIG=serverName=ultimaxnova
-    command: composer test
+  # Optional: Add production services here if needed
+  # db:
+  #   image: mariadb:latest
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: ultimatexnova
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - db_data:/var/lib/mysql
 
-  # For running specific test suites
-  phpunit-unit:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: ultimaxnova-tests-unit
-    volumes:
-      - .:/app
-      - ./build:/app/build
-    environment:
-      - XDEBUG_MODE=coverage
-    command: composer test:unit
-
-  phpunit-integration:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: ultimaxnova-tests-integration
-    volumes:
-      - .:/app
-      - ./build:/app/build
-    command: composer test:integration
-
-  # Coverage with Xdebug
-  phpunit-coverage:
-    build:
-      context: .
-      dockerfile: Dockerfile.coverage
-    container_name: ultimaxnova-coverage
-    volumes:
-      - .:/app
-      - ./build:/app/build
-    environment:
-      - XDEBUG_MODE=coverage
-    command: composer test:coverage
+# volumes:
+#   db_data:
