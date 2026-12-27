@@ -28,7 +28,6 @@ services:
       - "${HTTPS_PORT:-443}:443"
     volumes:
       - .:/var/www/html
-      - ./includes/config.php:/var/www/html/includes/config.php:ro
     environment:
       - MYSQL_HOST=db
       - MYSQL_DATABASE=${MYSQL_DATABASE:-ultimatexnova}
