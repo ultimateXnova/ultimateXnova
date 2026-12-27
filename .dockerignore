@@ -1,0 +1,13 @@
+.git
+.gitignore
+.codegraph
+.github
+node_modules
+build
+vendor
+.env
+.env.local
+*.log
+.DS_Store
+.idea
+.vscode

@@ -64,7 +64,7 @@ class FleetFunctions
         global $PRICELIST;
         $base = self::baseShip($id);
 
-        $tech_speed = $PRICELIST[$id]['tech'];
+        $tech_speed = $PRICELIST[$id]['tech'] ?? 0;
 
         if ($tech_speed == 4)
         {
@@ -75,19 +75,19 @@ class FleetFunctions
             $tech_speed = $player['hyperspace_motor_tech'] >= 8 ? 3 : 2;
         }
 
-        $base_speed = $PRICELIST[$id]['speed'];
+        $base_speed = $PRICELIST[$id]['speed'] ?? 0;
 
         if ($player['impulse_motor_tech'] >= 5 && $base == 202)
         {
-            $base_speed = $PRICELIST[$id]['speed2'];
+            $base_speed = $PRICELIST[$id]['speed2'] ?? $base_speed;
         }
         if ($player['hyperspace_motor_tech'] >= 8 && $base == 211)
         {
-            $base_speed = $PRICELIST[$id]['speed2'];
+            $base_speed = $PRICELIST[$id]['speed2'] ?? $base_speed;
         }
         if ($player['impulse_motor_tech'] >= 17 && $base == 209)
         {
-            $base_speed = $PRICELIST[$id]['speed2'];
+            $base_speed = $PRICELIST[$id]['speed2'] ?? $base_speed;
         }
         if ($player['hyperspace_motor_tech'] >= 15 && $base == 209)
         {

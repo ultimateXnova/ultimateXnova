@@ -14,3 +14,50 @@ includes/backups/*
 /styles/theme/nextgen/img/background/custom/
 # images uploaded for newsletters
 /styles/theme/nextgen/img/newsletter/
+
+# Testing & Coverage
+/build/
+.phpunit.result.cache
+
+# CodeGraph Index
+.codegraph/
+
+# Docker
+docker-compose.override.yml
+
+# Node (if used)
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.sublime-*
+
+# Local env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+temp/

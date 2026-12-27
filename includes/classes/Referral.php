@@ -11,12 +11,14 @@ class Referral
 
     public static function active(int $universe): bool
     {
-        return (int) Config::get($universe)->ref_active === 1;
+        $config = Config::get($universe);
+        return $config !== null && (int) ($config->ref_active ?? 0) === 1;
     }
 
     public static function bonus(int $universe): int
     {
-        return max(0, (int) Config::get($universe)->ref_bonus);
+        $config = Config::get($universe);
+        return max(0, $config !== null ? (int) ($config->ref_bonus ?? 0) : 0);
     }
 
     /** the invitation link carries the player's name, so friends see who invited them */

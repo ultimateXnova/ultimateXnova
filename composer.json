@@ -11,13 +11,23 @@
     ],
     "minimum-stability": "stable",
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.94"
+        "friendsofphp/php-cs-fixer": "^3.94",
+        "phpunit/phpunit": "^11"
     },
     "require": {
         "google/apiclient": "^2.19"
     },
+    "autoload": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
     "scripts": {
-        "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+        "pre-autoload-dump": "Google\\Task\\Composer::cleanup",
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-html build/coverage",
+        "test:unit": "phpunit --testsuite Unit",
+        "test:integration": "phpunit --testsuite Integration"
     },
     "extra": {
         "google/apiclient-services": []

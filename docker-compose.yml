@@ -1,45 +1,46 @@
-# Author: Pfahli
-# Version: 0.2
-# Project: ultimateXnova
-
 version: '3.8'
 
 services:
-  web:
-    build: .
+  # Production Database Service (optional)
+  db:
+    image: mariadb:latest
+    container_name: ultimatexnova-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-ultimatexnova}
+      MYSQL_USER: ${MYSQL_USER:-xnova}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-password}
     ports:
-      - "3838:80"
+      - "${MYSQL_PORT:-3306}:3306"
     volumes:
-      - .:/var/www/html/
+      - db_data:/var/lib/mysql
+    networks:
+      - xnova_network
+
+  # Production Web Server (Apache + PHP)
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ultimatexnova-web
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-ultimatexnova}
+      - MYSQL_USER=${MYSQL_USER:-xnova}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-password}
     depends_on:
       - db
-    # This service serves the PHP application via Apache
+    networks:
+      - xnova_network
 
-  db:
-    image: mysql:5.7
-    ports:
-    - 3308:3306
-    environment:
-      MYSQL_ROOT_PASSWORD: uxn_root_password
-      MYSQL_DATABASE: ultimatexnova
-      MYSQL_USER: uxn_user
-      MYSQL_PASSWORD: uxn_password
-    volumes:
-      - dbdata:/var/lib/mysql
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: pma
-    links:
-      - db
-    environment:
-      PMA_HOST: db
-      PMA_PORT: 3306
-      PMA_ARBITRARY: 1
-    restart: always
-    ports:
-      - 3839:80
-    # MySQL database service with persistent storage
+networks:
+  xnova_network:
+    driver: bridge
 
 volumes:
-  dbdata:
-    # Persistent volume for MySQL database
+  db_data:
