@@ -63,7 +63,8 @@ There are four kinds of hooks. Which one an event is decides what the core does 
 | `game.quick` | html | – | quick actions in the navigation | `AbstractGamePage` |
 | `game.nav` | collect | – | list of menu entries `['page', 'icon', 'label', 'badge', 'group']`. `group` is `'empire'` or `'trade'` (default `'trade'`) | `AbstractGamePage` |
 | `game.plain` | collect | `$user` | `true` = plain view without 3D scenes (stealth mode) | `AbstractGamePage::plainView` |
-| `game.overview` | html | – | cards on the overview page | `ShowOverviewPage` |
+| `game.overview.top` | html | – | cards at the top of the overview page | `ShowOverviewPage` |
+| `game.overview` | html | – | cards at the end of the overview page | `ShowOverviewPage` |
 
 ### Elements, values and language
 
@@ -77,6 +78,7 @@ There are four kinds of hooks. Which one an event is decides what the core does 
 | `user.factors` | collect | `$user, $time` | `[factor => added value]`, e.g. `['Attack' => 0.1]`. Keys: the bonus list of `BuildFunctions` plus `Metal`, `ShipCost`, `DefenseCost`, `Recycle`. Unknown keys are ignored | `getFactors()` |
 | `public.factors` | collect | `$owner` (user row) | like `user.factors`, but only what everybody can see (e.g. the people). Used for the target in the battle simulator | `ShowBattleSimulatorPage` |
 | `queue.extra` | collect | `$user, $queue` (`'build'`, `'tech'`, `'ship'`) | number of extra slots; added up. Only when the universe has a limit | `queueLimit()` |
+| `production.cuts` | collect | `$user, $from, $to` | list of timestamps in that span at which the player's production changed (a bonus began or ended). All lists are merged; production is then calculated piece by piece with the factors of each span | `PlanetRessUpdate::UpdateResource` |
 | `feature.level` | collect | `$user, $feature` (`'messages'`, `'chat'`, `'ally_join'`, `'ally_found'`) | the level the player needs; the highest counts, 0 = allowed | `featureLockedLevel()` |
 
 ### Fleets, missions and battles
@@ -108,6 +110,7 @@ There are four kinds of hooks. Which one an event is decides what the core does 
 | `player.tags` | collect | `$user_ids, $universe` | `['label' => heading, 'tags' => [user id => html]]`. The tags are joined, the first label counts | `Modules::playerTags()` |
 | `alliance.home` | collect | `$alliance, $rights` | `['actions' => [['href', 'icon', 'label', 'badge'], ...], 'html' => cards]` | `ShowAlliancePage` |
 | `alliance.deleted` | action | `$alliance_id` | the alliance is gone (by its founder, by the last member leaving, or by the admin) | `ShowAlliancePage`, `PlayerUtil`, `ShowAlliancesPage` (adm) |
+| `alliance.members` | filter | `$members` (`[user id => [alliance id, language]]`) | the members that count for the language of an alliance (e.g. leave out bots) | `AllianceFinder::all` |
 | `wiki.sections` | filter | `$sections, $user` | `['basics' \| 'world' \| 'things' => ['label', 'topics']]`. Sections without topics are dropped | `Wiki` |
 | `wiki.darkmatter` | filter | `['wf_dm_get' => [labels], 'wf_dm_use' => [labels]], $user` | ways to earn and spend dark matter | `Wiki` |
 | `chat.group` | filter | `$group, $user` | a chat room for a group of players: `['id' => 1, 'name' => '…']`. Fired by the chat package, not by the core | chat package |
@@ -134,13 +137,21 @@ There are four kinds of hooks. Which one an event is decides what the core does 
 
 | Event | Kind | Arguments | Return / effect | Fired in |
 |-------|------|-----------|-----------------|----------|
-| `register.fields` | html | – | fields for the sign-up form. Inputs with `data-register-extra` are sent along | `ShowRegisterPage` |
-| `register.sent` | action | `$email` (lowercase), `$ok`, `$extra` (the extra fields as an array) | a sign-up was handled | `ShowRegisterPage` |
+| `register.fields` | html | – | fields below e-mail and password: in the onboarding (guests only) and on the page that secures a game (only while the player has no e-mail address) | `ShowOnboardingPage`, `ShowSecurePage` |
+| `secure.services` | html | `$user` | links to services a guest can connect, on the page that secures a game | `ShowSecurePage` |
+| `account.secured` | action | `$account_id, $email` (lowercase), `$_POST` | the player gave the account an e-mail address and a password; the fields from `register.fields` are in `$_POST` | `Accounts::secure` |
 | `register.verified` | action | `$user_id, $signup_row` | the new player exists now | `ShowVerifyPage` |
 | `account.created` | action | `$account_id, $mail` | a new central account | `Accounts` |
 | `account.deleted` | action | `$account_id, $email` | the last player of an account is gone; the account is deleted next | `AccountRemoval` |
 | `player.anonymised` | action | `$user_id, $new_name` | the personal data of a player is removed; clean up your own tables | `AccountRemoval` |
 | `player.logins` | collect | `$account_id` | `[[service, name there, last used (timestamp)], ...]` for the admin player page | `ShowPlayersPage` (adm) |
+
+### Push notifications
+
+| Event | Kind | Arguments | Return / effect | Fired in |
+|-------|------|-----------|-----------------|----------|
+| `push.kinds` | filter | `$kinds` (`[kind => ['icon', 'label']]`) | kinds of notifications a player can switch on and off | `PushService::kinds` |
+| `push.scan` | filter | `[], $users` (`[user id => user row]` of all players with a device), `$from, $now` | notifications to send: `[[user id, kind, title, body, url, tag, image, art], ...]`. Runs at most once a minute and covers the time since the last scan (at most one hour) | `PushService::maybeScan` |
 
 ### Admin centre
 
