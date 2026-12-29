@@ -27,7 +27,7 @@ require 'includes/common.php';
 require_once 'includes/classes/LoginService.php';
 /** @var Language $LNG */
 
-$page = HTTP::_GP('page', 'index');
+$page = HTTP::_GP('page', '') ?: 'index';
 $mode = HTTP::_GP('mode', 'show');
 $page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
 $page_class = 'Show'.ucfirst($page).'Page';

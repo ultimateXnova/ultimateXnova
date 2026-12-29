@@ -27,7 +27,8 @@
 	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black">
-	<meta name="apple-mobile-web-app-title" content="uXnova">
+	<meta name="apple-mobile-web-app-title" content="{if $gameName == 'ultimateXnova'}uXnova{else}{$gameName}{/if}">
+	<meta name="application-name" content="{$gameName}">
 	<link rel="apple-touch-icon" href="/styles/resource/pwa/apple-touch-icon.png">
 	<link rel="apple-touch-icon" sizes="152x152" href="/styles/resource/pwa/apple-touch-icon-152.png">
 	<link rel="apple-touch-icon" sizes="167x167" href="/styles/resource/pwa/apple-touch-icon-167.png">
@@ -40,15 +41,15 @@
 	<meta name="keywords" content="{$gameName}, ultimateXnova, Browsergame, Weltraum, Strategie, MMOG, Space">
 	<meta name="description" content="{$LNG.meta_desc}">
 	<!-- open graph protocol -->
-	<meta property="og:site_name" content="ultimateXnova">
-	<meta property="og:title" content="{$LNG.meta_title}">
+	<meta property="og:site_name" content="{$gameName}">
+	<meta property="og:title" content="{$LNG.meta_title|replace:'ultimateXnova':$gameName}">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{$siteUrl}">
 	<meta property="og:description" content="{$LNG.meta_desc}">
 	<meta property="og:image" content="{$siteUrl}styles/resource/images/og-ultimatexnova.jpg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:alt" content="ultimateXnova">
+	<meta property="og:image:alt" content="{$gameName}">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="{$siteUrl}styles/resource/images/og-ultimatexnova.jpg">
 

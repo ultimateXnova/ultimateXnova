@@ -25,4 +25,6 @@ class Register
     public const recaptcha_error = 21;
     public const register_success_verify_with_mail = 22;
     public const register_success_no_verify = 23;
+    public const user_name_not_allowed = 24;
+    public const address_blocked = 25;
 }

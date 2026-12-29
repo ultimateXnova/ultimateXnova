@@ -80,6 +80,7 @@ ErrorDocument 504 /error.php?c=504
 <IfModule mod_rewrite.c>
   RewriteEngine on
   RewriteRule "^\.well-known/assetlinks\.json$" assetlinks.php [L]
+  RewriteRule "^\.well-known/apple-app-site-association$" appleapp.php [L]
   # short addresses (includes/classes/Route.php): /news, /game/buildings
   RewriteRule "^" "-" [E=UXN_PRETTY:1]
   RewriteRule "^game/[A-Za-z0-9-]+(/[A-Za-z0-9_-]+)?/?$" game.php [L]
@@ -87,6 +88,10 @@ ErrorDocument 504 /error.php?c=504
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
   RewriteRule "^(cache|includes|language|tests|vendor|install/migrations|styles/templates)(/|$)" - [F]
   RewriteRule "^(install/VERSION|Dockerfile|docker-compose[^/]*|composer\.[a-z]+|test\.txt|[A-Za-z]+\.md)$" - [F,NC]
+  # own logo, icons and pictures: a file in brand/ is delivered instead of the one of the game (brand/README.md)
+  RewriteCond "$1#%{REQUEST_FILENAME}" "^(.+)#(.*)\1$"
+  RewriteCond "%2brand/%1" -f
+  RewriteRule "^(?!brand/)(.+\.(?:svg|png|jpe?g|webp|avif|ico|json|html))$" "brand/$1" [L]
 </IfModule>
 
 <FilesMatch "(\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)|~)$">

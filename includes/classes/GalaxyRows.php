@@ -153,39 +153,23 @@ class GalaxyRows
 
     private function setLastActivityPlanet(): void
     {
-        $last_activity = floor((TIMESTAMP - $this->galaxy_row['last_update']) / 60);
+        $this->galaxy_data[$this->galaxy_row['planet']]['lastActivity'] = self::activity((int) $this->galaxy_row['last_update']);
+    }
 
-        if ($last_activity < 15)
-        {
-            $this->galaxy_data[$this->galaxy_row['planet']]['lastActivity'] = '*';
-        }
-        elseif ($last_activity < 60)
-        {
-            $this->galaxy_data[$this->galaxy_row['planet']]['lastActivity'] = $last_activity;
-        }
-        else
-        {
-            $this->galaxy_data[$this->galaxy_row['planet']]['lastActivity'] = '';
-        }
+    /** something happened there within the last hour: said in words */
+    private static function activity(int $when): string
+    {
+        global $LNG;
+        $minutes = intdiv(TIMESTAMP - $when, 60);
+
+        return $minutes < 15 ? $LNG['gl_active_now'] : ($minutes < 60 ? sprintf($LNG['gl_active_minutes'], $minutes) : '');
     }
 
     protected function setLastActivityMoon(): void
     {
         if ($this->galaxy_data[$this->galaxy_row['planet']]['moon'] !== false)
         {
-            $last_activity = floor((TIMESTAMP - $this->galaxy_row['m_last_update']) / 60);
-            if ($last_activity < 15)
-            {
-                $this->galaxy_data[$this->galaxy_row['planet']]['moon']['lastActivity'] = '*';
-            }
-            elseif ($last_activity < 60)
-            {
-                $this->galaxy_data[$this->galaxy_row['planet']]['moon']['lastActivity'] = $last_activity;
-            }
-            else
-            {
-                $this->galaxy_data[$this->galaxy_row['planet']]['moon']['lastActivity'] = '';
-            }
+            $this->galaxy_data[$this->galaxy_row['planet']]['moon']['lastActivity'] = self::activity((int) $this->galaxy_row['m_last_update']);
         }
     }
 
@@ -305,6 +289,9 @@ class GalaxyRows
             'class'   => $class,
             'isBuddy' => $this->galaxy_row['buddy'] == 0,
         ];
+        // the button is only there when the fleet page lets the attack through
+        $this->galaxy_data[$this->galaxy_row['planet']]['attack'] = $this->galaxy_data[$this->galaxy_row['planet']]['missions'][1]
+            && empty($this->galaxy_row['vacation_mode']) && !$is_noob_protec['NoobPlayer'] && !$is_noob_protec['StrongPlayer'];
     }
 
     private function setAllianceData(): void

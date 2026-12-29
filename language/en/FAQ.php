@@ -64,7 +64,7 @@ $LNG['questions'][4][1]['body'] = '<p>Under Alliance you can found your own alli
 $LNG['questions'][4][2]['title'] = 'Where is the chat?';
 $LNG['questions'][4][2]['body'] = '<p>Open the chat with the button at the bottom right. It is shared by all players of your universe.</p><p>The “Translate” button on a message translates it into your language. This works in Chrome and Edge and takes a moment the first time.</p>';
 $LNG['questions'][4][3]['title'] = 'How do I keep track of messages?';
-$LNG['questions'][4][3]['body'] = '<p>Reports and notes arrive in the command centre, sorted by type. The bell at the top counts what is new.</p>';
+$LNG['questions'][4][3]['body'] = '<p>Reports and notes arrive in the command centre, sorted by type. The bell at the top counts what is new.</p><p>The star in the galaxy makes a planet a favourite. Favourites are listed in the quick launch of the command centre and on the fleet page.</p>';
 $LNG['questions'][4][4]['title'] = 'What are bots?';
 $LNG['questions'][4][4]['body'] = '<p>Bots are computer-controlled players. They build, research and fly like normal players and keep the universe alive.</p>';
 

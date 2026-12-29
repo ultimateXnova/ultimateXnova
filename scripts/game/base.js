@@ -506,3 +506,25 @@ $(function () {
 		load().then(function () { ngSim.open(o); });
 	}, true);
 })();
+
+/* load of a building: what goes in and what comes out follows the slider, letting go saves it */
+document.addEventListener('input', function (e) {
+	var box = e.target.closest && e.target.closest('.ng-load'); if (!box) return;
+	document.querySelectorAll('.ng-load[data-id="' + box.dataset.id + '"]').forEach(function (b) {
+		var r = b.querySelector('input'), part = e.target.value / 10;
+		r.value = e.target.value; r.style.setProperty('--v', part * 100 + '%');
+		b.querySelector('output').textContent = Math.round(part * 100) + ' %';
+		b.querySelectorAll('[data-full]').forEach(function (n) { var v = Math.round(n.dataset.full * part); n.textContent = (v < 0 ? '−' : v > 0 ? '+' : '') + NumberGetHumanReadable(Math.abs(v)); });
+	});
+});
+document.addEventListener('change', function (e) {
+	var box = e.target.closest && e.target.closest('.ng-load'); if (!box) return;
+	var data = new FormData(); data.append('mode', 'send'); data.append('json', 1); data.append('prod[' + box.dataset.id + ']', e.target.value);
+	box.classList.remove('is-saved');
+	fetch('game.php?page=resources', { method: 'POST', body: data, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
+		if (!r.done) return;
+		box.classList.add('is-saved');
+		r.rates.forEach(function (x) { if (window.ngResRate) ngResRate(x[0], x[1]); });
+		var list = document.querySelector('.ng-rs-panel'); if (list) { delete list.dataset.loaded; }
+	}).catch(function () { location.reload(); });
+});

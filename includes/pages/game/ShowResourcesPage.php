@@ -67,6 +67,14 @@ class ShowResourcesPage extends AbstractGamePage
             }
         }
 
+        // the slider of a single building stays on its page and only needs the new numbers
+        if (HTTP::_GP('json', 0))
+        {
+            $this->sendJSON(['done' => (int) $USER['vacation_mode'] === 0, 'rates' => array_map(static fn (int $id): array => [
+                $RESOURCE[$id], (float) $PLANET[$RESOURCE[$id].'_perhour'] + ($USER['vacation_mode'] == 1 || $PLANET['planet_type'] != 1 ? 0 : Config::get()->{$RESOURCE[$id].'_basic_income'} * Config::get()->resource_multiplier),
+            ], [901, 902, 903])]);
+        }
+
         $this->save();
         $this->redirectTo('game.php?page=resources&embed=1');
     }

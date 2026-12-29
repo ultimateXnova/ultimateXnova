@@ -21,7 +21,7 @@
 			<a class="ng-stats-name{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}{foreach $RangeInfo.class as $class} galaxy-short-{$class}{break}{/foreach}{/if}" href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name|escape:'javascript'}');">{$RangeInfo.name}</a>
 			{if !empty($RangeInfo.level)}<span class="ng-stats-lvl" title="{$LNG.st_level} {$RangeInfo.level}"><small>{$LNG.st_level_short}</small>{$RangeInfo.level}</span>{/if}
 			{if $RangeInfo.is_leader}<i class="bi bi-star-fill ng-stats-leader" data-bs-toggle="tooltip" title="{$RangeInfo.ally_owner_range|default:$LNG.st_alliance|escape} – {$RangeInfo.allyname|escape}"></i>{/if}
-			{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}{foreach $RangeInfo.class as $class}<span class="ng-pill galaxy-short-{$class}">{$ShortStatus.$class}</span>{break}{/foreach}{/if}
+			{if $RangeInfo.id != $CUser_id && !empty($RangeInfo.class)}{foreach $RangeInfo.class as $class}<span class="ng-pill ng-pst is-{$class}">{$ShortStatus.$class}</span>{break}{/foreach}{/if}
 		</td>
 		{if $player_tags.tags}<td class="is-tag">{$player_tags.tags[$RangeInfo.id]|default:'<span class="ng-muted">–</span>'}</td>{/if}
 		<td class="is-ally">{if $RangeInfo.allyid != 0}<a class="ng-stats-ally{if $RangeInfo.allyid == $CUser_ally} is-mine{/if}" href="game.php?page=alliance&amp;mode=info&amp;id={$RangeInfo.allyid}">{$RangeInfo.allyname}</a>{else}<span class="ng-muted">–</span>{/if}</td>

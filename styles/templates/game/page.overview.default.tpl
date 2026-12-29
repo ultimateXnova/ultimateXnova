@@ -181,6 +181,8 @@
 		<div class="ng-ref-link">
 			<input type="text" readonly value="{$referral.link}" id="ng-ref-input" aria-label="{$LNG.ref_card_title}" onclick="this.select()">
 			<button type="button" class="ng-ref-copy" data-done="{$LNG.ref_copied}" onclick="var b=this,i=document.getElementById('ng-ref-input');(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){ i.select(); document.execCommand('copy'); }).then(function(){ var t=b.innerHTML; b.textContent=b.dataset.done; setTimeout(function(){ b.innerHTML=t; },1600); });"><i class="bi bi-clipboard" aria-hidden="true"></i> {$LNG.ref_copy}</button>
+			<button type="button" class="ng-ref-copy" hidden data-ref-share onclick="navigator.share({ title: 'ultimateXnova', url: document.getElementById('ng-ref-input').value }).catch(function () {})"><i class="bi bi-box-arrow-up" aria-hidden="true"></i> {$LNG.ref_share}</button>
+			<script data-ng-run>if (navigator.share && matchMedia('(pointer: coarse)').matches) document.querySelector('[data-ref-share]').hidden = false;</script>
 		</div>
 		{if $ref_links}
 		<ul class="ng-ref-list">

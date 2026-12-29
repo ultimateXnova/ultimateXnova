@@ -19,7 +19,6 @@
   // the new pictures for everything; the old one only where no new one exists
   var PV = '{4|ngimg}'.split('?')[1] || '';
   function img(id) { return dpath + (byId[id] && byId[id].img || 'gebaeude3d/' + id + '.webp?' + PV); }
-  function oldImg(id) { return dpath + 'gebaeude/' + id + (id >= 600 && id < 700 ? '.jpg' : '.gif'); }
   function ok(n) { return n.req.every(function (r) { return r[2] >= r[1]; }); }
   function esc(t) { var d = document.createElement('i'); d.textContent = t; return d.innerHTML; }
 
@@ -61,7 +60,7 @@
       el.dataset.id = n.id;
       var reqs = n.req.map(function (r) { return '<span class="' + (r[2] >= r[1] ? 'is-ok' : 'is-open') + '">' + esc((byId[r[0]] ? byId[r[0]].name : r[0]) + ' ' + Math.min(r[2], r[1]) + '/' + r[1]) + '</span>'; }).join('');
       el.title = n.name;
-      el.innerHTML = '<img src="' + img(n.id) + '" data-old="' + oldImg(n.id) + '" onerror="this.onerror=null;this.src=this.dataset.old" alt="" loading="lazy"><span class="ng-tt-body"><b>' + esc(n.name) + '</b>'
+      el.innerHTML = '<img src="' + img(n.id) + '" alt="" loading="lazy"><span class="ng-tt-body"><b>' + esc(n.name) + '</b>'
         + (n.cat === 0 || n.cat === 100 ? '<small>' + esc(LVL + n.level) + '</small>' : (n.level > 0 ? '<small>' + n.level + ' ×</small>' : ''))
         + '</span>' + (n.req.length ? '<span class="ng-tt-req">' + reqs + '</span>' : '');
       el.addEventListener('click', function () { Dialog.info(n.id); });

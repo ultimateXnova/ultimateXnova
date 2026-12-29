@@ -24,7 +24,8 @@ class ShowResetPage extends AbstractAdminPage
         parent::__construct();
     }
 
-    public function show(): void
+    /** @return array<array{label: string, options: array<string, string>}> */
+    public static function groups(): array
     {
         global $LNG;
         $groups = [];
@@ -32,7 +33,13 @@ class ShowResetPage extends AbstractAdminPage
         {
             $groups[] = ['label' => $LNG[$title], 'options' => array_map(static fn (string $key): string => trim(preg_replace('/^Reset\s+/i', '', $LNG[$key])), $options)];
         }
-        $this->assign(['groups' => $groups, 'uni' => Universe::getName(Universe::getEmulated())]);
+
+        return $groups;
+    }
+
+    public function show(): void
+    {
+        $this->assign(['groups' => self::groups(), 'uni' => Universe::getName(Universe::getEmulated())]);
         $this->display('page.reset.default.tpl');
     }
 

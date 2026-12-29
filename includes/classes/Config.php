@@ -89,6 +89,39 @@ class Config
         }
     }
 
+    /**
+     * A mail account from $mail in includes/config.php: the admin centre can neither show nor change it.
+     * The password is missing here on purpose, only mailPassword() knows it.
+     */
+    public static function fixedMail(): array
+    {
+        return array_diff_key(self::mailFile(), ['pass' => 1]);
+    }
+
+    public static function mailPassword(): string
+    {
+        return self::mailFile()['pass'] ?? (string) self::get()->smtp_pass;
+    }
+
+    private static function mailFile(): array
+    {
+        static $fixed = null;
+        if ($fixed === null)
+        {
+            $mail = [];
+            if (is_file('includes/config.php'))
+            {
+                include 'includes/config.php';
+            }
+            $fixed = empty($mail['host']) ? [] : [
+                'mail_use' => '2', 'smtp_host' => (string) $mail['host'], 'smtp_port' => (string) ($mail['port'] ?? 587), 'smtp_ssl' => (string) ($mail['ssl'] ?? 'tls'),
+                'smtp_user' => (string) ($mail['user'] ?? ''), 'smtp_sendmail' => (string) ($mail['from'] ?? ''), 'smtp_pass' => '', 'pass' => (string) ($mail['pass'] ?? ''),
+            ];
+        }
+
+        return $fixed;
+    }
+
     public function __construct(array $data)
     {
         $this->config_data = $data;
@@ -112,6 +145,11 @@ class Config
         if ($key === 'version' && ($file_version = self::gameVersion()) !== null)
         {
             return $file_version;
+        }
+
+        if ((str_starts_with($key, 'smtp_') || $key === 'mail_use') && isset(self::fixedMail()[$key]))
+        {
+            return self::fixedMail()[$key];
         }
 
         if (!isset($this->config_data[$key]))

@@ -47,6 +47,9 @@
 		<h3><i class="bi bi-envelope-at" aria-hidden="true"></i> {$LNG.sec_mail}</h3>
 		<form action="admin.php?page=security&amp;mode=saveMail" method="post" class="adm-form" autocomplete="off">
 			<label class="adm-check"><input type="checkbox" name="mail_active" {if $smtp.mail_active}checked{/if}> {$LNG.sec_mail_active}</label>
+			{if $smtp.fixed}
+			<p class="adm-note"><i class="bi bi-lock" aria-hidden="true"></i> {$LNG.sec_mail_fixed}</p>
+			{else}
 			<label>{$LNG.sec_mail_use}
 				<select class="form-control" name="mail_use">
 					<option value="2" {if $smtp.mail_use == 2}selected{/if}>SMTP</option>
@@ -70,6 +73,7 @@
 				<input class="form-control" type="password" name="smtp_pass" value="" placeholder="{if $smtp.smtp_pass_set}••••••••{/if}" autocomplete="new-password"></label>
 			<label>{$LNG.sec_smtp_from}
 				<input class="form-control" type="email" name="smtp_sendmail" value="{$smtp.smtp_sendmail|escape}" placeholder="noreply@example.com"></label>
+			{/if}
 			<div class="adm-form-actions">
 				<button class="btn btn-primary" type="submit">{$LNG.se_save_parameters}</button>
 				<a class="btn btn-secondary" href="admin.php?page=security&amp;mode=testMail"><i class="bi bi-send" aria-hidden="true"></i> {$LNG.sec_test_mail}</a>

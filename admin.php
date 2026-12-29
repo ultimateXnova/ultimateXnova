@@ -23,6 +23,7 @@ require 'includes/pages/adm/AbstractAdminPage.php';
 require 'includes/pages/adm/ShowErrorPage.php';
 require 'includes/common.php';
 require 'includes/classes/Log.php';
+require 'includes/classes/AdminWiki.php';
 
 if ($USER['authlevel'] == AUTH_USR)
 {

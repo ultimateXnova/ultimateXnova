@@ -28,6 +28,8 @@
 		ar: {"title": "تثبيت كتطبيق", "lead": "العب ultimateXnova بملء الشاشة من شاشتك الرئيسية مع الإشعارات.", "s0": "اضغط <b>أيقونة القائمة</b> أسفل اليسار", "s1m": "اضغط <b>مشاركة</b>", "s1": "اضغط <b>مشاركة</b> بالأسفل", "s2": "اختر <b>إضافة إلى الشاشة الرئيسية</b>", "s3": "اضغط <b>إضافة</b> أعلى اليمين", "ok": "فهمت", "close": "إغلاق"}
 	};
 	var T = TEXTS[(document.documentElement.lang || navigator.language || 'en').toLowerCase().split('-')[0]] || TEXTS.en;
+	var own = document.querySelector('meta[name=application-name]');
+	if (own && own.content) T.lead = T.lead.replace('ultimateXnova', function () { return own.content; });
 
 	function show() {
 		if (document.getElementById('ng-a2hs')) return;

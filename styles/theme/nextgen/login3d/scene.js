@@ -8,13 +8,21 @@
 //   exportGLB()             ArrayBuffer of the static interior as binary glTF
 //   getStats()              triangle / vertex counts per mesh
 //
-// If the page contains <canvas data-uxn-login-3d>, the scene mounts itself.
+// If the page contains <canvas data-uxn-login-3d>, the scene mounts itself. Loaded as scene.js?lib=1 it only offers the functions.
+// options.room({ parts, camera, renderer }) furnishes the cabin for another view (what is outside the window is up to it, too);
+// the function it returns is called for every picture with (t, turn).
 
 import * as THREE from './vendor/three/build/three.module.min.js';
-import { hasCanvas, makeHullTextures, makeScreenTexture, makeGlowTexture, makeConsoleScreens, consoleUV, makeGlassWear } from './textures.js';
+import { ACCENT, hasCanvas, makeHullTextures, makeScreenTexture, makeGlowTexture, makeConsoleScreens, consoleUV, makeGlassWear } from './textures.js';
 import { loadShip } from './shipmesh.js';
 
-export const ORANGE = 0xff8000; // rgb(255,128,0), the game's accent colour
+// Light of the tubes: orange as it comes, or worked out from the key colour of the page
+const LAMP = (() => {
+	const own = ACCENT.join() !== '255,128,0', c = new THREE.Color().setRGB(ACCENT[0] / 255, ACCENT[1] / 255, ACCENT[2] / 255, THREE.SRGBColorSpace);
+	if (!own) return { light: c, glow: new THREE.Color(0xff4000), dim: new THREE.Color(0x4a2206), full: new THREE.Color(1, 0.2, 0), glass: [1, 0.32, 0.05], hot: [1.7, 1.5, 1.25], wall: [1, 0.29, 0.022], dust: [1, 0.82, 0.62] };
+	const top = Math.max(c.r, c.g, c.b, 0.001), n = [c.r / top, c.g / top, c.b / top], rgb = (f) => new THREE.Color(...n.map(f));
+	return { light: c, glow: rgb((v) => v ** 1.5), dim: rgb((v) => v * 0.07), full: rgb((v) => v), glass: n.map((v) => 0.08 + 0.92 * v), hot: n.map((v) => 1.2 + 0.5 * v), wall: n, dust: n.map((v) => 0.62 + 0.38 * v) };
+})();
 
 const CAM_Z = 6.4;            // camera distance from the window plane (z = 0)
 const WALL_Z = 1.8;           // bulkhead the tunnel opens into
@@ -736,13 +744,13 @@ const LED_COLORS = [[2.2, 0.12, 0.06], [0.25, 2.0, 0.4], [2.2, 1.0, 0.1], [0.3, 
 
 /**
  * Fluorescent tubes: the vertex colour carries the tube id (r) and glass / end cap (g).
- * The glass glows warm orange and gets a white-hot line along the middle facing the viewer;
+ * The glass glows in the key colour of the page and gets a white-hot line along the middle facing the viewer;
  * now and then a single tube flickers like a worn starter.
  */
 function tubeMaterial() {
 	return new THREE.ShaderMaterial({
 		name: 'strip_emissive', vertexColors: true,
-		uniforms: { uPulse: { value: 1 }, uTime: { value: 0 }, uSig: { value: new THREE.Vector3(0.12, 1.0, 0.35) }, uSigAmt: { value: 0 }, uDim: { value: 0 } },
+		uniforms: { uPulse: { value: 1 }, uTime: { value: 0 }, uSig: { value: new THREE.Vector3(0.12, 1.0, 0.35) }, uSigAmt: { value: 0 }, uDim: { value: 0 }, uGlass: { value: V3(...LAMP.glass) }, uHot: { value: V3(...LAMP.hot) } },
 		vertexShader: /* glsl */`
 			varying vec3 vNv, vV, vC;
 			void main() {
@@ -753,7 +761,7 @@ function tubeMaterial() {
 				gl_Position = projectionMatrix * mv;
 			}`,
 		fragmentShader: /* glsl */`
-			uniform float uPulse, uTime, uSigAmt, uDim; uniform vec3 uSig; varying vec3 vNv, vV, vC;
+			uniform float uPulse, uTime, uSigAmt, uDim; uniform vec3 uSig, uGlass, uHot; varying vec3 vNv, vV, vC;
 			float hh( float x ) { return fract( sin( x * 91.37 ) * 43758.5453 ); }
 			void main() {
 				float face = abs( dot( normalize( vNv ), normalize( vV ) ) );
@@ -766,12 +774,12 @@ function tubeMaterial() {
 				vec3 col;
 				if ( vC.g < 0.5 ) {
 					// end caps: dark metal catching a bit of the tube's light
-					col = vec3( 0.05, 0.045, 0.04 ) + vec3( 0.5, 0.16, 0.04 ) * pow( face, 4.0 ) * on * 0.4;
+					col = vec3( 0.05, 0.045, 0.04 ) + uGlass * 0.5 * pow( face, 4.0 ) * on * 0.4;
 				} else {
 					float core = pow( face, 7.0 ), body = 0.35 + 0.65 * face;
 					// uSig: a signal colour (green after a successful login, red after a wrong one)
-					vec3 glassCol = mix( vec3( 1.0, 0.32, 0.05 ), uSig, uSigAmt ) * body * 1.3;
-					vec3 hot = mix( vec3( 1.7, 1.5, 1.25 ), uSig * 1.1 + 0.55, uSigAmt );
+					vec3 glassCol = mix( uGlass, uSig, uSigAmt ) * body * 1.3;
+					vec3 hot = mix( uHot, uSig * 1.1 + 0.55, uSigAmt );
 					col = mix( glassCol, hot, core * ( 0.4 + 0.6 * uPulse ) ) * on;
 				}
 				gl_FragColor = vec4( col, 1.0 );
@@ -1338,7 +1346,7 @@ function buildDust(seed = 5, count = 240) {
  */
 function buildEnvironment(renderer) {
 	const env = new THREE.Scene();
-	const geo = new THREE.BoxGeometry(1, 1, 1);
+	const geo = new THREE.BoxGeometry(1, 1, 1), strip = (k) => LAMP.wall.map((v) => v * k);
 	const add = (w, h, d, x, y, z, r, g, b, side = THREE.FrontSide) => {
 		const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: RGB(r, g, b), side }));
 		m.scale.set(w, h, d); m.position.set(x, y, z);
@@ -1348,12 +1356,12 @@ function buildEnvironment(renderer) {
 	add(6, 6, 0.2, 0, 0, -11, 0.9, 1.4, 2.4);                              // window light
 	add(2.4, 2.4, 0.2, 3, 3, -10.8, 6, 8, 12);                             // the bright star
 	for (const s of [-1, 1]) {
-		add(7, 0.5, 0.2, 0, s * 7, -9, 9, 2.6, 0.2);                       // strips around the window
-		add(0.5, 7, 0.2, s * 7, 0, -9, 9, 2.6, 0.2);
-		add(0.2, 0.6, 9, s * 11.5, 5, 0, 1.2, 0.35, 0.03);                 // side walls, dim now
-		add(0.2, 0.6, 9, s * 11.5, -5, 0, 1.2, 0.35, 0.03);
-		add(8, 0.2, 0.6, 0, s * 11.5, 3, 6, 1.7, 0.12);                    // ceiling / floor
-		add(6, 0.5, 0.2, s * 5, s * 6, 11.5, 6, 1.7, 0.12);                // behind the camera
+		add(7, 0.5, 0.2, 0, s * 7, -9, ...strip(9));                       // strips around the window
+		add(0.5, 7, 0.2, s * 7, 0, -9, ...strip(9));
+		add(0.2, 0.6, 9, s * 11.5, 5, 0, ...strip(1.2));                 // side walls, dim now
+		add(0.2, 0.6, 9, s * 11.5, -5, 0, ...strip(1.2));
+		add(8, 0.2, 0.6, 0, s * 11.5, 3, ...strip(6));                    // ceiling / floor
+		add(6, 0.5, 0.2, s * 5, s * 6, 11.5, ...strip(6));                // behind the camera
 	}
 	add(9, 4, 0.2, 0, 1, 11.6, 0.2, 0.26, 0.36);                           // dim cool panel behind the camera
 	const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1395,7 +1403,7 @@ export function buildScene({ forExport = false, textures = true, textureSize = 1
 		if (!forExport) addWearShader(hullMat);
 	}
 	const stripMat = forExport
-		? new THREE.MeshStandardMaterial({ name: 'strip_emissive', color: 0x000000, emissive: ORANGE, emissiveIntensity: 1 })
+		? new THREE.MeshStandardMaterial({ name: 'strip_emissive', color: 0x000000, emissive: LAMP.light, emissiveIntensity: 1 })
 		: tubeMaterial();
 	const screenMat = new THREE.MeshBasicMaterial({ name: 'screens', map: tex ? tex.screens : null, color: tex ? 0xffffff : 0x12303a });
 
@@ -1443,11 +1451,11 @@ export function buildScene({ forExport = false, textures = true, textureSize = 1
 	// --- effects inside
 	const glowTex = makeGlowTexture();
 	const additive = { map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true };
-	const glow = new THREE.Mesh(interior.glow, new THREE.MeshBasicMaterial({ name: 'glow', color: 0xff4000, ...additive, toneMapped: false }));
+	const glow = new THREE.Mesh(interior.glow, new THREE.MeshBasicMaterial({ name: 'glow', color: LAMP.glow, ...additive, toneMapped: false }));
 	glow.name = 'glow'; glow.renderOrder = 3;
 	const haze = new THREE.Mesh(buildHaze(), new THREE.MeshBasicMaterial({ name: 'haze', ...additive, toneMapped: false }));
 	haze.name = 'haze'; haze.renderOrder = 2;
-	const dust = new THREE.Points(buildDust(), new THREE.PointsMaterial({ name: 'dust', map: glowTex, color: RGB(1, 0.82, 0.62), size: 0.02, sizeAttenuation: true, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+	const dust = new THREE.Points(buildDust(), new THREE.PointsMaterial({ name: 'dust', map: glowTex, color: RGB(...LAMP.dust), size: 0.02, sizeAttenuation: true, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
 	dust.name = 'dust'; dust.renderOrder = 4;
 	ship.add(haze, glow, dust);
 
@@ -1478,15 +1486,15 @@ export function buildScene({ forExport = false, textures = true, textureSize = 1
 	}
 	// warm light of the strips: one in the tunnel, a weak one on each side. They have a
 	// limited range, so the outer plating stays dark and only the middle glows.
-	const tunnelLight = new THREE.PointLight(ORANGE, 0, 6.5, 2);
+	const tunnelLight = new THREE.PointLight(LAMP.light, 0, 6.5, 2);
 	tunnelLight.position.set(0, 0, 1.0);
 	const sideLights = [-1, 1].map((s) => {
-		const l = new THREE.PointLight(ORANGE, 0, 5, 2);
+		const l = new THREE.PointLight(LAMP.light, 0, 5, 2);
 		l.position.set(s * 2.9, 0, 3.0);
 		return l;
 	});
 	// the terminal on the right side wall: warm light of its tubes and a cool glow of the screen
-	const termLight = new THREE.PointLight(ORANGE, 0, 6.5, 2);
+	const termLight = new THREE.PointLight(LAMP.light, 0, 6.5, 2);
 	termLight.position.set(SIDE_X - 1.4, TERM.y + 0.6, TERM.z);
 	const screenLight = new THREE.PointLight(0x7fb4ff, 14, 7, 2);
 	screenLight.position.set(SIDE_X - 1.8, TERM.y, TERM.z);
@@ -1538,7 +1546,7 @@ function pulseAt(t) {
 }
 
 // strip colour (not tone mapped): from a dull ember to the accent orange
-const DIM = new THREE.Color(0x4a2206), HOT = RGB(1, 0.2, 0);
+const DIM = LAMP.dim, HOT = LAMP.full;
 const ROCK_PERIOD = 64;
 
 const _look = V3(), _up = V3(0, 1, 0);
@@ -1772,15 +1780,16 @@ export function mount(canvas, options = {}) {
 	const tEnv = performance.now();
 	const envTarget = outside ? null : buildEnvironment(renderer);
 	if (envTarget) parts.scene.environment = envTarget.texture;
-	const nebulaTarget = bakeNebula(renderer, small ? 2048 : 4096);
-	parts.sky.material.map = nebulaTarget.texture;
-	parts.sky.material.color.set(0xffffff);
+	const nebulaTarget = options.room ? null : bakeNebula(renderer, small ? 2048 : 4096);
+	if (nebulaTarget) { parts.sky.material.map = nebulaTarget.texture; parts.sky.material.color.set(0xffffff); }
+	else parts.scene.remove(parts.view);
 	const tEnvDone = performance.now();
 
 	const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 2000);
 	const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let reduced = options.reducedMotion ?? motionQuery.matches;
 	let raf = 0, last = 0, disposed = false, baseFov = 70;
+	const room = options.room ? options.room({ parts, camera, renderer }) : null;
 	// options.time: start the clock there, so the sky goes on where the previous page left it
 	const t0 = performance.now() - (options.time ?? 0) * 1000;
 
@@ -1797,7 +1806,7 @@ export function mount(canvas, options = {}) {
 		if (q >= 1) { const done = turnAnim.resolve; turnAnim = null; done(); }
 		return turn;
 	};
-	const sigCol = new THREE.Color(), GLOW_BASE = new THREE.Color(0xff4000), LIGHT_BASE = new THREE.Color(ORANGE);
+	const sigCol = new THREE.Color(), GLOW_BASE = LAMP.glow.clone(), LIGHT_BASE = LAMP.light.clone();
 	const applyFly = (t) => {
 		const q = Math.min(1, (performance.now() - fly.t0) / fly.dur);
 		const p = fly.back ? 1 - q : q; // back: from the planet through the window into the cabin (logout)
@@ -1852,7 +1861,7 @@ export function mount(canvas, options = {}) {
 	const renderAt = (t, drift = driftAt(t), pulse = pulseAt(t)) => {
 		applyState(parts, camera, t, drift, pulse, outside ? 0 : turnNow());
 		if (signal) {
-			// three flashes in the signal colour with dark gaps, then back to orange
+			// three flashes in the signal colour with dark gaps, then back to the own colour
 			const s = (performance.now() - signal.t0) / 1000, u = parts.strips.material.uniforms;
 			if (u) {
 				u.uSig.value.copy(signal.col);
@@ -1882,6 +1891,7 @@ export function mount(canvas, options = {}) {
 				if (fly === null && onBackDone) { const f = onBackDone; onBackDone = null; f(); }
 			}
 		}
+		if (room) room(t, turn, reduced);
 		renderer.render(parts.scene, camera);
 	};
 	const renderStatic = () => renderAt(outside ? (performance.now() - t0) / 1000 : 0, 0.35, 0.7);
@@ -1947,7 +1957,9 @@ export function mount(canvas, options = {}) {
 	start();
 
 	return {
-		renderer, parts, camera, renderAt, startup, ready,
+		renderer, parts, camera, renderAt, startup, ready, resize,
+		/** Reduced motion: draws the picture again after something changed. */
+		refresh() { if (reduced && !disposed) renderStatic(); },
 		/** Renders the last frame of the fly-out (open space) at w x h and returns it as an image data URL. */
 		snapshotOutside(w = 2560, h = 1440, t = 40, type = 'image/webp', quality = 0.92) {
 			cancelAnimationFrame(raf);
@@ -2029,13 +2041,13 @@ export function mount(canvas, options = {}) {
 			});
 			parts.windowLight.shadow?.map?.dispose();
 			if (envTarget) envTarget.dispose();
-			nebulaTarget.dispose();
+			if (nebulaTarget) nebulaTarget.dispose();
 			renderer.dispose();
 		},
 	};
 }
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && !new URL(import.meta.url).searchParams.has('lib')) {
 	// game background: open space with the main planet, going on from page to page
 	const space = document.querySelector('canvas[data-uxn-space]');
 	if (space) {

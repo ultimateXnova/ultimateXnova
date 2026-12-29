@@ -16,6 +16,8 @@
 				{/foreach}
 			</nav>
 			{/if}
+			{if !empty($adm_help)}<a class="aw-open" href="admin.php?page=wiki#{$adm_help.page}"><i class="bi bi-book" aria-hidden="true"></i> {$LNG.aw_menu}</a>
+			<script type="application/json" id="adm-help">{$adm_help_data nofilter}</script>{/if}
 			{if !empty($adm_section.scope)}
 			<p class="adm-scope is-{$adm_section.scope}">
 				{if $adm_section.scope == 'uni' && $adm_page_scope != 'global'}<i class="bi bi-globe2" aria-hidden="true"></i> {$LNG.adm_scope_uni|sprintf:$adm_uni_name}

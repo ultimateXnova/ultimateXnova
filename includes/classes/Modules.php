@@ -46,7 +46,7 @@ class Modules
             MODULE_SERVER_INFO, MODULE_CHANGELOG, MODULE_THEME_CHOICE],
         'bots'      => [MODULE_BOTS, MODULE_BOT_CHAT, MODULE_BOT_MESSAGES],
         'login'     => [MODULE_LOGIN_NEWS, MODULE_LOGIN_SCREENSHOTS, MODULE_LOGIN_BANLIST, MODULE_LOGIN_BATTLEHALL,
-            MODULE_LOGIN_DISCLAIMER, MODULE_GUEST, MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA, MODULE_SHIELD],
+            MODULE_LOGIN_DISCLAIMER, MODULE_GUEST, MODULE_AUTH_GOOGLE, MODULE_AUTH_DISCORD, MODULE_AUTH_OAUTH, MODULE_TWOFA, MODULE_SHIELD, MODULE_FIXED_LANG],
         'system'    => [MODULE_BACKUP, MODULE_MULTIVERSE, MODULE_DISCORD_BRIDGE],
     ];
 
@@ -353,7 +353,7 @@ class Modules
     /** Off until an admin switches it on: a list of switches written before it existed does not count as yes */
     public static function first(int $id): int
     {
-        return $id === MODULE_GUEST ? 0 : 1;
+        return in_array($id, [MODULE_GUEST, MODULE_FIXED_LANG], true) ? 0 : 1;
     }
 
     /** Highest module id in use, premium packages included */

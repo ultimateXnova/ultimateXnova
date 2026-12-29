@@ -31,6 +31,12 @@ $mode = HTTP::_GP('mode', 'show');
 $page = str_replace(['_', '\\', '/', '.', "\0"], '', $page);
 $page_class = 'Show'.ucwords($page).'Page';
 
+// sending takes place on one page now: old bookmarks and pages still open lead there
+if (in_array(strtolower($page), ['fleetdispatch', 'fleetstep1', 'fleetstep2', 'fleetstep3'], true))
+{
+    HTTP::redirectTo('game.php?page=fleetTable');
+}
+
 // a new player first picks universe, view and colour
 if (!AJAX_REQUEST && $_SERVER['REQUEST_METHOD'] === 'GET' && Onboarding::state($USER) === Onboarding::CHOOSE
     && !in_array(strtolower($page), ['onboarding', 'logout'], true))

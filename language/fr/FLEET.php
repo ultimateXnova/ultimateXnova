@@ -174,11 +174,11 @@ $LNG['sys_raport_lost_contact'] = 'Le contact avec la flotte attaquante a été 
 $LNG['sys_destruc_lune'] = 'La probabilite de destruction de la Lune est : %d%%';
 $LNG['sys_destruc_rip'] = 'La probabilite d auto destruction de la flotte est : %d%%';
 $LNG['sys_destruc_stop'] = 'Le defenseur a empeche la destruction de Lune avec succes.';
-$LNG['sys_destruc_mess1'] = 'Les etoiles de la mort dirige son energie destrcutrice sur la Lune.';
+$LNG['sys_destruc_mess1'] = 'Les destructeurs de lunes dirigent leur énergie destructrice sur la Lune.';
 $LNG['sys_destruc_mess'] = 'Une flotte de la planete [%d:%d:%d] atteint la Lune en [%d:%d:%d].';
-$LNG['sys_destruc_echec'] = 'Des tremblements de terre secouent la planete. Un probleme se produit : Les etoiles de la mort explosent en millions de fragments. <br>L onde de choc se repercute sur toute la flotte.';
-$LNG['sys_destruc_reussi'] = 'Les tirs des etoiles de la mort mettent la Lune en piece. <br>La Lune est completement detruite.';
-$LNG['sys_destruc_null'] = 'Les etoiles de la mort ne peuvent fournir leur plein rendement et implosent. La lune n est pas detruite.';
+$LNG['sys_destruc_echec'] = 'Des tremblements de terre secouent la planete. Un probleme se produit : Les destructeurs de lunes explosent en millions de fragments. <br>L onde de choc se repercute sur toute la flotte.';
+$LNG['sys_destruc_reussi'] = 'Les tirs des destructeurs de lunes mettent la Lune en piece. <br>La Lune est completement detruite.';
+$LNG['sys_destruc_null'] = 'Les destructeurs de lunes ne peuvent fournir leur plein rendement et implosent. La lune n est pas detruite.';
 
 $LNG['fcp_colony'] = 'Colonie';
 $LNG['fl_simulate'] = 'Simuler';

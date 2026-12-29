@@ -64,7 +64,7 @@ $LNG['questions'][4][1]['body'] = '<p>Unter Allianz kannst du eine eigene Allian
 $LNG['questions'][4][2]['title'] = 'Wo finde ich den Chat?';
 $LNG['questions'][4][2]['body'] = '<p>Der Chat öffnet sich über den Button unten rechts. Dort schreibst du mit allen Spielern deines Universums.</p><p>Nachrichten in einer anderen Sprache übersetzt der Knopf „Übersetzen“ an der Nachricht. Das geht in Chrome und Edge und braucht beim ersten Mal kurz Zeit.</p>';
 $LNG['questions'][4][3]['title'] = 'Wie behalte ich den Überblick über Nachrichten?';
-$LNG['questions'][4][3]['body'] = '<p>Berichte und Mitteilungen landen im Kommandozentrum, nach Art sortiert. Die Glocke oben zählt, was neu ist.</p>';
+$LNG['questions'][4][3]['body'] = '<p>Berichte und Mitteilungen landen im Kommandozentrum, nach Art sortiert. Die Glocke oben zählt, was neu ist.</p><p>Der Stern in der Galaxie macht einen Planeten zum Favoriten. Favoriten stehen im Schnellstart des Kommandozentrums und beim Verschicken von Flotten.</p>';
 $LNG['questions'][4][4]['title'] = 'Was sind Bots?';
 $LNG['questions'][4][4]['body'] = '<p>Bots sind computergesteuerte Mitspieler. Sie bauen, forschen und fliegen wie normale Spieler und beleben das Universum.</p>';
 

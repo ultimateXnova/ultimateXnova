@@ -23,4 +23,10 @@ To get short addresses (`/news`, `/game/buildings`), add these lines to the same
     rewrite ^/(register|news|wiki|rules|disclaimer|privacy|ban-list|battle-hall|screens|lost-password)/?$ /index.php last;
 ```
 
+For your own logo and icons from the folder `brand` (see `brand/README.md`), add this as the last `location` of the block:
+
+```
+    location ~* \.(svg|png|jpe?g|webp|avif|ico|json|html)$ { try_files /brand$uri $uri =404; }
+```
+
 The rules are for a game at the root of the domain. If it lives in a folder, put the folder in front of each path.

@@ -28,14 +28,10 @@ class CleanerCronjob implements CronjobTask
         $unis = Universe::getAvailableUniverses();
 
         //Delete old messages
-        $del_before = TIMESTAMP - ($config->del_oldstuff * 86400);
-        $del_inactive = TIMESTAMP - ($config->del_user_automatic * 86400);
+        // 0 days = never
+        $del_before = (int) $config->del_oldstuff > 0 ? TIMESTAMP - $config->del_oldstuff * 86400 : 0;
+        $del_inactive = (int) $config->del_user_automatic > 0 ? TIMESTAMP - $config->del_user_automatic * 86400 : 0;
         $del_messages = TIMESTAMP - ($config->message_delete_days * 86400);
-
-        if ($del_inactive === TIMESTAMP)
-        {
-            $del_inactive = 2147483647;
-        }
 
         $sql = 'DELETE FROM %%MESSAGES%% WHERE `message_time` < :time;';
         Database::get()->delete($sql, [
@@ -69,7 +65,7 @@ class CleanerCronjob implements CronjobTask
         ]);
 
         // requested deletions are done by the daily job (AccountRemoval); its nameless planets stay
-        $sql = "SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND `is_bot` < 2
+        $sql = "SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND `is_bot` = 0
 		AND `password` <> '' AND `onlinetime` < :timeInactive;";
 
         $deleteUserIds = Database::get()->select($sql, [

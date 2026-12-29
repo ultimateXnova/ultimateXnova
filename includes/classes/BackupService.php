@@ -194,7 +194,6 @@ class BackupService
         $body = curl_exec($ch);
         $error = curl_error($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
         fclose($fh);
         if ($body === false || $error !== '')
         {

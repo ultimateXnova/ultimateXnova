@@ -35,19 +35,33 @@ class ShowServerPage extends AbstractSettingsPage
         return $text !== '' && $found[0] === [] ? null : strtoupper(implode("\n", array_unique($found[0])));
     }
 
-    /** The values of the Android app are kept by the server, not by a universe */
+    /** The key file for push messages without its frame, whatever the line breaks have become */
+    public static function p8(string $text): ?string
+    {
+        $key = preg_replace('/-----[^-]+-----|\s+/', '', $text) ?? '';
+
+        return preg_match('~^[A-Za-z0-9+/=]{100,300}$~', $key) ? $key : null;
+    }
+
+    /** The values of the apps are kept by the server, not by a universe */
     protected function read(string $name): string
     {
-        return str_starts_with($name, 'android.') ? ServerStore::get($name) : parent::read($name);
+        if ($name === 'ios.key')
+        {
+            return ServerStore::getSecret($name);
+        }
+
+        return preg_match('/^(android|ios)\./', $name) ? ServerStore::get($name) : parent::read($name);
     }
 
     protected function write(array $changed): void
     {
         foreach ($changed as $name => $value)
         {
-            if (str_starts_with($name, 'android.'))
+            if (preg_match('/^(android|ios)\./', $name))
             {
-                ServerStore::set($name, $value);
+                $name === 'ios.key' ? ServerStore::setSecret($name, $value) : ServerStore::set($name, $value);
+                ServerStore::forget('ios.jwt');
                 unset($changed[$name]);
             }
         }
@@ -59,6 +73,7 @@ class ShowServerPage extends AbstractSettingsPage
         global $LNG;
         $f = static fn (string $name, string $type, string $label, array $opt = []): array => [$name, $type, $LNG[$label] ?? $label, $opt + ['info' => $LNG[$label.'_info'] ?? '']];
         $days = $LNG['pa_u_days'];
+        $ten = static fn (string $v): ?string => $v === '' || preg_match('/^[A-Z0-9]{10}$/', $v) ? $v : null;
 
         return [
             ['general', 'bi-hdd-network', $LNG['pa_t_general'], [
@@ -70,6 +85,11 @@ class ShowServerPage extends AbstractSettingsPage
                     $f('android.package', 'text', 'app_package', ['len' => 150, 'check' => static fn (string $v): ?string => $v === '' || preg_match('/^[a-z]\w*(\.[a-z]\w*)+$/i', $v) ? $v : null]),
                     $f('android.prints', 'area', 'app_prints', ['len' => 1000, 'check' => [self::class, 'prints']]),
                 ]],
+                [$LNG['ios_title'], [
+                    $f('ios.bundle', 'text', 'ios_bundle', ['len' => 150, 'check' => static fn (string $v): ?string => $v === '' || preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i', $v) ? $v : null]),
+                    $f('ios.team', 'text', 'ios_team', ['len' => 10, 'check' => $ten]), $f('ios.key_id', 'text', 'ios_key_id', ['len' => 10, 'check' => $ten]),
+                    $f('ios.key', 'secret', 'ios_key', ['len' => 600, 'check' => [self::class, 'p8']]),
+                ]],
                 [$LNG['pa_s_cleanup'], [
                     $f('del_oldstuff', 'int', 'se_del_oldstuff', ['unit' => $days, 'max' => 255]), $f('message_delete_behavior', 'select', 'se_message_delete_behavior', ['options' => [0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']]]),
                     $f('message_delete_days', 'int', 'se_message_delete_days', ['unit' => $days, 'max' => 255]), $f('del_user_manually', 'int', 'se_del_user_manually', ['unit' => $days, 'max' => 255]),
@@ -80,7 +100,7 @@ class ShowServerPage extends AbstractSettingsPage
                     $f('stat_level', 'select', 'cs_access_lvl', ['options' => [1 => $LNG['rank_1'], 2 => $LNG['rank_2'], 3 => $LNG['rank_3']]]),
                 ]],
             ]],
-            ['mail', 'bi-envelope-at', $LNG['pa_t_mail'], [
+            ['mail', 'bi-envelope-at', $LNG['pa_t_mail'], Config::fixedMail() !== [] ? [[$LNG['pa_t_mail'], [$f('mail_active', 'bool', 'se_mail_active')]]] : [
                 [$LNG['pa_t_mail'], [
                     $f('mail_active', 'bool', 'se_mail_active'), $f('mail_use', 'select', 'se_mail_use', ['options' => [0 => $LNG['se_mail_sel_0'], 1 => $LNG['se_mail_sel_1'], 2 => $LNG['se_mail_sel_2']]]), $f('smtp_sendmail', 'text', 'se_smtp_sendmail', ['len' => 64]),
                 ]],

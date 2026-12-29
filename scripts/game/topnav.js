@@ -4,9 +4,19 @@
 // @copyright 2010 by ShadoX
 
 // one running ticker per resource: a page swapped by ajaxnav starts it again with fresh values
-var ngResTicks = window.ngResTicks || (window.ngResTicks = {});
+var ngResTicks = window.ngResTicks || (window.ngResTicks = {}), ngResConf = window.ngResConf || (window.ngResConf = {});
+/* another production from now on, for example after the load of a mine was changed */
+function ngResRate(name, production) {
+	var c = ngResConf['current_' + name]; if (!c) return;
+	var hours = (serverTime.getTime() - startTime) / 3600000;
+	c.available = Math.min(parseFloat(c.available) + parseFloat(c.production) * hours, Math.max(c.limit[1], parseFloat(c.available))) - production * hours;
+	c.production = production;
+	$('#current_' + name).removeClass('res_current_max');
+	resourceTicker(c);
+}
 function resourceTicker(config, init) {
 	if(typeof init !== "undefined" && init === true) {
+		ngResConf[config.valueElem] = config;
 		if (ngResTicks[config.valueElem]) window.clearInterval(ngResTicks[config.valueElem]);
 		ngResTicks[config.valueElem] = window.setInterval(function(){resourceTicker(config)}, 1000);
 	}

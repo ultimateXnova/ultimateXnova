@@ -10,7 +10,7 @@
 
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var GLOBAL_JS = /\/scripts\/(base|l18n)\/|\/scripts\/game\/(base|ajaxnav|attackAlert|notify|overview|topnav|gate)\.js/;
-	// the page's own scripts (buildlist.js, flotten.js, ...): they belong to the page like its inline scripts
+	// the page's own scripts (buildlist.js, fleet.js, ...): they belong to the page like its inline scripts
 	// and so do external scripts placed inside the swapped parts (top bar modules and the like)
 	var REGIONS = '.top-bar, .menu-container, content.content-wrapper', regionJs = {};
 	function noteRegionJs(root) { (root || document).querySelectorAll('script[src]').forEach(function (s) { if (!root && !s.closest(REGIONS)) return; regionJs[s.src.split(/[?#]/)[0]] = 1; }); }

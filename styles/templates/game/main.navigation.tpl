@@ -41,7 +41,7 @@
       {/if}
       {if isModuleAvailable($smarty.const.MODULE_TRADER)}
       <li>
-        {if $nav_locks.fleet && $page != 'fleetTable'}<a class="is-locked" role="link" aria-disabled="true" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="right" title="{$LNG.nav_need_ships}"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span><i class="bi bi-lock-fill ng-nav-lock" aria-hidden="true"></i></a>{else}<a class="{if $page == 'fleetTable' || $page == 'fleetDispatch' || $page == 'fleetStep1' || $page == 'fleetStep2' || $page == 'fleetStep3'}menuActive{/if}" href="game.php?page=fleetTable"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span></a>{/if}
+        {if $nav_locks.fleet && $page != 'fleetTable'}<a class="is-locked" role="link" aria-disabled="true" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="right" title="{$LNG.nav_need_ships}"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span><i class="bi bi-lock-fill ng-nav-lock" aria-hidden="true"></i></a>{else}<a class="{if $page == 'fleetTable'}menuActive{/if}" href="game.php?page=fleetTable"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span></a>{/if}
       </li>
       {/if}
       <li class="menu-group" role="presentation"><i class="bi bi-stars" aria-hidden="true"></i>{$LNG.lm_group_universe}</li>
