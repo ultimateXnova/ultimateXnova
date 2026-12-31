@@ -111,36 +111,9 @@ class Modules
     private static array $pages = [];
 
     /**
-     * Hook points of the core:
-     *   register.fields()            HTML below e-mail and password in the introduction and on the page that secures a game
-     *   account.secured($id, $mail, $post) the player gave the account an address and a password
-     *   secure.services($user)       HTML: links to services a guest can connect
-     *   register.verified($id, $row) the new player exists now; $row is the stored sign-up
-     *   account.created($id, $mail)  a new central account
-     *   settings.fields($user)       HTML for the game settings
-     *   settings.logins($user)       HTML for the settings, linked sign-in services
-     *   settings.save($user)         the settings form was sent
-     *   admin.nav()                  [section key => [[label, icon, params, permission], …]]
-     *   tick()                       on game page loads (background work)
-     *   game.overview.top(), game.overview()  HTML at the top and at the end of the overview
-     *   production.cuts($user, $from, $to)  moments at which the production of a player changed
-     *   vars.elements()              buildings a package brings along (see vars.php)
-     *   lang.tech($lang, $texts)     their names and texts: ['tech' => [id => name], 'shortDescription' => …]
-     *   element.allowed($user, $id)  false = this player cannot build that element
-     *   element.image($id)           web path of a picture
-     *   player.tags($ids, $universe)      a label beside the players: ['label' => 'Volk', 'tags' => [user id => html]]
-     *   filter chat.group($group, $user)  a room of the chat for a group of players: ['id' => 1, 'name' => '…']
-     *   admin.theme($universe), admin.theme.save($universe)  more panels on the page for colour and background
-     *   game.gate($user)             address the player has to see first, or ''
-     *   loot.share($planet)          factor on what attackers may take (1 = all of it)
-     *   fleet.hidden($column)        SQL condition that is true for fleets the target may already see
-     *   fleet.seen($column, $from, $to)  SQL condition for fleets that came into sight in that time (push messages)
-     *   filter fleet.missions($missions, $info, $planet), spy.classes($classes, $user, $planet)
-     *   filter spy.photo($url, $target)  picture on the spy card for a place that is no planet
-     *   spy.after($fleet, $planet)   probes have looked at a planet
-     *   galaxy.view($galaxy, $system)    HTML above the planets of a system
-     *   battle.losses($lost, $fleet) ships every player lost: [user id => [ship id => amount]]
-     *   filter tour.steps, tour.areas, base.view, build.group, theme.default: value first, see filter()
+     * Registers a callback for a hook point of the core. The full list of hook points, with
+     * their arguments, kind (action, collect, filter, html) and return values: premium/README.md.
+     * Add a row there when you add a hook to the core.
      */
     public static function on(string $event, callable $callback): void
     {
