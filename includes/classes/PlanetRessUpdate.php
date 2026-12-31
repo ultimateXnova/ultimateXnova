@@ -231,6 +231,45 @@ class ResourceUpdate
         $this->planet['deuterium'] = max($this->planet['deuterium'], 0);
     }
 
+    /**
+     * What a building makes and uses in an hour at full load, with all bonuses: [load 0-10, [resource => amount]]; [] if it makes nothing
+     */
+    public static function loadOf(int $element, array $user, array $planet): array
+    {
+        global $RESOURCE, $RESLIST, $PRODGRID;
+
+        $build_level = (int) ($planet[$RESOURCE[$element]] ?? 0);
+        if ($build_level <= 0 || !in_array($element, $RESLIST['prod']) || !isset($planet[$RESOURCE[$element].'_percent']))
+        {
+            return [];
+        }
+        $config = Config::get((int) $user['universe']);
+        $build_energy = $user[$RESOURCE[113]];
+        $build_temp = $planet['temp_max'];
+        $build_level_factor = 10;
+        $power = $planet['energy_used'] == 0 ? 1 : min(1, $planet['energy'] / abs($planet['energy_used']));
+        $flow = [];
+        foreach (array_merge($RESLIST['resstype'][1], $RESLIST['resstype'][2]) as $id)
+        {
+            $amount = (float) eval(self::getProd($PRODGRID[$element]['production'][$id] ?? null));
+            if (in_array($id, $RESLIST['resstype'][2]))
+            {
+                $amount *= $config->energySpeed * ($amount > 0 ? 1 + $user['factor']['Energy'] : 1);
+            }
+            else
+            {
+                $amount *= $config->resource_multiplier * ($amount > 0 ? $power * (1 + $user['factor']['Resource'] + ($id === 901 ? $user['factor']['Metal'] ?? 0 : 0) + 0.02 * $user[$RESOURCE[$id - 770]]) : 1);
+            }
+            if (round($amount) != 0)
+            {
+                $flow[$id] = $amount;
+            }
+        }
+        asort($flow); // what goes in comes first
+
+        return $flow === [] ? [] : ['id' => $element, 'load' => (int) $planet[$RESOURCE[$element].'_percent'], 'flow' => $flow, 'icons' => [901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 911 => 'energy'], 'fixed' => (int) $user['vacation_mode'] === 1];
+    }
+
     public static function getProd(?string $calculation, $element = false): string
     {
         global $RESOURCE, $RESLIST, $USER, $PLANET;

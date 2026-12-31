@@ -31,4 +31,7 @@ $salt = '%s'; // 22 digits from the alphabet "./0-9A-Za-z"
 // address for the cron job of the server, every 5 minutes: https://your-game/cronjob.php?key=...
 defined('CRON_KEY') || define('CRON_KEY', '%s');
 
+// optional: a mail account that the admin centre can neither show nor change
+// $mail = ['host' => 'smtp.example.com', 'port' => 587, 'ssl' => 'tls', 'user' => '', 'pass' => '', 'from' => 'noreply@example.com'];
+
 //### Do not change beyond here ###//

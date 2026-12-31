@@ -185,9 +185,9 @@ $LNG['sys_raport_lost_contact'] = 'Kontakt z atakującą flotą utracony (To zna
 $LNG['sys_destruc_lune'] = 'Szansa na zniszczenie księżyca to: %d%% ';
 $LNG['sys_destruc_rip'] = 'Prawdopodobieństwo samozniszczenia floty to: %d%%';
 $LNG['sys_destruc_stop'] = 'Obrońca zablokował zniszczenie księżyca.';
-$LNG['sys_destruc_mess1'] = 'Gwiazdy śmierci skierowały swoje ogromne działa na księżyc. ';
-$LNG['sys_destruc_echec'] = 'Trzęsienia ziemi przetaczają się po planecie, lecz coś idzie nie tak: Gwiazdy śmierci implodują, rozpadając się na tysiące kawałków. <br>Niestety fala uderzeniowa niszczy kompletnie całą flotę.';
-$LNG['sys_destruc_reussi'] = 'Potężne działa Gwiazd śmierci rozniosły księżyc na kawałki. <br>Księżyc został zniszczony.';
+$LNG['sys_destruc_mess1'] = 'Niszczyciele księżyców skierowały swoje ogromne działa na księżyc. ';
+$LNG['sys_destruc_echec'] = 'Trzęsienia ziemi przetaczają się po planecie, lecz coś idzie nie tak: Niszczyciele księżyców implodują, rozpadając się na tysiące kawałków. <br>Niestety fala uderzeniowa niszczy kompletnie całą flotę.';
+$LNG['sys_destruc_reussi'] = 'Potężne działa Niszczycieli księżyców rozniosły księżyc na kawałki. <br>Księżyc został zniszczony.';
 $LNG['sys_destruc_null'] = 'Niestety atak zakończył się niepowodzeniem.<br> Księżyc nie został zniszczony.';
 
 $LNG['fcp_colony'] = 'Kolonia';

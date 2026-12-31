@@ -23,7 +23,7 @@
 			<td class="ng-aa-muted">{$m@iteration}</td>
 			<td>
 				<a href="#" onclick="return Dialog.Playercard({$uid},'{$m.username|escape:'javascript'}');">{$m.username}</a>
-				{foreach $m.class as $class}<span class="galaxy-short-{$class} galaxy-short">{$ShortStatus.$class}</span>{/foreach}
+				{foreach $m.class as $class}<span class="ng-pill ng-pst is-{$class}">{$ShortStatus.$class}</span>{/foreach}
 			</td>
 			<td>
 				{if $m.rankID == -1}<span class="ng-aa-chip is-lead"><i class="bi bi-star-fill" aria-hidden="true"></i>{$founder}</span>

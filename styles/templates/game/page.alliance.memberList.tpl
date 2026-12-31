@@ -22,7 +22,7 @@
 			{foreach $memberList as $uid => $m}
 			<tr>
 				<td class="ng-aa-muted" data-v="{$m@iteration}">{$m@iteration}</td>
-				<td><a href="#" onclick="return Dialog.Playercard({$uid});">{$m.username}</a>{foreach $m.class as $class}<span class="galaxy-short-{$class} galaxy-short">{$ShortStatus.$class}</span>{/foreach}</td>
+				<td><a href="#" onclick="return Dialog.Playercard({$uid});">{$m.username}</a>{foreach $m.class as $class}<span class="ng-pill ng-pst is-{$class}">{$ShortStatus.$class}</span>{/foreach}</td>
 				<td><span class="ng-aa-chip">{$m.rankName}</span></td>
 				<td class="is-num" data-v="{floor($m.points)}">{floor($m.points)|number}</td>
 				<td><a href="game.php?page=galaxy&amp;galaxy={$m.galaxy}&amp;system={$m.system}">{$m.galaxy}:{$m.system}:{$m.planet}</a></td>

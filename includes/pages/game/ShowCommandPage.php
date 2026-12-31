@@ -99,6 +99,47 @@ class ShowCommandPage extends AbstractGamePage
         return isset($d['g']) ? '['.$d['g'].':'.$d['s'].':'.$d['p'].']' : '';
     }
 
+    /**
+     * What a report brought, for the line right below its title: resources and ships won, stolen or only carried.
+     * null when the report has nothing to say about it.
+     */
+    private static function gain(array $r): ?array
+    {
+        global $LNG;
+
+        $d = $r['d'];
+        $gain = $d['gain'];
+        $line = ['tone' => 'won', 'label' => $LNG['cc_loot'], 'sign' => '+', 'items' => []];
+        if ($r['kind'] === 'battle') {
+            $own = ($d['role'] ?? 'att') === 'att';
+            if (($d['won'] ?? '') !== 'a') {
+                return null;
+            }
+            if (!$own) {
+                $line = ['tone' => 'stolen', 'label' => $LNG['cc_stolen'], 'sign' => '-', 'items' => []];
+            }
+        } elseif ($r['kind'] === 'fleet') {
+            if (!$gain['loot']) {
+                $line = ['tone' => 'cargo', 'label' => '', 'sign' => '', 'items' => []];
+            }
+        } elseif ($r['kind'] !== 'expedition') {
+            return null;
+        }
+        foreach ([901 => 'metal', 902 => 'crystal', 903 => 'deuterium', 921 => 'darkmatter'] as $id => $icon) {
+            if (!empty($gain['res'][$id])) {
+                $line['items'][] = ['img' => 'img/res/'.$icon.'.webp', 'name' => $LNG['tech'][$id], 'value' => $line['sign'].pretty_number($gain['res'][$id]), 'ship' => false];
+            }
+        }
+        foreach ($gain['ships'] as $id => $amount) {
+            $line['items'][] = ['img' => template::elementImage((int) $id), 'name' => $LNG['tech'][(int) $id] ?? '', 'value' => $line['sign'].pretty_number($amount), 'ship' => true];
+        }
+        if ($line['items'] === [] && ($line['tone'] !== 'won' || !$gain['sure'] || $r['kind'] === 'fleet')) {
+            return null;
+        }
+
+        return $line;
+    }
+
     /** one report as a card: tone, icon, title, figures and the actions that fit */
     private function card(array $r): array
     {
@@ -108,7 +149,7 @@ class ShowCommandPage extends AbstractGamePage
         $at = self::coords($d);
         $card = ['id' => $r['id'], 'kind' => $r['kind'], 'date' => $r['date'], 'unread' => $r['unread'], 'coords' => $at,
             'tone' => 'info', 'icon' => 'bi-file-earmark-text', 'title' => $r['title'], 'sub' => '', 'res' => [], 'chips' => [], 'actions' => [], 'html' => $r['html'],
-            'g' => $d['g'] ?? 0, 's' => $d['s'] ?? 0, 'p' => $d['p'] ?? 0];
+            'g' => $d['g'] ?? 0, 's' => $d['s'] ?? 0, 'p' => $d['p'] ?? 0, 'gain' => self::gain($r)];
         $ico = [901 => 'metal', 902 => 'crystal', 903 => 'deuterium'];
         $target = isset($d['g']) ? 'galaxy='.$d['g'].'&amp;system='.$d['s'].'&amp;planet='.$d['p'].'&amp;planettype='.($d['t'] ?? 1) : '';
 
@@ -117,7 +158,7 @@ class ShowCommandPage extends AbstractGamePage
             $card['icon'] = 'bi-binoculars';
             $card['kind_icon'] = 'bi-box-arrow-up-right';
             // the full spy report opens inside the card
-            $card['actions'][] = ['act' => 'details', 'icon' => 'bi-file-earmark-text', 'label' => $LNG['cc_spy_report']];
+            $card['actions'][] = ['act' => 'details', 'main' => true, 'icon' => 'bi-file-earmark-text', 'label' => $LNG['cc_spy_report']];
             // places that are no planets bring a picture of their own
             $card['photo'] = isset($d['p']) && (int) $d['p'] === PLANET_SPACE ? Modules::filter('spy.photo', '', $d) : '';
             if (isset($d['g']) && (int) $d['p'] !== PLANET_SPACE) {
@@ -210,11 +251,6 @@ class ShowCommandPage extends AbstractGamePage
             } elseif (isset($d['att'])) {
                 $card['sub'] = implode(', ', $d['att']).' ⟶ '.implode(', ', $d['def']);
             }
-            if (array_sum($d['loot'] ?? []) > 0) {
-                foreach ($d['loot'] as $id => $amount) {
-                    $card['res'][] = ['icon' => $ico[$id] ?? 'metal', 'name' => $LNG['tech'][$id], 'value' => pretty_number($amount)];
-                }
-            }
             if (!$own && isset($d['fg'])) {
                 // a defence: strike back at the planet the attackers came from
                 $target = 'galaxy='.$d['fg'].'&amp;system='.$d['fs'].'&amp;planet='.$d['fp'].'&amp;planettype=1';
@@ -234,19 +270,24 @@ class ShowCommandPage extends AbstractGamePage
                 // the battle report says it all: no raw message block under the card, and it is written from our side
                 $card['html'] = '';
                 $as = ($d['role'] ?? 'att') === 'def' ? 'd' : 'a';
-                $card['actions'][] = ['act' => 'link', 'icon' => 'bi-file-earmark-bar-graph', 'label' => $LNG['cc_report'], 'href' => 'report.php?page=report&amp;id='.$d['rid'].'&amp;as='.$as, 'blank' => true];
+                $card['actions'][] = ['act' => 'link', 'main' => true, 'icon' => 'bi-file-earmark-bar-graph', 'label' => $LNG['cc_report'], 'href' => 'report.php?page=report&amp;id='.$d['rid'].'&amp;as='.$as, 'blank' => true];
                 if (isset(Modules::views()['battle_replay'])) {
                     $card['actions'][] = ['act' => 'link', 'icon' => 'bi-play-circle', 'label' => $LNG['br_open_short'], 'href' => 'report.php?page=report&amp;mode=replay&amp;id='.$d['rid'].'&amp;as='.$as, 'blank' => true];
                 }
             }
             if ($debris > 0) {
-                $card['actions'][] = ['act' => 'recycle', 'icon' => 'bi-recycle', 'label' => $LNG['cc_recycle'], 'at' => [$d['g'], $d['s'], $d['p']]];
+                $card['actions'][] = ['act' => 'recycle', 'main' => true, 'icon' => 'bi-recycle', 'label' => $LNG['cc_recycle'], 'at' => [$d['g'], $d['s'], $d['p']]];
             }
         } elseif ($r['kind'] === 'expedition') {
             $card['tone'] = 'exp';
             $card['icon'] = 'bi-stars';
             $card['title'] = $LNG['cc_expedition'].($at ? ' '.$at : '');
-            $card['sub'] = trim(mb_substr(strip_tags($r['html']), 0, 160));
+            // the story in full; what was found stands above it, the notes of the crew open below
+            $parts = array_values(array_filter(array_map(static fn (string $p): string => trim(html_entity_decode(strip_tags($p), ENT_QUOTES)), explode('<br>', $r['html'])), static fn (string $p): bool => $p !== ''));
+            $card['note'] = $parts[0] ?? '';
+            if (count($parts) < 2) {
+                $card['html'] = '';
+            }
         } elseif ($r['kind'] === 'build') {
             // the build queue could not start something: what, where, what is there and what it costs
             $card['tone'] = 'build';
@@ -295,7 +336,7 @@ class ShowCommandPage extends AbstractGamePage
         if (in_array($r['kind'], ['fleet', 'mail', 'ally', 'system', 'build'], true) && !empty($d['text'])) {
             // short notes are read on the card itself, long ones open below it
             $text = $d['text'];
-            $card['note'] = mb_strimwidth($text, 0, 320, '…');
+            $card['note'] = shorten_text($text, 320);
             if (mb_strlen($text) <= 320) {
                 $card['html'] = '';
             }
@@ -305,21 +346,34 @@ class ShowCommandPage extends AbstractGamePage
         // actions against a foreign planet (not for a defence whose attackers' planet is unknown)
         if ($target !== '' && in_array($r['kind'], ['spy', 'spied', 'battle'], true) && !($r['kind'] === 'battle' && ($d['role'] ?? 'att') === 'def' && !isset($d['fg']))) {
             array_unshift($card['actions'],
-                ['act' => 'spy', 'icon' => 'bi-binoculars', 'label' => $LNG['cc_spy']],
-                ['act' => 'link', 'icon' => 'bi-bullseye', 'label' => $LNG['cc_attack'], 'href' => 'game.php?page=fleetTable&amp;'.$target.'&amp;target_mission=1']
+                ['act' => 'spy', 'main' => $r['kind'] === 'spied', 'icon' => 'bi-binoculars', 'label' => $LNG['cc_spy']],
+                ['act' => 'link', 'main' => $r['kind'] === 'spy', 'icon' => 'bi-bullseye', 'label' => $LNG['cc_attack'], 'href' => 'game.php?page=fleetTable&amp;'.$target.'&amp;target_mission=1']
             );
             if (isModuleAvailable(MODULE_SIMULATOR)) {
                 array_splice($card['actions'], 2, 0, [['act' => 'sim', 'icon' => 'bi-controller', 'label' => $LNG['sim_run'], 'at' => $card['g'].':'.$card['s'].':'.$card['p'].':'.($r['kind'] === 'spy' ? (int) ($d['t'] ?? 1) : 1)]]);
             }
         }
         if ($card['sub'] === '' && !empty($d['text']) && empty($card['note'])) {
-            $card['sub'] = mb_strimwidth($d['text'], 0, 180, '…');
+            $card['sub'] = shorten_text($d['text'], 180);
         }
         $card['label'] = $LNG['cc_k_'.($r['kind'] === 'battle' && ($d['role'] ?? 'att') === 'def' ? 'defense' : $r['kind'])] ?? '';
         $card['clock'] = _date('H:i', $r['time'], $GLOBALS['USER']['timezone']);
         if ($target !== '') {
             $card['actions'][] = ['act' => 'link', 'icon' => 'bi-globe2', 'label' => $LNG['cc_galaxy'], 'href' => 'game.php?page=galaxy&amp;galaxy='.$card['g'].'&amp;system='.$card['s']];
         }
+        // what fits the report best stays in sight, the rest opens with the three dots
+        $main = array_values(array_filter($card['actions'], static fn (array $a): bool => !empty($a['main'])));
+        $rest = array_values(array_filter($card['actions'], static fn (array $a): bool => empty($a['main'])));
+        if ($main === []) {
+            $main = array_splice($rest, 0, 1);
+        }
+        if (count($rest) === 1) {
+            // three dots for a single button would save nothing
+            $main = [...$main, ...$rest];
+            $rest = [];
+        }
+        $card['actions'] = [...$main, ...array_map(static fn (array $a): array => ['more' => true] + $a, $rest)];
+        $card['more'] = $rest !== [];
 
         return $card;
     }
@@ -369,6 +423,7 @@ class ShowCommandPage extends AbstractGamePage
         $this->assign(['cc_aerial3d' => $this->aerial3d ?? ''] + CommandCenter::head());
         $this->assign([
             'cc_groups'   => array_values($groups),
+            'cc_favs'     => isModuleAvailable(MODULE_SHORTCUTS) ? CommandCenter::favourites((int) $USER['id']) : null,
             'cc_cards'    => $list,
             'cc_fights'   => $fights,
             'cc_rate'     => $fights ? (int) round((int) $USER['wons'] * 100 / $fights) : 0,
@@ -407,7 +462,10 @@ class ShowCommandPage extends AbstractGamePage
                 'label'  => $c['label'],
                 'badge'  => $c['badge'] ?? '',
                 'title'  => html_entity_decode(strip_tags((string) $c['title']), ENT_QUOTES),
-                'text'   => mb_strimwidth(html_entity_decode(strip_tags((string) ($c['sub'] ?: ($c['note'] ?? ''))), ENT_QUOTES), 0, 130, '…'),
+                'gain'   => $c['gain'] === null ? '' : ($c['gain']['items'] === [] ? $LNG['cc_no_loot']
+                    : trim($c['gain']['label'].' '.implode(' · ', array_map(static fn (array $x): string => $x['value']."\u{a0}".$x['name'], $c['gain']['items'])))),
+                'gained' => $c['gain'] === null || $c['gain']['items'] === [] ? 'none' : $c['gain']['tone'],
+                'text'   => shorten_text(html_entity_decode(strip_tags((string) ($c['sub'] ?: ($c['note'] ?? ''))), ENT_QUOTES), $c['gain'] === null ? 110 : 80),
                 'when'   => $when === $day(TIMESTAMP) ? $c['clock'] : ($when === $day(TIMESTAMP - 86400) ? $LNG['cc_yesterday'].' '.$c['clock'] : _date('d.m. H:i', $r['time'], $tz)),
             ];
         }

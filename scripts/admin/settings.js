@@ -240,7 +240,7 @@
 				for (var d = 1; d <= 30; d++) { var v = base > 0 ? base + (Math.min(d, max) - 1) * add : 0; list.push(v); sum += v; if (d <= 7) seven += v; }
 				var top = Math.max.apply(null, list.concat([1]));
 				list.forEach(function (v, x) { var b = bars.children[x]; b.firstChild.style.height = v / top * 100 + '%'; b.title = L.day.replace('%s', x + 1) + ': ' + num.format(v) + ' ' + L.dm; });
-				week(num.format(seven) + ' ' + L.dm); month(num.format(sum) + ' ' + L.dm); friend(val('ref_active') ? num.format(val('ref_bonus')) + ' ' + L.dm : '–', val('ref_active') ? L.friend_at.replace('%s', num.format(val('ref_minpoints'))) : L.off);
+				week(num.format(seven) + ' ' + L.dm); month(num.format(sum) + ' ' + L.dm); friend(val('ref_active') ? num.format(val('ref_bonus')) + ' ' + L.dm : '–', val('ref_active') ? 'Level 2' : L.off);
 			};
 		}
 	};

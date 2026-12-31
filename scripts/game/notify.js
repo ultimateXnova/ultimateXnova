@@ -28,7 +28,7 @@
   function row(m) {
     return '<a class="ng-notify-row is-' + esc(m.tone) + (m.unread ? ' is-new' : '') + '" data-id="' + (+m.id) + '" href="game.php?page=command#cc-' + (+m.id) + '">'
       + '<i class="bi ' + esc(m.icon) + '" aria-hidden="true"></i><span><small>' + esc(m.label) + (m.badge ? '<em>' + esc(m.badge) + '</em>' : '') + '<time>' + esc(m.when) + '</time></small>'
-      + '<b>' + esc(m.title) + '</b>' + (m.text ? '<p>' + esc(m.text) + '</p>' : '') + '</span></a>';
+      + '<b>' + esc(m.title) + '</b>' + (m.gain ? '<strong class="ng-notify-gain is-' + esc(m.gained) + '">' + esc(m.gain) + '</strong>' : '') + (m.text ? '<p>' + esc(m.text) + '</p>' : '') + '</span></a>';
   }
 
   function load() {

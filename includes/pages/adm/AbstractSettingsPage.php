@@ -23,6 +23,12 @@ abstract class AbstractSettingsPage extends AbstractAdminPage
 
     abstract protected function tabs(): array;
 
+    /** The fields without opening the page, for the wiki */
+    public static function fields(): array
+    {
+        return (new ReflectionClass(static::class))->newInstanceWithoutConstructor()->tabs();
+    }
+
     /** What the previews need to know: 'tabs' (which have one), 'l' (texts) and the numbers for scripts/admin/settings.js */
     protected function known(): array
     {
@@ -123,7 +129,9 @@ abstract class AbstractSettingsPage extends AbstractAdminPage
             case 'ships':
                 return implode(',', array_intersect($RESLIST['fleet'], explode(',', $value)));
             case 'secret':
-                return mb_substr($value, 0, $opt['len'] ?? 255);
+                $value = mb_substr($value, 0, $opt['len'] ?? 255);
+
+                return isset($opt['check']) ? $opt['check']($value) : $value;
             default:
                 if (isset($opt['check']))
                 {

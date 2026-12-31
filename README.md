@@ -125,7 +125,7 @@ Players with the same e-mail address in several universes become one account. If
 From 1.8.1 the update also converts all tables to InnoDB/utf8mb4, renumbers the module switches, disables Google/Discord login until it is configured and replaces the game data tables (`vars`, `vars_rapidfire`, `vars_requirements`) with the new defaults. The TeamSpeak cronjob and the Facebook/Steemconnect login data are removed.
 
 #### Requirements
-* PHP 8.2, 8.3 or 8.4
+* PHP 8.2 to 8.5
 * MySQL / MariaDB Database
 * SMTP credentials for sending of e-mails (optional)
 

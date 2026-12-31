@@ -56,7 +56,7 @@
 	<nav class="ng-mnav" aria-label="{$LNG.mn_nav}" data-fleets="{$fleet_groups|@count}" data-msgs="{$new_message}" data-t-edit="{$LNG.mn_edit}" data-t-done="{$LNG.mn_done}" data-t-reset="{$LNG.mn_reset}">
 		<a href="game.php?page=overview" class="ng-mnav-item {if $page == 'overview' || $page == ''}is-on{/if}"><i class="bi bi-speedometer2" aria-hidden="true"></i><span>{$LNG.lm_overview}</span></a>
 		<a href="game.php?page=buildings" class="ng-mnav-item {if $page == 'buildings' || $page == 'facilities'}is-on{/if}"><i class="bi bi-building" aria-hidden="true"></i><span>{$LNG.lm_buildings}</span></a>
-		<a href="game.php?page=fleetTable" class="ng-mnav-item {if $page == 'fleetTable' || $page == 'fleetStep1' || $page == 'fleetStep2' || $page == 'fleetStep3' || $page == 'fleetDispatch'}is-on{/if}"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span>{if !empty($fleet_groups)}<b class="ng-mnav-badge">{$fleet_groups|@count}</b>{/if}</a>
+		<a href="game.php?page=fleetTable" class="ng-mnav-item {if $page == 'fleetTable'}is-on{/if}"><i class="bi bi-send" aria-hidden="true"></i><span>{$LNG.lm_fleet}</span>{if !empty($fleet_groups)}<b class="ng-mnav-badge">{$fleet_groups|@count}</b>{/if}</a>
 		<a href="game.php?page=galaxy" class="ng-mnav-item {if $page == 'galaxy'}is-on{/if}"><i class="bi bi-stars" aria-hidden="true"></i><span>{$LNG.lm_galaxy}</span></a>
 		<button type="button" class="ng-mnav-more" onclick="ngMore()" aria-expanded="false" aria-controls="main-navigation"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span>{$LNG.mn_more}</span>{if $new_message > 0}<b class="ng-mnav-badge">{$new_message}</b>{/if}</button>
 	</nav>

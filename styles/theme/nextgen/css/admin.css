@@ -1379,3 +1379,35 @@ section > form > fieldset > .adm-panel, section > form > .adm-panel { margin-bot
 .adm-an.is-search .adm-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 input[type="file"].form-control::file-selector-button { color: #fff; background: rgba(var(--ng-a), .28); border-color: var(--ng-line); }
 input[type="file"].form-control:hover::file-selector-button { background: rgba(var(--ng-a), .45) !important; }
+
+/* ---------- wiki of the admin centre and the question marks at the fields ---------- */
+.aw-open { float: right; margin: 0 0 8px 12px; padding: 4px 12px; border: 1px solid rgba(var(--ng-a), .5); color: var(--ng-text); font-weight: 600; text-decoration: none; }
+.aw-open:hover, .aw-open:focus-visible { background: rgba(var(--ng-a), .2); color: #fff; }
+.aw-q { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -4px 0 -4px 2px; padding: 0; border: 0; background: none; color: rgba(var(--ng-a-s), .8); font-size: .95rem; line-height: 1; vertical-align: middle; cursor: help; }
+.aw-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.aw-line > .aw-q { flex: none; margin-inline-start: auto; }
+.aw-q .bi { color: inherit !important; font-size: 1em !important; }
+.aw-q:hover, .aw-q:focus-visible, .aw-q[aria-expanded=true] { color: #fff; }
+.aw-box { position: absolute; z-index: 1090; width: min(380px, calc(100vw - 20px)); padding: 14px 16px; border: 1px solid rgba(var(--ng-a), .6); background: #0c0f15; box-shadow: 0 14px 40px rgba(0, 0, 0, .7); color: var(--ng-text); font: 500 1rem/1.45 var(--adm-font); text-align: start; }
+.aw-box b { display: block; padding-inline-end: 30px; color: #fff; font-size: 1.05rem; }
+.aw-box p { margin: 6px 0 10px; white-space: pre-line; }
+.aw-box a { color: var(--ng-accent-soft); }
+.aw-x { position: absolute; top: 6px; inset-inline-end: 6px; width: 32px; height: 32px; border: 0; background: none; color: var(--ng-muted); }
+.aw-x:hover, .aw-x:focus-visible { color: #fff; }
+.aw-hit { outline: 2px solid rgb(var(--ng-a)); outline-offset: 3px; }
+.aw-area h2 { margin: 22px 0 8px; font-size: 1.15rem; color: var(--ng-accent-soft); }
+.aw-page { margin: 0 0 8px; border: 1px solid var(--ng-line); background: var(--ng-glass); scroll-margin-top: 80px; }
+.aw-page summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; color: #fff; font-size: 1.05rem; font-weight: 600; cursor: pointer; list-style: none; }
+.aw-page summary::-webkit-details-marker { display: none; }
+.aw-page summary span { flex: 1; }
+.aw-page summary > .bi:first-child { color: var(--ng-accent-soft); }
+.aw-page[open] summary > .bi:last-child { transform: rotate(180deg); }
+.aw-body { padding: 4px 14px 14px; }
+.aw-body > p { max-width: 75ch; margin: 0 0 10px; }
+.aw-section h3 { margin: 18px 0 4px; font-size: 1rem; color: var(--ng-accent-soft); }
+.aw-section dl { margin: 10px 0 0; }
+.aw-entry { display: grid; grid-template-columns: minmax(180px, 1fr) 2.6fr; gap: 4px 18px; padding: 8px 4px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.aw-entry dt a { color: #fff; font-weight: 600; }
+.aw-entry dd { max-width: 75ch; margin: 0; white-space: pre-line; }
+.aw-entry[hidden], .aw-page[hidden], .aw-area[hidden], .aw-section[hidden] { display: none; }
+@media (max-width: 700px) { .aw-entry { grid-template-columns: 1fr; } }

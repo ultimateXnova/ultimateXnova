@@ -111,8 +111,7 @@ class FlyingFleetsTable
             }
 
             if ($fleet_row['fleet_mission'] == 10
-                || $fleet_row['fleet_mission'] == 17
-                || ($fleet_row['fleet_mission'] == 4
+                || (in_array($fleet_row['fleet_mission'], [4, 17])
                 && $fleet_row['fleet_mess'] == 0))
             {
                 continue;
@@ -227,6 +226,9 @@ class FlyingFleetsTable
         if ($state == 0)     { $from = (int) $f['start_time']; $to = (int) $f['fleet_start_time']; }
         elseif ($state == 2) { $from = (int) $f['fleet_start_time']; $to = (int) $f['fleet_end_stay']; }
         else                 { $from = (int) max($f['fleet_end_stay'], $f['fleet_start_time']); $to = (int) $f['fleet_end_time']; }
+        // called back before it arrived: it turned around on the way and has only the part already flown before it
+        $turned = $state == 1 && $f['fleet_end_stay'] > 0 && $f['fleet_end_stay'] < $f['fleet_start_time'];
+        if ($turned) { $from = $to - ((int) $f['fleet_start_time'] - (int) $f['start_time']); }
         $res = [];
         foreach (['metal' => 901, 'crystal' => 902, 'deuterium' => 903] as $key => $rid)
         {
@@ -261,7 +263,9 @@ class FlyingFleetsTable
             't_arrive'   => (int) $f['fleet_start_time'],
             't_stay'     => (int) $f['fleet_end_stay'],
             't_back'     => (int) $f['fleet_end_time'],
-            'has_return' => $own && !in_array($mission, [10, 17]) && !($mission == 4 && $f['fleet_mess'] == 0),
+            'turned'     => $turned,
+            'has_return' => $own && $mission != 10 && !(in_array($mission, [4, 17]) && $f['fleet_mess'] == 0),
+            'group'      => $own && $state === 0 && in_array((int) $mission, [1, 2], true) && $f['fleet_start_time'] > TIMESTAMP && isModuleAvailable(MODULE_MISSION_ACS),
             'returnable' => $own && $state != 1 && $f['fleet_mess'] != 1 && !$f['fleet_no_m_return'] && $mission != 10,
         ];
     }

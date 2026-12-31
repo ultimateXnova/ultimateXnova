@@ -118,7 +118,9 @@ abstract class AbstractGamePage
             };
             $from = $e['from']; $to = $e['to'];
             $steps = [['icon' => 'bi-rocket-takeoff', 'label' => $LNG['fc_step_start'], 'where' => $from, 't' => $e['t_send']]];
-            $steps[] = ['icon' => 'bi-geo-alt', 'label' => $LNG['fc_step_arrive'], 'where' => $to, 't' => $e['t_arrive']];
+            $steps[] = $e['turned']
+                ? ['icon' => 'bi-arrow-counterclockwise', 'label' => $LNG['fc_step_turn'], 'where' => null, 't' => $e['t_stay']]
+                : ['icon' => 'bi-geo-alt', 'label' => $LNG['fc_step_arrive'], 'where' => $to, 't' => $e['t_arrive']];
             if ($hold && $e['has_return']) { $steps[] = ['icon' => 'bi-hourglass-split', 'label' => $LNG['fc_step_hold'], 'where' => $to, 't' => $e['t_stay']]; }
             if ($e['has_return']) { $steps[] = ['icon' => 'bi-house', 'label' => $LNG['fc_step_back'], 'where' => $from, 't' => $e['t_back']]; }
             $rest = [];
@@ -127,7 +129,7 @@ abstract class AbstractGamePage
                 $steps[$k]['clock'] = $clock($st['t']);
                 $rest[] = $st['t'] - $now;
             }
-            $phase = $now < $e['t_arrive'] ? 0 : (($hold && $now < $e['t_stay']) ? 2 : 1);
+            $phase = $now < $e['t_arrive'] && !$e['turned'] ? 0 : (($hold && $now < $e['t_stay']) ? 2 : 1);
             $e['steps'] = $steps;
             $e['rests'] = implode(',', $rest);
             $e['phase'] = $phase;

@@ -420,6 +420,7 @@ class ShowInformationPage extends AbstractGamePage
         $this->assign([
             'element_id'       => $element_id,
             'production_table' => $production_table,
+            'load'             => $element_id < 900 ? ResourceUpdate::loadOf($element_id, $USER, $PLANET) : [],
             'current_level'    => $current_level,
             'missile_list'     => $missile_list,
             'fleet_info'       => $fleet_info,

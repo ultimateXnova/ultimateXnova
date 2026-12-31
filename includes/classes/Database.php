@@ -71,16 +71,17 @@ class Database
     {
         $database = [];
         require 'includes/config.php';
-        //Connect
+        //Connect; newer PHP has these names in a class of their own
+        $names = class_exists('Pdo\Mysql', false) ? 'Pdo\Mysql::ATTR_' : 'PDO::MYSQL_ATTR_';
         $db = new PDO("mysql:host=".$database['host'].";port=".$database['port'].";dbname=".$database['databasename'], $database['user'], $database['userpw'], [
-            PDO::MYSQL_ATTR_INIT_COMMAND => "SET CHARACTER SET utf8mb4, NAMES utf8mb4, sql_mode = 'STRICT_ALL_TABLES'",
+            constant($names.'INIT_COMMAND') => "SET CHARACTER SET utf8mb4, NAMES utf8mb4, sql_mode = 'STRICT_ALL_TABLES'",
             // Defence in depth: one statement per query, so an injection can never
             // append a second one. The installer runs install.sql in one go.
-            PDO::MYSQL_ATTR_MULTI_STATEMENTS => defined('MODE') && MODE === 'INSTALL',
+            constant($names.'MULTI_STATEMENTS') => defined('MODE') && MODE === 'INSTALL',
         ]);
         //error behaviour
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $db->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true);
+        $db->setAttribute(constant($names.'USE_BUFFERED_QUERY'), true);
         // $db->query("set character set utf8");
         // $db->query("set names utf8");
         // $db->query("SET sql_mode = 'STRICT_ALL_TABLES'");

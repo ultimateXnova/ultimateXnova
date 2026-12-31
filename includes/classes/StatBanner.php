@@ -92,7 +92,6 @@ class StatBanner
         }
 
         imagepng($this->im, null, 7);
-        imagedestroy($this->im);
     }
 
     /** the numbers every design shows, already formatted */
@@ -358,7 +357,6 @@ class StatBanner
         imagesavealpha($logo, true);
         imagefilledrectangle($logo, 0, 0, $w, $height, imagecolorallocatealpha($logo, 0, 0, 0, 127));
         imagecopyresampled($logo, $src, 0, 0, 0, 0, $w, $height, imagesx($src), imagesy($src));
-        imagedestroy($src);
         if ($tint !== null || $opacity < 100)
         {
             for ($y = 0; $y < $height; $y++)
@@ -378,7 +376,6 @@ class StatBanner
             }
         }
         imagecopy($this->im, $logo, $right - $w, $top, 0, 0, $w, $height);
-        imagedestroy($logo);
     }
 
     private function subline(array $d): string
@@ -472,7 +469,6 @@ class StatBanner
             $sh = imagesy($src);
             $cropH = (int) round($sw * self::H / $dw);
             imagecopyresampled($this->im, $src, self::W - $dw, 0, 0, (int) (($sh - $cropH) * 0.45), $dw, self::H, $sw, $cropH);
-            imagedestroy($src);
         }
         else
         {
@@ -586,7 +582,6 @@ class StatBanner
         $text_color = imagecolorallocate($im, 233, 14, 91);
         imagestring($im, 3, 5, 5, $msg, $text_color);
         imagejpeg($im);
-        imagedestroy($im);
         exit;
     }
 }

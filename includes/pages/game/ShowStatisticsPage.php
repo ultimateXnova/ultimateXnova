@@ -254,17 +254,7 @@ class ShowStatisticsPage extends AbstractGamePage
                 Cronjob::getLastExecutionTime('statistic'),
                 $USER['timezone']
             ),
-            'ShortStatus' => [
-                'vacation'     => $LNG['gl_short_vacation'],
-                'banned'       => $LNG['gl_short_ban'],
-                'inactive'     => $LNG['gl_short_inactive'],
-                'longinactive' => $LNG['gl_short_long_inactive'],
-                'noob'         => $LNG['gl_short_newbie'],
-                'strong'       => $LNG['gl_short_strong'],
-                'enemy'        => $LNG['gl_short_enemy'],
-                'friend'       => $LNG['gl_short_friend'],
-                'member'       => $LNG['gl_short_member'],
-            ],
+            'ShortStatus' => status_names(),
         ]);
 
         $this->display('page.statistics.default.tpl');

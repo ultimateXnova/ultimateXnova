@@ -801,7 +801,8 @@ class FleetFunctions
             ':endTime' => $fleet_start_time,
         ]);
 
-        $sql = 'INSERT INTO %%LOG_FLEETS%% SET
+        // MySQL before 8 gives numbers away again after a restart: an old line of the log may have this one
+        $sql = 'REPLACE INTO %%LOG_FLEETS%% SET
 		fleet_id					= :fleetId,
 		fleet_owner					= :fleet_start_owner,
 		fleet_target_owner			= :fleet_target_owner,
@@ -830,7 +831,7 @@ class FleetFunctions
 		fleet_target_obj			= :missile_target,
 		start_time					= :timestamp;';
 
-        $db->insert($sql, [
+        $db->replace($sql, [
             ':fleetId'                    => $fleetId,
             ':fleet_start_owner'          => $fleet_start_owner,
             ':fleet_target_owner'         => $fleet_target_owner,

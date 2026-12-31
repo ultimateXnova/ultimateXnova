@@ -500,6 +500,50 @@ class ShowPlayersPage extends AbstractAdminPage
         $this->display('page.players.pending.tpl');
     }
 
+    /** Blocked addresses of the whole server */
+    public function ips(): void
+    {
+        global $LNG;
+        $rows = [];
+        foreach (IpBan::all() as $network => $ban)
+        {
+            $rows[] = ['network' => str_contains((string) $network, ':') ? $network : preg_replace('!/32$!', '', (string) $network), 'reason' => self::esc($ban['reason']), 'by' => self::esc($ban['by']), 'since' => $this->when($ban['since']),
+                'until' => $ban['until'] === 0 ? $LNG['pa_forever'] : $this->when($ban['until'])];
+        }
+        $this->assign(['rows' => $rows, 'ip' => self::esc(is_string($_GET['ip'] ?? null) ? $_GET['ip'] : ''), 'durations' => self::durations(), 'may_ban' => allowedTo('players_ban')]);
+        $this->display('page.players.ips.tpl');
+    }
+
+    public function banIp(): void
+    {
+        global $LNG, $USER;
+        self::requirePost();
+        $error = !allowedTo('players_ban') ? 'pa_no_right' : IpBan::add(self::post('ip'), (int) self::post('hours', '-1'), self::post('reason'), $USER['username']);
+        $this->loggedIp($error, '', IpBan::network(self::post('ip')));
+    }
+
+    public function unbanIp(): void
+    {
+        self::requirePost();
+        $network = IpBan::network(self::post('network'));
+        $error = allowedTo('players_ban') ? '' : 'pa_no_right';
+        if ($error === '')
+        {
+            IpBan::remove($network);
+        }
+        $this->loggedIp($error, $network, '');
+    }
+
+    private function loggedIp(string $error, string $old, string $new): void
+    {
+        global $LNG;
+        if ($error === '')
+        {
+            PlayerAdmin::log(3, 0, ['ip_ban' => $old], ['ip_ban' => $new]);
+        }
+        $this->done($error === '' ? $LNG['pa_saved'] : $LNG[$error], self::LIST_URL.'&mode=ips', $error === '');
+    }
+
     public function dropPending(): void
     {
         global $LNG;

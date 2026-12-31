@@ -220,7 +220,7 @@ class ShowUniversePage extends AbstractSettingsPage
                     $f('daily_bonus_streak_dm', 'int', 'se_daily_bonus_streak_dm', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('daily_bonus_streak_max', 'int', 'se_daily_bonus_streak_max', ['min' => 1, 'max' => 30, 'slide' => [1, 30, 1]]),
                 ]],
                 [$LNG['se_ref'], [
-                    $f('ref_active', 'bool', 'se_ref_active'), $f('ref_bonus', 'int', 'se_ref_bonus', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']), $f('ref_minpoints', 'int', 'se_ref_minpoints', ['slide' => '0,100,500,1000,2500,5000,10000,25000,50000,100000']),
+                    $f('ref_active', 'bool', 'se_ref_active'), $f('ref_bonus', 'int', 'se_ref_bonus', ['unit' => $LNG['pa_u_dm'], 'slide' => '0,50,100,250,500,1000,2500,5000,10000,25000,50000,100000']),
                 ]],
             ]],
         ];

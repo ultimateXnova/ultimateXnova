@@ -360,6 +360,13 @@ class ShowSettingsPage extends AbstractGamePage
                     'url'   => 'game.php?page=settings',
                 ]]);
             }
+            elseif (!NameGuard::allows($username))
+            {
+                $this->printMessage($LNG['name_not_allowed'], [[
+                    'label' => $LNG['sys_back'],
+                    'url'   => 'game.php?page=settings',
+                ]]);
+            }
             elseif ($USER['uctime'] >= TIMESTAMP - USERNAME_CHANGETIME)
             {
                 $this->printMessage($LNG['op_change_name_pro_week'], [[

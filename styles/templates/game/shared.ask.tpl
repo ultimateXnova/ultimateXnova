@@ -39,7 +39,7 @@
 			if (push) push.addEventListener('click', function () {
 				push.disabled = true;
 				window.ngPush.on().then(function (state) {
-					el.querySelector('[data-ask-note]').textContent = { on: '{$LNG.ask_push_on|escape:'javascript'}', denied: '{$LNG.push_denied|escape:'javascript'}' }[state] || '{$LNG.push_server|escape:'javascript'}';
+					el.querySelector('[data-ask-note]').textContent = { on: '{$LNG.ask_push_on|escape:'javascript'}', denied: window.ngPush.app ? '{$LNG.push_denied_app|escape:'javascript'}' : '{$LNG.push_denied|escape:'javascript'}' }[state] || '{$LNG.push_server|escape:'javascript'}';
 					el.querySelector('.ng-moment-acts').remove();
 					if (state === 'on') el.classList.add('is-on');
 				});

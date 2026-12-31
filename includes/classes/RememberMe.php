@@ -107,6 +107,10 @@ class RememberMe
     /** New password: every device has to sign in again */
     public static function forgetAll(int $user_id): void
     {
+        require_once 'includes/classes/AppWidgets.php';
+        $account_id = Accounts::ofUser(['id' => $user_id]);
+        $players = $account_id > 0 ? Database::get()->select('SELECT id FROM %%USERS%% WHERE account_id = :a;', [':a' => $account_id]) : [];
+        AppWidgets::forget($user_id, ...array_map('intval', array_column($players, 'id')));
         Database::get()->delete('DELETE FROM %%REMEMBER_ME%% WHERE user_id = :id OR user_id IN
             (SELECT id FROM %%USERS%% WHERE account_id = :a AND account_id > 0);', [
             ':id' => $user_id, ':a' => Accounts::ofUser(['id' => $user_id]),

@@ -172,7 +172,7 @@
 	function wrap() {
 		document.querySelectorAll('.content-wrapper table').forEach(function (t) {
 			// stacked form tables (label above field) and the galaxy cards stay as they are
-			if (t.closest('.ng-tscroll, .ng-mnav-sheet') || t.classList.contains('ng-gx-table') || !t.querySelector('tr > :nth-child(3)')) return;
+			if (t.closest('.ng-tscroll, .ng-mnav-sheet') || t.matches('.ng-gx-table, .is-cards') || !t.querySelector('tr > :nth-child(3)')) return;
 			var p = t.parentElement; if (!p) return;
 			var w = document.createElement('div'); w.className = 'ng-tscroll';
 			p.insertBefore(w, t); w.appendChild(t);

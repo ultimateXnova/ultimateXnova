@@ -168,6 +168,7 @@ class ShowBuildingsPage extends AbstractGamePage
                 'max_level'            => $PRICELIST[$c_element]['max'],
                 'info_energy_short'    => pretty_number($require_energy),
                 'info_energy_long'     => $info_energy,
+                'load'                 => ResourceUpdate::loadOf($c_element, $USER, $PLANET),
                 'cost_resources'       => $cost_resources,
                 'cost_overflow'        => $cost_overflow,
                 'cost_overflow_total'  => array_sum($cost_overflow),

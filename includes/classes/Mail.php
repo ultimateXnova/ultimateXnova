@@ -33,7 +33,7 @@ class Mail
         $html = self::frame((string) $mailSubject, (string) $mailContent);
         if (str_contains($html, 'cid:'.self::HEADER_CID))
         {
-            $mail->addEmbeddedImage(ROOT_PATH.self::HEADER, self::HEADER_CID, 'ultimatexnova.jpg', 'base64', 'image/jpeg');
+            $mail->addEmbeddedImage(ROOT_PATH.(is_file(ROOT_PATH.'brand/'.self::HEADER) ? 'brand/' : '').self::HEADER, self::HEADER_CID, 'ultimatexnova.jpg', 'base64', 'image/jpeg');
         }
         $mail->Body = self::embedImages($mail, $html);
         $mail->AltBody = self::plain((string) $mailContent);
@@ -183,6 +183,7 @@ class Mail
         require_once ROOT_PATH.'includes/libs/phpmailer/class.phpmailer.php';
         require_once ROOT_PATH.'includes/libs/phpmailer/class.smtp.php'; // nothing loads it by itself
 
+        ini_set('zend.exception_ignore_args', '1'); // no password in an error report
         $mail = new PHPMailer(true);
         $mail->PluginDir = ROOT_PATH.'includes/libs/phpmailer/';
 
@@ -199,7 +200,7 @@ class Mail
             {
                 $mail->SMTPAuth = true;
                 $mail->Username = $config->smtp_user;
-                $mail->Password = $config->smtp_pass;
+                $mail->Password = Config::mailPassword();
             }
         }
         elseif ($config->mail_use == 0)

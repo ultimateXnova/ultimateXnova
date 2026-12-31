@@ -210,7 +210,7 @@
 			<script>
 			// the installed app stays signed in unless the player unticks the box; social sign-ins take the box along in a short-lived cookie
 			(function () {
-				var box = document.getElementById('remember_me'), app = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+				var box = document.getElementById('remember_me'), app = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || /uxnApp/.test(navigator.userAgent);
 				if (app) box.checked = true;
 				document.addEventListener('click', function (e) {
 					if (!e.target.closest || !e.target.closest('.ng-btn-social')) return;

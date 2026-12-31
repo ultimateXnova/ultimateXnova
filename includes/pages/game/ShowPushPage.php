@@ -38,7 +38,7 @@ class ShowPushPage extends AbstractGamePage
     public function show(): void
     {
         global $USER;
-        $this->sendJSON(['ok' => PushService::available(), 'key' => PushService::available() ? PushService::publicKey() : '',
+        $this->sendJSON(['ok' => PushService::available(), 'ios' => PushService::appleReady(), 'key' => PushService::available() ? PushService::publicKey() : '',
             'prefs' => PushService::prefs((int) $USER['id']), 'devices' => PushService::devices((int) $USER['id'])]);
     }
 
@@ -72,7 +72,7 @@ class ShowPushPage extends AbstractGamePage
     {
         global $USER, $LNG;
         $this->guard();
-        $n = PushService::notify((int) $USER['id'], 'test', $LNG['push_test_title'], $LNG['push_test_body'], '/game.php?page=settings', 'test');
+        $n = PushService::notify((int) $USER['id'], 'test', (string) Config::get()->game_name, $LNG['push_test_body'], '/game.php?page=settings', 'test');
         $this->sendJSON(['ok' => $n > 0, 'sent' => $n]);
     }
 }

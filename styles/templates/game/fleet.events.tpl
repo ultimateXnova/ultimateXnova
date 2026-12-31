@@ -4,11 +4,11 @@
       <div class="ng-fc-ico"><i class="bi {$fleet.icon}" aria-hidden="true"></i></div>
       <div class="ng-fc-main">
         <div class="ng-fc-top">
-          <b class="ng-fc-mission">{$fleet.mission_name}</b>
+          <b class="ng-fc-mission">{$fleet.mission_name}{if $fleet.turned} {$LNG.fl_r}{/if}</b>
           {if $fleet.kind == 'hostile'}<span class="ng-fc-alert"><i class="bi bi-exclamation-octagon"></i> {$LNG.fc_hostile}</span>{/if}
           <span class="ng-fc-route">
             <span>{$fleet.from.name|default:'-'|escape:'html'} <small>[{$fleet.from.g}:{$fleet.from.s}:{$fleet.from.p}]</small></span>
-            <i class="bi bi-chevron-double-right ng-fc-arrow" aria-hidden="true"></i>
+            <i class="bi bi-chevron-double-{if $fleet.turned}left{else}right{/if} ng-fc-arrow" aria-hidden="true"></i>
             <span>{$fleet.to.name|default:'-'|escape:'html'} <small>[{$fleet.to.g}:{$fleet.to.s}:{$fleet.to.p}]</small></span>
           </span>
           <span class="ng-fc-time" title="{$LNG.fc_next}">--:--:--</span>
@@ -19,7 +19,7 @@
           <li class="ng-fc-step">
             <span class="ng-fc-dot"><i class="bi {$st.icon}" aria-hidden="true"></i></span>
             <span class="ng-fc-step-l">{$st.label}</span>
-            <a class="ng-fc-step-w" href="game.php?page=galaxy&amp;galaxy={$st.where.g}&amp;system={$st.where.s}">{$st.where.name|default:'-'|escape:'html'} [{$st.where.g}:{$st.where.s}:{$st.where.p}]</a>
+            {if $st.where}<a class="ng-fc-step-w" href="game.php?page=galaxy&amp;galaxy={$st.where.g}&amp;system={$st.where.s}">{$st.where.name|default:'-'|escape:'html'} [{$st.where.g}:{$st.where.s}:{$st.where.p}]</a>{/if}
             <span class="ng-fc-step-t">{$st.clock}</span>
           </li>
           {/foreach}
@@ -32,8 +32,9 @@
         {/if}
       </div>
       {if !empty($recall) && !empty($fleet.extra)}{$fleet.extra nofilter}{/if}
+      {if !empty($recall) && !empty($fleet.group)}<a class="ng-fc-acs" href="game.php?page=fleetTable&amp;mode=acs&amp;fleetID={$fleet.id}"><i class="bi bi-people" aria-hidden="true"></i><span>{$LNG.type_mission_2}</span></a>{/if}
       {if !empty($recall) && $fleet.returnable}
-      <form class="ng-fc-recall" action="game.php?page=fleetDispatch&amp;action=sendfleetback" method="post">
+      <form class="ng-fc-recall" action="game.php?page=fleetTable&amp;mode=recall" method="post">
         <input name="fleetID" value="{$fleet.id}" type="hidden">
         <button type="submit" title="{$LNG.fc_recall}"><i class="bi bi-arrow-counterclockwise"></i><span>{$LNG.fc_recall}</span></button>
       </form>

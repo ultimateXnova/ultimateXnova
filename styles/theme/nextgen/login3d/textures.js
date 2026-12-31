@@ -3,6 +3,15 @@
 
 import * as THREE from './vendor/three/build/three.module.min.js';
 
+/** Key colour of the page (admin centre > design), [r, g, b]: tubes, room light and displays take it. */
+export const ACCENT = (() => {
+	try {
+		const c = getComputedStyle(document.documentElement).getPropertyValue('--ng-a').split(',').map(Number);
+		if (c.length === 3 && c.every((v) => v >= 0 && v <= 255)) return c;
+	} catch (e) { /* no page, for example when the scene is exported */ }
+	return [255, 128, 0];
+})();
+
 export const hasCanvas = typeof document !== 'undefined';
 
 function mulberry32(a) {
@@ -330,7 +339,7 @@ export function makeHullTextures(S = 1024, seed = 11) {
 export function makeScreenTexture(S = 256, seed = 3) {
 	const rnd = mulberry32(seed);
 	const c = canvas(S), g = c.getContext('2d'), h = S / 2;
-	const ORANGE = '#ff8000', CYAN = '#5fd2e8';
+	const ORANGE = `rgb(${ACCENT.join()})`, CYAN = '#5fd2e8';
 	for (let cell = 0; cell < 4; cell++) {
 		const ox = (cell % 2) * h, oy = Math.floor(cell / 2) * h;
 		g.save(); g.beginPath(); g.rect(ox, oy, h, h); g.clip(); g.translate(ox, oy);
@@ -398,7 +407,7 @@ export function makeConsoleScreens() {
 	const rnd = mulberry32(17);
 	const blips = Array.from({ length: 7 }, () => [rnd() * 2 * Math.PI, 0.25 + rnd() * 0.7]);
 	const hash = (n) => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5453; return s - Math.floor(s); };
-	const CYAN = '95,210,232', ORANGE = '255,128,0';
+	const CYAN = '95,210,232', ORANGE = ACCENT.join();
 	const cell = (name) => {
 		const [x, y, w, h] = CONSOLE_CELLS[name];
 		g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y);

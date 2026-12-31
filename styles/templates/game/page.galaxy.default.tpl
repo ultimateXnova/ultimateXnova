@@ -54,10 +54,10 @@
 	<tr>
 		<th>{$LNG.gl_pos}</th>
 		<th>{$LNG.gl_planet}</th>
-		<th>{$LNG.gl_name_activity}</th>
+		<th>{$LNG.gl_planet_name}</th>
 		<th>{$LNG.gl_moon}</th>
 		<th>{$LNG.gl_debris}</th>
-		<th>{$LNG.gl_player_estate}</th>
+		<th>{$LNG.gl_player}</th>
 		<th>{$LNG.gl_alliance}</th>
 		<th>{$LNG.gl_actions}</th>
 	</tr>
@@ -75,10 +75,8 @@
         <td></td>
         <td class="text-center align-middle" style="white-space: nowrap;">
 			{if $colony_ships > 0 && isset($allowed_col_pos_arr[$planet]) && $allowed_col_pos_arr[$planet] === true}
-			<a class='hover-pointer text-decoration-none text-yellow' data-bs-toggle="tooltip"
-			data-bs-placement="top"
-			title="{$LNG.gl_mission_colonize}" onclick='doit(7,{$galaxy},{$system},{$planet},1);'>
-				<i class="bi bi-flag-fill"></i>
+			<a class="ng-act is-colony" onclick='doit(7,{$galaxy},{$system},{$planet},1);'>
+				<i class="bi bi-flag-fill ng-ico" aria-hidden="true"></i><span>{$LNG.type_mission_7}</span>
 			</a>
 			{else}
 			<span class='text-secondary' data-bs-toggle="tooltip"
@@ -180,7 +178,7 @@
 			<i id="iap_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.planet.incoming_fleets == 1} show{/if}"></i>
 			<i id="inp_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.planet.incoming_fleets == 2} show{/if}"></i>
 		</td>
-		<td class="text-center align-middle" style="white-space: nowrap;">{if mb_strlen($currentPlanet.planet.name, 'UTF-8') > 12}<span title="{$currentPlanet.planet.name}">{limitText($currentPlanet.planet.name, 12)}</span>{else}{$currentPlanet.planet.name}{/if} {$currentPlanet.lastActivity}</td>
+		<td class="text-center align-middle" style="white-space: nowrap;">{if mb_strlen($currentPlanet.planet.name, 'UTF-8') > 12}<span title="{$currentPlanet.planet.name}">{limitText($currentPlanet.planet.name, 12)}</span>{else}<span>{$currentPlanet.planet.name}</span>{/if}{if $currentPlanet.lastActivity && !$currentPlanet.ownPlanet}<span class="ng-pill ng-pst is-active">{$currentPlanet.lastActivity}</span>{/if}</td>
 		<td class="text-center align-middle" style="white-space: nowrap;">
 			{if $currentPlanet.moon}
 			<a onclick="closePopovers();" class="hover-pointer" data-bs-toggle="popover"
@@ -268,7 +266,7 @@
 			</table>">
 				<img class="hover-border-yellow" src="{$dpath}planeten/s/mond.webp" height="28" width="28" alt="{$currentPlanet.moon.name}">
 			</a>
-			{if !empty($currentPlanet.moon.lastActivity)}<span class="last_activity">{$currentPlanet.moon.lastActivity}</span>{/if}
+			{if !empty($currentPlanet.moon.lastActivity) && !$currentPlanet.ownPlanet}<span class="ng-pill ng-pst is-active">{$currentPlanet.moon.lastActivity}</span>{/if}
 			<i id="iam_{$planet}" class="bi bi-bullseye text-danger incoming_attack{if $currentPlanet.moon.incoming_fleets == 1} show{/if}"></i>
 			<i id="inm_{$planet}" class="bi bi-arrow-right-circle text-info incoming_neutral{if $currentPlanet.moon.incoming_fleets == 2} show{/if}"></i>
 			{/if}
@@ -342,11 +340,8 @@
 					 <button style='height:18px;width:18px;bottom:3px;right:3px;' class='position-absolute p-0 m-0 text-white fs-11' onclick='closePopover();'>X</button>
 				 </table>">
 				<span class="{foreach $currentPlanet.user.class as $class}{if !$class@first} {/if}galaxy-username-{$class}{/foreach} galaxy-username">{limitText($currentPlanet.user.username, 15)}</span>
-
-				{if !empty($currentPlanet.user.class)}
-				<span>(</span>{foreach $currentPlanet.user.class as $class}{if !$class@first}&nbsp;{/if}<span class="galaxy-short-{$class} galaxy-short">{if isset($short_status.$class)}{$short_status.$class}{/if}</span>{/foreach}<span>)</span>
-				{/if}
 			</a>
+			{foreach $currentPlanet.user.class as $class}<span class="ng-pill ng-pst is-{$class}">{$short_status.$class}</span>{/foreach}
 		</td>
 		<td class="text-center align-middle" style="white-space: nowrap;">
 			{if $currentPlanet.alliance}
@@ -380,46 +375,48 @@
 			{else}-{/if}
 		</td>
 		<td class="text-center align-middle" style="white-space: nowrap;">
+			{if $currentPlanet.attack}<a class="ng-act is-attack" href="?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1&amp;target_mission=1"><i class="bi bi-bullseye ng-ico" aria-hidden="true"></i><span>{$LNG.type_mission_1}</span></a>{/if}
+			{if !$currentPlanet.ownPlanet && isModuleAvailable($smarty.const.MODULE_SHORTCUTS)}<a class="ng-act is-star ng-fav{if isset($gx_favourites[$planet])} is-on{/if}" role="button" tabindex="0" data-fav="{$galaxy}:{$system}:{$planet}" data-id="{$gx_favourites[$planet]|default:0}" data-name="{$currentPlanet.planet.name|escape:'html'}" data-add="{$LNG.fv_add}" data-drop="{$LNG.fv_drop}" title="{if isset($gx_favourites[$planet])}{$LNG.fv_drop}{else}{$LNG.fv_add}{/if}"><i class="bi {if isset($gx_favourites[$planet])}bi-star-fill{else}bi-star{/if} ng-ico" aria-hidden="true"></i><span>{$LNG.act_star}</span></a>{/if}
 			{if $currentPlanet.action}
-				{if $currentPlanet.missions.1 && isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip" data-bs-placement="top" title="{$LNG.sim_run}" data-sim="{$galaxy}:{$system}:{$planet}:1"><i class="bi bi-controller ng-ico" aria-hidden="true"></i></a>{/if}
+				{if $currentPlanet.missions.1 && isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a class="ng-act is-sim" data-bs-toggle="tooltip" data-bs-placement="top" title="{$LNG.sim_run}" data-sim="{$galaxy}:{$system}:{$planet}:1"><i class="bi bi-controller ng-ico" aria-hidden="true"></i><span>{$LNG.act_sim}</span></a>{/if}
 				{if $currentPlanet.action.esp}
-				<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
+				<a class="ng-act is-spy" data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
-				title="{$LNG.gl_spy}" class='hover-underline my-1 hover-pointer' onclick="doit(6,{$galaxy},{$system},{$planet},1)">
-					<i class="bi bi-eye ng-ico" aria-hidden="true"></i>
+				title="{$LNG.gl_spy}" onclick="doit(6,{$galaxy},{$system},{$planet},1)">
+					<i class="bi bi-eye ng-ico" aria-hidden="true"></i><span>{$LNG.cc_spy}</span>
 				</a>{/if}
 				{if $currentPlanet.action.message}
-				<a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
+				<a class="ng-act is-message" data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.write_message}" onclick="return Dialog.PM({$currentPlanet.user.id})">
-					<i class="bi bi-envelope ng-ico" title="{$LNG.write_message}" aria-hidden="true"></i>
+					<i class="bi bi-envelope ng-ico" aria-hidden="true"></i><span>{$LNG.act_message}</span>
 				</a>{/if}
 				{if $currentPlanet.action.buddy}
-        <a class='hover-pointer text-decoration-none' data-bs-toggle="tooltip"
+        <a class="ng-act is-friend" data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
 				title="{$LNG.gl_buddy_request}" onclick="return Dialog.Buddy({$currentPlanet.user.id})">
-					<i class="bi bi-person-plus ng-ico" title="{$LNG.gl_buddy_request}" aria-hidden="true"></i>
+					<i class="bi bi-person-plus ng-ico" aria-hidden="true"></i><span>{$LNG.act_friend}</span>
 				</a>
 				{/if}
 				{if $currentPlanet.action.missle}
-				<a data-bs-toggle="tooltip"
+				<a class="ng-act is-missile" data-bs-toggle="tooltip"
 				data-bs-placement="top"
 				data-bs-html="true"
-				title="{$LNG.gl_missile_attack}" class='hover-pointer text-decoration-none' href="?page=galaxy&amp;action=sendMissle&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;type=1">
-					<i class="bi bi-rocket-takeoff ng-ico" title="{$LNG.gl_missile_attack}" aria-hidden="true"></i>
+				title="{$LNG.gl_missile_attack}" href="?page=galaxy&amp;action=sendMissle&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;type=1">
+					<i class="bi bi-rocket-takeoff ng-ico" aria-hidden="true"></i><span>{$LNG.act_missile}</span>
 				</a>
 				{/if}
 
 			{/if}
 			{if $currentPlanet.planet.phalanx}
-			<a data-bs-toggle="tooltip"
+			<a class="ng-act is-phalanx" data-bs-toggle="tooltip"
 			data-bs-placement="top"
 			data-bs-html="true"
-			title="{$LNG.gl_phalanx}" class='hover-pointer text-decoration-none' onclick="OpenPopup('?page=phalanx&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1','',640,510);return false;">
-				<i class="bi bi-broadcast ng-ico" title="{$LNG.gl_phalanx}" aria-hidden="true"></i>
+			title="{$LNG.gl_phalanx}" onclick="OpenPopup('?page=phalanx&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1','',640,510);return false;">
+				<i class="bi bi-broadcast ng-ico" aria-hidden="true"></i><span>{$LNG.gl_phalanx}</span>
 			</a>
 			{/if}
 		</td>
@@ -436,13 +433,7 @@
 	</tr>
 
 	<tr class="is-foot">
-		<td class="text-center align-middle" colspan="6">({$planet_count})</td>
-		<td colspan="2">
-			<a data-bs-toggle="popover"
-			data-bs-placement="right"
-			data-bs-html="true"
-			 title="<table class='table table-gow fs-11' style='width:240px'><tr><th colspan='2'>{$LNG.gl_legend}</td></tr><tr><td style='width:220px'>{$LNG.gl_strong_player}</td><td><span class='galaxy-short-strong'>{$LNG.gl_short_strong}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_week_player}</td><td><span class='galaxy-short-noob'>{$LNG.gl_short_newbie}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_vacation}</td><td><span class='galaxy-short-vacation'>{$LNG.gl_short_vacation}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_banned}</td><td><span class='galaxy-short-banned'>{$LNG.gl_short_ban}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_inactive_seven}</td><td><span class='galaxy-short-inactive'>{$LNG.gl_short_inactive}</span></td></tr><tr><td style='width:220px'>{$LNG.gl_inactive_twentyeight}</td><td><span class='galaxy-short-longinactive'>{$LNG.gl_short_long_inactive}</span></td></tr></table>">{$LNG.gl_legend}</a>
-		</td>
+		<td class="text-center align-middle" colspan="8">({$planet_count})</td>
 	</tr>
 	</table>
 	<div class="ng-gx-stats">

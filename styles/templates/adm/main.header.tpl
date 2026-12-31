@@ -50,6 +50,7 @@
 
 <script defer src="./scripts/admin/admin.js?v={$REV}"></script>
 <script defer src="./scripts/admin/settings.js?v={$REV}"></script>
+<script defer src="./scripts/admin/help.js?v={$REV}"></script>
 
 </head>
 <body id="{if isset($smarty.get.page)}{$smarty.get.page|htmlspecialchars|default:'overview'}{/if}" class="{$bodyclass}">
