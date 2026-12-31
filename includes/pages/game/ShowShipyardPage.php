@@ -319,17 +319,21 @@ class ShowShipyardPage extends AbstractGamePage
 
             }
 
+            $technology_satisfied = BuildFunctions::isTechnologieAccessible($USER, $PLANET, $element);
             $element_list[$element] = [
                 'id'                  => $element,
                 'available'           => $PLANET[$RESOURCE[$element]],
                 'costResources'       => $cost_resources,
                 'costOverflow'        => $cost_overflow,
                 'costOverflowTotal'   => array_sum($cost_overflow),
+                'cost_eta'            => !$buyable && $technology_satisfied && !$already_build && ($max_missiles[$element] ?? 1) > 0
+                    ? Modules::html('build.cost_hint', $cost_resources, $USER, $PLANET)
+                    : '',
                 'elementTime'         => $element_time,
                 'buyable'             => $buyable,
                 'maxBuildable'        => floatToString($max_buildable),
                 'AlreadyBuild'        => $already_build,
-                'technologySatisfied' => BuildFunctions::isTechnologieAccessible($USER, $PLANET, $element),
+                'technologySatisfied' => $technology_satisfied,
                 'requirements'        => $require_array,
                 'attack'              => (float) ($COMBATCAPS[$element]['attack'] ?? 0),
                 'shield'              => (float) ($COMBATCAPS[$element]['shield'] ?? 0),

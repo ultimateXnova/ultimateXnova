@@ -70,6 +70,7 @@
           </div>
         {/foreach}
       </div>
+      {$Element.cost_eta nofilter}
       <div class="ng-bi-actions">
         {if $Element.AlreadyBuild}
           <button type="button" class="button-upgrade ng-bi-note" disabled aria-disabled="true"><i class="bi bi-shield-check" aria-hidden="true"></i>{$LNG.bd_protection_shield_only_one}</button>
@@ -159,6 +160,7 @@
             <table class="table table-gow table-sm fs-12">
               <thead><tr><th colspan="2">{$LNG.tech.{$ID}}</th></tr></thead>
               <tbody>
+                {if $Element.cost_eta}<tr><td colspan="2">{$Element.cost_eta nofilter}</td></tr>{/if}
                 {if !$Element.technologySatisfied && !empty($Element.requirements)}
                   <tr><th colspan="2" class="color-red">{$LNG.tech_not_satisfied}</th></tr>
                   {foreach $Element.requirements as $req}
