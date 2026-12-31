@@ -71,6 +71,7 @@
               </div>
             {/foreach}
           </div>
+          {$element.cost_eta nofilter}
           <div class="ng-bi-actions">
             {if $id == 21 && $element.level > 0}<a class="button-upgrade ng-bi-go" href="game.php?page=shipyard"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>{$LNG.bd_to_shipyard}</a>
             {elseif $id == 31 && $element.level > 0}<a class="button-upgrade ng-bi-go" href="game.php?page=research"><i class="bi bi-radioactive" aria-hidden="true"></i>{$LNG.bd_to_research}</a>{/if}
@@ -207,6 +208,7 @@
                   </tr>
                 </thead>
                 <tbody>
+                  {if $element.cost_eta}<tr><td colspan="2">{$element.cost_eta nofilter}</td></tr>{/if}
                   {if !$element.technology_satisfied && !empty($element.requirements)}
                     <tr>
                       <th colspan='2' class='color-red'>{$LNG.tech_not_satisfied}</th>

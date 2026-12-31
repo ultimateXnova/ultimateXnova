@@ -551,6 +551,7 @@ class ShowResearchPage extends AbstractGamePage
 
             }
 
+            $technology_satisfied = BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element_id);
             $research_list[$c_element_id] = [
                 'id'                  => $c_element_id,
                 'level'               => $USER[$RESOURCE[$c_element_id]],
@@ -558,11 +559,14 @@ class ShowResearchPage extends AbstractGamePage
                 'costResources'       => $cost_resources,
                 'costOverflow'        => $cost_overflow,
                 'costOverflowTotal'   => array_sum($cost_overflow),
+                'cost_eta'            => !$buyable && $technology_satisfied && $level_to_build < $PRICELIST[$c_element_id]['max']
+                    ? Modules::html('build.cost_hint', $cost_resources, $USER, $PLANET)
+                    : '',
                 'elementTime'         => $element_time,
                 'buyable'             => $buyable,
                 'cat'                 => self::category((int) $c_element_id),
                 'levelToBuild'        => $level_to_build,
-                'technologySatisfied' => BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element_id),
+                'technologySatisfied' => $technology_satisfied,
                 'requirements'        => $requireArray,
                 'effects'             => ResearchInfo::effects((int) $c_element_id, (int) $USER[$RESOURCE[$c_element_id]], min((int) $level_to_build + 1, (int) $PRICELIST[$c_element_id]['max']), $USER, $PLANET),
                 'unlocks'             => ResearchInfo::unlocks((int) $c_element_id, (int) $USER[$RESOURCE[$c_element_id]], in_array((int) $c_element_id, [114, 120, 121, 122, 199], true)),

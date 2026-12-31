@@ -161,6 +161,7 @@ class ShowBuildingsPage extends AbstractGamePage
 
             }
 
+            $technology_satisfied = BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element);
             $build_info_list[$c_element] = [
                 'group'                => !empty($PRICELIST[$c_element]['premium']) ? 4 : (in_array($c_element, $facilities) ? 2 : (in_array($c_element, $RESLIST['storage'] ?? []) ? 3 : 1)),
                 'level'                => $PLANET[$RESOURCE[$c_element]],
@@ -171,13 +172,16 @@ class ShowBuildingsPage extends AbstractGamePage
                 'cost_resources'       => $cost_resources,
                 'cost_overflow'        => $cost_overflow,
                 'cost_overflow_total'  => array_sum($cost_overflow),
+                'cost_eta'             => !$buyable && $technology_satisfied && $level_to_build < $PRICELIST[$c_element]['max']
+                    ? Modules::html('build.cost_hint', $cost_resources, $USER, $PLANET)
+                    : '',
                 'element_time'         => $element_time,
                 'destroy_resources'    => $destroy_resources,
                 'destroy_time'         => $destroy_time,
                 'destroy_overflow'     => $destroy_overflow,
                 'buyable'              => $buyable,
                 'level_to_build'       => $level_to_build,
-                'technology_satisfied' => BuildFunctions::isTechnologieAccessible($USER, $PLANET, $c_element),
+                'technology_satisfied' => $technology_satisfied,
                 'requirements'         => $require_array,
             ];
         }
