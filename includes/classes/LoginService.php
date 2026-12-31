@@ -89,6 +89,11 @@ class LoginService
             return Register::user_name_not_valid;
         }
 
+        if (!NameGuard::allows((string) $user_name))
+        {
+            return Register::user_name_not_allowed;
+        }
+
         if (!$no_mail && !PlayerUtil::isMailValid($email))
         {
             return Register::mail_not_valid;
@@ -423,6 +428,11 @@ class LoginService
             return Register::register_disabled;
         }
 
+        if (IpBan::current() !== null)
+        {
+            return Register::address_blocked;
+        }
+
         // nobody is asked for a secret question any more, and the name can follow in the introduction
         if ((string) $user_secret_question_answer === '')
         {
@@ -517,7 +527,7 @@ class LoginService
             // the account that is on the device anyway comes first
             $agent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
             $own = str_contains($agent, 'Android') ? 'google' : (preg_match('/iPhone|iPad|Macintosh/', $agent) ? 'apple' : '');
-            $all = OAuthLogin::enabled();
+            $all = method_exists('OAuthLogin', 'offered') ? OAuthLogin::offered() : OAuthLogin::enabled();
             foreach ((isset($all[$own]) ? [$own => $all[$own]] : []) + $all as $key => $p)
             {
                 $out[] = ['own' => $key === $own, 'key' => $key, 'name' => $p['name'], 'icon' => $p['icon'], 'url' => 'index.php?page=oauth&mode=show&p='.$key.($new ? '&new=1' : '')];
@@ -569,6 +579,12 @@ class LoginService
                 break;
             case Register::user_name_not_valid:
                 $data['msg'] = $LNG['reg_err_7'];
+                break;
+            case Register::address_blocked:
+                $data['msg'] = $LNG['ipb_blocked'];
+                break;
+            case Register::user_name_not_allowed:
+                $data['msg'] = $LNG['name_not_allowed'];
                 break;
             case Register::pass_too_short:
                 $data['msg'] = $this->password_problem === 'pw_rule_length' || $this->password_problem === ''

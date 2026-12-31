@@ -79,6 +79,8 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
         }
 
         $Message = $LNG['sys_expe_nothing_'.mt_rand(1, 8)];
+        $loot = [901 => 0, 902 => 0, 903 => 0, 921 => 0];
+        $Found = [];
         $logbook = "";
         // Depletion check
 
@@ -226,6 +228,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
 
                 $fleetColName = 'fleet_resource_'.$RESOURCE[$resourceId];
                 $this->UpdateFleet($fleetColName, $this->_fleet[$fleetColName] + $founded);
+                $loot[$resourceId] = $founded;
             }
 
             // Find Dark Matter: 9% by default.
@@ -260,6 +263,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
                 }
 
                 $this->UpdateFleet('fleet_resource_darkmatter', $this->_fleet['fleet_resource_darkmatter'] + $Size);
+                $loot[921] = $Size;
             }
 
             // Find abandoned ships: 22% by default. Values from http://owiki.de/Expedition
@@ -811,7 +815,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             15,
             $LNG['sys_expe_report'],
-            $Message,
+            $Message.CommandCenter::loot($loot, $Found),
             $this->_fleet['fleet_end_stay'],
             null,
             1,
@@ -843,7 +847,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             4,
             $LNG['sys_mess_fleetback'],
-            $Message,
+            $Message.CommandCenter::loot([901 => $this->_fleet['fleet_resource_metal'], 902 => $this->_fleet['fleet_resource_crystal'], 903 => $this->_fleet['fleet_resource_deuterium'], 921 => $this->_fleet['fleet_resource_darkmatter']]),
             $this->_fleet['fleet_end_time'],
             null,
             1,

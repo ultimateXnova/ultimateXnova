@@ -696,7 +696,7 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             4,
             $LNG['sys_mess_fleetback'],
-            $message,
+            $message.CommandCenter::loot([901 => $this->_fleet['fleet_resource_metal'], 902 => $this->_fleet['fleet_resource_crystal'], 903 => $this->_fleet['fleet_resource_deuterium']]),
             $this->_fleet['fleet_end_time'],
             null,
             1,

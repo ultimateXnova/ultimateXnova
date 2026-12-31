@@ -34,14 +34,12 @@ class template extends Smarty
     /** whose look the pictures take; null = the player who is logged in */
     public static ?array $imageUser = null;
 
-    // relative to the theme path ($dpath): gebaeude3d/ID.webp, else gebaeude/ID.gif (officers .jpg)
+    // relative to the theme path ($dpath): gebaeude3d/ID.webp
     public static function elementImage($id): string
     {
-        static $has = null, $ver = 0;
-        if ($has === null) {
-            $has = [];
+        static $ver = 0;
+        if ($ver === 0) {
             foreach (glob(__DIR__ . '/../../styles/theme/nextgen/gebaeude3d/*.webp') ?: [] as $f) {
-                $has[(int) basename($f, '.webp')] = true;
                 $ver = max($ver, (int) filemtime($f)); // new pictures must not wait for the browser cache
             }
         }
@@ -56,15 +54,11 @@ class template extends Smarty
                 return '../../../' . $own; // $dpath is ./styles/theme/nextgen/
             }
         }
-        if (isset($has[$id])) {
-            return 'gebaeude3d/' . $id . '.webp?v=' . $ver;
-        }
-        return 'gebaeude/' . $id . ($id >= 600 && $id <= 699 ? '.jpg' : '.gif');
+        return 'gebaeude3d/' . $id . '.webp?v=' . $ver;
     }
 
     public static function elementImageIds(): array
     {
-        self::elementImage(0);
         return array_map('intval', array_map(fn($f) => basename($f, '.webp'), glob(__DIR__ . '/../../styles/theme/nextgen/gebaeude3d/*.webp') ?: []));
     }
 

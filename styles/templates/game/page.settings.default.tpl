@@ -173,7 +173,7 @@
 
 	<section class="ng-push ng-set-card ng-set-push" id="ng-push" data-ok="{if $push_ok}1{else}0{/if}"
 		data-t-on="{$LNG.push_device_on}" data-t-off="{$LNG.push_device_off}" data-t-enable="{$LNG.push_enable}" data-t-disable="{$LNG.push_disable}"
-		data-t-denied="{$LNG.push_denied}" data-t-unsupported="{$LNG.push_unsupported}" data-t-ios="{$LNG.push_ios}" data-t-server="{$LNG.push_server}"
+		data-t-denied="{$LNG.push_denied}" data-t-denied-app="{$LNG.push_denied_app}" data-t-unsupported="{$LNG.push_unsupported}" data-t-ios="{$LNG.push_ios}" data-t-server="{$LNG.push_server}"
 		data-t-saved="{$LNG.push_saved}" data-t-none="{$LNG.push_test_none}">
 		<span class="ng-set-anchor" id="set-push"></span>
 		<header class="ng-push-head">
@@ -206,12 +206,11 @@
 	(function () {
 		var box = document.getElementById('ng-push'); if (!box) return;
 		var T = box.dataset, btn = box.querySelector('[data-toggle]'), test = box.querySelector('[data-test]'), state = box.querySelector('[data-state]'), note = box.querySelector('[data-note]');
-		var supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+		var push = window.ngPush, supported = push && push.supported, denied = push && push.app ? T.tDeniedApp : T.tDenied;
 		var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 		var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
 		function say(t) { note.hidden = !t; note.textContent = t || ''; }
-		function post(mode, data) { return window.ngPush.post(mode, data); }
-		function reg() { return window.ngPush.reg(); }
+		function post(mode, data) { return push.post(mode, data); }
 		function show(sub) {
 			var on = !!sub;
 			box.classList.toggle('is-on', on);
@@ -221,17 +220,15 @@
 		}
 		if (T.ok !== '1') { state.textContent = T.tOff; say(T.tServer); return; }
 		if (!supported) { state.textContent = T.tOff; say(ios && !standalone ? T.tIos : T.tUnsupported); return; }
-		if (Notification.permission === 'denied') say(T.tDenied);
-		reg().then(function (r) { return r.pushManager.getSubscription(); }).then(show).catch(function () { show(null); });
+		push.blocked().then(function (no) { if (no) say(denied); });
+		push.sub().then(show).catch(function () { show(null); });
 		btn.addEventListener('click', function () {
 			btn.disabled = true; say('');
-			reg().then(function (r) {
-				return r.pushManager.getSubscription().then(function (sub) {
-					if (sub) return sub.unsubscribe().then(function () { return post('unsubscribe', { endpoint: sub.endpoint }); }).then(function () { show(null); });
-					return window.ngPush.on().then(function (res) {
-						if (res !== 'on') say(res === 'denied' ? T.tDenied : T.tServer);
-						show(res === 'on');
-					});
+			push.sub().then(function (sub) {
+				if (sub) return push.off().then(function () { show(null); });
+				return push.on().then(function (res) {
+					if (res !== 'on') say(res === 'denied' ? denied : T.tServer);
+					show(res === 'on');
 				});
 			}).catch(function () { say(T.tUnsupported); show(null); });
 		});

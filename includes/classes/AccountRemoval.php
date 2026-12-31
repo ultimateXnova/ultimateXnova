@@ -93,6 +93,8 @@ class AccountRemoval
 
         require_once 'includes/classes/PushService.php';
         PushService::forget($id);
+        require_once 'includes/classes/AppWidgets.php';
+        AppWidgets::forget($id);
 
         // the name in the hall of fame, in battle reports and in the list of bans
         $db->update('UPDATE %%TOPKB_USERS%% SET username = :n WHERE uid = :id AND username <> \'\';', [':n' => $name] + $me);

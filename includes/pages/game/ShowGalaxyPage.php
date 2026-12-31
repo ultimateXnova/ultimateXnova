@@ -157,12 +157,22 @@ class ShowGalaxyPage extends AbstractGamePage
                 'ships'   => pretty_number($ships),
                 'stay'    => $stay,
                 'block'   => $block,
-                'captcha' => (bool) $config->google_recaptcha_active,
             ];
+        }
+
+        // planets of this system the player has marked with the star
+        $favourites = [];
+        foreach (CommandCenter::favourites((int) $USER['id']) as ['id' => $id, 'at' => [$g, $s, $p, $kind]])
+        {
+            if ($g === (int) $galaxy && $s === (int) $system && $kind === 1)
+            {
+                $favourites[$p] = $id;
+            }
         }
 
         $this->tpl_obj->loadscript('galaxy.js');
         $this->assign([
+            'gx_favourites'         => $favourites,
             'ngRelocate'            => $relocate,
             'ngExpedition'          => $expedition,
             'galaxy_rows'           => $result,
@@ -184,18 +194,7 @@ class ShowGalaxyPage extends AbstractGamePage
             'planet_type'           => $PLANET['planet_type'],
             'max_planets'           => $config->max_planets,
             'missile_selector'      => $missile_selector,
-            'short_status'          => [
-                'vacation'     => $LNG['gl_short_vacation'],
-                'banned'       => $LNG['gl_short_ban'],
-                'inactive'     => $LNG['gl_short_inactive'],
-                'longinactive' => $LNG['gl_short_long_inactive'],
-                'noob'         => $LNG['gl_short_newbie'],
-                'strong'       => $LNG['gl_short_strong'],
-                'enemy'        => $LNG['gl_short_enemy'],
-                'friend'       => $LNG['gl_short_friend'],
-                'member'       => $LNG['gl_short_member'],
-                'admin'        => $LNG['gl_short_admin'],
-            ],
+            'short_status'          => status_names(),
             'user_auth_level'     => $USER['authlevel'],
             'allowed_col_pos_arr' => $this->getAllowedColonyPositionArray(),
         ]);

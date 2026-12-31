@@ -209,10 +209,10 @@ $LNG['sys_raport_lost_contact'] = 'Contact with the attacking fleet was lost (it
 $LNG['sys_destruc_lune'] = 'Chance to destroy the moon: %d%% ';
 $LNG['sys_destruc_rip'] = 'Chance that the fleet destroys itself: %d%%';
 $LNG['sys_destruc_stop'] = 'The defender has prevented the destruction of the moon.';
-$LNG['sys_destruc_mess1'] = 'The Death Stars fire their enormous energy at the moon. ';
-$LNG['sys_destruc_echec'] = 'Quakes shake the moon. But something goes wrong: the Death Stars explode, and the shock wave destroys the entire fleet.';
-$LNG['sys_destruc_reussi'] = 'The beams of the Death Stars hit the moon and tear it to pieces.<br>The moon has been completely destroyed.';
-$LNG['sys_destruc_null'] = 'The Death Stars could not build up enough power and imploded.<br>The moon was not destroyed.';
+$LNG['sys_destruc_mess1'] = 'The Moon Destroyers fire their enormous energy at the moon. ';
+$LNG['sys_destruc_echec'] = 'Quakes shake the moon. But something goes wrong: the Moon Destroyers explode, and the shock wave destroys the entire fleet.';
+$LNG['sys_destruc_reussi'] = 'The beams of the Moon Destroyers hit the moon and tear it to pieces.<br>The moon has been completely destroyed.';
+$LNG['sys_destruc_null'] = 'The Moon Destroyers could not build up enough power and imploded.<br>The moon was not destroyed.';
 
 $LNG['fcp_colony'] = 'Colony';
 $LNG['fl_simulate'] = 'Simulate';

@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    services:
+      db:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: tests
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -ptests" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      # the PHP images of Docker, with the same extensions as in the Dockerfile
+      - name: PHP ${{ matrix.php }}
+        run: |
+          printf 'FROM php:%s-cli\nRUN apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libpng-dev && docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install pdo_mysql mysqli gd\n' '${{ matrix.php }}' | docker build -t php-tests -
+      - name: Tests
+        run: |
+          docker run --rm --network host -v "$PWD:/game:ro" -w /game \
+            -e TEST_DB_HOST=127.0.0.1 -e TEST_DB_USER=root -e TEST_DB_PASSWORD=tests php-tests php tests/run.php

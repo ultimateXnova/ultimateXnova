@@ -38,6 +38,8 @@ class ShowLogoutPage extends AbstractGamePage
                 ['label' => $LNG['sec_leave_yes'], 'url' => 'game.php?page=logout&sure=1'],
             ]);
         }
+        require_once 'includes/classes/AppWidgets.php';
+        AppWidgets::endHere();
         RememberMe::forget();
         Session::load()->delete();
         // back to the start page, which greets the player with a short notice

@@ -189,9 +189,9 @@ $LNG['sys_raport_not_found'] = 'Yanlış rapor kodu';
 $LNG['sys_raport_lost_contact'] = 'Saldırıya gönderdiğin filo ile tüm bağlantı kesildi (bunun anlamı filon ilk ateşle yokedildi)';
 $LNG['sys_destruc_lune'] = 'Ayın yok olma yüzdesi : %d%% ';
 $LNG['sys_destruc_rip'] = 'Filonun imha olma yüzdesi : %d%%';
-$LNG['sys_destruc_stop'] = 'Ölüm yıldızların ay yok etme saldırısı sırasında hesaba katılmayan bir sorun çıktı. <br> SAVUNMA GÜÇLERİ <br> Filoların ay üzerindeki savunma filosu tarafından yok edildiler...';
-$LNG['sys_destruc_mess1'] = 'Ölüm yıldızının silahları Ay a inanılmaz kuvvetli alternatif bir gravitasyon soku gönderiyorlar ';
-$LNG['sys_destruc_echec'] = 've bu soklar birleşince sonunda uyduyu yırtıp atacak inanılmaz bir deprem yaratıyorlar. Ay üzerindeki tüm binalar yok ediliyor ancak bir terslik var. Ölüm yıldızında bir süre sonra sarsılma başlıyor. Filon radar kayıtlarından kayboluyor.<br> Gravitasyonun sok etkisi ölüm yıldızı  ve yanındaki filonu milyonlarca parçalara ayırıyor ..';
+$LNG['sys_destruc_stop'] = 'Ay Yok Edicilerin ay yok etme saldırısı sırasında hesaba katılmayan bir sorun çıktı. <br> SAVUNMA GÜÇLERİ <br> Filoların ay üzerindeki savunma filosu tarafından yok edildiler...';
+$LNG['sys_destruc_mess1'] = 'Ay Yok Edicinin silahları Ay a inanılmaz kuvvetli alternatif bir gravitasyon soku gönderiyorlar ';
+$LNG['sys_destruc_echec'] = 've bu soklar birleşince sonunda uyduyu yırtıp atacak inanılmaz bir deprem yaratıyorlar. Ay üzerindeki tüm binalar yok ediliyor ancak bir terslik var. Ay Yok Edicide bir süre sonra sarsılma başlıyor. Filon radar kayıtlarından kayboluyor.<br> Gravitasyonun sok etkisi Ay Yok Edici  ve yanındaki filonu milyonlarca parçalara ayırıyor ..';
 $LNG['sys_destruc_reussi'] = 've bu soklar birleşince sonunda uyduyu yırtıp atacak inanılmaz bir deprem yaratıyorlar. Ay üzerindeki tüm binalar yok ediliyor ve filon gezegenine geri dönüyor.';
 $LNG['sys_destruc_null'] = 'Ay Yok etme Başarısızlıkla Sonuçlanıyor. Filolar Geldiği Gezegene Geri Dönüyor.';
 

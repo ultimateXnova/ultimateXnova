@@ -101,7 +101,9 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
                 $collect_query[] = $debris_col_name.' = GREATEST(0, '.$debris_col_name.' - :'.$RESOURCE[$debris_id].')';
                 $param[':'.$RESOURCE[$debris_id]] = $collected_goods[$debris_id];
 
-                $this->UpdateFleet($fleet_col_name, $this->_fleet[$fleet_col_name] + floor($collected_goods[$debris_id] * (1 + ($target_user_factors['Recycle'] ?? 0))));
+                // what comes on board, with the bonus: this is what the report names, too
+                $collected_goods[$debris_id] = floor($collected_goods[$debris_id] * (1 + ($target_user_factors['Recycle'] ?? 0)));
+                $this->UpdateFleet($fleet_col_name, $this->_fleet[$fleet_col_name] + $collected_goods[$debris_id]);
             }
 
             $sql = 'UPDATE %%PLANETS%% SET '.implode(',', $collect_query) . ' WHERE id = :planet_id;';
@@ -125,7 +127,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             5,
             $LNG['sys_recy_report'],
-            $message,
+            $message.CommandCenter::loot($collected_goods),
             $this->_fleet['fleet_start_time'],
             null,
             1,

@@ -77,7 +77,7 @@ class Route
             return $url;
         }
         parse_str($m[1] ?? '', $query);
-        $page = $query['page'] ?? 'index';
+        $page = ($query['page'] ?? '') === '' ? 'index' : $query['page'];
         if (isset($query['ajax']) || !is_string($page) || ($page !== 'index' && !in_array($page, self::PUBLIC, true)))
         {
             return $url;

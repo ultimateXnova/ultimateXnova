@@ -60,6 +60,14 @@ class Language implements ArrayAccess
             return $_COOKIE['lang'];
         }
 
+        // the server wants new visitors to start in its own language (module switch); no cookie: only a real choice is kept
+        if (MODE !== 'INSTALL' && isModuleAvailable(MODULE_FIXED_LANG, ROOT_UNI))
+        {
+            $this->setLanguage((string) Config::get(ROOT_UNI)->lang);
+
+            return $this->getLanguage();
+        }
+
         if (empty($_SERVER['HTTP_ACCEPT_LANGUAGE']))
         {
             return 'en';

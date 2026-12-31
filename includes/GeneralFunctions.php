@@ -133,8 +133,7 @@ function userStatus(array $data, array $noob_protection = []): array
     {
         $result[] = 'longinactive';
     }
-
-    if (isset($data['onlinetime'])
+    elseif (isset($data['onlinetime'])
         && $data['onlinetime'] < TIMESTAMP - INACTIVE)
     {
         $result[] = 'inactive';
@@ -159,6 +158,22 @@ function userStatus(array $data, array $noob_protection = []): array
     }
 
     return $result;
+}
+
+/** the words for what userStatus() found */
+function status_names(): array
+{
+    global $LNG;
+
+    return [
+        'vacation'     => $LNG['gl_vacation'],
+        'banned'       => $LNG['gl_banned'],
+        'inactive'     => $LNG['gl_inactive_seven'],
+        'longinactive' => $LNG['gl_inactive_twentyeight'],
+        'noob'         => $LNG['gl_week_player'],
+        'strong'       => $LNG['gl_strong_player'],
+        'admin'        => $LNG['user_level_3'],
+    ];
 }
 
 function getLanguage($language = null, $user_id = null): object
@@ -413,6 +428,24 @@ function BuildPlanetAddressLink(array $planet): string
 function pretty_number($n, $dec = 0): string
 {
     return number_format(floatToString($n, $dec), $dec, ',', '.');
+}
+
+/** a text cut to a length, always after a whole word, with … when something is missing */
+function shorten_text(string $text, int $length): string
+{
+    $text = trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+    if (mb_strlen($text) <= $length)
+    {
+        return $text;
+    }
+    $cut = mb_substr($text, 0, $length - 1);
+    // the cut falls into a word: back to the last space (Chinese writes without spaces and may be cut anywhere)
+    if (mb_substr($text, $length - 1, 1) !== ' ' && preg_match('/^(.+)\s\S*$/u', $cut, $m) && mb_strlen($m[1]) > $length / 2)
+    {
+        $cut = $m[1];
+    }
+
+    return preg_replace('/[\s,;:.!?–-]+$/u', '', $cut).'…';
 }
 
 // TODO: fix return type

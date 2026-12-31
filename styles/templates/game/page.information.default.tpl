@@ -21,6 +21,7 @@
 		{/if}
 	</div>
 </header>
+{include file="shared.load.tpl" load=$load}
 {if !empty($fleet_info)}
 {include file="shared.information.shipInfo.tpl"}
 {/if}

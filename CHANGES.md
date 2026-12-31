@@ -1,7 +1,40 @@
 # Changelog
 
-## 2.0.5 (26.12.2026)
+## 2.0.5 (29.12.2026)
 
+- Bots schreiben jetzt auch Spanisch, mit eigenen Namen; neue Bots bekommen ihre Sprache gleich nach den eingestellten Anteilen (Premium)
+- Fliegende Händler: Das Handelsdeck ist ein 3D-Raum im Händlerschiff, mit Blick auf den Planeten (Premium)
+- Startseiten-Kabine (`login3d/scene.js`) kann mit `?lib=1` und `options.room` von anderen Seiten eingerichtet werden
+- Galaxie: „Angreifen“ steht als eigener Knopf beim Planeten, sofern ein Angriff dort erlaubt ist
+- Der „Todesstern“ heißt jetzt „Mondzerstörer“, in allen Sprachen (Bairisch bleibt beim Weißwurscht-Stern)
+- Handy, Immersive Mode: Der Knopf zum Verlassen verdeckt das Minimieren der Bauschleife nicht mehr (Premium)
+- Benutzernamen mit Beleidigungen, rassistischen und nationalsozialistischen Begriffen werden abgelehnt, auch mit Ziffern, ähnlichen Buchstaben, Lücken oder Tippfehlern; Wörter in `includes/data/blocked_names.php`
+- Admin: IP-Adressen und Netze sperren, mit Ablauf; das Team kommt immer hinein
+- Admin: Spieler direkt auf ihrer Seite sperren und entsperren; Umbenennen geht auch ohne E-Mail-Adresse
+- Auto-Expedition schickt je Klick eine Flotte, mehrere nur auf Wunsch
+- Eigenes Logo und eigene Bilder im Ordner `brand/`, Updates lassen ihn in Ruhe
+- Die Röhren der Startseite haben die Farbe der Startseite
+- Der Sprachwechsel auf der Startseite führt nicht mehr auf „Seite existiert nicht“
+- Sonnensystem: Die Nummern der Planeten, der Rahmen um den gewählten Planeten und die Flugrouten bewegen sich im selben Takt wie die Planeten (Premium)
+- Sonnensystem: Vergrößert folgt die Kamera ihrem Planeten ohne Ruckeln, das Mausrad zoomt weich, auch freie Positionen bewegen sich flüssig (Premium)
+- Schalter: Neue Besucher sehen immer die Standardsprache
+- Ein Mail-Zugang in `includes/config.php` ist im Adminbereich weder zu sehen noch zu ändern
+- Flotten verschicken auf einer einzigen Seite: Ziel, Auftrag, Schiffe, losschicken. Zu sehen sind nur die Aufträge, die zu den Koordinaten passen; Schiffe und Geschwindigkeit haben Regler, Flugzeit und Verbrauch stehen sofort da, und wenn etwas nicht geht, steht dort der Grund
+- Flotten zwischen eigenen Planeten umziehen: Start und Ziel als Bilder, Tausch mit einem Klick, „Alles mitnehmen“
+- Beim Verschicken stehen nur noch Schiffe, die fliegen können; bei Angriffen fallen die Rohstoffe weg
+- Kommandozentrum: Die Beute steht groß direkt unter dem Titel jedes Berichts, auch bei Expeditionen, Recycling und in der Glocke; bei verlorener Abwehr steht dort, was verloren ging
+- Kommandozentrum: Je Bericht sind nur die wichtigsten Knöpfe zu sehen, die übrigen öffnen sich über „…“
+- Favoriten: Ein Stern in der Galaxie merkt sich Planeten; sie stehen im Schnellstart des Kommandozentrums und auf der Flottenseite
+- Galaxie, Statistik und Allianz: Der Status eines Spielers steht als Wort da statt als Kürzel; die Symbole der Galaxie haben Beschriftung und Farben; statt des Sternchens hinter dem Planeten steht „Vor Kurzem aktiv“ oder „Vor 23 Minuten aktiv“
+- Der alte Bilderordner `gebaeude` ist entfernt; alle Offiziere haben eigene Abzeichen
+- Zurückgerufene Flotten werden in der Übersicht der Flüge als Rückflug gezeigt, mit der richtigen Restzeit
+- Behoben: Texte im Kommandozentrum, in der Glocke und in Benachrichtigungen brachen mitten im Wort ab
+- Wiki für das Team im Adminbereich, mit Fragezeichen direkt an jedem Feld, in allen zwölf Sprachen
+- Urschmelze: zeigt, was in was umgewandelt wird, die Leistung lässt sich mit einem Regler einstellen (Premium)
+- Behoben: Das Aufräumen mit der Einstellung „0 Tage“ löschte inaktive Spieler sofort
+- Behoben: Nach einem Neustart der Datenbank konnten Flotten wegen einer doppelten Nummer nicht starten
+- Behoben: Berichte ließen sich im Kommandozentrum nicht löschen
+- Läuft ohne Warnungen mit PHP 8.5
 - Sofort losspielen: Ein Klick startet das Spiel, Name, E-Mail und Passwort legt man in der Einführung oder später fest. Schalter „Sofort losspielen (Gastzugang)“ bei den Modulen, bei neuen Installationen aus
 - Die Startseite hat die Registrierung und alle Dienste direkt links im Kasten; die Sicherheitsfrage entfällt
 - Gäste können ihr Spiel jederzeit sichern, bis dahin lesen sie im Chat nur mit; ungenutzte Gastspiele verlieren nach 31 Tagen ihre persönlichen Daten

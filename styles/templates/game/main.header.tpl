@@ -60,12 +60,13 @@
 	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black">
-	<meta name="apple-mobile-web-app-title" content="uXnova">
+	<meta name="apple-mobile-web-app-title" content="{if $game_name == 'ultimateXnova'}uXnova{else}{$game_name}{/if}">
+	<meta name="application-name" content="{$game_name}">
 	<link rel="apple-touch-icon" href="/styles/resource/pwa/apple-touch-icon.png">
 	<link rel="apple-touch-icon" sizes="152x152" href="/styles/resource/pwa/apple-touch-icon-152.png">
 	<link rel="apple-touch-icon" sizes="167x167" href="/styles/resource/pwa/apple-touch-icon-167.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/styles/resource/pwa/apple-touch-icon.png">
-	<script src="/scripts/base/keep.js?v={$REV}" data-v="{$REV}" data-ng-keep></script>
+	<script src="/scripts/base/keep.js?v={$REV}" data-v="{$REV}" data-player="{$userID|default:0}" data-ng-keep></script>
 	<script src="/scripts/base/a2hs.js?v={$REV}" defer></script>
 
 	<script type="text/javascript">

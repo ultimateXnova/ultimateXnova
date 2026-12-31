@@ -194,3 +194,30 @@ if  (event.keyCode === 116) {
 		$('#galaxySubmit').trigger('click');
  }
 });
+
+// ---------- the star: a planet becomes a favourite, it stands in the quick launch of the command centre and on the fleet page ----------
+if (!window.ngFavReady) {
+	window.ngFavReady = true;
+	var ngFavToggle = function (star) {
+		if (star.classList.contains('is-busy')) return;
+		var at = star.dataset.fav, id = +star.dataset.id, a = at.split(':');
+		var all = function (run) { document.querySelectorAll('[data-fav="' + at + '"]').forEach(run); };
+		all(function (e) { e.classList.add('is-busy'); });
+		fetch('game.php?page=fleetTable&mode=' + (id ? 'deleteShortCut' : 'addShortCut') + '&ajax=1', { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' },
+			body: new URLSearchParams(id ? { id: id } : { name: Array.from(star.dataset.name).slice(0, 32).join(''), galaxy: a[0], system: a[1], planet: a[2], type: 1 }) })
+			.then(function (r) { return r.json(); })
+			.then(function (r) {
+				if (r.why) { NotifyBox(r.why); return; }
+				all(function (e) {
+					e.dataset.id = id ? 0 : r.id;
+					e.classList.toggle('is-on', !id);
+					e.title = id ? e.dataset.add : e.dataset.drop;
+					e.firstElementChild.className = 'bi ' + (id ? 'bi-star' : 'bi-star-fill') + ' ng-ico';
+				});
+			})
+			.catch(function () { NotifyBox('Error'); })
+			.then(function () { all(function (e) { e.classList.remove('is-busy'); }); });
+	};
+	document.addEventListener('click', function (e) { var star = e.target.closest && e.target.closest('[data-fav]'); if (star) { e.preventDefault(); ngFavToggle(star); } });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-fav]')) ngFavToggle(e.target); });
+}

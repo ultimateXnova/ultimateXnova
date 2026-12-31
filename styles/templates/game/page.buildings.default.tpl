@@ -48,6 +48,7 @@
             <div class="ng-bi-stat {if $element.info_energy_short > 0}is-good{else}is-bad{/if}"><i class="bi bi-lightning-charge" aria-hidden="true"></i><span><small>{$LNG.tech.911}</small><b>{$element.info_energy_long}</b></span></div>
             {/if}
           </div>
+          {include file="shared.load.tpl" load=$element.load}
           {if !empty($element.requirements)}
           <div class="ng-bi-req{if $element.technology_satisfied} is-ok{/if}">
             <small><i class="bi {if $element.technology_satisfied}bi-check2-circle{else}bi-lock{/if}" aria-hidden="true"></i>{$LNG.bd_requirements}</small>

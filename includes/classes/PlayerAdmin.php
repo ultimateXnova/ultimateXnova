@@ -337,9 +337,10 @@ class PlayerAdmin
                 return 'pa_err_name_taken';
             }
         }
-        foreach ([$mail, $mail_2] as $address)
+        // guests and players from other services may have no address: only a new one is checked
+        foreach (['email' => $mail, 'email_2' => $mail_2] as $field => $address)
         {
-            if ((int) $player['is_bot'] === 0 && !PlayerUtil::isMailValid($address))
+            if ((int) $player['is_bot'] === 0 && $address !== (string) $player[$field] && !PlayerUtil::isMailValid($address))
             {
                 return 'pa_err_mail';
             }

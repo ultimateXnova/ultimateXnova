@@ -104,7 +104,7 @@ define('SESSION_LIFETIME', 43200);
 
 // Version of all css, js and picture files. Raise it with every update of these files: browsers and the installed app
 // then drop what they have kept and load everything anew. The admin centre ("clear cache") does the same without an update.
-define('ASSET_VERSION', '20261226.33');
+define('ASSET_VERSION', '20261229.14');
 
 // ENABLE Mutlialert on sending fleets
 define('ENABLE_MULTIALERT', false);
@@ -232,7 +232,8 @@ define('MODULE_BOT_MESSAGES', 72);
 define('MODULE_MULTIVERSE', 73);
 define('MODULE_GUEST', 75);
 define('MODULE_SHIELD', 74);
-define('MODULE_AMOUNT', 76);
+define('MODULE_FIXED_LANG', 76);
+define('MODULE_AMOUNT', 77);
 
 // position of things that drift through a system without being a planet
 define('PLANET_SPACE', 99);

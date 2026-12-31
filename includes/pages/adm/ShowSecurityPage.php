@@ -28,6 +28,7 @@ class ShowSecurityPage extends AbstractAdminPage
         $this->assign([
             'sec'          => SecureLogin::settings(true),
             'smtp'         => [
+                'fixed'         => Config::fixedMail() !== [],
                 'mail_active'   => (int) $config->mail_active,
                 'mail_use'      => (int) $config->mail_use,
                 'smtp_host'     => $config->smtp_host,
@@ -67,6 +68,11 @@ class ShowSecurityPage extends AbstractAdminPage
             'smtp_sendmail' => $config->smtp_sendmail];
 
         $config->mail_active = HTTP::_GP('mail_active', 'off') === 'on' ? 1 : 0;
+        if (Config::fixedMail() !== [])
+        {
+            $config->save();
+            HTTP::redirectTo('admin.php?page=security&msg=mailsaved');
+        }
         $config->mail_use = HTTP::_GP('mail_use', 2) === 0 ? 0 : 2;
         $config->smtp_host = trim(HTTP::_GP('smtp_host', ''));
         $config->smtp_port = max(1, min(65535, HTTP::_GP('smtp_port', 587)));

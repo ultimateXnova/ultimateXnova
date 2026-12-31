@@ -40,6 +40,7 @@ class MissionCaseFoundDM extends MissionFunctions implements Mission
     {
         $LNG = $this->getLanguage(null, $this->_fleet['fleet_owner']);
         $chance = mt_rand(0, 100);
+        $FoundDark = 0;
         if ($chance <= min(self::MAX_CHANCE, (self::CHANCE + $this->_fleet['fleet_amount'] * self::CHANCE_SHIP)))
         {
             $FoundDark = mt_rand(self::MIN_FOUND, self::MAX_FOUND);
@@ -59,7 +60,7 @@ class MissionCaseFoundDM extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             15,
             $LNG['sys_expe_report'],
-            $Message,
+            $Message.CommandCenter::loot([921 => $FoundDark]),
             $this->_fleet['fleet_end_stay'],
             null,
             1,
@@ -92,7 +93,7 @@ class MissionCaseFoundDM extends MissionFunctions implements Mission
             $LNG['sys_mess_tower'],
             4,
             $LNG['sys_mess_fleetback'],
-            $message,
+            $message.CommandCenter::loot([921 => $this->_fleet['fleet_resource_darkmatter']]),
             $this->_fleet['fleet_end_time'],
             null,
             1,

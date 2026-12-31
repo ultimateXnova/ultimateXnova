@@ -47,6 +47,52 @@ class CommandCenter
         return '<i hidden class="ng-cc" data-cc="'.htmlspecialchars(json_encode($data, JSON_UNESCAPED_UNICODE), ENT_QUOTES).'"></i>';
     }
 
+    /** hidden data block for what a fleet brought in: resources by id, and ships by id */
+    public static function loot(array $resources, array $ships = []): string
+    {
+        return self::payload(['loot' => array_map(intval(...), $resources), 'ships' => array_filter(array_map(intval(...), $ships))]);
+    }
+
+    /**
+     * What a report brought: ['res' => [id => amount], 'ships' => [id => amount], 'loot' => won, not only carried, 'sure' => the report has its data block].
+     * Older reports have no block, there the amounts are read from the text.
+     */
+    private static function gain(array $row, string $kind, array $data): array
+    {
+        $lng = $GLOBALS['LNG'] ?? [];
+        $out = ['res' => [], 'ships' => $data['ships'] ?? [], 'loot' => true, 'sure' => isset($data['loot'])];
+        if (isset($data['loot'])) {
+            $out['res'] = $data['loot'];
+        } elseif ($kind === 'battle') {
+            preg_match_all('/class="ra?e?portSteal element(90[123])">([\d.]+)</', $row['message_text'], $m, PREG_SET_ORDER);
+            foreach ($m as [, $id, $amount]) {
+                $out['res'][(int) $id] = (int) str_replace('.', '', $amount);
+            }
+            $out['sure'] = $m !== [];
+        } elseif ($kind === 'fleet' || $kind === 'expedition') {
+            $text = html_entity_decode(strip_tags(str_replace('<', ' <', $row['message_text'])), ENT_QUOTES);
+            foreach ([901, 902, 903, 921] as $id) {
+                $name = preg_quote((string) ($lng['tech'][$id] ?? '-'), '/');
+                if (preg_match('/(?<![\d.:])(\d[\d.]*)\s*(?:unidades|birim|de)?\s*'.$name.'/iu', $text, $m) || preg_match('/'.$name.':?\s*(\d[\d.]*)/iu', $text, $m)) {
+                    $out['res'][$id] = (int) str_replace('.', '', $m[1]);
+                }
+            }
+            if ($kind === 'expedition') {
+                preg_match_all('/<br>([^<:]+): ([\d.]+)(?=<|$)/u', $row['message_text'], $m, PREG_SET_ORDER);
+                $ids = array_flip(array_filter(array_intersect_key($lng['tech'] ?? [], array_flip(range(200, 299))), is_string(...)));
+                foreach ($m as [, $name, $amount]) {
+                    if (isset($ids[$name])) {
+                        $out['ships'][$ids[$name]] = (int) str_replace('.', '', $amount);
+                    }
+                }
+            }
+            $out['loot'] = $kind === 'expedition' || (string) $row['message_subject'] === ($lng['sys_recy_report'] ?? '');
+        }
+        $out['res'] = array_filter($out['res'], static fn ($n): bool => $n > 0);
+
+        return $out;
+    }
+
     private static function data(string $text): array
     {
         if (!preg_match('/class="ng-cc" data-cc="([^"]*)"/', $text, $m)) {
@@ -134,6 +180,8 @@ class CommandCenter
         if ((empty($data['k']) || !empty($data['old'])) && $kind !== 'spy' && $kind !== 'expedition') {
             $data['text'] = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $row['message_text'])), ENT_QUOTES)));
         }
+
+        $data['gain'] = self::gain($row, $kind, $data);
 
         return [
             'id'     => (int) $row['message_id'],
@@ -230,18 +278,19 @@ class CommandCenter
         $db = Database::get();
         // same rule as the messages: hide (and keep) or delete for good
         $soft = (int) Config::get()->message_delete_behavior === 1;
+        $run = $soft ? $db->update(...) : $db->delete(...);
         $base = ($soft ? 'UPDATE %%MESSAGES%% SET message_deleted = :t' : 'DELETE FROM %%MESSAGES%%').' WHERE message_owner = :u AND message_type IN ('.implode(',', self::TYPES).')';
         $params = $soft ? [':t' => TIMESTAMP, ':u' => $uid] : [':u' => $uid];
         if ($ids) {
             $ids = array_filter(array_map('intval', $ids));
             if ($ids) {
-                $db->update($base.' AND message_id IN ('.implode(',', $ids).');', $params);
+                $run($base.' AND message_id IN ('.implode(',', $ids).');', $params);
             }
 
             return;
         }
         if (in_array($filter, self::FILTERS, true)) {
-            $db->update($base.self::where($filter).';', $params);
+            $run($base.self::where($filter).';', $params);
         }
     }
 
@@ -263,6 +312,31 @@ class CommandCenter
             'cc_probes'   => (int) $PLANET[$GLOBALS['RESOURCE'][210]],
             'cc_sections' => array_merge([['page' => 'command', 'icon' => 'bi-inboxes', 'label' => $LNG['cc_reports'], 'badge' => $unread ?: '']], $areas),
         ];
+    }
+
+    /** the places spied on lately, the newest first: [[name, [galaxy, system, planet, type]]] */
+    public static function spied(int $uid, int $count = 8): array
+    {
+        $out = [];
+        foreach (Database::get()->select('SELECT message_text FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = 0 AND message_universe = :u ORDER BY message_id DESC LIMIT 60;', [':id' => $uid, ':u' => Universe::current()]) as $row) {
+            $d = self::data((string) $row['message_text']);
+            if (($d['k'] ?? '') === 'spy' && isset($d['g'], $d['s'], $d['p']) && count($out) < $count) {
+                $out[$d['g'].':'.$d['s'].':'.$d['p'].':'.($d['t'] ?? 1)] ??= [(string) ($d['name'] ?? ''), [(int) $d['g'], (int) $d['s'], (int) $d['p'], (int) ($d['t'] ?? 1)]];
+            }
+        }
+
+        return array_values($out);
+    }
+
+    /** the favourites of a player, saved with the star in the galaxy or on the fleet page: [id, name, at => [galaxy, system, planet, type]]; type 2 is a debris field */
+    public static function favourites(int $uid): array
+    {
+        if (!isModuleAvailable(MODULE_SHORTCUTS)) {
+            return [];
+        }
+
+        return array_map(static fn (array $r): array => ['id' => (int) $r['shortcut_id'], 'name' => $r['name'], 'at' => [(int) $r['galaxy'], (int) $r['system'], (int) $r['planet'], (int) $r['type']]],
+            Database::get()->select('SELECT * FROM %%SHORTCUTS%% WHERE owner_id = :me ORDER BY name, shortcut_id;', [':me' => $uid]));
     }
 
     /** the data of the latest own spy report about a place, with its time; [] when there is none */

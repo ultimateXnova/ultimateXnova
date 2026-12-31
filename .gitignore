@@ -14,3 +14,6 @@ includes/backups/*
 /styles/theme/nextgen/img/background/custom/
 # images uploaded for newsletters
 /styles/theme/nextgen/img/newsletter/
+# own logo and pictures of a server
+/brand/*
+!/brand/README.md

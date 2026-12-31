@@ -102,7 +102,7 @@ class Onboarding
     }
 
     /** Only an untouched player moves: one empty planet, nothing under way */
-    private static function movable(array $user): bool
+    public static function movable(array $user): bool
     {
         $db = Database::get();
         $p = [':id' => (int) $user['id']];
@@ -255,23 +255,11 @@ class Onboarding
     {
         global $LNG, $PLANET, $RESOURCE, $RESLIST;
 
-        $second = strtolower((string) HTTP::_GP('page', '')) === 'fleetstep2';
-        $area = $late('simulator', 'bi-controller', $second ? 'fleetStep2' : 'fleetTable', $LNG['lm_battlesim'], '[data-sim]', isModuleAvailable(MODULE_SIMULATOR));
+        $area = $late('simulator', 'bi-controller', 'fleetTable', $LNG['lm_battlesim'], '[data-sim]', isModuleAvailable(MODULE_SIMULATOR));
         if ($area !== [])
         {
-            $area['simulator']['when'] = static function () use ($second, $user, $PLANET, $RESOURCE, $RESLIST): bool {
-                if ($second)
-                {
-                    $owner = (int) Database::get()->selectSingle('SELECT id_owner FROM %%PLANETS%% WHERE universe = :u AND galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;', [
-                        ':u' => (int) $user['universe'], ':g' => HTTP::_GP('galaxy', 0), ':s' => HTTP::_GP('system', 0), ':p' => HTTP::_GP('planet', 0), ':t' => HTTP::_GP('type', 1) === 3 ? 3 : 1,
-                    ], 'id_owner');
-
-                    return $owner > 0 && $owner !== (int) $user['id'];
-                }
-
-                return in_array(HTTP::_GP('target_mission', 0), [1, 2, 9], true)
-                    && array_filter($RESLIST['fleet'] ?? [], static fn (int $id): bool => (int) ($PLANET[$RESOURCE[$id]] ?? 0) > 0) !== [];
-            };
+            $area['simulator']['when'] = static fn (): bool => in_array(HTTP::_GP('target_mission', 0), [1, 2, 9], true)
+                && array_filter($RESLIST['fleet'] ?? [], static fn (int $id): bool => (int) ($PLANET[$RESOURCE[$id]] ?? 0) > 0) !== [];
         }
 
         return $area;

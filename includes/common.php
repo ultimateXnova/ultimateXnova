@@ -67,10 +67,13 @@ require 'includes/classes/Cache.php';
 require 'includes/classes/Database.php';
 require 'includes/classes/Config.php';
 require 'includes/classes/FleetFunctions.php';
+require 'includes/classes/FleetOrder.php';
 require 'includes/classes/ResearchInfo.php';
 require 'includes/classes/HTTP.php';
 require 'includes/classes/Language.php';
 require 'includes/classes/PlayerUtil.php';
+require 'includes/classes/NameGuard.php';
+require 'includes/classes/IpBan.php';
 require 'includes/classes/CommandCenter.php';
 require 'includes/classes/News.php';
 require 'includes/classes/Referral.php';
@@ -227,6 +230,11 @@ if (MODE === 'INGAME'
     {
         PlayerUtil::liftBan((int) $USER['id']);
         $USER['bana'] = $USER['banaday'] = 0;
+    }
+
+    if ($USER['authlevel'] == AUTH_USR && ($ip_ban = IpBan::current()) !== null)
+    {
+        ShowErrorPage::printError($LNG['ipb_blocked'].($ip_ban['until'] > 0 ? '<br>'.sprintf($LNG['ipb_until'], _date($LNG['php_tdformat'], $ip_ban['until'], $USER['timezone'])) : ''), false);
     }
 
     if ($USER['bana'] == 1)

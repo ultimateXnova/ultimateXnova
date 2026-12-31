@@ -28,7 +28,7 @@ abstract class AbstractAdminPage
     protected string $window;
 
     /** pages every staff member may open */
-    private const OPEN_PAGES = ['ShowOverviewPage', 'ShowErrorPage'];
+    private const OPEN_PAGES = ['ShowOverviewPage', 'ShowErrorPage', 'ShowWikiPage'];
 
     /** pages only administrators may open, whatever their stored rights say */
     private const ADMIN_PAGES = ['ShowStaffPage'];
@@ -376,11 +376,13 @@ abstract class AbstractAdminPage
             ['adm_cp_index', 'bi-speedometer2', [
                 [$l('adm_cp_index'), 'bi-speedometer2', ['page' => 'overview'], true],
                 [$l('an_menu'), 'bi-graph-up-arrow', ['page' => 'analytics'], 'ShowAnalyticsPage'],
+                [$l('aw_menu'), 'bi-book', ['page' => 'wiki'], true],
             ], ''],
             ['adm_grp_players', 'bi-people', [
                 [$l('pa_player'), 'bi-person-lines-fill', ['page' => 'players'], 'ShowPlayersPage', 0, '', [
                     ...($is_admin ? [[$l('pa_nav_everywhere'), 'bi-globe2', ['page' => 'players', 'mode' => 'everywhere'], 'ShowPlayersPage']] : []),
                     [$l('pa_nav_multi'), 'bi-diagram-3', ['page' => 'players', 'mode' => 'multi'], 'ShowPlayersPage'],
+                    [$l('ipb_nav'), 'bi-shield-x', ['page' => 'players', 'mode' => 'ips'], 'ShowPlayersPage'],
                     [$l('pa_nav_pending'), 'bi-person-exclamation', ['page' => 'players', 'mode' => 'pending'], 'ShowPlayersPage'],
                     [$l('pa_nav_create'), 'bi-person-plus', ['page' => 'players', 'mode' => 'create'], 'players_create'],
                     [$l('pa_nav_gifts'), 'bi-gift', ['page' => 'giveaway'], 'ShowGiveawayPage'],
@@ -492,6 +494,8 @@ abstract class AbstractAdminPage
             'adm_flash' => $_SESSION['adm_flash'] ?? null,
         ]);
         unset($_SESSION['adm_flash']);
+        $help = $this->getWindow() === 'ajax' ? [] : AdminWiki::help(HTTP::_GP('page', 'overview'), HTTP::_GP('mode', ''));
+        $this->assign(['adm_help' => $help, 'adm_help_data' => json_encode($help, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR)]);
 
         $this->assign([
             'LNG' => $LNG,

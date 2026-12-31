@@ -68,6 +68,10 @@ class ShowOnboardingPage extends AbstractGamePage
         {
             return 'ob_name_bad';
         }
+        if (!NameGuard::allows($name))
+        {
+            return 'name_not_allowed';
+        }
 
         return Accounts::nameTaken($name, Accounts::ofUser($USER), (int) $USER['id']) ? 'ob_name_taken' : '';
     }

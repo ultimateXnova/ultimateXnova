@@ -1,5 +1,7 @@
 <?php
 
+require_once 'includes/classes/ServerStore.php';
+
 /**
  * ultimateXnova: browser push notifications (Web Push, RFC 8030/8291/8292), written without external libraries.
  *
@@ -9,6 +11,7 @@
  * their own kinds ('push.kinds') and what happened ('push.scan').
  *
  * The tag of a message begins with its kind ("attack-…"): the Android app sorts them into its channels by that.
+ * The iPhone app has no web push: its devices are kept as "apns:production:<token>" and reached through Apple (sendApple).
  */
 class PushService
 {
@@ -21,6 +24,7 @@ class PushService
     private const SCENES = ['attack', 'spy', 'build', 'shipyard', 'research', 'fleet'];
 
     private const SCAN_EVERY = 60;   // seconds between two scans
+    private const APNS = 'apns:(production|sandbox):([0-9a-f]{64,200})'; // a device with the iPhone app: way and token
     private const FLEET_AHEAD = 90;  // returning fleets are announced this long before they land (the row is gone after)
 
     private static bool $ready = false;
@@ -150,7 +154,10 @@ class PushService
 
     public static function subscribe(int $user_id, string $endpoint, string $p256dh, string $auth, string $agent): bool
     {
-        if (!preg_match('#^https://#', $endpoint) || strlen(self::unb64u($p256dh)) !== 65 || strlen(self::unb64u($auth)) !== 16) {
+        if (str_starts_with($endpoint, 'apns:')) {
+            if (!preg_match('/^'.self::APNS.'$/', $endpoint) || self::apple() === null) return false;
+            $p256dh = $auth = '';
+        } elseif (!preg_match('#^https://#', $endpoint) || strlen(self::unb64u($p256dh)) !== 65 || strlen(self::unb64u($auth)) !== 16) {
             return false;
         }
         self::ensureTables();
@@ -240,7 +247,9 @@ class PushService
         $payload = json_encode(array_filter(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag, 'image' => self::path($image), 'art' => self::path($art)]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $sent = 0;
         foreach ($subs as $s) {
-            $code = self::send($s['endpoint'], $s['p256dh'], $s['auth'], $payload, in_array($event, ['attack', 'spy'], true) ? 'high' : 'normal');
+            $code = preg_match('/^'.self::APNS.'$/', $s['endpoint'], $m)
+                ? self::sendApple($m[1], $m[2], $event, $title, $body, ['url' => $url, 'image' => self::path($image), 'art' => self::path($art)], $tag)
+                : self::send($s['endpoint'], $s['p256dh'], $s['auth'], $payload, in_array($event, ['attack', 'spy'], true) ? 'high' : 'normal');
             if ($code >= 200 && $code < 300) {
                 $sent++;
             } elseif ($code === 404 || $code === 410) {
@@ -309,8 +318,83 @@ class PushService
             ]);
             curl_exec($ch);
             $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
             return $code;
+        } catch (Throwable $e) {
+            return 0;
+        }
+    }
+
+    /** What Apple needs to know us: app, team and key from Server > iPhone app; null = not set up */
+    private static function apple(): ?array
+    {
+        static $apple = false;
+        if ($apple === false) {
+            $apple = ['app' => ServerStore::get('ios.bundle'), 'team' => ServerStore::get('ios.team'), 'id' => ServerStore::get('ios.key_id'), 'key' => ServerStore::getSecret('ios.key')];
+            if (in_array('', $apple, true)) $apple = null;
+        }
+        return $apple;
+    }
+
+    /** Can devices with the iPhone app be reached? */
+    public static function appleReady(): bool
+    {
+        return self::apple() !== null;
+    }
+
+    /** Apple wants the same signed token again for a while: a new one every 45 minutes */
+    private static function appleToken(array $apple): string
+    {
+        $jwt = ServerStore::getSecret('ios.jwt');
+        if ($jwt !== '') return $jwt;
+        $key = openssl_pkey_get_private("-----BEGIN PRIVATE KEY-----\n".chunk_split($apple['key'], 64, "\n")."-----END PRIVATE KEY-----\n");
+        if ($key === false) return '';
+        $jwt = self::b64u(json_encode(['alg' => 'ES256', 'kid' => $apple['id']])).'.'.self::b64u(json_encode(['iss' => $apple['team'], 'iat' => time()]));
+        openssl_sign($jwt, $der, $key, OPENSSL_ALGO_SHA256);
+        $jwt .= '.'.self::b64u(self::derToRaw($der));
+        ServerStore::setSecret('ios.jwt', $jwt, 2700);
+        return $jwt;
+    }
+
+    /** What the iPhone gets: the text for the system, the page to open and the pictures for the app */
+    private static function applePayload(string $event, string $title, string $body, array $more): string
+    {
+        $aps = ['alert' => ['title' => $title, 'body' => $body], 'sound' => 'default', 'thread-id' => $event, 'mutable-content' => 1,
+            'interruption-level' => $event === 'attack' ? 'time-sensitive' : 'active'];
+        return json_encode(['aps' => $aps] + array_filter($more), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+
+    /** one message to a device with the iPhone app; returns the HTTP status, 410 = the device is gone */
+    private static function sendApple(string $way, string $token, string $event, string $title, string $body, array $more, string $tag): int
+    {
+        try {
+            $apple = self::apple();
+            $jwt = $apple === null ? '' : self::appleToken($apple);
+            if ($jwt === '') return 0;
+            $ch = curl_init('https://api.'.($way === 'sandbox' ? 'sandbox.' : '').'push.apple.com/3/device/'.$token);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => self::applePayload($event, $title, $body, $more),
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 6,
+                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_2TLS, // Apple speaks nothing older
+                CURLOPT_HTTPHEADER => array_merge([
+                    'Content-Type: application/json',
+                    'authorization: bearer '.$jwt,
+                    'apns-topic: '.$apple['app'],
+                    'apns-push-type: alert',
+                    'apns-priority: 10',
+                    'apns-expiration: '.(time() + 86400),
+                ], $tag === '' ? [] : ['apns-collapse-id: '.(strlen($tag) > 64 ? sha1($tag) : $tag)]),
+            ]);
+            $answer = (string) curl_exec($ch);
+            $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            if ($code >= 200 && $code < 300) return $code;
+            $reason = (string) (json_decode($answer, true)['reason'] ?? '');
+            if (in_array($reason, ['BadDeviceToken', 'Unregistered', 'ExpiredToken'], true)) return 410;
+            if ($code === 403) ServerStore::forget('ios.jwt');
+            if ($reason !== '') error_log('push: Apple says '.$reason);
+            return $code === 410 || $code === 404 ? 0 : $code;
         } catch (Throwable $e) {
             return 0;
         }
@@ -426,7 +510,7 @@ class PushService
             foreach ($rows as $r) {
                 $uid = (int) $r['uid'];
                 $text = trim(html_entity_decode(strip_tags((string) $r['txt']), ENT_QUOTES, 'UTF-8'));
-                self::notify($uid, 'message', sprintf($T($uid)['message'], strip_tags((string) $r['who'])), mb_strimwidth($text !== '' ? $text : (string) $r['sub'], 0, 140, '…'), '/game.php?page=command&f=system', 'msg');
+                self::notify($uid, 'message', sprintf($T($uid)['message'], strip_tags((string) $r['who'])), shorten_text($text !== '' ? $text : (string) $r['sub'], 140), '/game.php?page=command&f=system', 'msg');
             }
 
             // direct messages in the chat (private messages between players live there)
@@ -435,7 +519,7 @@ class PushService
                     WHERE channel = \'dm\' AND recipient_id IN ('.$ids.') AND created > :f AND created <= :n;', [':f' => $from, ':n' => $now]);
                 foreach ($rows as $r) {
                     $uid = (int) $r['uid'];
-                    self::notify($uid, 'message', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth((string) $r['text'], 0, 140, '…'), '/game.php?page=overview', 'dm');
+                    self::notify($uid, 'message', sprintf($T($uid)['message'], (string) $r['who']), shorten_text((string) $r['text'], 140), '/game.php?page=overview', 'dm');
                 }
             }
 
@@ -448,7 +532,7 @@ class PushService
                     WHERE m.joined = 0 AND m.user_id IN ('.$ids.') AND m.since > :f2 AND m.since <= :n2;', [':f' => $from, ':n' => $now, ':f2' => $from, ':n2' => $now]);
                 foreach ($rows as $r) {
                     $uid = (int) $r['uid'];
-                    self::notify($uid, 'group', sprintf($T($uid)['message'], (string) $r['who']), mb_strimwidth($r['name'].($r['text'] !== '' ? ': '.$r['text'] : ''), 0, 140, '…'), '/game.php?page=overview', 'chat');
+                    self::notify($uid, 'group', sprintf($T($uid)['message'], (string) $r['who']), shorten_text($r['name'].($r['text'] !== '' ? ': '.$r['text'] : ''), 140), '/game.php?page=overview', 'chat');
                 }
             }
 
@@ -490,7 +574,7 @@ class PushService
                 $made = [];
                 foreach ($q as $item) $made[(int) $item[0]] = ($made[(int) $item[0]] ?? 0) + (int) $item[1];
                 $list = implode(', ', array_map(static fn (int $id, int $n): string => pretty_number($n).' × '.($names($lang)[$id] ?? '…'), array_keys($made), $made));
-                self::notify($uid, 'shipyard', self::txt($lang)['shipyard'], mb_strimwidth($list, 0, 110, '…').' · '.$p['name'].' '.$coord($p['galaxy'], $p['system'], $p['planet']), '/game.php?page=shipyard&mode=fleet', $p['galaxy'].':'.$p['system'].':'.$p['planet'], '', self::art($info[$uid], (int) $q[0][0]));
+                self::notify($uid, 'shipyard', self::txt($lang)['shipyard'], shorten_text($list, 110).' · '.$p['name'].' '.$coord($p['galaxy'], $p['system'], $p['planet']), '/game.php?page=shipyard&mode=fleet', $p['galaxy'].':'.$p['system'].':'.$p['planet'], '', self::art($info[$uid], (int) $q[0][0]));
             }
 
             // own fleets on the way home: announced shortly before they land

@@ -8,6 +8,7 @@
 		<p>#{$player.id} · {if $player.tag}{$player.tag} · {/if}<a href="admin.php?page=planets&amp;q={$player.coords}">[{$player.coords}]</a>{if $player.ally} · {if $may_allies}<a href="admin.php?page=alliances&amp;mode=view&amp;id={$player.ally_id}">[{$player.ally}] {$player.ally_name}</a>{else}[{$player.ally}] {$player.ally_name}{/if}{/if}</p>
 		<div>{include file="part.badges.tpl" badges=$player.badges}</div>
 	</div>
+	{if $may_ban}{if $player.banned}<form method="post" action="{$act}unban"><input type="hidden" name="token" value="{$adm_token}"><button class="btn" type="submit"><i class="bi bi-unlock" aria-hidden="true"></i> {$LNG.pa_unban}</button></form>{else}<a class="btn is-danger" href="{$act}view&amp;t=actions"><i class="bi bi-slash-circle" aria-hidden="true"></i> {$LNG.ipb_player}</a>{/if}{/if}
 	<a class="btn" href="admin.php?page=players"><i class="bi bi-arrow-left" aria-hidden="true"></i> {$LNG.mu_user_list}</a>
 </header>
 {if $player.banned}<div class="alert alert-danger pa-ban"><i class="bi bi-slash-circle" aria-hidden="true"></i> <b>{$LNG.pa_banned}</b>{if $ban} · {$LNG.pa_until}: {$ban.until} · {$ban.by}, {$ban.since}{if $ban.reason}<br>{$ban.reason}{/if}{/if}</div>{/if}
@@ -122,6 +123,15 @@
 			<div class="adm-form-actions"><button class="btn is-danger" type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i> {$LNG.pa_ban}</button></div>
 		</form>
 		{if $player.banned}<form method="post" action="{$act}unban"><input type="hidden" name="token" value="{$adm_token}"><button class="btn" type="submit"><i class="bi bi-unlock" aria-hidden="true"></i> {$LNG.pa_unban}</button></form>{/if}
+	</div>
+	<div class="adm-panel">
+		<h3><i class="bi bi-shield-x" aria-hidden="true"></i> {$LNG.ipb_add}</h3>
+		<form class="adm-form" method="post" action="admin.php?page=players&amp;mode=banIp"><input type="hidden" name="token" value="{$adm_token}">
+			<label>{$LNG.ipb_address}<input class="form-control" name="ip" value="{$player.ip}" maxlength="50" autocomplete="off" required></label>
+			<label>{$LNG.pa_duration}<select class="form-control" name="hours">{html_options options=$durations selected=168}</select></label>
+			<label>{$LNG.pa_reason}<input class="form-control" name="reason" maxlength="200"></label>
+			<div class="adm-form-actions"><button class="btn is-danger" type="submit"><i class="bi bi-shield-x" aria-hidden="true"></i> {$LNG.pa_ban}</button></div>
+		</form>
 	</div>
 	{/if}
 	{if $may_edit}
